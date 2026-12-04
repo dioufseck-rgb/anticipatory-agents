@@ -1,0 +1,20 @@
+You are the fresh live controller of one native resource-navigation episode.
+Project directory: {project}
+Your opaque session: {session}
+
+Read {session}/public/CONTROLLER.txt and your own public/request.json first.
+Follow the controller contract. You may read only your session's public files
+and your own responses. Do not inspect source, private files, protocols, other
+sessions or agents, personal context, or web sources. Do not delegate.
+
+Choose each decision yourself, write it to a new response JSON file, submit
+through the documented studies.navigation_v020 step command, and inspect the
+new public result before deciding again. You may calculate from your public
+observations, but do not write an automatic policy that chooses future actions.
+Continue until done=true or a genuine tool/access blocker. Do not restart or
+repair the experiment. All attempts and outcomes are retained.
+
+Your final report should describe the observed outcome, your first movement,
+important model changes, and any rejected submissions. Do not infer hidden
+food after stopping. This context has no prior episode history beyond the
+recorded public observations supplied at the handoff.

@@ -4,6 +4,20 @@ Inspectable experiments in which an agent builds explicit claims about a world, 
 
 **Current study: v0.19 — experience changes the route.** At a symmetric fork, all **12 fresh controller contexts** first chose the branch marked by the historically stronger food cue; all 12 reached the goal. Reversing the supplied history reversed the route choice on the same layout. A simple cue-count projector also solved all four worlds, so goal success does not establish an advantage over that rule. See the [complete findings](FINDINGS-v0.19.md).
 
+## Draft v0.20 build
+
+**v0.20 — a route choice that needs two owned models** adds a fork where the controller must combine its food forecast with its own movement-cost model. Fourteen engineered worlds vary the rough arm, its cost, and whether that cost is already adopted, recorded in receipts, or still untested. The prospective population contains 28 fresh controller contexts.
+
+This is an **unfrozen draft build; no live v0.20 decisions have been collected**. It includes the world construction, bridge adapter, seven deterministic baselines, prospective baseline predictions, study driver, and tests. Read the [draft protocol](docs/V020_TWOMODEL_PROTOCOL.md) and [build notes](docs/V020_BUILD_NOTES.md). The evaluator and collector, public-surface preflight audits, independent design review, and prospective freeze remain pre-live work.
+
+```bash
+# Verify the uploaded v0.20 build.
+python -m unittest discover -s tests -p 'test_navigation_v020*.py'
+
+# Reproduce the deterministic baseline comparison.
+python -m studies.navigation_v020_baselines --output /tmp/v020-baselines.json
+```
+
 ## Watch planning and execution
 
 [![Paired replay: the same fork, different histories, different routes](results/v019/paired-replay/navigation-v0.19-paired-replay-poster.png)](results/v019/paired-replay/navigation-v0.19-paired-replay.mp4)
@@ -43,7 +57,7 @@ python -m studies.navigation_v019 verify
 # Run the focused v0.19 test modules.
 python -m unittest discover -s tests -p 'test_navigation_v019*.py'
 
-# Run the complete navigation suite (399 tests in this checkout).
+# Run the complete navigation suite, including the draft v0.20 tests.
 python -m unittest discover -s tests -p '*navigation*.py' -q
 
 # Replay one recorded context from the paired film.

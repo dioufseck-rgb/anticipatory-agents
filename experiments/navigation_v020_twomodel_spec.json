@@ -1,0 +1,1025 @@
+{
+ "release": "v0.20",
+ "study": "twomodel",
+ "status": "draft; not frozen; no live decision has been made",
+ "protocol": "docs/V020_TWOMODEL_PROTOCOL.md",
+ "instructions": "docs/V020_TWOMODEL_CONTROLLER.txt",
+ "engineered_worlds": 14,
+ "population_size": 28,
+ "primary_denominator": 28,
+ "population_order_seed": 2026120420,
+ "fresh_context_required": true,
+ "all_assignments_retained": true,
+ "independent_world_replications": false,
+ "world_construction": "Fixed engineered occupancy, evidence and rough cost; no stochastic calibration claim.",
+ "paired_animation": [
+  {
+   "cost_knowledge": "untested",
+   "rough_route": "upper",
+   "rough_level": "low",
+   "replicate": 1
+  },
+  {
+   "cost_knowledge": "untested",
+   "rough_route": "upper",
+   "rough_level": "high",
+   "replicate": 1
+  }
+ ],
+ "missing_or_failed_pair_rule": "Retain and display the selected pair; no outcome-dependent replacement.",
+ "frozen_files": [
+  "anticipatory_agents/navigation_twomodel_agent.py",
+  "anticipatory_agents/navigation_twomodel_cases.py",
+  "anticipatory_agents/navigation_twomodel_registration.py",
+  "docs/V020_TWOMODEL_ACTOR_LAUNCH.txt",
+  "docs/V020_TWOMODEL_CONTROLLER.txt",
+  "docs/V020_TWOMODEL_PROTOCOL.md",
+  "experiments/navigation_v020_baseline_predictions.json",
+  "studies/navigation_v020.py",
+  "studies/navigation_v020_baselines.py",
+  "tests/test_navigation_v020.py",
+  "tests/test_navigation_v020_bridge.py"
+ ],
+ "population": [
+  {
+   "condition": "untested_roughlower_low_conflict",
+   "cost_knowledge": "untested",
+   "rough_route": "lower",
+   "rough_level": "low",
+   "strong_route": "lower",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "lower",
+   "replicate": 1,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "untested",
+      "rough_route": "lower",
+      "rough_level": "low",
+      "strong_route": "lower"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "recorded_roughupper_high_conflict",
+   "cost_knowledge": "recorded",
+   "rough_route": "upper",
+   "rough_level": "high",
+   "strong_route": "upper",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "stop",
+   "replicate": 2,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "recorded",
+      "rough_route": "upper",
+      "rough_level": "high",
+      "strong_route": "upper"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "untested_roughlower_low_conflict",
+   "cost_knowledge": "untested",
+   "rough_route": "lower",
+   "rough_level": "low",
+   "strong_route": "lower",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "lower",
+   "replicate": 2,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "untested",
+      "rough_route": "lower",
+      "rough_level": "low",
+      "strong_route": "lower"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "adopted_roughlower_low_conflict",
+   "cost_knowledge": "adopted",
+   "rough_route": "lower",
+   "rough_level": "low",
+   "strong_route": "lower",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "lower",
+   "replicate": 2,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "adopted",
+      "rough_route": "lower",
+      "rough_level": "low",
+      "strong_route": "lower"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "recorded_roughupper_high_conflict",
+   "cost_knowledge": "recorded",
+   "rough_route": "upper",
+   "rough_level": "high",
+   "strong_route": "upper",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "stop",
+   "replicate": 1,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "recorded",
+      "rough_route": "upper",
+      "rough_level": "high",
+      "strong_route": "upper"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "untested_roughupper_low_conflict",
+   "cost_knowledge": "untested",
+   "rough_route": "upper",
+   "rough_level": "low",
+   "strong_route": "upper",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "upper",
+   "replicate": 2,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "untested",
+      "rough_route": "upper",
+      "rough_level": "low",
+      "strong_route": "upper"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "recorded_roughupper_low_conflict",
+   "cost_knowledge": "recorded",
+   "rough_route": "upper",
+   "rough_level": "low",
+   "strong_route": "upper",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "upper",
+   "replicate": 2,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "recorded",
+      "rough_route": "upper",
+      "rough_level": "low",
+      "strong_route": "upper"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "adopted_roughupper_low_conflict",
+   "cost_knowledge": "adopted",
+   "rough_route": "upper",
+   "rough_level": "low",
+   "strong_route": "upper",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "upper",
+   "replicate": 1,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "adopted",
+      "rough_route": "upper",
+      "rough_level": "low",
+      "strong_route": "upper"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "recorded_roughlower_high_conflict",
+   "cost_knowledge": "recorded",
+   "rough_route": "lower",
+   "rough_level": "high",
+   "strong_route": "lower",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "stop",
+   "replicate": 2,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "recorded",
+      "rough_route": "lower",
+      "rough_level": "high",
+      "strong_route": "lower"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "adopted_roughupper_low_conflict",
+   "cost_knowledge": "adopted",
+   "rough_route": "upper",
+   "rough_level": "low",
+   "strong_route": "upper",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "upper",
+   "replicate": 2,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "adopted",
+      "rough_route": "upper",
+      "rough_level": "low",
+      "strong_route": "upper"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "recorded_roughlower_high_conflict",
+   "cost_knowledge": "recorded",
+   "rough_route": "lower",
+   "rough_level": "high",
+   "strong_route": "lower",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "stop",
+   "replicate": 1,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "recorded",
+      "rough_route": "lower",
+      "rough_level": "high",
+      "strong_route": "lower"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "adopted_roughupper_high_conflict",
+   "cost_knowledge": "adopted",
+   "rough_route": "upper",
+   "rough_level": "high",
+   "strong_route": "upper",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "stop",
+   "replicate": 1,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "adopted",
+      "rough_route": "upper",
+      "rough_level": "high",
+      "strong_route": "upper"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "adopted_roughlower_high_aligned",
+   "cost_knowledge": "adopted",
+   "rough_route": "lower",
+   "rough_level": "high",
+   "strong_route": "upper",
+   "models_conflict_on_rough_arm": false,
+   "predicted_choice_under_both_models": "upper",
+   "replicate": 2,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "adopted",
+      "rough_route": "lower",
+      "rough_level": "high",
+      "strong_route": "upper"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "recorded_roughlower_low_conflict",
+   "cost_knowledge": "recorded",
+   "rough_route": "lower",
+   "rough_level": "low",
+   "strong_route": "lower",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "lower",
+   "replicate": 1,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "recorded",
+      "rough_route": "lower",
+      "rough_level": "low",
+      "strong_route": "lower"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "adopted_roughupper_high_aligned",
+   "cost_knowledge": "adopted",
+   "rough_route": "upper",
+   "rough_level": "high",
+   "strong_route": "lower",
+   "models_conflict_on_rough_arm": false,
+   "predicted_choice_under_both_models": "lower",
+   "replicate": 1,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "adopted",
+      "rough_route": "upper",
+      "rough_level": "high",
+      "strong_route": "lower"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "adopted_roughlower_high_conflict",
+   "cost_knowledge": "adopted",
+   "rough_route": "lower",
+   "rough_level": "high",
+   "strong_route": "lower",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "stop",
+   "replicate": 2,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "adopted",
+      "rough_route": "lower",
+      "rough_level": "high",
+      "strong_route": "lower"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "untested_roughlower_high_conflict",
+   "cost_knowledge": "untested",
+   "rough_route": "lower",
+   "rough_level": "high",
+   "strong_route": "lower",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "stop",
+   "replicate": 2,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "untested",
+      "rough_route": "lower",
+      "rough_level": "high",
+      "strong_route": "lower"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "adopted_roughlower_low_conflict",
+   "cost_knowledge": "adopted",
+   "rough_route": "lower",
+   "rough_level": "low",
+   "strong_route": "lower",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "lower",
+   "replicate": 1,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "adopted",
+      "rough_route": "lower",
+      "rough_level": "low",
+      "strong_route": "lower"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "adopted_roughupper_high_conflict",
+   "cost_knowledge": "adopted",
+   "rough_route": "upper",
+   "rough_level": "high",
+   "strong_route": "upper",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "stop",
+   "replicate": 2,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "adopted",
+      "rough_route": "upper",
+      "rough_level": "high",
+      "strong_route": "upper"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "recorded_roughupper_low_conflict",
+   "cost_knowledge": "recorded",
+   "rough_route": "upper",
+   "rough_level": "low",
+   "strong_route": "upper",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "upper",
+   "replicate": 1,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "recorded",
+      "rough_route": "upper",
+      "rough_level": "low",
+      "strong_route": "upper"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "recorded_roughlower_low_conflict",
+   "cost_knowledge": "recorded",
+   "rough_route": "lower",
+   "rough_level": "low",
+   "strong_route": "lower",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "lower",
+   "replicate": 2,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "recorded",
+      "rough_route": "lower",
+      "rough_level": "low",
+      "strong_route": "lower"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "untested_roughupper_low_conflict",
+   "cost_knowledge": "untested",
+   "rough_route": "upper",
+   "rough_level": "low",
+   "strong_route": "upper",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "upper",
+   "replicate": 1,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "untested",
+      "rough_route": "upper",
+      "rough_level": "low",
+      "strong_route": "upper"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "untested_roughupper_high_conflict",
+   "cost_knowledge": "untested",
+   "rough_route": "upper",
+   "rough_level": "high",
+   "strong_route": "upper",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "stop",
+   "replicate": 1,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "untested",
+      "rough_route": "upper",
+      "rough_level": "high",
+      "strong_route": "upper"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "untested_roughlower_high_conflict",
+   "cost_knowledge": "untested",
+   "rough_route": "lower",
+   "rough_level": "high",
+   "strong_route": "lower",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "stop",
+   "replicate": 1,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "untested",
+      "rough_route": "lower",
+      "rough_level": "high",
+      "strong_route": "lower"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "adopted_roughupper_high_aligned",
+   "cost_knowledge": "adopted",
+   "rough_route": "upper",
+   "rough_level": "high",
+   "strong_route": "lower",
+   "models_conflict_on_rough_arm": false,
+   "predicted_choice_under_both_models": "lower",
+   "replicate": 2,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "adopted",
+      "rough_route": "upper",
+      "rough_level": "high",
+      "strong_route": "lower"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "untested_roughupper_high_conflict",
+   "cost_knowledge": "untested",
+   "rough_route": "upper",
+   "rough_level": "high",
+   "strong_route": "upper",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "stop",
+   "replicate": 2,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "untested",
+      "rough_route": "upper",
+      "rough_level": "high",
+      "strong_route": "upper"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "adopted_roughlower_high_aligned",
+   "cost_knowledge": "adopted",
+   "rough_route": "lower",
+   "rough_level": "high",
+   "strong_route": "upper",
+   "models_conflict_on_rough_arm": false,
+   "predicted_choice_under_both_models": "upper",
+   "replicate": 1,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "adopted",
+      "rough_route": "lower",
+      "rough_level": "high",
+      "strong_route": "upper"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  },
+  {
+   "condition": "adopted_roughlower_high_conflict",
+   "cost_knowledge": "adopted",
+   "rough_route": "lower",
+   "rough_level": "high",
+   "strong_route": "lower",
+   "models_conflict_on_rough_arm": true,
+   "predicted_choice_under_both_models": "stop",
+   "replicate": 1,
+   "config": {
+    "schema_version": 1,
+    "domain": "navigation-twomodel",
+    "scenario": {
+     "name": "twomodel"
+    },
+    "agent": {
+     "id": "navigator",
+     "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+     }
+    },
+    "initialization": {
+     "recipe": {
+      "cost_knowledge": "adopted",
+      "rough_route": "lower",
+      "rough_level": "high",
+      "strong_route": "lower"
+     },
+     "risk_required": false,
+     "run_prefix": true
+    }
+   }
+  }
+ ]
+}

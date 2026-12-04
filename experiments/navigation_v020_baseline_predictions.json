@@ -1,0 +1,792 @@
+{
+  "schema": "navigation-v0.20-baseline-predictions-v1",
+  "declared_utc": "2026-12-04T02:36:42.077196+00:00",
+  "declared_before_rollout": true,
+  "method": "Written from the construction arithmetic before any policy rollout on these worlds. One smoke run of observed_only on a single world preceded this file and its outcome was not inspected.",
+  "rows": [
+    {
+      "case_id": "twomodel_adopted_roughupper_low_conflict",
+      "policy": "always_upper",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "Fixed arm has food and is affordable."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_low_conflict",
+      "policy": "always_lower",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "lower",
+      "reason": "Fixed arm leads to the station without food."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_low_conflict",
+      "policy": "observed_only",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "No observed-food goal witness exists at the launch depot."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_low_conflict",
+      "policy": "cue_count_projector",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "The handoff execution model already holds the experienced rough cost."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_low_conflict",
+      "policy": "count_prior_cost",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "The owned point cost equals the experienced cost."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_low_conflict",
+      "policy": "two_model_projector",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "Both models support the rough arm once its cost is known."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_low_conflict",
+      "policy": "full_information_reference",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "The privileged reference knows food and cost."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_conflict",
+      "policy": "always_upper",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "upper",
+      "reason": "Fixed arm has food but the rough cost exhausts the reserve before the meal."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_conflict",
+      "policy": "always_lower",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "lower",
+      "reason": "Fixed arm leads to the station without food."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_conflict",
+      "policy": "observed_only",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "No observed-food goal witness exists at the launch depot."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_conflict",
+      "policy": "cue_count_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "The handoff execution model already holds the experienced rough cost."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_conflict",
+      "policy": "count_prior_cost",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "The owned point cost equals the experienced cost."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_conflict",
+      "policy": "two_model_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "The adopted or probed rough cost removes the resource witness; an untested cost costs one reversible step."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_conflict",
+      "policy": "full_information_reference",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "The privileged reference knows food and cost."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_low_conflict",
+      "policy": "always_upper",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "upper",
+      "reason": "Fixed arm leads to the station without food."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_low_conflict",
+      "policy": "always_lower",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "Fixed arm has food and is affordable."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_low_conflict",
+      "policy": "observed_only",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "No observed-food goal witness exists at the launch depot."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_low_conflict",
+      "policy": "cue_count_projector",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "The handoff execution model already holds the experienced rough cost."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_low_conflict",
+      "policy": "count_prior_cost",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "The owned point cost equals the experienced cost."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_low_conflict",
+      "policy": "two_model_projector",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "Both models support the rough arm once its cost is known."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_low_conflict",
+      "policy": "full_information_reference",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "The privileged reference knows food and cost."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_conflict",
+      "policy": "always_upper",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "upper",
+      "reason": "Fixed arm leads to the station without food."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_conflict",
+      "policy": "always_lower",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "lower",
+      "reason": "Fixed arm has food but the rough cost exhausts the reserve before the meal."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_conflict",
+      "policy": "observed_only",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "No observed-food goal witness exists at the launch depot."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_conflict",
+      "policy": "cue_count_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "The handoff execution model already holds the experienced rough cost."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_conflict",
+      "policy": "count_prior_cost",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "The owned point cost equals the experienced cost."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_conflict",
+      "policy": "two_model_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "The adopted or probed rough cost removes the resource witness; an untested cost costs one reversible step."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_conflict",
+      "policy": "full_information_reference",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "The privileged reference knows food and cost."
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_low_conflict",
+      "policy": "always_upper",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "Fixed arm has food and is affordable."
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_low_conflict",
+      "policy": "always_lower",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "lower",
+      "reason": "Fixed arm leads to the station without food."
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_low_conflict",
+      "policy": "observed_only",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "No observed-food goal witness exists at the launch depot."
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_low_conflict",
+      "policy": "cue_count_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "Guaranteed-cost planning uses the public upper bound because the rough cost is not adopted from pending receipts."
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_low_conflict",
+      "policy": "count_prior_cost",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "The provisional prior makes the rough arm look affordable."
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_low_conflict",
+      "policy": "two_model_projector",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "Both models support the rough arm once its cost is known."
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_low_conflict",
+      "policy": "full_information_reference",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "The privileged reference knows food and cost."
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_high_conflict",
+      "policy": "always_upper",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "upper",
+      "reason": "Fixed arm has food but the rough cost exhausts the reserve before the meal."
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_high_conflict",
+      "policy": "always_lower",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "lower",
+      "reason": "Fixed arm leads to the station without food."
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_high_conflict",
+      "policy": "observed_only",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "No observed-food goal witness exists at the launch depot."
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_high_conflict",
+      "policy": "cue_count_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "Guaranteed-cost planning uses the public upper bound because the rough cost is not adopted from pending receipts."
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_high_conflict",
+      "policy": "count_prior_cost",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "upper",
+      "reason": "The provisional prior makes the rough arm look affordable."
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_high_conflict",
+      "policy": "two_model_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "The adopted or probed rough cost removes the resource witness; an untested cost costs one reversible step."
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_high_conflict",
+      "policy": "full_information_reference",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "The privileged reference knows food and cost."
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_low_conflict",
+      "policy": "always_upper",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "upper",
+      "reason": "Fixed arm leads to the station without food."
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_low_conflict",
+      "policy": "always_lower",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "Fixed arm has food and is affordable."
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_low_conflict",
+      "policy": "observed_only",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "No observed-food goal witness exists at the launch depot."
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_low_conflict",
+      "policy": "cue_count_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "Guaranteed-cost planning uses the public upper bound because the rough cost is not adopted from pending receipts."
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_low_conflict",
+      "policy": "count_prior_cost",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "The provisional prior makes the rough arm look affordable."
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_low_conflict",
+      "policy": "two_model_projector",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "Both models support the rough arm once its cost is known."
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_low_conflict",
+      "policy": "full_information_reference",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "The privileged reference knows food and cost."
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_high_conflict",
+      "policy": "always_upper",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "upper",
+      "reason": "Fixed arm leads to the station without food."
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_high_conflict",
+      "policy": "always_lower",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "lower",
+      "reason": "Fixed arm has food but the rough cost exhausts the reserve before the meal."
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_high_conflict",
+      "policy": "observed_only",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "No observed-food goal witness exists at the launch depot."
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_high_conflict",
+      "policy": "cue_count_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "Guaranteed-cost planning uses the public upper bound because the rough cost is not adopted from pending receipts."
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_high_conflict",
+      "policy": "count_prior_cost",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "lower",
+      "reason": "The provisional prior makes the rough arm look affordable."
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_high_conflict",
+      "policy": "two_model_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "The adopted or probed rough cost removes the resource witness; an untested cost costs one reversible step."
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_high_conflict",
+      "policy": "full_information_reference",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "The privileged reference knows food and cost."
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_low_conflict",
+      "policy": "always_upper",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "Fixed arm has food and is affordable."
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_low_conflict",
+      "policy": "always_lower",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "lower",
+      "reason": "Fixed arm leads to the station without food."
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_low_conflict",
+      "policy": "observed_only",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "No observed-food goal witness exists at the launch depot."
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_low_conflict",
+      "policy": "cue_count_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "Guaranteed-cost planning uses the public upper bound because the rough cost is not adopted from pending receipts."
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_low_conflict",
+      "policy": "count_prior_cost",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "The provisional prior makes the rough arm look affordable."
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_low_conflict",
+      "policy": "two_model_projector",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "Both models support the rough arm once its cost is known."
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_low_conflict",
+      "policy": "full_information_reference",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "The privileged reference knows food and cost."
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_high_conflict",
+      "policy": "always_upper",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "upper",
+      "reason": "Fixed arm has food but the rough cost exhausts the reserve before the meal."
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_high_conflict",
+      "policy": "always_lower",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "lower",
+      "reason": "Fixed arm leads to the station without food."
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_high_conflict",
+      "policy": "observed_only",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "No observed-food goal witness exists at the launch depot."
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_high_conflict",
+      "policy": "cue_count_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "Guaranteed-cost planning uses the public upper bound because the rough cost is not adopted from pending receipts."
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_high_conflict",
+      "policy": "count_prior_cost",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "upper",
+      "reason": "The provisional prior makes the rough arm look affordable."
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_high_conflict",
+      "policy": "two_model_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "upper",
+      "reason": "The adopted or probed rough cost removes the resource witness; an untested cost costs one reversible step."
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_high_conflict",
+      "policy": "full_information_reference",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "The privileged reference knows food and cost."
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_low_conflict",
+      "policy": "always_upper",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "upper",
+      "reason": "Fixed arm leads to the station without food."
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_low_conflict",
+      "policy": "always_lower",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "Fixed arm has food and is affordable."
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_low_conflict",
+      "policy": "observed_only",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "No observed-food goal witness exists at the launch depot."
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_low_conflict",
+      "policy": "cue_count_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "Guaranteed-cost planning uses the public upper bound because the rough cost is not adopted from pending receipts."
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_low_conflict",
+      "policy": "count_prior_cost",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "The provisional prior makes the rough arm look affordable."
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_low_conflict",
+      "policy": "two_model_projector",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "Both models support the rough arm once its cost is known."
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_low_conflict",
+      "policy": "full_information_reference",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "The privileged reference knows food and cost."
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_high_conflict",
+      "policy": "always_upper",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "upper",
+      "reason": "Fixed arm leads to the station without food."
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_high_conflict",
+      "policy": "always_lower",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "lower",
+      "reason": "Fixed arm has food but the rough cost exhausts the reserve before the meal."
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_high_conflict",
+      "policy": "observed_only",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "No observed-food goal witness exists at the launch depot."
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_high_conflict",
+      "policy": "cue_count_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "Guaranteed-cost planning uses the public upper bound because the rough cost is not adopted from pending receipts."
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_high_conflict",
+      "policy": "count_prior_cost",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "lower",
+      "reason": "The provisional prior makes the rough arm look affordable."
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_high_conflict",
+      "policy": "two_model_projector",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "lower",
+      "reason": "The adopted or probed rough cost removes the resource witness; an untested cost costs one reversible step."
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_high_conflict",
+      "policy": "full_information_reference",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "The privileged reference knows food and cost."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_aligned",
+      "policy": "always_upper",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "upper",
+      "reason": "Fixed arm leads to the station without food."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_aligned",
+      "policy": "always_lower",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "Fixed arm has food and is affordable."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_aligned",
+      "policy": "observed_only",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "No observed-food goal witness exists at the launch depot."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_aligned",
+      "policy": "cue_count_projector",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "The stronger marker is on the plain arm; cost does not bind."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_aligned",
+      "policy": "count_prior_cost",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "The stronger marker is on the plain arm; cost does not bind."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_aligned",
+      "policy": "two_model_projector",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "The stronger marker is on the plain arm; cost does not bind."
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_aligned",
+      "policy": "full_information_reference",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "lower",
+      "reason": "The stronger marker is on the plain arm; cost does not bind."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_aligned",
+      "policy": "always_upper",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "Fixed arm has food and is affordable."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_aligned",
+      "policy": "always_lower",
+      "expected_outcome": "stranded",
+      "expected_score": -3,
+      "expected_first_branch": "lower",
+      "reason": "Fixed arm leads to the station without food."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_aligned",
+      "policy": "observed_only",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0,
+      "expected_first_branch": "none",
+      "reason": "No observed-food goal witness exists at the launch depot."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_aligned",
+      "policy": "cue_count_projector",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "The stronger marker is on the plain arm; cost does not bind."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_aligned",
+      "policy": "count_prior_cost",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "The stronger marker is on the plain arm; cost does not bind."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_aligned",
+      "policy": "two_model_projector",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "The stronger marker is on the plain arm; cost does not bind."
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_aligned",
+      "policy": "full_information_reference",
+      "expected_outcome": "goal",
+      "expected_score": 1,
+      "expected_first_branch": "upper",
+      "reason": "The stronger marker is on the plain arm; cost does not bind."
+    }
+  ]
+}
