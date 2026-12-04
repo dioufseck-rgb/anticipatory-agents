@@ -1,0 +1,9 @@
+{
+  "model_id": "gpt-6.2-sol",
+  "fork_turns": "none",
+  "reasoning": "inherited; no override",
+  "policy_sha256": "6c9930c89e9038539cf13efa6e1ca29d541a0b1c0454f785213aa83fad0fd6d2",
+  "public_run_limit": 20,
+  "hidden_feedback_to_builder": false,
+  "max_contexts_per_task": 4
+}

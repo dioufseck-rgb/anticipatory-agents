@@ -1,0 +1,45 @@
+{
+  "task_id": "f2_10",
+  "position": 6,
+  "pr": 1310,
+  "canonical_base": "c411a96fea8dd0091db7044c52d26bfb2e70cfa8",
+  "reference_commit": "4c663c9ef5e1ec4f64b01ea9a61c981890a56407",
+  "committed_utc": "2026-07-09T17:51:58+00:00",
+  "kind": "canonical_extra_names",
+  "source_churn": 12,
+  "source_files": [
+    "src/packaging/markers.py"
+  ],
+  "test_files": [
+    "tests/test_markers.py"
+  ],
+  "reference_functions": [
+    "src/packaging/markers.py::_normalize_extras"
+  ],
+  "prompt_path": "research/v021-feasibility2/qualification/f2_10/prompt.txt",
+  "prompt_sha256": "9e52bb2ceac042aaa16fb30d2190872e1da4bb1c8e68a14013dfca48a52a3d92",
+  "oracle_path": "research/v021-feasibility2/qualification/f2_10/oracle/tests/test_steward_regression.py",
+  "oracle_sha256": "f6691bcd9fd56150e3e4a45655535db5b645e927b1d953fcdc98bf3eeebd0999",
+  "oracle_target": "tests/test_steward_regression.py",
+  "oracle_trace_path": "research/v021-feasibility2/qualification/f2_10/oracle_trace.json",
+  "provenance": {
+    "label": "curated_with_original_pr_description",
+    "source_url": "https://github.com/pypa/packaging/pull/1310",
+    "original_issue_url": null,
+    "pr_created_at": "2026-07-02T01:46:38Z",
+    "pr_merged_at": "2026-07-09T17:51:58Z",
+    "body_version_verified_before_fix": false,
+    "body_version_limit": "Source records existed before the fix. Current retrieved body versions are retained with a curated label, not certified as historical snapshots."
+  },
+  "qualification": {
+    "Q1": "pending_execution",
+    "Q2": "assertion_traces_prepared_pending_independent_review",
+    "Q3": "pending_two_independent_alternatives",
+    "Q4": "curated_label_and_original_source_retained",
+    "Q5": "pending_prospectively_registered_single_probe_no_repair",
+    "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+    "Q7": "pass_10_source_lines",
+    "Q8": "pass_existing_source_functions"
+  },
+  "input_revision": "replacement_task_v1_S0_from_start"
+}

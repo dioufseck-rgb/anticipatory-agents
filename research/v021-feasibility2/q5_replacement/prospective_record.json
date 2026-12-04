@@ -1,0 +1,24 @@
+{
+  "schema": "steward-q5-prospective-record-v2",
+  "created_utc": "2026-12-04T21:32:33.958849+00:00",
+  "input_revision": "replacement_tasks_v1_S0_from_start",
+  "algorithm_commit": "a3d5917d0bb06dd9039a060b29834ced690dbc64",
+  "algorithm_sha256": "240a7b4ba07178624dbc42c63407f6e61ac82c8fe4be105960344d4da1dc01a3",
+  "controller_configuration": "Inherited root model and reasoning configuration, fresh fork_turns=none; no override",
+  "probes_per_prompt_version": 1,
+  "threshold": 0.8,
+  "extra_probe_policy": "One fresh prompt-only probe per replacement; no format restarts, repairs, or adaptive extras.",
+  "replacement_decision": "research/v021-feasibility2/qualification/pair_replacement_decision.json",
+  "tasks": [
+    {
+      "task_id": "f2_09",
+      "prompt_path": "research/v021-feasibility2/qualification/f2_09/prompt.txt",
+      "prompt_sha256": "23baa7bc7842a015e077af8b45ddfd436c4002068dd221762ed28137bae8ea8b"
+    },
+    {
+      "task_id": "f2_10",
+      "prompt_path": "research/v021-feasibility2/qualification/f2_10/prompt.txt",
+      "prompt_sha256": "9e52bb2ceac042aaa16fb30d2190872e1da4bb1c8e68a14013dfca48a52a3d92"
+    }
+  ]
+}

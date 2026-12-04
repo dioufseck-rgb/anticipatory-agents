@@ -103,10 +103,11 @@ def main():
     p.add_argument('--work',type=Path,required=True)
     p.add_argument('--dependencies',type=Path,required=True)
     p.add_argument('--task',action='append')
+    p.add_argument('--manifest',type=Path,default=ROOT/'candidate_manifest.json')
     p.add_argument('--timeout',type=float,default=120)
     p.add_argument('--pause-file',type=Path,default=ROOT/'PAUSE_CERTIFICATES')
     args=p.parse_args()
-    manifest=json.loads((ROOT/'candidate_manifest.json').read_text())
+    manifest=json.loads(args.manifest.read_text())
     tasks=[t for t in manifest['tasks'] if not args.task or t['task_id'] in args.task]
     cfg=SandboxConfig(python=str(Path(sys.executable).resolve()),dependency_paths=(str(args.dependencies.resolve()),),timeout_seconds=args.timeout)
     code_files=['anticipatory_agents/steward_sandbox.py','anticipatory_agents/steward_world.py']

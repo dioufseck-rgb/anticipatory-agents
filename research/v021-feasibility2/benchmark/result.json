@@ -1,0 +1,40 @@
+{
+  "commit": "4840c3a6817fbd0831f7e520c9a55367472a4a08",
+  "excluded_files": [],
+  "expected_records": 90,
+  "host_scope": "Study test jobs paused; shared host sampled before every run, not exclusively owned",
+  "issues": [],
+  "median_file_seconds": 0.34167070599960425,
+  "median_suite_seconds": 46.842421076999926,
+  "medians_seconds": {
+    "suite": 46.842421076999926,
+    "tests/test_dependency_groups.py": 0.38391341700025805,
+    "tests/test_direct_url.py": 0.2991805319998093,
+    "tests/test_elffile.py": 0.30746351500056335,
+    "tests/test_errors.py": 0.28640147399983107,
+    "tests/test_licenses.py": 0.2819410350002727,
+    "tests/test_manylinux.py": 0.30782549400009884,
+    "tests/test_markers.py": 1.6676774019997538,
+    "tests/test_metadata.py": 0.6029662730006748,
+    "tests/test_musllinux.py": 0.28718839900011517,
+    "tests/test_pylock.py": 0.34167070599960425,
+    "tests/test_pylock_select.py": 0.3331439200001114,
+    "tests/test_ranges.py": 1.0041851160003716,
+    "tests/test_requirements.py": 4.732414727000105,
+    "tests/test_specifiers.py": 2.4158127259997855,
+    "tests/test_tags.py": 0.5655313379993459,
+    "tests/test_utils.py": 0.3170522850005,
+    "tests/test_version.py": 37.110032055000374
+  },
+  "metric": "execution_seconds (wall time inside the sandbox subprocess; queue excluded)",
+  "plan_sha256": "5fdb6078af7a26892cc1b667bbf7df4a5eb5298c654a8b3b8d209952ed995d82",
+  "prices": {
+    "file": 10,
+    "suite": 1371
+  },
+  "records": 90,
+  "repetitions": 5,
+  "rounding": "max(10, ceil(10 * suite_median / median_file_median))",
+  "schema": "steward-benchmark-result-v1",
+  "status": "complete"
+}

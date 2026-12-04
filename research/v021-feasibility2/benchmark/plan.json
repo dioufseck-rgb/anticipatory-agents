@@ -1,0 +1,440 @@
+{
+  "commit": "4840c3a6817fbd0831f7e520c9a55367472a4a08",
+  "file_aggregation": "median of five-run medians across ordinary test files",
+  "files": [
+    "tests/test_dependency_groups.py",
+    "tests/test_direct_url.py",
+    "tests/test_elffile.py",
+    "tests/test_errors.py",
+    "tests/test_licenses.py",
+    "tests/test_manylinux.py",
+    "tests/test_markers.py",
+    "tests/test_metadata.py",
+    "tests/test_musllinux.py",
+    "tests/test_pylock.py",
+    "tests/test_pylock_select.py",
+    "tests/test_ranges.py",
+    "tests/test_requirements.py",
+    "tests/test_specifiers.py",
+    "tests/test_tags.py",
+    "tests/test_utils.py",
+    "tests/test_version.py"
+  ],
+  "host_idle_minimum": 0.9,
+  "implementation_hashes": {
+    "anticipatory_agents/steward_sandbox.py": "e9882fed931598f5906b11d96b015e740b6e5dbf527ac51ce772ab812738fb98",
+    "anticipatory_agents/steward_world.py": "a3cbc2cffa5dffb43714ad04b39ac71134753894ef67153ee7a821ee0f899543",
+    "requirements-steward-runtime.txt": "7024dc93c09d3d10f4ed86dcba8458e0dc7283f09de99ec603622f9ede476829",
+    "studies/steward_benchmark.py": "1b5cbaa2731680fce47b8f169bb21f56fb4c77f04e1262b003a9e1bb3337c1a7"
+  },
+  "metric": "execution_seconds (wall time inside the sandbox subprocess; queue excluded)",
+  "platform": {
+    "kernel": "6.18.64",
+    "machine": "x86_64",
+    "python": "3.12.16"
+  },
+  "rounding": "max(10, ceil(10 * suite_median / median_file_median))",
+  "sandbox": {
+    "capture_bytes": 4194304,
+    "dependency_paths": [
+      "/workspace/scratch/657bcaf904c9/steward-venv/lib/python3.12/site-packages"
+    ],
+    "file_bytes": 33554432,
+    "ignore_paths": [
+      "tests/property"
+    ],
+    "lock_path": "/tmp/anticipatory-steward-pytest.lock",
+    "memory_bytes": 2147483648,
+    "package_names": [
+      "packaging"
+    ],
+    "packet_output_bytes": 65536,
+    "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "queue_timeout_seconds": 600.0,
+    "report_bytes": 67108864,
+    "runtime_roots": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python"
+    ],
+    "source_roots": [
+      "src"
+    ],
+    "temp_bytes": 134217728,
+    "test_roots": [
+      "tests"
+    ],
+    "timeout_seconds": 120.0
+  },
+  "schedule": [
+    {
+      "repetition": 1,
+      "selection": "tests/test_markers.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_licenses.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_utils.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_manylinux.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_errors.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_pylock.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_version.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_requirements.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_musllinux.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_metadata.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_specifiers.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_direct_url.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_ranges.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_elffile.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_dependency_groups.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_pylock_select.py"
+    },
+    {
+      "repetition": 1,
+      "selection": "suite"
+    },
+    {
+      "repetition": 1,
+      "selection": "tests/test_tags.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_elffile.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_tags.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_requirements.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_version.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_errors.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_pylock.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_dependency_groups.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_ranges.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_metadata.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_markers.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "suite"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_musllinux.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_manylinux.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_utils.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_specifiers.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_licenses.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_pylock_select.py"
+    },
+    {
+      "repetition": 2,
+      "selection": "tests/test_direct_url.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_markers.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_direct_url.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_requirements.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_licenses.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_specifiers.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_metadata.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_ranges.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_pylock.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_version.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_elffile.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_pylock_select.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_musllinux.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_errors.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "suite"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_utils.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_manylinux.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_dependency_groups.py"
+    },
+    {
+      "repetition": 3,
+      "selection": "tests/test_tags.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_ranges.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_utils.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_pylock_select.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_manylinux.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_metadata.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_version.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_licenses.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "suite"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_direct_url.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_requirements.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_musllinux.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_errors.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_pylock.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_tags.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_elffile.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_markers.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_specifiers.py"
+    },
+    {
+      "repetition": 4,
+      "selection": "tests/test_dependency_groups.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_requirements.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_manylinux.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_utils.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_pylock_select.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_errors.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_metadata.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_tags.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_specifiers.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_direct_url.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_ranges.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_version.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_dependency_groups.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_musllinux.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_pylock.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "suite"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_elffile.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_markers.py"
+    },
+    {
+      "repetition": 5,
+      "selection": "tests/test_licenses.py"
+    }
+  ],
+  "schema": "steward-benchmark-plan-v1",
+  "seed": 20261204,
+  "selection_policy": "last canonical base of the eight-task feasibility sequence",
+  "snapshot": {
+    "bytes": 1582803,
+    "commit": "4840c3a6817fbd0831f7e520c9a55367472a4a08",
+    "files": 139,
+    "tree_digest": "a23bdf16099751c90ff7f37cc2931e51aae6a17d1ba2053dacac479f03033f14"
+  },
+  "suite_aggregation": "median of five runs",
+  "warmups": 0
+}

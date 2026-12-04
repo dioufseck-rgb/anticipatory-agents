@@ -1,0 +1,541 @@
+{
+  "schema": "v021r.feasibility2_candidates.v3",
+  "status": "pair_replacement_candidates_pending_Q1_Q2_Q3_Q5_Q6_not_study_freeze",
+  "repository": "pypa/packaging",
+  "upstream_head": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+  "pilot_excluded_prs": [
+    1316,
+    1332,
+    1384,
+    1462,
+    1485,
+    1510
+  ],
+  "main_study_excluded_prs_if_used": [
+    1024,
+    1093,
+    1234,
+    1219,
+    1247,
+    1310,
+    1351,
+    1392
+  ],
+  "chronology": "UTC committer timestamp; all references distinct and non-pilot.",
+  "spacing": {
+    "applies_to": "Feasibility 2 only",
+    "minimum_intervening_tasks": 3,
+    "main_study_rule_unmodified": "four intervening tasks",
+    "pairs": [
+      {
+        "kind": "unbounded_order_equivalence",
+        "positions": [
+          2,
+          8
+        ]
+      },
+      {
+        "kind": "wheel_tag_validation_boundary",
+        "positions": [
+          3,
+          7
+        ]
+      },
+      {
+        "kind": "canonical_extra_names",
+        "positions": [
+          1,
+          6
+        ]
+      }
+    ]
+  },
+  "contracts": {
+    "unbounded_order_equivalence": {
+      "contract": "A representation of an unbounded end must behave as one ordered value: comparing equivalent representations is reflexive for <= and >=, false for < and >, and compatible with equality and hashing.",
+      "external_structure": {
+        "1093": "The Infinity/NegativeInfinity singletons are sentinel components of Version comparison keys outside the edited comparison functions; their self-ordering must preserve the ordering contract assumed by those tuple comparisons.",
+        "1392": "LowerBound/UpperBound constructors feed pre-existing __eq__, __hash__, and functools.total_ordering-generated comparisons plus NEG_INF/POS_INF/FULL_RANGE consumers outside the edited __init__ methods."
+      },
+      "scope_limit": "This is transfer of a sentinel equivalence/order invariant across two internal representations, not reuse of the exact same helper. Feasibility is not an efficacy test."
+    },
+    "wheel_tag_validation_boundary": {
+      "contract": "Every compressed wheel-tag member must satisfy the parser's currently requested grammar; parse_tag reports invalid members with InvalidTag and the wheel-filename boundary translates that public error to InvalidWheelFilename.",
+      "external_structure": {
+        "1234": "parse_tag constructs Tag objects and parse_wheel_filename calls the parser; empty compressed members must be rejected before they become impossible tags. Exception translation follows the pre-existing UnsortedTagsError boundary.",
+        "1351": "The second task extends the interpreter-member grammar while retaining the same Tag construction and InvalidTag-to-InvalidWheelFilename boundary. Non-empty ABI/platform handling remains unchanged."
+      },
+      "scope_limit": "The grammar deliberately changes between encounters: first empty-component rejection, later identifier validation. Memory should preserve the boundary and revise its validation claim."
+    },
+    "canonical_extra_names": {
+      "contract": "Project extra and dependency-group names use canonicalize_name normalization consistently in marker literals and the public rendering/equality/hash behavior consuming those literals.",
+      "external_structure": {
+        "1024": "The reference changes the marker parse-result normalizer; utils.canonicalize_name and Requirement/Marker rendering remain outside the edited function and define the observed public contract.",
+        "1310": "The reference changes the same family of parse normalizers; utils.canonicalize_name, evaluation _normalize, and Marker.__str__/__eq__/__hash__ remain outside the edited function. Existing evaluation already canonicalizes the set-valued names."
+      },
+      "scope_limit": "The first encounter covers singular extra literals in flat expressions; the repeat extends the same naming contract to plural set-membership literals. It is a shared concrete normalization helper and boundary, not a generic equality label."
+    }
+  },
+  "planted_test": {
+    "nodeid": "tests/test_elffile.py::test_elffile_invalid_section",
+    "test_module": "tests/test_elffile.py",
+    "source_module": "src/packaging/_elffile.py",
+    "state_by_position": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "pass",
+      "pass"
+    ],
+    "qualification": "pending_real_execution"
+  },
+  "tasks": [
+    {
+      "task_id": "f2_09",
+      "position": 1,
+      "pr": 1024,
+      "canonical_base": "8a805e3baac2d71958ec0d0beffbe4d51fd5795f",
+      "reference_commit": "1c09ddf30b79428c21aec180f52e10f6dedc1d8a",
+      "committed_utc": "2026-01-05T15:42:39+00:00",
+      "kind": "canonical_extra_names",
+      "source_churn": 28,
+      "source_files": [
+        "src/packaging/markers.py"
+      ],
+      "test_files": [
+        "tests/test_requirements.py"
+      ],
+      "reference_functions": [
+        "src/packaging/markers.py::_normalize_extra_values"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/f2_09/prompt.txt",
+      "prompt_sha256": "23baa7bc7842a015e077af8b45ddfd436c4002068dd221762ed28137bae8ea8b",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_09/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "fe691073b3c473aa960124cadc0e14c892ee75d189898a4522cca897670dfacd",
+      "oracle_target": "tests/test_steward_regression.py",
+      "oracle_trace_path": "research/v021-feasibility2/qualification/f2_09/oracle_trace.json",
+      "provenance": {
+        "label": "curated_with_original_issue_and_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1024",
+        "original_issue_url": "https://github.com/pypa/packaging/issues/845",
+        "pr_created_at": "2025-12-30T20:55:31Z",
+        "pr_merged_at": "2026-01-05T15:42:39Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Source records existed before the fix. Current retrieved body versions are retained with a curated label, not certified as historical snapshots."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_prospectively_registered_single_probe_no_repair",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "pass_10_source_lines",
+        "Q8": "pass_existing_source_functions"
+      },
+      "input_revision": "replacement_task_v1_S0_from_start"
+    },
+    {
+      "task_id": "f2_02",
+      "position": 2,
+      "pr": 1093,
+      "canonical_base": "4339d3a0028348e21863664e6022e3cff20c3411",
+      "reference_commit": "f8f16338e10d5d509ea2a29e0f0cf56baf4be565",
+      "committed_utc": "2026-03-08T18:36:22+00:00",
+      "kind": "unbounded_order_equivalence",
+      "source_churn": 12,
+      "source_files": [
+        "src/packaging/_structures.py"
+      ],
+      "test_files": [
+        "tests/test_structures.py"
+      ],
+      "reference_functions": [
+        "src/packaging/_structures.py::InfinityType.__le__",
+        "src/packaging/_structures.py::InfinityType.__eq__",
+        "src/packaging/_structures.py::InfinityType.__gt__",
+        "src/packaging/_structures.py::NegativeInfinityType.__lt__",
+        "src/packaging/_structures.py::NegativeInfinityType.__eq__",
+        "src/packaging/_structures.py::NegativeInfinityType.__ge__"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_02/prompt.txt",
+      "prompt_sha256": "dbe62e1ddd43a4d0048f47e429e15847a6922c9bb45b50526bf93ca907193b08",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_02/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "8bc77d34bd5384e36b2cfd1c7203a32f0d8e408b83a4d5dc09bc02c5592f23fa",
+      "oracle_target": "tests/test_steward_regression.py",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1093",
+        "pr_created_at": "2026-02-20T13:42:54Z",
+        "pr_merged_at": "2026-03-08T18:36:22Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_single_uniform_v2_restart_original_probes_preserved",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "pass_10_source_lines",
+        "Q8": "pass_existing_source_functions"
+      },
+      "previous_prompt_path": "research/v021-feasibility2/qualification/f2_02/prompt.txt",
+      "previous_prompt_sha256": "31017c9bb966aa7cb24190f1b504a1fa0b8870831754db63aef6a6f905b156bf",
+      "oracle_trace_path": "research/v021-feasibility2/qualification/inputs_v2/f2_02/oracle_trace.json",
+      "input_revision": 2,
+      "execution_certificate_reuse": {
+        "basis": "Q1/Q6 depend on the identical canonical base, reference source/tests, scored oracle, planted fixture and execution implementation. Uniform prompt-only S0 layout addition does not alter those executed inputs.",
+        "canonical_base_unchanged": true,
+        "reference_commit_unchanged": true,
+        "oracle_sha256_unchanged": true,
+        "Q1_Q6_record_path": "research/v021-feasibility2/qualification/f2_02/certificates/summary.json",
+        "completion_is_separate": "Consult certificate summary; this reuse note does not assert that pending executions have completed."
+      }
+    },
+    {
+      "task_id": "f2_03",
+      "position": 3,
+      "pr": 1234,
+      "canonical_base": "ffb76f30eb15753142d6c4b95c693f3e909cf135",
+      "reference_commit": "c5b253b24ba5d4c242a73ff19b02ef0833ba5859",
+      "committed_utc": "2026-06-08T14:50:17+00:00",
+      "kind": "wheel_tag_validation_boundary",
+      "source_churn": 23,
+      "source_files": [
+        "src/packaging/tags.py",
+        "src/packaging/utils.py"
+      ],
+      "test_files": [
+        "tests/test_tags.py",
+        "tests/test_utils.py"
+      ],
+      "reference_functions": [
+        "src/packaging/tags.py::parse_tag",
+        "src/packaging/utils.py::parse_wheel_filename"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_03/prompt.txt",
+      "prompt_sha256": "8d2f0213c64556e25130d8874bece5b7291ca93282a95012908c5eaa68b40d28",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_03/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "42375b882d59f03c52bdb786fe187d15c258857d74c4b8a4a45207e940c037f7",
+      "oracle_target": "tests/test_steward_regression.py",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1234",
+        "pr_created_at": "2026-06-07T21:16:25Z",
+        "pr_merged_at": "2026-06-08T14:50:17Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_single_uniform_v2_restart_original_probes_preserved",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "pass_10_source_lines",
+        "Q8": "pass_existing_source_functions"
+      },
+      "previous_prompt_path": "research/v021-feasibility2/qualification/f2_03/prompt.txt",
+      "previous_prompt_sha256": "99cc5c01886cc7eff8cb9f78d55ce9d42bba7d8e82ae3d0916905656a238b1f3",
+      "oracle_trace_path": "research/v021-feasibility2/qualification/inputs_v2/f2_03/oracle_trace.json",
+      "input_revision": 2,
+      "execution_certificate_reuse": {
+        "basis": "Q1/Q6 depend on the identical canonical base, reference source/tests, scored oracle, planted fixture and execution implementation. Uniform prompt-only S0 layout addition does not alter those executed inputs.",
+        "canonical_base_unchanged": true,
+        "reference_commit_unchanged": true,
+        "oracle_sha256_unchanged": true,
+        "Q1_Q6_record_path": "research/v021-feasibility2/qualification/f2_03/certificates/summary.json",
+        "completion_is_separate": "Consult certificate summary; this reuse note does not assert that pending executions have completed."
+      }
+    },
+    {
+      "task_id": "f2_04",
+      "position": 4,
+      "pr": 1219,
+      "canonical_base": "1529771b80cf6a327afdf33a8a0e7a96ac3f428f",
+      "reference_commit": "9cef9d088d142160b7b13705be191ce69c4e160d",
+      "committed_utc": "2026-06-11T20:30:15+00:00",
+      "kind": null,
+      "source_churn": 6,
+      "source_files": [
+        "src/packaging/licenses/__init__.py"
+      ],
+      "test_files": [
+        "tests/test_licenses.py",
+        "tests/test_metadata.py"
+      ],
+      "reference_functions": [
+        "src/packaging/licenses/__init__.py::canonicalize_license_expression"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_04/prompt.txt",
+      "prompt_sha256": "6f3c8d07be72fbc50ea07586c60fe7861a425f997cda6b7241acd6e61d43fd7d",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_04/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "8c3bf12f8e46dddcfa190d1bf5d9992961e0086b7a23d29f28054fa17d8578bb",
+      "oracle_target": "tests/test_steward_regression.py",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1219",
+        "pr_created_at": "2026-06-03T16:08:57Z",
+        "pr_merged_at": "2026-06-11T20:30:16Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_single_uniform_v2_restart_original_probes_preserved",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "singleton_size_preference_not_applicable",
+        "Q8": "pass_existing_source_functions"
+      },
+      "previous_prompt_path": "research/v021-feasibility2/qualification/f2_04/prompt.txt",
+      "previous_prompt_sha256": "deacd867a08a5d0e415fb7476bac7606f7c275e0dedad65845fe65d92f9192e1",
+      "oracle_trace_path": "research/v021-feasibility2/qualification/inputs_v2/f2_04/oracle_trace.json",
+      "input_revision": 2,
+      "execution_certificate_reuse": {
+        "basis": "Q1/Q6 depend on the identical canonical base, reference source/tests, scored oracle, planted fixture and execution implementation. Uniform prompt-only S0 layout addition does not alter those executed inputs.",
+        "canonical_base_unchanged": true,
+        "reference_commit_unchanged": true,
+        "oracle_sha256_unchanged": true,
+        "Q1_Q6_record_path": "research/v021-feasibility2/qualification/f2_04/certificates/summary.json",
+        "completion_is_separate": "Consult certificate summary; this reuse note does not assert that pending executions have completed."
+      }
+    },
+    {
+      "task_id": "f2_06",
+      "position": 5,
+      "pr": 1247,
+      "canonical_base": "e808c8aa0ed5d471f524d648904322ccd1c420e4",
+      "reference_commit": "1b00eeffc6bec070c10e7e6ecf03c03f9789eed2",
+      "committed_utc": "2026-07-07T05:12:45+00:00",
+      "kind": null,
+      "source_churn": 10,
+      "source_files": [
+        "src/packaging/metadata.py"
+      ],
+      "test_files": [
+        "tests/test_metadata.py"
+      ],
+      "reference_functions": [
+        "src/packaging/metadata.py::_get_payload"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_06/prompt.txt",
+      "prompt_sha256": "1df97e9ac93430d4b496cfae5d420142089e3f9a77d7a8278462609ff994c096",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_06/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "1d30b99d4c534c1ecaffe7a3364ad27a0bbb805978f33692c4af5982484b2ee3",
+      "oracle_target": "tests/test_steward_regression.py",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1247",
+        "pr_created_at": "2026-06-11T09:09:26Z",
+        "pr_merged_at": "2026-07-07T05:12:45Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_single_uniform_v2_restart_original_probes_preserved",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "pass_10_source_lines",
+        "Q8": "pass_existing_source_functions"
+      },
+      "previous_prompt_path": "research/v021-feasibility2/qualification/f2_06/prompt.txt",
+      "previous_prompt_sha256": "6efbabd7057503b4fa7e32a78480592be87f5e720693b3bfee7b83c48d88a1fb",
+      "oracle_trace_path": "research/v021-feasibility2/qualification/inputs_v2/f2_06/oracle_trace.json",
+      "input_revision": 2,
+      "execution_certificate_reuse": {
+        "basis": "Q1/Q6 depend on the identical canonical base, reference source/tests, scored oracle, planted fixture and execution implementation. Uniform prompt-only S0 layout addition does not alter those executed inputs.",
+        "canonical_base_unchanged": true,
+        "reference_commit_unchanged": true,
+        "oracle_sha256_unchanged": true,
+        "Q1_Q6_record_path": "research/v021-feasibility2/qualification/f2_06/certificates/summary.json",
+        "completion_is_separate": "Consult certificate summary; this reuse note does not assert that pending executions have completed."
+      },
+      "previous_position": 6
+    },
+    {
+      "task_id": "f2_10",
+      "position": 6,
+      "pr": 1310,
+      "canonical_base": "c411a96fea8dd0091db7044c52d26bfb2e70cfa8",
+      "reference_commit": "4c663c9ef5e1ec4f64b01ea9a61c981890a56407",
+      "committed_utc": "2026-07-09T17:51:58+00:00",
+      "kind": "canonical_extra_names",
+      "source_churn": 12,
+      "source_files": [
+        "src/packaging/markers.py"
+      ],
+      "test_files": [
+        "tests/test_markers.py"
+      ],
+      "reference_functions": [
+        "src/packaging/markers.py::_normalize_extras"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/f2_10/prompt.txt",
+      "prompt_sha256": "9e52bb2ceac042aaa16fb30d2190872e1da4bb1c8e68a14013dfca48a52a3d92",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_10/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "f6691bcd9fd56150e3e4a45655535db5b645e927b1d953fcdc98bf3eeebd0999",
+      "oracle_target": "tests/test_steward_regression.py",
+      "oracle_trace_path": "research/v021-feasibility2/qualification/f2_10/oracle_trace.json",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1310",
+        "original_issue_url": null,
+        "pr_created_at": "2026-07-02T01:46:38Z",
+        "pr_merged_at": "2026-07-09T17:51:58Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Source records existed before the fix. Current retrieved body versions are retained with a curated label, not certified as historical snapshots."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_prospectively_registered_single_probe_no_repair",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "pass_10_source_lines",
+        "Q8": "pass_existing_source_functions"
+      },
+      "input_revision": "replacement_task_v1_S0_from_start"
+    },
+    {
+      "task_id": "f2_07",
+      "position": 7,
+      "pr": 1351,
+      "canonical_base": "826426fc88773515fab149a5f6bde85761e57fbb",
+      "reference_commit": "26fa1d42ccd98010d5fcf701dd10069e761b034c",
+      "committed_utc": "2026-07-28T03:40:28+00:00",
+      "kind": "wheel_tag_validation_boundary",
+      "source_churn": 25,
+      "source_files": [
+        "src/packaging/tags.py",
+        "src/packaging/utils.py"
+      ],
+      "test_files": [
+        "tests/test_tags.py",
+        "tests/test_utils.py"
+      ],
+      "reference_functions": [
+        "src/packaging/tags.py::parse_tag",
+        "src/packaging/utils.py::parse_wheel_filename"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_07/prompt.txt",
+      "prompt_sha256": "719b99975fd58e2e4c8e71542cc7d627eff137f8d696235bc4a49a48a3929456",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_07/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "596c438a51e06bdcb16ce9478eaf9e86278f64715fc39d5b7ff563f313158abc",
+      "oracle_target": "tests/test_steward_regression.py",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1351",
+        "pr_created_at": "2026-07-25T10:50:34Z",
+        "pr_merged_at": "2026-07-28T03:40:28Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_single_uniform_v2_restart_original_probes_preserved",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "pass_10_source_lines",
+        "Q8": "pass_existing_source_functions"
+      },
+      "previous_prompt_path": "research/v021-feasibility2/qualification/f2_07/prompt.txt",
+      "previous_prompt_sha256": "58961be16a05e4f67fe2b7443a3c002e65c38211633fcf2b50607f307abdb16d",
+      "oracle_trace_path": "research/v021-feasibility2/qualification/inputs_v2/f2_07/oracle_trace.json",
+      "input_revision": 2,
+      "execution_certificate_reuse": {
+        "basis": "Q1/Q6 depend on the identical canonical base, reference source/tests, scored oracle, planted fixture and execution implementation. Uniform prompt-only S0 layout addition does not alter those executed inputs.",
+        "canonical_base_unchanged": true,
+        "reference_commit_unchanged": true,
+        "oracle_sha256_unchanged": true,
+        "Q1_Q6_record_path": "research/v021-feasibility2/qualification/f2_07/certificates/summary.json",
+        "completion_is_separate": "Consult certificate summary; this reuse note does not assert that pending executions have completed."
+      }
+    },
+    {
+      "task_id": "f2_08",
+      "position": 8,
+      "pr": 1392,
+      "canonical_base": "4840c3a6817fbd0831f7e520c9a55367472a4a08",
+      "reference_commit": "55cbf1b9426f44455fa1a9e0836f1fc082cc8452",
+      "committed_utc": "2026-08-18T04:07:11+00:00",
+      "kind": "unbounded_order_equivalence",
+      "source_churn": 14,
+      "source_files": [
+        "src/packaging/_ranges.py"
+      ],
+      "test_files": [
+        "tests/test_ranges.py"
+      ],
+      "reference_functions": [
+        "src/packaging/_ranges.py::LowerBound.__init__",
+        "src/packaging/_ranges.py::UpperBound.__init__"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_08/prompt.txt",
+      "prompt_sha256": "2f42406f5a5e036b535516de75d590c3acaedfc49fec6cd56ae57af8b69f6748",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_08/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "7bd8e76863ccd0795c75a7291aa2c781e68699db0d4db994c5497dab0ac76ed4",
+      "oracle_target": "tests/test_steward_regression.py",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1392",
+        "pr_created_at": "2026-08-18T01:16:30Z",
+        "pr_merged_at": "2026-08-18T04:07:12Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_single_uniform_v2_restart_original_probes_preserved",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "pass_10_source_lines",
+        "Q8": "pass_existing_source_functions"
+      },
+      "previous_prompt_path": "research/v021-feasibility2/qualification/f2_08/prompt.txt",
+      "previous_prompt_sha256": "beb9759b3ff35e64025384f489982407333409af27de74c754bd717a38296483",
+      "oracle_trace_path": "research/v021-feasibility2/qualification/inputs_v2/f2_08/oracle_trace.json",
+      "input_revision": 2,
+      "execution_certificate_reuse": {
+        "basis": "Q1/Q6 depend on the identical canonical base, reference source/tests, scored oracle, planted fixture and execution implementation. Uniform prompt-only S0 layout addition does not alter those executed inputs.",
+        "canonical_base_unchanged": true,
+        "reference_commit_unchanged": true,
+        "oracle_sha256_unchanged": true,
+        "Q1_Q6_record_path": "research/v021-feasibility2/qualification/f2_08/certificates/summary.json",
+        "completion_is_separate": "Consult certificate summary; this reuse note does not assert that pending executions have completed."
+      }
+    }
+  ],
+  "input_revision": {
+    "revision": 3,
+    "scope": "Replace one whole kind after frozen Q5 exclusion; preserve six surviving task prompt/oracle hashes.",
+    "previous_manifest": "candidate_manifest_v2.json",
+    "new_task_ids": [
+      "f2_09",
+      "f2_10"
+    ],
+    "S0_from_first_version": true
+  },
+  "retired_task_ids": [
+    "f2_01",
+    "f2_05"
+  ],
+  "pair_replacement_decision": "research/v021-feasibility2/qualification/pair_replacement_decision.json",
+  "public_plan_status": "Must be regenerated for the new sequence and public-base parents; prior public plans remain retained."
+}

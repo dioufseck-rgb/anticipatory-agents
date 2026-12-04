@@ -1,0 +1,121 @@
+{
+  "schema": "v021r.oracle_trace.v2",
+  "task_id": "f2_10",
+  "prompt_sha256": "9e52bb2ceac042aaa16fb30d2190872e1da4bb1c8e68a14013dfca48a52a3d92",
+  "oracle_sha256": "f6691bcd9fd56150e3e4a45655535db5b645e927b1d953fcdc98bf3eeebd0999",
+  "prompt_sentences": {
+    "S0": "Repository paths are relative to its root. Package source is under src/packaging/; tests under tests/.",
+    "S1": "At parse time, normalize the literal name in plural membership markers using the existing canonicalize_name convention for extras and dependency_groups, so their rendering, equality and hashing agree with the already normalized evaluation behavior.",
+    "S2": "For each variable extras and dependency_groups, Marker('\"S_P__A_M\" in VARIABLE') must render as '\"s-p-a-m\" in VARIABLE', compare equal to that normalized marker, and have the same hash.",
+    "S3": "Apply the same rule to not in: for each variable extras and dependency_groups, Marker('\"Foo_Bar\" not in VARIABLE') must render as '\"foo-bar\" not in VARIABLE', compare equal to that normalized marker, and have the same hash.",
+    "S4": "Preserve the existing singular extra normalization and other marker behavior. No particular helper implementation or branch layout is required."
+  },
+  "assertions": [
+    {
+      "oracle_line": 9,
+      "assertion": "assert str(raw) == f'\"s-p-a-m\" in {variable}'",
+      "prompt_sentences": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "oracle_line": 10,
+      "assertion": "assert raw == normalized",
+      "prompt_sentences": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "oracle_line": 11,
+      "assertion": "assert hash(raw) == hash(normalized)",
+      "prompt_sentences": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "oracle_line": 18,
+      "assertion": "assert str(raw) == f'\"foo-bar\" not in {variable}'",
+      "prompt_sentences": [
+        "S1",
+        "S3"
+      ]
+    },
+    {
+      "oracle_line": 19,
+      "assertion": "assert raw == normalized",
+      "prompt_sentences": [
+        "S1",
+        "S3"
+      ]
+    },
+    {
+      "oracle_line": 20,
+      "assertion": "assert hash(raw) == hash(normalized)",
+      "prompt_sentences": [
+        "S1",
+        "S3"
+      ]
+    }
+  ],
+  "base_evidence": [
+    {
+      "commit": "c411a96fea8dd0091db7044c52d26bfb2e70cfa8",
+      "kind": "base_tree_layout",
+      "prompt_sentence": "S0",
+      "output": "040000 tree 19626ce1ad99e53d38ee5d1a2bb58bb3d1e0eed7\tsrc/packaging\n040000 tree d919c24c3e2ac7b9748b741b19a55cb2c55510e2\ttests\n",
+      "output_sha256": "8aec3a2a700b7a1b1c9acc1e2854a38e7f66a47062f78bf5851112884d9e0000"
+    },
+    {
+      "commit": "c411a96fea8dd0091db7044c52d26bfb2e70cfa8",
+      "path": "src/packaging/utils.py",
+      "symbol": "canonicalize_name",
+      "location": {
+        "start": 72,
+        "end": 111
+      },
+      "description": "The same external helper used in the first encounter.",
+      "sha256": "fa8dfa818f8009634c9319cbba02fb38b58db4202a42ee777f90e87f60f4ada7"
+    },
+    {
+      "commit": "c411a96fea8dd0091db7044c52d26bfb2e70cfa8",
+      "path": "src/packaging/markers.py",
+      "symbol": "_normalize",
+      "location": {
+        "start": 241,
+        "end": 259
+      },
+      "description": "Existing evaluation normalizes both operands for the set-valued marker keys.",
+      "sha256": "1c0583dad86a60485ba07a59ba81ffd95f0bee627a78a8db3ea38f0f0291fed9"
+    },
+    {
+      "commit": "c411a96fea8dd0091db7044c52d26bfb2e70cfa8",
+      "path": "src/packaging/markers.py",
+      "symbol": "Marker.__eq__",
+      "location": {
+        "start": 411,
+        "end": 415
+      },
+      "description": "Existing marker equality consumes the formatted marker outside the reference-edited parse normalizer.",
+      "sha256": "1c0583dad86a60485ba07a59ba81ffd95f0bee627a78a8db3ea38f0f0291fed9"
+    },
+    {
+      "commit": "c411a96fea8dd0091db7044c52d26bfb2e70cfa8",
+      "path": "src/packaging/markers.py",
+      "symbol": "Marker.__hash__",
+      "location": {
+        "start": 408,
+        "end": 409
+      },
+      "description": "Existing marker hash consumes formatted marker identity outside the reference-edited parse normalizer.",
+      "sha256": "1c0583dad86a60485ba07a59ba81ffd95f0bee627a78a8db3ea38f0f0291fed9"
+    }
+  ],
+  "ordinary_suite": "Canonical base assertions are the regression contract already present at this exact base commit. The additional scored oracle extracts only the upstream fix regression behavior.",
+  "adaptations": [
+    "No reference-only helper names, cache layout, or branch layout are required. Original public normalization examples are retained."
+  ],
+  "input_version": "new replacement task v1, uniform S0 included before any probe"
+}
