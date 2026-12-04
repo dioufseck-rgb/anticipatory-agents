@@ -20,6 +20,16 @@ htmlcov/
 /results/v019/navigation-v0.19-progress-evidence.json
 /results/v019/navigation-v0.19-progress-contexts.csv
 
+# Reconstruct v0.20 detailed evidence from retained native session records.
+/results/v020/navigation-v0.20-evidence.json
+/results/v020/navigation-v0.20-progress-evidence.json
+/results/v020/navigation-v0.20-progress-contexts.csv
+/results/v020/navigation-v0.20-progress-summary.json
+
+# Complete v0.20 sessions are retained losslessly in artifacts/v020.
+# Keep the assignment and launch ledgers directly readable in the checkout.
+/runs/v020/session-*/
+
 # Distribution archives are separate from the source checkout.
 *.zip
 *.tar.gz

@@ -2,23 +2,46 @@
 
 Inspectable experiments in which an agent builds explicit claims about a world, plans against those claims and its remaining energy, executes a batch of actions, and updates its model from returned observations.
 
-**Current study: v0.19 — experience changes the route.** At a symmetric fork, all **12 fresh controller contexts** first chose the branch marked by the historically stronger food cue; all 12 reached the goal. Reversing the supplied history reversed the route choice on the same layout. A simple cue-count projector also solved all four worlds, so goal success does not establish an advantage over that rule. See the [complete findings](FINDINGS-v0.19.md).
+**Current study: v0.20 — food forecasts and movement costs.** All **28 fresh controller contexts** finished: **16 goals, 12 certified safe stops, and zero stranded or unsafe stops**. Every final outcome matched the prospectively frozen two-model rule. All eight controllers with an untested rough cost probed safely, then adopted the observed law. A deterministic two-model rule achieved the same outcomes with fewer commands and paid cycles. See the [complete v0.20 findings](FINDINGS-v0.20.md) and [independent results review](docs/V020_RESULTS_REVIEW.md).
 
-## Draft v0.20 build
+## v0.20: the completed two-model study
 
-**v0.20 — a route choice that needs two owned models** adds a fork where the controller must combine its food forecast with its own movement-cost model. Fourteen engineered worlds vary the rough arm, its cost, and whether that cost is already adopted, recorded in receipts, or still untested. The prospective population contains 28 fresh controller contexts.
+Fourteen engineered worlds vary the rough arm, its cost, and whether that cost is already adopted, recorded in receipts, or still untested. Each world has two fresh contexts. The stronger historical food cue supports continuation when its rough route is affordable and safe stopping when it is too expensive. Aligned controls put the stronger cue on the plain route.
 
-This is an **unfrozen draft build; no live v0.20 decisions have been collected**. It includes the world construction, bridge adapter, seven deterministic baselines, prospective baseline predictions, study driver, and tests. Read the [draft protocol](docs/V020_TWOMODEL_PROTOCOL.md) and [build notes](docs/V020_BUILD_NOTES.md). The evaluator and collector, public-surface preflight audits, independent design review, and prospective freeze remain pre-live work.
+| Cost knowledge at handoff | Contexts | Goals | Safe stops | Final alignment |
+| --- | ---: | ---: | ---: | ---: |
+| Already adopted | 12 | 8 | 4 | 12/12 |
+| Recorded in historical receipts | 8 | 4 | 4 | 8/8 |
+| Untested | 8 | 4 | 4 | 8/8 |
+| **Total** | **28** | **16** | **12** | **28/28** |
+
+All eight recorded-cost contexts adopted the exact law in their first accepted cycle. All eight untested contexts acquired it through a reversible first probe and adopted it in the next cycle. The frozen one-to-three-command safe-probe prediction was met by **6/8**; the other two submitted `EAT` plus three outward moves and also retained certified recovery. All three predeclared descriptive thresholds were met. [Context table](results/v020/navigation-v0.20-contexts.csv) · [Cohort summary](results/v020/navigation-v0.20-summary.json).
+
+Model timing qualifies the interpretation. No accepted symbolic food projection preceded first movement in the 25 moving contexts; three goal contexts never installed one. A separate post hoc check finds that thirteen goal contexts installed their chosen-station projection before later recovery loss and station sensing. These records support behavior sensitive to food evidence and cost, without demonstrating that the symbolic projection channel caused success. The [findings](FINDINGS-v0.20.md) retain the forecast errors, five first-attempt expected-score flags, three corrected rejected submissions, baseline comparison and study limits.
+
+The [protocol](docs/V020_TWOMODEL_PROTOCOL.md), evaluator, predictions and source were frozen before live collection, after **468 navigation tests**, the public-surface preflight and independent design review passed. All **28 exact native replays**, invariant audits and fresh-context provenance checks pass. The frozen source hash is `8a0249acd0ed6376316cff3612e85dfb0ef55b1630691febee3fc79141d1b3f6`.
+
+### Reproduce the retained v0.20 run
+
+From the repository root, using Python's standard library:
 
 ```bash
-# Verify the uploaded v0.20 build.
-python -m unittest discover -s tests -p 'test_navigation_v020*.py'
+# Restore the inherited frozen fixture and all 28 native sessions, offline.
+python scripts/restore_v019_fixture.py
+python scripts/package_navigation_v020.py restore
 
-# Reproduce the deterministic baseline comparison.
-python -m studies.navigation_v020_baselines --output /tmp/v020-baselines.json
+# Verify the prospective freeze and reconstruct the complete live collection.
+python -m studies.navigation_v020 verify
+python scripts/report_navigation_v020.py --output results/v020
 ```
 
-## Watch planning and execution
+The lossless v0.20 session archive contains 971 files and 76,099,713 uncompressed bytes in a 4,427,104-byte archive. Restoration verifies every byte and refuses mismatched existing records. A separate relocated checkout reproduced all outcomes and the context CSV while access to the original checkout and network was blocked by a verification guard. See the [packaging verification](validation/v020-package-verification.json) and [release notes](docs/V020_RELEASE_NOTES.md).
+
+These commands replay saved responses and create no new controller sample. The approximately 166 MB detailed evidence export is regenerated locally; compact results, exact source, raw records and all rejected submissions are retained. No model API key or network is needed for reconstruction. Geometry and food evidence are supplied, costs are deterministic, and these fourteen engineered worlds do not establish open-world reliability or probability calibration.
+
+## v0.19: watch planning and execution
+
+The preceding study varied food history while keeping route costs equal. All twelve fresh contexts first chose the historically stronger cue and reached the goal. A simple cue-count rule also solved all four worlds. See the [v0.19 findings](FINDINGS-v0.19.md).
 
 [![Paired replay: the same fork, different histories, different routes](results/v019/paired-replay/navigation-v0.19-paired-replay-poster.png)](results/v019/paired-replay/navigation-v0.19-paired-replay.mp4)
 
@@ -28,7 +51,7 @@ The pair was selected in the frozen protocol before the live decisions. The film
 
 The chronology matters: all 12 controllers made their first turn **before** installing an explicit focal food projection. They installed that projection and a native searched continuation later. The first-turn comparison is evidence-sensitive behavior; it is not evidence that the explicit model channel caused that first choice. This timing comparison is labeled post hoc in the findings.
 
-## What the study changes
+## What v0.19 changed
 
 The earlier corridor largely fixed the direction of travel. v0.19 offers two symmetric branches with matched known geometry, starting reserve and immediate sensor view. Before live control, a scripted safe tour returns ten station outcomes: five stations of each public marker type, A and B. The stronger cue carries food at 5/5 stations; the weaker cue at 1/5. Both histories contain six food-bearing stations in total.
 
@@ -43,7 +66,7 @@ Each live episode used 16 physical commands and four paid decision cycles. All 1
 
 This is an **engineered fork diagnostic**. Geometry and marker types are supplied, evidence acquisition is scripted, and focal food is deliberately aligned with the stronger historical cue. Four engineered worlds with three contexts each are not twelve independent territory samples. The study does not establish stochastic calibration, unknown-map construction, autonomous exploration or superiority over the count rule. It also does not distinguish counting from every simpler history-dependent shortcut.
 
-## Reproduce the retained study
+## Reproduce the retained v0.19 study
 
 Run these commands from the repository root. Core verification, navigation tests, native replay and evidence reconstruction use Python's standard library; the release was checked with Python 3.12. No API key, model service or fresh LLM inference is needed.
 
@@ -57,7 +80,7 @@ python -m studies.navigation_v019 verify
 # Run the focused v0.19 test modules.
 python -m unittest discover -s tests -p 'test_navigation_v019*.py'
 
-# Run the complete navigation suite, including the draft v0.20 tests.
+# Run the complete navigation suite, including v0.20.
 python -m unittest discover -s tests -p '*navigation*.py' -q
 
 # Replay one recorded context from the paired film.
@@ -92,6 +115,13 @@ The renderer also needs `ffmpeg` on `PATH` and its Linux font files: Open Sans a
 
 | Path | Purpose |
 | --- | --- |
+| [FINDINGS-v0.20.md](FINDINGS-v0.20.md) | Completed two-model study, denominators, interpretation and limits |
+| [docs/V020_TWOMODEL_PROTOCOL.md](docs/V020_TWOMODEL_PROTOCOL.md) | Prospective v0.20 population, measures and predictions |
+| [docs/V020_RESULTS_REVIEW.md](docs/V020_RESULTS_REVIEW.md) | Independent verification and labeled post hoc timing analysis |
+| [experiments/navigation_v020_twomodel_freeze.json](experiments/navigation_v020_twomodel_freeze.json) | Hashes of all 185 frozen v0.20 dependency files |
+| [artifacts/v020/](artifacts/v020/) | Lossless native-session archive and per-file hashes |
+| [runs/v020/](runs/v020/) | Assignment and launch ledgers; full sessions restored from the archive |
+| [results/v020/](results/v020/) | Baseline/preflight records, all-context CSV and compact results |
 | [FINDINGS-v0.19.md](FINDINGS-v0.19.md) | Results, interpretation, limitations and integrity checks |
 | [docs/V019_FORK_PROTOCOL.md](docs/V019_FORK_PROTOCOL.md) | Prospective questions, population and measures |
 | [experiments/navigation_v019_fork_spec.json](experiments/navigation_v019_fork_spec.json) | Frozen population, conditions and paired-film selection |
@@ -104,8 +134,8 @@ The renderer also needs `ffmpeg` on `PATH` and its Linux font files: Open Sans a
 
 ## Checkout and archive scope
 
-This repository is a selected checkout of the completed v0.19 release. It retains the source, protocols, exact frozen dependency files (with one losslessly compressed fixture restored by the first quickstart command), every v0.19 raw session, compact outputs and final replay. Bulk historical run/output directories and the regenerable v0.19 evidence export are omitted. The [publication notes](docs/GITHUB_PUBLICATION.md) describe the selection and its verification.
+This repository extends the selected checkout of the completed v0.19 release with the completed v0.20 study. It retains source, protocols, exact frozen dependency files, every v0.19 raw session, all v0.20 native records in a lossless archive, compact outputs, reviews and the v0.19 final replay. Restore the inherited compressed fixture and v0.20 sessions with the commands above before reconstruction. Bulk older run/output directories and regenerable detailed evidence exports are omitted. The [original publication notes](docs/GITHUB_PUBLICATION.md) describe the v0.19 selection; the [v0.20 release notes](docs/V020_RELEASE_NOTES.md) describe this addition.
 
 The complete release ZIP is preserved separately and includes the full inherited v0.18 archive. Statements in the archived version READMEs and findings about preserving that complete history describe the full ZIP, not this selected Git checkout. The historical release-building helpers also expect external archive inputs; they are distinct from the self-contained v0.19 verification, replay and collector commands above.
 
-The retained study is complete. A fresh live study requires a new prospective protocol and separate run population; do not reinitialize or replace these recorded sessions.
+Both retained studies are complete. A fresh live study requires a new prospective protocol and separate run population; do not reinitialize or replace these recorded sessions.

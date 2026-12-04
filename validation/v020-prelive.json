@@ -1,0 +1,52 @@
+{
+  "schema": "navigation-v0.20-prelive-validation-v1",
+  "created_utc": "2026-12-04T03:18:25.075013+00:00",
+  "started_utc": "2026-12-04T03:16:37.960868+00:00",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "*navigation*.py",
+    "-q"
+  ],
+  "exit_code": 0,
+  "tests_run": 468,
+  "passed": true,
+  "source_sha256": {
+    "anticipatory_agents/navigation_twomodel_agent.py": "64d9b758db7c89228ac355957e5ee61d5a914f48674499491e3be598b3b90b19",
+    "anticipatory_agents/navigation_twomodel_cases.py": "e9e2c0cb492d955ac4d2eb024a6a0e16c304adc2ea490451cb938f604517d661",
+    "anticipatory_agents/navigation_twomodel_registration.py": "41830f48159432b9c2d9d415d37313b47805952a02db1930d09dfecc592d1014",
+    "docs/V020_TWOMODEL_ACTOR_LAUNCH.txt": "42dcc759fd9a8d4a3cf6cf812d958fef4b2fd2f7eda3972cd9456b4fd2b6fa69",
+    "docs/V020_TWOMODEL_CONTROLLER.txt": "b7f857c1d2e602016e3143790eccfc4daa80d210a8485d1ce7434032c2790872",
+    "docs/V020_TWOMODEL_PROTOCOL.md": "f570dd2bba0f8cd063d2f356f48f675edaf6ba663121e4aaf246fe368f41e9f4",
+    "experiments/navigation_v020_baseline_predictions.json": "e84b05a6042345aceb71ab5c1119985d518eea4d41418201799b45fec03c6850",
+    "experiments/navigation_v020_live_predictions.json": "c91e8beee27e83a5bf74ee57061977cbf6db4e99b8f5ab158ad790bb5ef5c497",
+    "experiments/navigation_v020_twomodel_spec.json": "29e94a2d6041292ae3b3c4e53eca2c2d8d1f47b0db61686d9b2b346b728b78f6",
+    "results/v020/baseline_preflight.json": "098b3b2de7716b53953809ba4124cb58f4ac055cd412b347b4a364535aaa656d",
+    "results/v020/preflight.json": "8b2461c6ebbb466fd2ce12d6a700bf0a6b5b6cf57a1f571f6f3b85e4e1295f03",
+    "scripts/manage_navigation_v020_contexts.py": "14571290d82761f83b8f8b1b6a1cf7aaa788744838374bf62a0808210a371ee4",
+    "scripts/preflight_navigation_v020.py": "cc7626e97011db2bfbe4ac86ced29f30816992b263b6d8138dde450abc4747fa",
+    "scripts/report_navigation_v020.py": "4b794de700756fa6cb88caf11865b4fcc43451976b5bab912451ed8f75cbdc43",
+    "studies/navigation_v020.py": "c8692e1992b34d1078e830154c488415a3bf3b062ceb4e82654c925b0b718151",
+    "studies/navigation_v020_baselines.py": "90e45043341142d1b522bdc41f559aa87affa9980f8a60f3e8c4013a96b19d3d",
+    "studies/navigation_v020_evaluation.py": "42660093c9cf84bed2ae29834de9ce48ee5104bec07802879fa72bff765a7e4a",
+    "tests/test_navigation_v020.py": "3bd49f192153be1c9e5e5981a67793cf7b81b5899fbe843fdacf0c0dfb12b196",
+    "tests/test_navigation_v020_bridge.py": "30b01fd8d7dc8dd0357abffcfa994d78bc2cdf0246884fc1f1c4428ee8f75b1a",
+    "tests/test_navigation_v020_evaluation.py": "96478a01b0016c70f26b6fd479b613cfba2840e93446abb5e59b169f70f27590",
+    "tests/test_navigation_v020_lifecycle.py": "b2a62dd64aac07285dd8da46c464435f0f6c214e08013960042a737dc2c304d8",
+    "tests/test_navigation_v020_preflight.py": "86c85c8dd7fcf32a7acf2a097632b05d3ce2035d91e32cb8664b5b0da268b5b2"
+  },
+  "source_unchanged_during_tests": true,
+  "test_log_sha256": "5f9ed2c2b3a27623cc5f9f0ffda34d61e610adf4c21f98e13ecbb263d3c30cd9",
+  "v019_freeze": {
+    "matched": true,
+    "mismatches": [],
+    "freeze_sha256": "b6d0e9cae951325522abad40a4a3aa840d40bfd7f4767c5bbc7d56ce28171392",
+    "study": "fork"
+  },
+  "no_live_population_initialized": true
+}

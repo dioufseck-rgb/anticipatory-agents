@@ -1,7 +1,8 @@
 """v0.20 two-model fork cohort and native file-bridge interface.
 
-This driver mirrors the v0.19 driver.  The study is not frozen until `freeze`
-is run on a reviewed protocol; `initialize` refuses to run before that.
+The study is not frozen until source-bound preflight, baseline, test and
+independent-review gates pass. Initialization and every live submission require
+the exact frozen source; all assigned contexts and attempts are retained.
 """
 from __future__ import annotations
 
@@ -22,6 +23,28 @@ FREEZE = ROOT / "experiments/navigation_v020_twomodel_freeze.json"
 RUN_ROOT = ROOT / "runs/v020"
 MAX_SUBMISSIONS = 100
 PRIOR_FREEZES = ("experiments/navigation_v019_fork_freeze.json",)
+PREFLIGHT = "results/v020/preflight.json"
+BASELINES = "results/v020/baseline_preflight.json"
+REVIEW = "docs/V020_DESIGN_REVIEW.md"
+VALIDATION = "validation/v020-prelive.json"
+TEST_LOG = "validation/v020-prelive-tests.log"
+LIVE_PREDICTIONS = "experiments/navigation_v020_live_predictions.json"
+REQUIRED_FROZEN_FILES = {
+    PREFLIGHT, BASELINES, REVIEW, VALIDATION, TEST_LOG, LIVE_PREDICTIONS,
+    "studies/navigation_v020.py", "studies/navigation_v020_evaluation.py",
+    "scripts/preflight_navigation_v020.py", "scripts/report_navigation_v020.py",
+    "scripts/manage_navigation_v020_contexts.py",
+    "tests/test_navigation_v020.py", "tests/test_navigation_v020_bridge.py",
+    "tests/test_navigation_v020_evaluation.py", "tests/test_navigation_v020_preflight.py",
+    "tests/test_navigation_v020_lifecycle.py",
+    "docs/V020_TWOMODEL_PROTOCOL.md", "docs/V020_TWOMODEL_CONTROLLER.txt",
+    "docs/V020_TWOMODEL_ACTOR_LAUNCH.txt",
+    "experiments/navigation_v020_baseline_predictions.json",
+    "anticipatory_agents/navigation_twomodel_agent.py",
+    "anticipatory_agents/navigation_twomodel_cases.py",
+    "anticipatory_agents/navigation_twomodel_registration.py",
+    "studies/navigation_v020_baselines.py",
+}
 
 
 def sha(path):
@@ -51,12 +74,80 @@ def require_freeze():
     return result
 
 
+def validation_sources(spec):
+    """Inputs bound to the final pre-live test run, excluding its own output."""
+    excluded = {REVIEW, VALIDATION, TEST_LOG}
+    return sorted((set(spec["frozen_files"]) - excluded) | {str(SPEC.relative_to(ROOT))})
+
+
+def _check_source_hashes(record, label, required=()):
+    hashes = record.get("source_sha256")
+    if not isinstance(hashes, dict) or not hashes:
+        raise ValueError(label + " has no source hashes")
+    if not set(required).issubset(hashes):
+        raise ValueError(label + " does not cover required source inputs")
+    for name, expected in hashes.items():
+        path = ROOT / name
+        if Path(name).is_absolute() or ".." in Path(name).parts:
+            raise ValueError(label + " contains an invalid source path")
+        if not path.is_file() or sha(path) != expected:
+            raise ValueError(label + " source changed: " + name)
+
+
+def prelive_gates(spec):
+    """Fail closed on missing, failed or stale scientific readiness evidence."""
+    missing = REQUIRED_FROZEN_FILES - set(spec.get("frozen_files", []))
+    if missing:
+        raise ValueError("required gate files omitted from freeze: " + ", ".join(sorted(missing)))
+    for name in REQUIRED_FROZEN_FILES:
+        if not (ROOT / name).is_file():
+            raise ValueError("missing pre-live artifact: " + name)
+    preflight = read_json(ROOT / PREFLIGHT)
+    if preflight.get("passed") is not True:
+        raise ValueError("public-surface preflight has not passed")
+    _check_source_hashes(preflight, "public-surface preflight", (
+        "scripts/preflight_navigation_v020.py",
+        "anticipatory_agents/navigation_twomodel_agent.py",
+        "anticipatory_agents/navigation_twomodel_cases.py"))
+    baselines = read_json(ROOT / BASELINES)
+    predictions = ROOT / "experiments/navigation_v020_baseline_predictions.json"
+    if (baselines.get("all_predictions_matched") is not True
+            or baselines.get("mismatches") != []
+            or baselines.get("worlds") != 14
+            or len(baselines.get("rows", [])) != 98
+            or not all(row.get("matches_prediction") is True for row in baselines["rows"])
+            or baselines.get("predictions_sha256") != sha(predictions)):
+        raise ValueError("baseline preflight is missing or inconsistent with prospective predictions")
+    validation = read_json(ROOT / VALIDATION)
+    if (validation.get("passed") is not True or validation.get("exit_code") != 0
+            or validation.get("tests_run", 0) < 422
+            or validation.get("test_log_sha256") != sha(ROOT / TEST_LOG)):
+        raise ValueError("complete navigation test gate has not passed")
+    _check_source_hashes(validation, "pre-live test validation", validation_sources(spec))
+    if "Review-Status: APPROVED" not in (ROOT / REVIEW).read_text().splitlines():
+        raise ValueError("independent design review has not approved the pre-live artifacts")
+    live_predictions = read_json(ROOT / LIVE_PREDICTIONS)
+    if (live_predictions.get("declared_before_live") is not True
+            or live_predictions.get("population_size") != 28):
+        raise ValueError("live predictions must be declared prospectively for all 28 contexts")
+    return {"public_surface": True, "baseline_predictions": True,
+            "navigation_tests": True, "independent_review": True,
+            "prospective_live_predictions": True}
+
+
 def freeze():
     if FREEZE.exists() or (RUN_ROOT/"study.json").exists():
         raise ValueError("population already frozen or initialized")
     spec = read_json(SPEC)
     if spec["study"] != "twomodel" or len(spec["population"]) != 28:
         raise ValueError("invalid two-model population")
+    identities = [(row["condition"], row["replicate"]) for row in spec["population"]]
+    if len(set(identities)) != 28 or len({row["condition"] for row in spec["population"]}) != 14:
+        raise ValueError("population must contain two distinct contexts for each of fourteen worlds")
+    for condition in {row["condition"] for row in spec["population"]}:
+        if sorted(rep for name, rep in identities if name == condition) != [1, 2]:
+            raise ValueError("each world must retain its two declared replicates")
+    gates = prelive_gates(spec)
     names = set(PRIOR_FREEZES)
     for prior in PRIOR_FREEZES:
         for name, expected in read_json(ROOT/prior)["files"].items():
@@ -70,6 +161,7 @@ def freeze():
         "files": {name: sha(ROOT/name) for name in sorted(names)},
         "population_size": 28, "engineered_worlds": 14,
         "specification": str(SPEC.relative_to(ROOT)),
+        "prelive_gates": gates,
         "scope": "Prospective source, protocol, measures and predictions. Retain every assigned context and response attempt.",
     })
     return verify()
@@ -77,8 +169,8 @@ def freeze():
 
 def initialize():
     frozen = require_freeze()
-    if (RUN_ROOT/"study.json").exists():
-        raise ValueError("population already initialized")
+    if RUN_ROOT.exists() and any(RUN_ROOT.iterdir()):
+        raise ValueError("run directory is nonempty; retain any existing initialization attempts")
     spec = read_json(SPEC)
     register()
     rows = []

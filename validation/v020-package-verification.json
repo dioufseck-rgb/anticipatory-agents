@@ -1,0 +1,109 @@
+{
+  "schema": "navigation-v0.20-publication-package-verification-v1",
+  "status": "PASS",
+  "created_utc": "2026-12-04T03:57:24.481629+00:00",
+  "scope": "Post-run packaging and offline relocation verification. This report and the packaging helper are outside the prospective study freeze; neither changes native records, frozen evaluation, or live actions.",
+  "packaging_helper": {
+    "path": "scripts/package_navigation_v020.py",
+    "sha256": "633d5e4b68d8de18c51fa8c4d0048da16150892af9bef9297d693f72fdb8bd69"
+  },
+  "archive": {
+    "archive": "artifacts/v020/session_records.tar.gz",
+    "archive_bytes": 4427104,
+    "archive_sha256": "7a9c9715908670861f843bf4b85e3d16683253c0c9c2f4f74ee058ec886eadcf",
+    "source_freeze_sha256": "8a0249acd0ed6376316cff3612e85dfb0ef55b1630691febee3fc79141d1b3f6",
+    "contexts": 28,
+    "uncompressed_bytes": 76099713
+  },
+  "archive_manifest_sha256": "52464aea96303cd0556a9ce821845bd2cd110d1a895d8e9bfb53cd4f1a896c4d",
+  "archive_file_count": 971,
+  "restore": {
+    "fresh_root": true,
+    "copied_repository_files": 1095,
+    "raw_v020_records_copied_before_restore": 0,
+    "restored_files": 971,
+    "byte_and_length_verified_files": 971,
+    "no_network_required": true,
+    "all_archive_members_regular": true,
+    "all_archive_member_paths_within_runs_v020": true
+  },
+  "source_freezes": {
+    "v020": {
+      "matched": true,
+      "files": 185,
+      "sha256": "8a0249acd0ed6376316cff3612e85dfb0ef55b1630691febee3fc79141d1b3f6"
+    },
+    "v019": {
+      "matched": true,
+      "files": 159,
+      "sha256": "b6d0e9cae951325522abad40a4a3aa840d40bfd7f4767c5bbc7d56ce28171392"
+    }
+  },
+  "relocated_collection": {
+    "exit_code": 0,
+    "exact_replays": 28,
+    "verified_fresh_contexts": 28,
+    "invariant_audits_passed": 28,
+    "accepted_decisions": 103,
+    "rejected_submissions": 3,
+    "summary_equal_except_created_utc_and_evidence_digest": true,
+    "contexts_csv_byte_identical": true,
+    "detailed_evidence_identical_except_top_level_created_utc": true,
+    "timestamp_excluded_evidence_serialization_sha256": "c7707599f85624d94d78e96315a9afb50f41ec938c3c84e1fcd3f83ff08186de",
+    "generation_timestamp_note": "The collector intentionally creates a new top-level created_utc timestamp. Its evidence digest consequently changes. Equality comparisons omit only this timestamp and the derived summary evidence_sha256; all retained study/launch metadata and all detailed evidence fields remain identical.",
+    "audit_guard": {
+      "audited_path_events": 10634,
+      "network_attempts": 0,
+      "original_path_denials": 0
+    },
+    "original_path_handling_review": "Native replay and collection read session-relative paths beneath the relocated ROOT. The original absolute project_directory remains preserved in the launch ledger and is used as text to verify exact historical launch prompts; it is not dereferenced to load original records."
+  },
+  "idempotent_restore": {
+    "result": {
+      "verified_files": 971,
+      "already_present": 971,
+      "archive_sha256": "7a9c9715908670861f843bf4b85e3d16683253c0c9c2f4f74ee058ec886eadcf",
+      "offline": true,
+      "restored_files": 0
+    },
+    "audit": {
+      "audited_path_events": 1004,
+      "network_attempts": 0,
+      "original_path_denials": 0
+    }
+  },
+  "post_collection_archive_verification": {
+    "result": {
+      "verified_files": 971,
+      "already_present": 971,
+      "archive_sha256": "7a9c9715908670861f843bf4b85e3d16683253c0c9c2f4f74ee058ec886eadcf",
+      "offline": true
+    },
+    "audit": {
+      "audited_path_events": 1003,
+      "network_attempts": 0,
+      "original_path_denials": 0
+    }
+  },
+  "mismatched_existing_record_refusal": {
+    "exit_code": 1,
+    "refused_expected_mismatch": true,
+    "all_existing_files_unchanged": true,
+    "no_missing_records_published": true
+  },
+  "commands": [
+    "python scripts/restore_v019_fixture.py",
+    "python scripts/package_navigation_v020.py restore",
+    "python -m studies.navigation_v019 verify",
+    "python -m studies.navigation_v020 verify",
+    "python scripts/report_navigation_v020.py --output results/v020-relocation",
+    "python scripts/package_navigation_v020.py verify"
+  ],
+  "audit_guard_source": "import json\nimport os\nfrom pathlib import Path\nimport runpy\nimport sys\n\nORIGINAL = '/workspace/scratch/657bcaf904c9/anticipatory-agents-v020'\nCHECKOUT = Path(__file__).resolve().parent / 'relocated-checkout'\ncounts = {'audited_path_events': 0, 'original_path_denials': 0, 'network_attempts': 0}\npath_events = {'open', 'os.listdir', 'os.scandir', 'os.chdir', 'os.remove', 'os.mkdir', 'os.rmdir'}\n\ndef guard(event, args):\n    if event in path_events and args and isinstance(args[0], (str, bytes, os.PathLike)):\n        path = os.path.abspath(os.fsdecode(args[0]))\n        counts['audited_path_events'] += 1\n        if path == ORIGINAL or path.startswith(ORIGINAL + os.sep):\n            counts['original_path_denials'] += 1\n            raise RuntimeError('Original checkout access forbidden during relocation verification: ' + path)\n    if event in {'socket.connect', 'socket.connect_ex', 'socket.getaddrinfo', 'socket.gethostbyname'}:\n        counts['network_attempts'] += 1\n        raise RuntimeError('Network access forbidden during offline relocation verification')\n\nsys.addaudithook(guard)\nos.chdir(CHECKOUT)\nsys.path.insert(0, str(CHECKOUT))\nmode, target, *arguments = sys.argv[1:]\nsys.argv = [target, *arguments]\ntry:\n    if mode == 'module':\n        runpy.run_module(target, run_name='__main__', alter_sys=True)\n    elif mode == 'script':\n        runpy.run_path(str(CHECKOUT / target), run_name='__main__')\n    else:\n        raise ValueError(mode)\nfinally:\n    print('RELOCATION_AUDIT=' + json.dumps(counts, sort_keys=True))\n",
+  "limitations": [
+    "Replay reconstructs retained decisions and native transitions; it does not run fresh language-model inference.",
+    "The verification guard records Python audit events and rejects original-checkout path access and network connection attempts during the relocation commands. It is a verification aid, not an OS sandbox or a claim about live actor isolation.",
+    "The archive intentionally preserves private simulator truth for retrospective reconstruction. It was not furnished to the live controllers as part of their public packets.",
+    "This report validates local archival completeness and reproducibility; it does not attest external GitHub publication."
+  ]
+}

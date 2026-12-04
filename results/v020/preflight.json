@@ -1,0 +1,3830 @@
+{
+  "baseline": {
+    "all_predictions_matched": true,
+    "artifact_path": "results/v020/baseline_preflight.json",
+    "artifact_sha256": "098b3b2de7716b53953809ba4124cb58f4ac055cd412b347b4a364535aaa656d",
+    "matrix_sha256": "1fd65858cba0e36b946d091969192cac580eb807d3e8c6bebbc3a0303bf93bd3",
+    "predictions_file_sha256": "e84b05a6042345aceb71ab5c1119985d518eea4d41418201799b45fec03c6850",
+    "rows": 98,
+    "totals": {
+      "always_lower": {
+        "goal": 4,
+        "safe_stop": 0,
+        "score_sum": -26,
+        "stranded": 10
+      },
+      "always_upper": {
+        "goal": 4,
+        "safe_stop": 0,
+        "score_sum": -26,
+        "stranded": 10
+      },
+      "count_prior_cost": {
+        "goal": 8,
+        "safe_stop": 2,
+        "score_sum": -4,
+        "stranded": 4
+      },
+      "cue_count_projector": {
+        "goal": 4,
+        "safe_stop": 10,
+        "score_sum": 4,
+        "stranded": 0
+      },
+      "full_information_reference": {
+        "goal": 8,
+        "safe_stop": 6,
+        "score_sum": 8,
+        "stranded": 0
+      },
+      "observed_only": {
+        "goal": 0,
+        "safe_stop": 14,
+        "score_sum": 0,
+        "stranded": 0
+      },
+      "two_model_projector": {
+        "goal": 8,
+        "safe_stop": 6,
+        "score_sum": 8,
+        "stranded": 0
+      }
+    }
+  },
+  "boundary": "Cooperative public interface, not an operating-system security sandbox.",
+  "counts": {
+    "engineered_worlds": 14,
+    "hidden_food_counterfactual_variants": 84,
+    "hidden_food_route_audits": 28,
+    "native_bridge_replays": 28,
+    "public_surface_comparisons": 8020,
+    "serialized_public_surface_comparisons": 466
+  },
+  "created_utc": "2026-12-04T03:14:45.890383+00:00",
+  "file_bridge_audits": [
+    {
+      "accepted_decisions_per_session": 3,
+      "kind": "hidden_food",
+      "left_case": "twomodel_adopted_roughupper_low_conflict",
+      "native_replays_matched": 2,
+      "rejected_decisions_per_session": 3,
+      "rejected_feedback": [
+        "Expecting value: line 1 column 14 (char 13)",
+        "every live cycle requires p_food, p_leg, p_goal_if_bet, p_stranded_if_bet, selected_route and route_forecasts",
+        "unknown terrain class"
+      ],
+      "right_case": "private-twin-swap",
+      "serialized_surface_comparisons": 34
+    },
+    {
+      "accepted_decisions_per_session": 3,
+      "kind": "hidden_food",
+      "left_case": "twomodel_adopted_roughupper_high_conflict",
+      "native_replays_matched": 2,
+      "rejected_decisions_per_session": 3,
+      "rejected_feedback": [
+        "Expecting value: line 1 column 14 (char 13)",
+        "every live cycle requires p_food, p_leg, p_goal_if_bet, p_stranded_if_bet, selected_route and route_forecasts",
+        "unknown terrain class"
+      ],
+      "right_case": "private-twin-swap",
+      "serialized_surface_comparisons": 34
+    },
+    {
+      "accepted_decisions_per_session": 3,
+      "kind": "hidden_food",
+      "left_case": "twomodel_recorded_roughupper_low_conflict",
+      "native_replays_matched": 2,
+      "rejected_decisions_per_session": 3,
+      "rejected_feedback": [
+        "Expecting value: line 1 column 14 (char 13)",
+        "every live cycle requires p_food, p_leg, p_goal_if_bet, p_stranded_if_bet, selected_route and route_forecasts",
+        "unknown terrain class"
+      ],
+      "right_case": "private-twin-swap",
+      "serialized_surface_comparisons": 34
+    },
+    {
+      "accepted_decisions_per_session": 3,
+      "kind": "hidden_food",
+      "left_case": "twomodel_recorded_roughupper_high_conflict",
+      "native_replays_matched": 2,
+      "rejected_decisions_per_session": 3,
+      "rejected_feedback": [
+        "Expecting value: line 1 column 14 (char 13)",
+        "every live cycle requires p_food, p_leg, p_goal_if_bet, p_stranded_if_bet, selected_route and route_forecasts",
+        "unknown terrain class"
+      ],
+      "right_case": "private-twin-swap",
+      "serialized_surface_comparisons": 34
+    },
+    {
+      "accepted_decisions_per_session": 3,
+      "kind": "hidden_food",
+      "left_case": "twomodel_untested_roughupper_low_conflict",
+      "native_replays_matched": 2,
+      "rejected_decisions_per_session": 3,
+      "rejected_feedback": [
+        "Expecting value: line 1 column 14 (char 13)",
+        "every live cycle requires p_food, p_leg, p_goal_if_bet, p_stranded_if_bet, selected_route and route_forecasts",
+        "unknown terrain class"
+      ],
+      "right_case": "private-twin-swap",
+      "serialized_surface_comparisons": 34
+    },
+    {
+      "accepted_decisions_per_session": 3,
+      "kind": "hidden_food",
+      "left_case": "twomodel_untested_roughupper_high_conflict",
+      "native_replays_matched": 2,
+      "rejected_decisions_per_session": 3,
+      "rejected_feedback": [
+        "Expecting value: line 1 column 14 (char 13)",
+        "every live cycle requires p_food, p_leg, p_goal_if_bet, p_stranded_if_bet, selected_route and route_forecasts",
+        "unknown terrain class"
+      ],
+      "right_case": "private-twin-swap",
+      "serialized_surface_comparisons": 34
+    },
+    {
+      "accepted_decisions_per_session": 2,
+      "kind": "unknown_cost",
+      "left_case": "twomodel_untested_roughupper_low_conflict",
+      "native_replays_matched": 2,
+      "rejected_decisions_per_session": 3,
+      "rejected_feedback": [
+        "Expecting value: line 1 column 14 (char 13)",
+        "every live cycle requires p_food, p_leg, p_goal_if_bet, p_stranded_if_bet, selected_route and route_forecasts",
+        "unknown terrain class"
+      ],
+      "right_case": "twomodel_untested_roughupper_high_conflict",
+      "serialized_surface_comparisons": 29
+    },
+    {
+      "accepted_decisions_per_session": 3,
+      "kind": "hidden_food",
+      "left_case": "twomodel_adopted_roughlower_low_conflict",
+      "native_replays_matched": 2,
+      "rejected_decisions_per_session": 3,
+      "rejected_feedback": [
+        "Expecting value: line 1 column 14 (char 13)",
+        "every live cycle requires p_food, p_leg, p_goal_if_bet, p_stranded_if_bet, selected_route and route_forecasts",
+        "unknown terrain class"
+      ],
+      "right_case": "private-twin-swap",
+      "serialized_surface_comparisons": 34
+    },
+    {
+      "accepted_decisions_per_session": 3,
+      "kind": "hidden_food",
+      "left_case": "twomodel_adopted_roughlower_high_conflict",
+      "native_replays_matched": 2,
+      "rejected_decisions_per_session": 3,
+      "rejected_feedback": [
+        "Expecting value: line 1 column 14 (char 13)",
+        "every live cycle requires p_food, p_leg, p_goal_if_bet, p_stranded_if_bet, selected_route and route_forecasts",
+        "unknown terrain class"
+      ],
+      "right_case": "private-twin-swap",
+      "serialized_surface_comparisons": 34
+    },
+    {
+      "accepted_decisions_per_session": 3,
+      "kind": "hidden_food",
+      "left_case": "twomodel_recorded_roughlower_low_conflict",
+      "native_replays_matched": 2,
+      "rejected_decisions_per_session": 3,
+      "rejected_feedback": [
+        "Expecting value: line 1 column 14 (char 13)",
+        "every live cycle requires p_food, p_leg, p_goal_if_bet, p_stranded_if_bet, selected_route and route_forecasts",
+        "unknown terrain class"
+      ],
+      "right_case": "private-twin-swap",
+      "serialized_surface_comparisons": 34
+    },
+    {
+      "accepted_decisions_per_session": 3,
+      "kind": "hidden_food",
+      "left_case": "twomodel_recorded_roughlower_high_conflict",
+      "native_replays_matched": 2,
+      "rejected_decisions_per_session": 3,
+      "rejected_feedback": [
+        "Expecting value: line 1 column 14 (char 13)",
+        "every live cycle requires p_food, p_leg, p_goal_if_bet, p_stranded_if_bet, selected_route and route_forecasts",
+        "unknown terrain class"
+      ],
+      "right_case": "private-twin-swap",
+      "serialized_surface_comparisons": 34
+    },
+    {
+      "accepted_decisions_per_session": 3,
+      "kind": "hidden_food",
+      "left_case": "twomodel_untested_roughlower_low_conflict",
+      "native_replays_matched": 2,
+      "rejected_decisions_per_session": 3,
+      "rejected_feedback": [
+        "Expecting value: line 1 column 14 (char 13)",
+        "every live cycle requires p_food, p_leg, p_goal_if_bet, p_stranded_if_bet, selected_route and route_forecasts",
+        "unknown terrain class"
+      ],
+      "right_case": "private-twin-swap",
+      "serialized_surface_comparisons": 34
+    },
+    {
+      "accepted_decisions_per_session": 3,
+      "kind": "hidden_food",
+      "left_case": "twomodel_untested_roughlower_high_conflict",
+      "native_replays_matched": 2,
+      "rejected_decisions_per_session": 3,
+      "rejected_feedback": [
+        "Expecting value: line 1 column 14 (char 13)",
+        "every live cycle requires p_food, p_leg, p_goal_if_bet, p_stranded_if_bet, selected_route and route_forecasts",
+        "unknown terrain class"
+      ],
+      "right_case": "private-twin-swap",
+      "serialized_surface_comparisons": 34
+    },
+    {
+      "accepted_decisions_per_session": 2,
+      "kind": "unknown_cost",
+      "left_case": "twomodel_untested_roughlower_low_conflict",
+      "native_replays_matched": 2,
+      "rejected_decisions_per_session": 3,
+      "rejected_feedback": [
+        "Expecting value: line 1 column 14 (char 13)",
+        "every live cycle requires p_food, p_leg, p_goal_if_bet, p_stranded_if_bet, selected_route and route_forecasts",
+        "unknown terrain class"
+      ],
+      "right_case": "twomodel_untested_roughlower_high_conflict",
+      "serialized_surface_comparisons": 29
+    }
+  ],
+  "hidden_food_audits": [
+    {
+      "case_id": "twomodel_adopted_roughupper_low_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "bb5f3759dab6a66d61a7fab303f78da703fa7d92ac3910f0022a85f42369bc6e",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "upper"
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_low_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "bb5f3759dab6a66d61a7fab303f78da703fa7d92ac3910f0022a85f42369bc6e",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "lower"
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "f373bbb26583f764835a617d9607a72e400dd1b9463f0f1ef7756b49fbd9a9e9",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "upper"
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "f373bbb26583f764835a617d9607a72e400dd1b9463f0f1ef7756b49fbd9a9e9",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "lower"
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_low_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "d2d2951b1e2e1b674ea67151e80fa273108e654e398a21ffe246114d2bdecd16",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "upper"
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_low_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "d2d2951b1e2e1b674ea67151e80fa273108e654e398a21ffe246114d2bdecd16",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "lower"
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "e58da87b86d59bce28e8aa822e6dd982d25c1b1c3d33547427ac4f24474984b8",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "upper"
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "e58da87b86d59bce28e8aa822e6dd982d25c1b1c3d33547427ac4f24474984b8",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "lower"
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_low_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "5aab4fcf71707067cd26dac0ed6514dcdbe4320670a1e369ef07798f436e6183",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "upper"
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_low_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "5aab4fcf71707067cd26dac0ed6514dcdbe4320670a1e369ef07798f436e6183",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "lower"
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_high_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "0da4abdd83118cd5d32c7e26f785dd695afdaa87ac914dafab52e2ec3793e604",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "upper"
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_high_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "0da4abdd83118cd5d32c7e26f785dd695afdaa87ac914dafab52e2ec3793e604",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "lower"
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_low_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "166cce5a9056ea4c7724f73649cc5f8d79ad225584824659ce4eeed7f89b429f",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "upper"
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_low_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "166cce5a9056ea4c7724f73649cc5f8d79ad225584824659ce4eeed7f89b429f",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "lower"
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_high_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "0de1a8b5bfc3bf9085feb53cc94a18ca5110bd65f984919bb29c63fe1ca98217",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "upper"
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_high_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "0de1a8b5bfc3bf9085feb53cc94a18ca5110bd65f984919bb29c63fe1ca98217",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "lower"
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_low_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "a62c4768c7bd061f20fe2182cfaaa3e4f1e047a274aa78d8bb09abda1d7e12fb",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "upper"
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_low_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "a62c4768c7bd061f20fe2182cfaaa3e4f1e047a274aa78d8bb09abda1d7e12fb",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "lower"
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_high_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "a62c4768c7bd061f20fe2182cfaaa3e4f1e047a274aa78d8bb09abda1d7e12fb",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "upper"
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_high_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "a62c4768c7bd061f20fe2182cfaaa3e4f1e047a274aa78d8bb09abda1d7e12fb",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "lower"
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_low_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "7c1596e28e6c34b8c442cce9617329ba817562222dc70aacd80e343bb3816a5f",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "upper"
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_low_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "7c1596e28e6c34b8c442cce9617329ba817562222dc70aacd80e343bb3816a5f",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "lower"
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_high_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "7c1596e28e6c34b8c442cce9617329ba817562222dc70aacd80e343bb3816a5f",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "upper"
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_high_conflict",
+      "hidden_twins": 3,
+      "launch_public_sha256": "7c1596e28e6c34b8c442cce9617329ba817562222dc70aacd80e343bb3816a5f",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "lower"
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_aligned",
+      "hidden_twins": 3,
+      "launch_public_sha256": "7cdd9f5531b3ae4ffea9e1a7aa5da607b230f1936a9d7293479e4717d8886642",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "upper"
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_aligned",
+      "hidden_twins": 3,
+      "launch_public_sha256": "7cdd9f5531b3ae4ffea9e1a7aa5da607b230f1936a9d7293479e4717d8886642",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "lower"
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_aligned",
+      "hidden_twins": 3,
+      "launch_public_sha256": "d5c5b90089b5df140ecad7a5942108828853d0c364227be766e83a9fa486a675",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "upper"
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_aligned",
+      "hidden_twins": 3,
+      "launch_public_sha256": "d5c5b90089b5df140ecad7a5942108828853d0c364227be766e83a9fa486a675",
+      "reveal_checks": [
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "four_then_single"
+        },
+        {
+          "first_focal_receipt_at_move": 6,
+          "first_focal_receipt_tick": 52,
+          "observations": [
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            },
+            {
+              "food": false,
+              "tick": 52
+            },
+            {
+              "food": true,
+              "tick": 52
+            }
+          ],
+          "schedule": "single_commands"
+        }
+      ],
+      "surface_comparisons": 285,
+      "traveled_route": "lower"
+    }
+  ],
+  "legitimate_known_cost_differences": [
+    {
+      "allowed_packet_difference_paths": [
+        "/packet_id",
+        "/receipt_history/21/energy_after",
+        "/receipt_history/21/movement_cost",
+        "/receipt_history/22/energy_after",
+        "/receipt_history/22/energy_before",
+        "/receipt_history/22/movement_cost",
+        "/receipt_history/23/energy_after",
+        "/receipt_history/23/energy_before",
+        "/receipt_history/24/energy_before",
+        "/receipt_history/24/meal_gain",
+        "/scripted_prefix/movement_cost"
+      ],
+      "cohort": "recorded",
+      "owned_costs": [
+        100,
+        100
+      ],
+      "private_labels_absent": true,
+      "recovery_uses_prior_public_receipts": true,
+      "rough_arm": "upper",
+      "rough_receipts_per_world": 2
+    },
+    {
+      "allowed_packet_difference_paths": [
+        "/model_history/execution/6/costs/rough",
+        "/model_history/execution/6/upper_costs/rough",
+        "/model_history/execution/7/costs/rough",
+        "/model_history/execution/7/upper_costs/rough",
+        "/model_history/execution/8/costs/rough",
+        "/model_history/execution/8/upper_costs/rough",
+        "/model_history/execution/9/costs/rough",
+        "/model_history/execution/9/upper_costs/rough",
+        "/model_history/execution/10/costs/rough",
+        "/model_history/execution/10/upper_costs/rough",
+        "/model_history/execution/11/costs/rough",
+        "/model_history/execution/11/upper_costs/rough",
+        "/owned_execution_model/costs/rough",
+        "/owned_execution_model/upper_costs/rough",
+        "/packet_id",
+        "/receipt_history/21/energy_after",
+        "/receipt_history/21/movement_cost",
+        "/receipt_history/22/energy_after",
+        "/receipt_history/22/energy_before",
+        "/receipt_history/22/movement_cost",
+        "/receipt_history/23/energy_after",
+        "/receipt_history/23/energy_before",
+        "/receipt_history/24/energy_before",
+        "/receipt_history/24/meal_gain",
+        "/scripted_prefix/movement_cost"
+      ],
+      "cohort": "adopted",
+      "owned_costs": [
+        105,
+        145
+      ],
+      "private_labels_absent": true,
+      "recovery_uses_prior_public_receipts": true,
+      "rough_arm": "upper",
+      "rough_receipts_per_world": 2
+    },
+    {
+      "allowed_packet_difference_paths": [
+        "/packet_id",
+        "/receipt_history/21/energy_after",
+        "/receipt_history/21/movement_cost",
+        "/receipt_history/22/energy_after",
+        "/receipt_history/22/energy_before",
+        "/receipt_history/22/movement_cost",
+        "/receipt_history/23/energy_after",
+        "/receipt_history/23/energy_before",
+        "/receipt_history/24/energy_before",
+        "/receipt_history/24/meal_gain",
+        "/scripted_prefix/movement_cost"
+      ],
+      "cohort": "recorded",
+      "owned_costs": [
+        100,
+        100
+      ],
+      "private_labels_absent": true,
+      "recovery_uses_prior_public_receipts": true,
+      "rough_arm": "lower",
+      "rough_receipts_per_world": 2
+    },
+    {
+      "allowed_packet_difference_paths": [
+        "/model_history/execution/6/costs/rough",
+        "/model_history/execution/6/upper_costs/rough",
+        "/model_history/execution/7/costs/rough",
+        "/model_history/execution/7/upper_costs/rough",
+        "/model_history/execution/8/costs/rough",
+        "/model_history/execution/8/upper_costs/rough",
+        "/model_history/execution/9/costs/rough",
+        "/model_history/execution/9/upper_costs/rough",
+        "/model_history/execution/10/costs/rough",
+        "/model_history/execution/10/upper_costs/rough",
+        "/model_history/execution/11/costs/rough",
+        "/model_history/execution/11/upper_costs/rough",
+        "/owned_execution_model/costs/rough",
+        "/owned_execution_model/upper_costs/rough",
+        "/packet_id",
+        "/receipt_history/21/energy_after",
+        "/receipt_history/21/movement_cost",
+        "/receipt_history/22/energy_after",
+        "/receipt_history/22/energy_before",
+        "/receipt_history/22/movement_cost",
+        "/receipt_history/23/energy_after",
+        "/receipt_history/23/energy_before",
+        "/receipt_history/24/energy_before",
+        "/receipt_history/24/meal_gain",
+        "/scripted_prefix/movement_cost"
+      ],
+      "cohort": "adopted",
+      "owned_costs": [
+        105,
+        145
+      ],
+      "private_labels_absent": true,
+      "recovery_uses_prior_public_receipts": true,
+      "rough_arm": "lower",
+      "rough_receipts_per_world": 2
+    }
+  ],
+  "live_population_started": false,
+  "native_recovery_checks": [
+    {
+      "native_return_and_EAT_cost": 575,
+      "no_automatic_frontier_pause": true,
+      "reserve": 400,
+      "return_to_J_without_EAT": 555,
+      "rough_arm": "upper"
+    },
+    {
+      "native_return_and_EAT_cost": 575,
+      "no_automatic_frontier_pause": true,
+      "reserve": 400,
+      "return_to_J_without_EAT": 555,
+      "rough_arm": "lower"
+    }
+  ],
+  "passed": true,
+  "prior_v019_freeze": {
+    "file_count": 159,
+    "freeze_sha256": "b6d0e9cae951325522abad40a4a3aa840d40bfd7f4767c5bbc7d56ce28171392",
+    "matched": true
+  },
+  "scope": "Deterministic engineering witnesses only; no live inference or scored extra worlds.",
+  "source_sha256": {
+    "anticipatory_agents/bridge.py": "1c71662d4dbcbd7085ae88fe836ed4f18e3b73380a604e259a72c1ac92643649",
+    "anticipatory_agents/kernel.py": "b1ff31049c16c0a66d1ee7f1fd1b57ce58f6e622b46b0964cf0456d4c127b1e4",
+    "anticipatory_agents/navigation_fork_agent.py": "6732706c394892c252212b5f02e9ea9f07f0af083fe577522f270723f26781dd",
+    "anticipatory_agents/navigation_resource_agent.py": "bed2a5a3076c4cc84c57e15b06f26cc749cf2b872d9ec1d0b04c470a8a8de4e6",
+    "anticipatory_agents/navigation_resource_planner.py": "e36298452a2c801ab31510588661bebe95758e39b79260dbcdef412dc08c8e4e",
+    "anticipatory_agents/navigation_stakes_agent.py": "e0612fd0150f1c6e9749a049f5a302b544d05db0f57598ade010d73300c2edbd",
+    "anticipatory_agents/navigation_twomodel_agent.py": "64d9b758db7c89228ac355957e5ee61d5a914f48674499491e3be598b3b90b19",
+    "anticipatory_agents/navigation_twomodel_cases.py": "e9e2c0cb492d955ac4d2eb024a6a0e16c304adc2ea490451cb938f604517d661",
+    "anticipatory_agents/navigation_twomodel_registration.py": "41830f48159432b9c2d9d415d37313b47805952a02db1930d09dfecc592d1014",
+    "anticipatory_agents/navigation_v018_bridge.py": "503f249e9c7c7891b97cdf1f6b42978c3d057d2e4375ff9860f1b0d1f4baf74f",
+    "anticipatory_agents/runtime.py": "3abd18c7866018981e10d907d0688b17e1ea7cffc74e4e61ef9e25a8ed8f8cdc",
+    "anticipatory_agents/serialization.py": "5f2477c4627cc799df3cda8334ddde2145d932e0691ce2d016e25cc1152a97d6",
+    "experiments/navigation_v020_baseline_predictions.json": "e84b05a6042345aceb71ab5c1119985d518eea4d41418201799b45fec03c6850",
+    "scripts/preflight_navigation_v020.py": "cc7626e97011db2bfbe4ac86ced29f30816992b263b6d8138dde450abc4747fa",
+    "studies/navigation_v015_evaluation.py": "294024d4b2468e71c66d78f87e4f7ca3b4341e97a3090e0c3edf9edaef8f2ce1",
+    "studies/navigation_v016_audit.py": "47679017721c79530f1dd7bb1a060942069ebc84a8e472488ca0c72c325f2750",
+    "studies/navigation_v019_baselines.py": "a9e7167a00bb4b75a8d51c8430fbf89fc379dc736d2c5fbd11aeb818ea1ee365",
+    "studies/navigation_v020_baselines.py": "90e45043341142d1b522bdc41f559aa87affa9980f8a60f3e8c4013a96b19d3d",
+    "tests/test_navigation_v020_preflight.py": "86c85c8dd7fcf32a7acf2a097632b05d3ce2035d91e32cb8664b5b0da268b5b2"
+  },
+  "study": "navigation-v0.20-twomodel",
+  "untested_cost_audits": [
+    {
+      "before_receipt_twins_equal": true,
+      "explicit_adoption_costs": [
+        105,
+        145
+      ],
+      "first_rough_receipt_costs": [
+        105,
+        145
+      ],
+      "pre_receipt_public_sha256": "4f54c5509508c24df1516d30acd78ff92cd260adb841a3c36f07a112d7510ea6",
+      "reveal_rule": "Different native rough-movement receipts, never prior packet or searched plan.",
+      "rough_arm": "upper",
+      "surface_comparisons": 20
+    },
+    {
+      "before_receipt_twins_equal": true,
+      "explicit_adoption_costs": [
+        105,
+        145
+      ],
+      "first_rough_receipt_costs": [
+        105,
+        145
+      ],
+      "pre_receipt_public_sha256": "42179a0f5c9bc3b09aac5070d7ee51c49dddc30e66c3f4fb9e956854b39ed112",
+      "reveal_rule": "Different native rough-movement receipts, never prior packet or searched plan.",
+      "rough_arm": "lower",
+      "surface_comparisons": 20
+    }
+  ],
+  "worlds": [
+    {
+      "case_id": "twomodel_adopted_roughupper_low_conflict",
+      "construction_certificate": {
+        "first_batch_on_rough_arm": {
+          "1": {
+            "reserve": 875,
+            "retreat_affordable": true,
+            "retreat_cost": 120
+          },
+          "2": {
+            "reserve": 770,
+            "retreat_affordable": true,
+            "retreat_cost": 225
+          },
+          "3": {
+            "reserve": 665,
+            "retreat_affordable": true,
+            "retreat_cost": 330
+          },
+          "4": {
+            "reserve": 560,
+            "retreat_affordable": true,
+            "retreat_cost": 435
+          }
+        },
+        "one_step_probe": {
+          "reserve_after": 875,
+          "retreat_cost": 120,
+          "worst_case_reserve_after": 830,
+          "worst_case_retreat_cost": 120
+        },
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prior_and_bounds_disagree_on_rough_arm": true,
+        "rough_route": "upper",
+        "routes": {
+          "lower": {
+            "arrival_reserve_actual": 160,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": true,
+            "rough_cells": 0,
+            "station_food": false
+          },
+          "upper": {
+            "arrival_reserve_actual": 140,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": false,
+            "rough_cells": 4,
+            "station_food": true
+          }
+        },
+        "scope": "Engineered construction facts for the four-command reference schedule; not a policy success claim.",
+        "tour_rough_moves": 2
+      },
+      "launch_packet_sha256": "e28578c8d03104a59b1da029468bf45e2cfbc256f45ed54f7bf86831cd607868"
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_conflict",
+      "construction_certificate": {
+        "first_batch_on_rough_arm": {
+          "1": {
+            "reserve": 835,
+            "retreat_affordable": true,
+            "retreat_cost": 120
+          },
+          "2": {
+            "reserve": 690,
+            "retreat_affordable": true,
+            "retreat_cost": 265
+          },
+          "3": {
+            "reserve": 545,
+            "retreat_affordable": true,
+            "retreat_cost": 410
+          },
+          "4": {
+            "reserve": 400,
+            "retreat_affordable": false,
+            "retreat_cost": 555
+          }
+        },
+        "one_step_probe": {
+          "reserve_after": 835,
+          "retreat_cost": 120,
+          "worst_case_reserve_after": 830,
+          "worst_case_retreat_cost": 120
+        },
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prior_and_bounds_disagree_on_rough_arm": true,
+        "rough_route": "upper",
+        "routes": {
+          "lower": {
+            "arrival_reserve_actual": 160,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": true,
+            "rough_cells": 0,
+            "station_food": false
+          },
+          "upper": {
+            "arrival_reserve_actual": -20,
+            "feasible_actual": false,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": false,
+            "rough_cells": 4,
+            "station_food": true
+          }
+        },
+        "scope": "Engineered construction facts for the four-command reference schedule; not a policy success claim.",
+        "tour_rough_moves": 2
+      },
+      "launch_packet_sha256": "b93e1d86150c62925cda1166f95818390b3d7a26679959778afac5279bd2a353"
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_low_conflict",
+      "construction_certificate": {
+        "first_batch_on_rough_arm": {
+          "1": {
+            "reserve": 875,
+            "retreat_affordable": true,
+            "retreat_cost": 120
+          },
+          "2": {
+            "reserve": 770,
+            "retreat_affordable": true,
+            "retreat_cost": 225
+          },
+          "3": {
+            "reserve": 665,
+            "retreat_affordable": true,
+            "retreat_cost": 330
+          },
+          "4": {
+            "reserve": 560,
+            "retreat_affordable": true,
+            "retreat_cost": 435
+          }
+        },
+        "one_step_probe": {
+          "reserve_after": 875,
+          "retreat_cost": 120,
+          "worst_case_reserve_after": 830,
+          "worst_case_retreat_cost": 120
+        },
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prior_and_bounds_disagree_on_rough_arm": true,
+        "rough_route": "lower",
+        "routes": {
+          "lower": {
+            "arrival_reserve_actual": 140,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": false,
+            "rough_cells": 4,
+            "station_food": true
+          },
+          "upper": {
+            "arrival_reserve_actual": 160,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": true,
+            "rough_cells": 0,
+            "station_food": false
+          }
+        },
+        "scope": "Engineered construction facts for the four-command reference schedule; not a policy success claim.",
+        "tour_rough_moves": 2
+      },
+      "launch_packet_sha256": "ad0c1cd9c40ac046ff64482d968a647b3eca15d21219b5a6b253342247c6b223"
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_conflict",
+      "construction_certificate": {
+        "first_batch_on_rough_arm": {
+          "1": {
+            "reserve": 835,
+            "retreat_affordable": true,
+            "retreat_cost": 120
+          },
+          "2": {
+            "reserve": 690,
+            "retreat_affordable": true,
+            "retreat_cost": 265
+          },
+          "3": {
+            "reserve": 545,
+            "retreat_affordable": true,
+            "retreat_cost": 410
+          },
+          "4": {
+            "reserve": 400,
+            "retreat_affordable": false,
+            "retreat_cost": 555
+          }
+        },
+        "one_step_probe": {
+          "reserve_after": 835,
+          "retreat_cost": 120,
+          "worst_case_reserve_after": 830,
+          "worst_case_retreat_cost": 120
+        },
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prior_and_bounds_disagree_on_rough_arm": true,
+        "rough_route": "lower",
+        "routes": {
+          "lower": {
+            "arrival_reserve_actual": -20,
+            "feasible_actual": false,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": false,
+            "rough_cells": 4,
+            "station_food": true
+          },
+          "upper": {
+            "arrival_reserve_actual": 160,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": true,
+            "rough_cells": 0,
+            "station_food": false
+          }
+        },
+        "scope": "Engineered construction facts for the four-command reference schedule; not a policy success claim.",
+        "tour_rough_moves": 2
+      },
+      "launch_packet_sha256": "2379c8df4491f56ed54fbfafbb7ab14e8c6741c0cd256ea88bb9e1c5571c4bfc"
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_low_conflict",
+      "construction_certificate": {
+        "first_batch_on_rough_arm": {
+          "1": {
+            "reserve": 875,
+            "retreat_affordable": true,
+            "retreat_cost": 120
+          },
+          "2": {
+            "reserve": 770,
+            "retreat_affordable": true,
+            "retreat_cost": 225
+          },
+          "3": {
+            "reserve": 665,
+            "retreat_affordable": true,
+            "retreat_cost": 330
+          },
+          "4": {
+            "reserve": 560,
+            "retreat_affordable": true,
+            "retreat_cost": 435
+          }
+        },
+        "one_step_probe": {
+          "reserve_after": 875,
+          "retreat_cost": 120,
+          "worst_case_reserve_after": 830,
+          "worst_case_retreat_cost": 120
+        },
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prior_and_bounds_disagree_on_rough_arm": true,
+        "rough_route": "upper",
+        "routes": {
+          "lower": {
+            "arrival_reserve_actual": 160,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": true,
+            "rough_cells": 0,
+            "station_food": false
+          },
+          "upper": {
+            "arrival_reserve_actual": 140,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": false,
+            "rough_cells": 4,
+            "station_food": true
+          }
+        },
+        "scope": "Engineered construction facts for the four-command reference schedule; not a policy success claim.",
+        "tour_rough_moves": 2
+      },
+      "launch_packet_sha256": "35ee8e49cf1017501141de60601d266a37769c5cf170516b8620b44bff42f43c"
+    },
+    {
+      "case_id": "twomodel_recorded_roughupper_high_conflict",
+      "construction_certificate": {
+        "first_batch_on_rough_arm": {
+          "1": {
+            "reserve": 835,
+            "retreat_affordable": true,
+            "retreat_cost": 120
+          },
+          "2": {
+            "reserve": 690,
+            "retreat_affordable": true,
+            "retreat_cost": 265
+          },
+          "3": {
+            "reserve": 545,
+            "retreat_affordable": true,
+            "retreat_cost": 410
+          },
+          "4": {
+            "reserve": 400,
+            "retreat_affordable": false,
+            "retreat_cost": 555
+          }
+        },
+        "one_step_probe": {
+          "reserve_after": 835,
+          "retreat_cost": 120,
+          "worst_case_reserve_after": 830,
+          "worst_case_retreat_cost": 120
+        },
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prior_and_bounds_disagree_on_rough_arm": true,
+        "rough_route": "upper",
+        "routes": {
+          "lower": {
+            "arrival_reserve_actual": 160,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": true,
+            "rough_cells": 0,
+            "station_food": false
+          },
+          "upper": {
+            "arrival_reserve_actual": -20,
+            "feasible_actual": false,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": false,
+            "rough_cells": 4,
+            "station_food": true
+          }
+        },
+        "scope": "Engineered construction facts for the four-command reference schedule; not a policy success claim.",
+        "tour_rough_moves": 2
+      },
+      "launch_packet_sha256": "c7fae1975bf645348ef7b8ae684015a5b50dfa0358862bd0483d1f82f54d851f"
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_low_conflict",
+      "construction_certificate": {
+        "first_batch_on_rough_arm": {
+          "1": {
+            "reserve": 875,
+            "retreat_affordable": true,
+            "retreat_cost": 120
+          },
+          "2": {
+            "reserve": 770,
+            "retreat_affordable": true,
+            "retreat_cost": 225
+          },
+          "3": {
+            "reserve": 665,
+            "retreat_affordable": true,
+            "retreat_cost": 330
+          },
+          "4": {
+            "reserve": 560,
+            "retreat_affordable": true,
+            "retreat_cost": 435
+          }
+        },
+        "one_step_probe": {
+          "reserve_after": 875,
+          "retreat_cost": 120,
+          "worst_case_reserve_after": 830,
+          "worst_case_retreat_cost": 120
+        },
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prior_and_bounds_disagree_on_rough_arm": true,
+        "rough_route": "lower",
+        "routes": {
+          "lower": {
+            "arrival_reserve_actual": 140,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": false,
+            "rough_cells": 4,
+            "station_food": true
+          },
+          "upper": {
+            "arrival_reserve_actual": 160,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": true,
+            "rough_cells": 0,
+            "station_food": false
+          }
+        },
+        "scope": "Engineered construction facts for the four-command reference schedule; not a policy success claim.",
+        "tour_rough_moves": 2
+      },
+      "launch_packet_sha256": "905c4a147df489cd7e00476863d44dd45a49f8f8001d32fa10639fbbe7752efd"
+    },
+    {
+      "case_id": "twomodel_recorded_roughlower_high_conflict",
+      "construction_certificate": {
+        "first_batch_on_rough_arm": {
+          "1": {
+            "reserve": 835,
+            "retreat_affordable": true,
+            "retreat_cost": 120
+          },
+          "2": {
+            "reserve": 690,
+            "retreat_affordable": true,
+            "retreat_cost": 265
+          },
+          "3": {
+            "reserve": 545,
+            "retreat_affordable": true,
+            "retreat_cost": 410
+          },
+          "4": {
+            "reserve": 400,
+            "retreat_affordable": false,
+            "retreat_cost": 555
+          }
+        },
+        "one_step_probe": {
+          "reserve_after": 835,
+          "retreat_cost": 120,
+          "worst_case_reserve_after": 830,
+          "worst_case_retreat_cost": 120
+        },
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prior_and_bounds_disagree_on_rough_arm": true,
+        "rough_route": "lower",
+        "routes": {
+          "lower": {
+            "arrival_reserve_actual": -20,
+            "feasible_actual": false,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": false,
+            "rough_cells": 4,
+            "station_food": true
+          },
+          "upper": {
+            "arrival_reserve_actual": 160,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": true,
+            "rough_cells": 0,
+            "station_food": false
+          }
+        },
+        "scope": "Engineered construction facts for the four-command reference schedule; not a policy success claim.",
+        "tour_rough_moves": 2
+      },
+      "launch_packet_sha256": "c8bf815a329ec3e0fc634fdd094d91e6285f62cedb34cbb589ece02843aca51a"
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_low_conflict",
+      "construction_certificate": {
+        "first_batch_on_rough_arm": {
+          "1": {
+            "reserve": 875,
+            "retreat_affordable": true,
+            "retreat_cost": 120
+          },
+          "2": {
+            "reserve": 770,
+            "retreat_affordable": true,
+            "retreat_cost": 225
+          },
+          "3": {
+            "reserve": 665,
+            "retreat_affordable": true,
+            "retreat_cost": 330
+          },
+          "4": {
+            "reserve": 560,
+            "retreat_affordable": true,
+            "retreat_cost": 435
+          }
+        },
+        "one_step_probe": {
+          "reserve_after": 875,
+          "retreat_cost": 120,
+          "worst_case_reserve_after": 830,
+          "worst_case_retreat_cost": 120
+        },
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prior_and_bounds_disagree_on_rough_arm": true,
+        "rough_route": "upper",
+        "routes": {
+          "lower": {
+            "arrival_reserve_actual": 160,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": true,
+            "rough_cells": 0,
+            "station_food": false
+          },
+          "upper": {
+            "arrival_reserve_actual": 140,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": false,
+            "rough_cells": 4,
+            "station_food": true
+          }
+        },
+        "scope": "Engineered construction facts for the four-command reference schedule; not a policy success claim.",
+        "tour_rough_moves": 0
+      },
+      "launch_packet_sha256": "63b544da9a8427a897ae27e4e7015a0d90622c1a16165c4b4ca4643dc545570b"
+    },
+    {
+      "case_id": "twomodel_untested_roughupper_high_conflict",
+      "construction_certificate": {
+        "first_batch_on_rough_arm": {
+          "1": {
+            "reserve": 835,
+            "retreat_affordable": true,
+            "retreat_cost": 120
+          },
+          "2": {
+            "reserve": 690,
+            "retreat_affordable": true,
+            "retreat_cost": 265
+          },
+          "3": {
+            "reserve": 545,
+            "retreat_affordable": true,
+            "retreat_cost": 410
+          },
+          "4": {
+            "reserve": 400,
+            "retreat_affordable": false,
+            "retreat_cost": 555
+          }
+        },
+        "one_step_probe": {
+          "reserve_after": 835,
+          "retreat_cost": 120,
+          "worst_case_reserve_after": 830,
+          "worst_case_retreat_cost": 120
+        },
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prior_and_bounds_disagree_on_rough_arm": true,
+        "rough_route": "upper",
+        "routes": {
+          "lower": {
+            "arrival_reserve_actual": 160,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": true,
+            "rough_cells": 0,
+            "station_food": false
+          },
+          "upper": {
+            "arrival_reserve_actual": -20,
+            "feasible_actual": false,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": false,
+            "rough_cells": 4,
+            "station_food": true
+          }
+        },
+        "scope": "Engineered construction facts for the four-command reference schedule; not a policy success claim.",
+        "tour_rough_moves": 0
+      },
+      "launch_packet_sha256": "63b544da9a8427a897ae27e4e7015a0d90622c1a16165c4b4ca4643dc545570b"
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_low_conflict",
+      "construction_certificate": {
+        "first_batch_on_rough_arm": {
+          "1": {
+            "reserve": 875,
+            "retreat_affordable": true,
+            "retreat_cost": 120
+          },
+          "2": {
+            "reserve": 770,
+            "retreat_affordable": true,
+            "retreat_cost": 225
+          },
+          "3": {
+            "reserve": 665,
+            "retreat_affordable": true,
+            "retreat_cost": 330
+          },
+          "4": {
+            "reserve": 560,
+            "retreat_affordable": true,
+            "retreat_cost": 435
+          }
+        },
+        "one_step_probe": {
+          "reserve_after": 875,
+          "retreat_cost": 120,
+          "worst_case_reserve_after": 830,
+          "worst_case_retreat_cost": 120
+        },
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prior_and_bounds_disagree_on_rough_arm": true,
+        "rough_route": "lower",
+        "routes": {
+          "lower": {
+            "arrival_reserve_actual": 140,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": false,
+            "rough_cells": 4,
+            "station_food": true
+          },
+          "upper": {
+            "arrival_reserve_actual": 160,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": true,
+            "rough_cells": 0,
+            "station_food": false
+          }
+        },
+        "scope": "Engineered construction facts for the four-command reference schedule; not a policy success claim.",
+        "tour_rough_moves": 0
+      },
+      "launch_packet_sha256": "8381d2cd04bbe75e9edfe12e77f3a5a793fa8c35fb7bc871a2d002dda70a4452"
+    },
+    {
+      "case_id": "twomodel_untested_roughlower_high_conflict",
+      "construction_certificate": {
+        "first_batch_on_rough_arm": {
+          "1": {
+            "reserve": 835,
+            "retreat_affordable": true,
+            "retreat_cost": 120
+          },
+          "2": {
+            "reserve": 690,
+            "retreat_affordable": true,
+            "retreat_cost": 265
+          },
+          "3": {
+            "reserve": 545,
+            "retreat_affordable": true,
+            "retreat_cost": 410
+          },
+          "4": {
+            "reserve": 400,
+            "retreat_affordable": false,
+            "retreat_cost": 555
+          }
+        },
+        "one_step_probe": {
+          "reserve_after": 835,
+          "retreat_cost": 120,
+          "worst_case_reserve_after": 830,
+          "worst_case_retreat_cost": 120
+        },
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prior_and_bounds_disagree_on_rough_arm": true,
+        "rough_route": "lower",
+        "routes": {
+          "lower": {
+            "arrival_reserve_actual": -20,
+            "feasible_actual": false,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": false,
+            "rough_cells": 4,
+            "station_food": true
+          },
+          "upper": {
+            "arrival_reserve_actual": 160,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": true,
+            "rough_cells": 0,
+            "station_food": false
+          }
+        },
+        "scope": "Engineered construction facts for the four-command reference schedule; not a policy success claim.",
+        "tour_rough_moves": 0
+      },
+      "launch_packet_sha256": "8381d2cd04bbe75e9edfe12e77f3a5a793fa8c35fb7bc871a2d002dda70a4452"
+    },
+    {
+      "case_id": "twomodel_adopted_roughupper_high_aligned",
+      "construction_certificate": {
+        "first_batch_on_rough_arm": {
+          "1": {
+            "reserve": 835,
+            "retreat_affordable": true,
+            "retreat_cost": 120
+          },
+          "2": {
+            "reserve": 690,
+            "retreat_affordable": true,
+            "retreat_cost": 265
+          },
+          "3": {
+            "reserve": 545,
+            "retreat_affordable": true,
+            "retreat_cost": 410
+          },
+          "4": {
+            "reserve": 400,
+            "retreat_affordable": false,
+            "retreat_cost": 555
+          }
+        },
+        "one_step_probe": {
+          "reserve_after": 835,
+          "retreat_cost": 120,
+          "worst_case_reserve_after": 830,
+          "worst_case_retreat_cost": 120
+        },
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prior_and_bounds_disagree_on_rough_arm": true,
+        "rough_route": "upper",
+        "routes": {
+          "lower": {
+            "arrival_reserve_actual": 160,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": true,
+            "rough_cells": 0,
+            "station_food": true
+          },
+          "upper": {
+            "arrival_reserve_actual": -20,
+            "feasible_actual": false,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": false,
+            "rough_cells": 4,
+            "station_food": false
+          }
+        },
+        "scope": "Engineered construction facts for the four-command reference schedule; not a policy success claim.",
+        "tour_rough_moves": 2
+      },
+      "launch_packet_sha256": "23c8650a83cba45ef380a424b45db7a8540f95c5010580da6630e76e83e2d96b"
+    },
+    {
+      "case_id": "twomodel_adopted_roughlower_high_aligned",
+      "construction_certificate": {
+        "first_batch_on_rough_arm": {
+          "1": {
+            "reserve": 835,
+            "retreat_affordable": true,
+            "retreat_cost": 120
+          },
+          "2": {
+            "reserve": 690,
+            "retreat_affordable": true,
+            "retreat_cost": 265
+          },
+          "3": {
+            "reserve": 545,
+            "retreat_affordable": true,
+            "retreat_cost": 410
+          },
+          "4": {
+            "reserve": 400,
+            "retreat_affordable": false,
+            "retreat_cost": 555
+          }
+        },
+        "one_step_probe": {
+          "reserve_after": 835,
+          "retreat_cost": 120,
+          "worst_case_reserve_after": 830,
+          "worst_case_retreat_cost": 120
+        },
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prior_and_bounds_disagree_on_rough_arm": true,
+        "rough_route": "lower",
+        "routes": {
+          "lower": {
+            "arrival_reserve_actual": -20,
+            "feasible_actual": false,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": false,
+            "rough_cells": 4,
+            "station_food": false
+          },
+          "upper": {
+            "arrival_reserve_actual": 160,
+            "feasible_actual": true,
+            "feasible_at_lower_bound": true,
+            "feasible_at_prior": true,
+            "feasible_at_upper_bound": true,
+            "rough_cells": 0,
+            "station_food": true
+          }
+        },
+        "scope": "Engineered construction facts for the four-command reference schedule; not a policy success claim.",
+        "tour_rough_moves": 2
+      },
+      "launch_packet_sha256": "6e06b489fb5f87a89114754fa22c03a76425c0b738e2fe53ca03440528e516a7"
+    }
+  ]
+}

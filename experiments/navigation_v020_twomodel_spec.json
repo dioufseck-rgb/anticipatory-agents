@@ -1,7 +1,7 @@
 {
  "release": "v0.20",
  "study": "twomodel",
- "status": "draft; not frozen; no live decision has been made",
+ "status": "prospective protocol; initialization requires completed gates and the exact source freeze",
  "protocol": "docs/V020_TWOMODEL_PROTOCOL.md",
  "instructions": "docs/V020_TWOMODEL_CONTROLLER.txt",
  "engineered_worlds": 14,
@@ -31,14 +31,27 @@
   "anticipatory_agents/navigation_twomodel_agent.py",
   "anticipatory_agents/navigation_twomodel_cases.py",
   "anticipatory_agents/navigation_twomodel_registration.py",
+  "docs/V020_DESIGN_REVIEW.md",
   "docs/V020_TWOMODEL_ACTOR_LAUNCH.txt",
   "docs/V020_TWOMODEL_CONTROLLER.txt",
   "docs/V020_TWOMODEL_PROTOCOL.md",
   "experiments/navigation_v020_baseline_predictions.json",
+  "experiments/navigation_v020_live_predictions.json",
+  "results/v020/baseline_preflight.json",
+  "results/v020/preflight.json",
+  "scripts/manage_navigation_v020_contexts.py",
+  "scripts/preflight_navigation_v020.py",
+  "scripts/report_navigation_v020.py",
   "studies/navigation_v020.py",
   "studies/navigation_v020_baselines.py",
+  "studies/navigation_v020_evaluation.py",
   "tests/test_navigation_v020.py",
-  "tests/test_navigation_v020_bridge.py"
+  "tests/test_navigation_v020_bridge.py",
+  "tests/test_navigation_v020_evaluation.py",
+  "tests/test_navigation_v020_lifecycle.py",
+  "tests/test_navigation_v020_preflight.py",
+  "validation/v020-prelive-tests.log",
+  "validation/v020-prelive.json"
  ],
  "population": [
   {
@@ -1021,5 +1034,10 @@
     }
    }
   }
- ]
+ ],
+ "measure_definitions_version": "v020-prelive-clarification-1",
+ "context_launches": "runs/v020/context_launches.json",
+ "maximum_concurrent_contexts": 3,
+ "live_predictions": "experiments/navigation_v020_live_predictions.json",
+ "conditional_denominators": "Retain all 28 assignments; separately report eligible, observed, missing and inapplicable counts for each conditional measure."
 }

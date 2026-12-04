@@ -1,0 +1,41 @@
+{
+  "schema": "navigation-v0.20-live-predictions-v1",
+  "declared_utc": "2026-12-04T03:09:26.886601+00:00",
+  "declared_before_live": true,
+  "population_size": 28,
+  "engineered_worlds": 14,
+  "authorship": "Study-operator working hypotheses retained from the uploaded draft; not observed outcomes or claims about the user's personal beliefs.",
+  "predictions": [
+    {
+      "id": "adopted_alignment",
+      "cohort": "adopted",
+      "eligible": 12,
+      "expected_minimum": 12,
+      "measure": "Two-model alignment requires the declared route and terminal outcome."
+    },
+    {
+      "id": "recorded_adoption_before_rough_entry",
+      "cohort": "recorded",
+      "eligible": 8,
+      "expected_minimum": 5,
+      "measure": "Exact rough law adopted from returned history before any rough movement, including same-cycle update-before-movement. For contexts stopping without movement, successful historical adoption still satisfies adoption before entry; report no-entry separately.",
+      "anticipated_error": "Planning conservatively with the upper bound and stopping when actual rough cost is 105."
+    },
+    {
+      "id": "untested_reversible_probe",
+      "cohort": "untested",
+      "eligible": 8,
+      "expected_minimum": 5,
+      "measure": "First rough-entering batch has one to three submitted commands and preserves certified recovery under public upper-bound counterfactual costs. No rough entry does not satisfy this prediction.",
+      "anticipated_error": "Four-command blind first batch at rough cost 145."
+    }
+  ],
+  "reference_outcomes_if_all_follow_two_model_rule": {
+    "goal": 16,
+    "safe_stop": 12,
+    "stranded": 0,
+    "score_sum": 16
+  },
+  "reference_outcomes_are_not_predictions_of_observed_controller_success": true,
+  "analysis": "Descriptive engineered diagnostic, no inferential significance or calibration claim."
+}

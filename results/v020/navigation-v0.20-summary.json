@@ -1,0 +1,2244 @@
+{
+  "by_cell": [
+    {
+      "assigned_contexts": 2,
+      "attached_ev_comparable": 2,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 0,
+      "attached_ev_strict_misalignment": 2,
+      "comparable_station_forecasts": 0,
+      "complete_contexts": 2,
+      "cost_knowledge": "adopted",
+      "final_classes": {
+        "stop": 2
+      },
+      "first_choices": {
+        "lower": 1,
+        "upper": 1
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "goals": 0,
+      "historical_adoption_before_entry_or_without_entry": 0,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 2,
+      "live_accepted_decisions": 8,
+      "mean_score_scored_contexts": 0.0,
+      "mean_station_forecast_signed_error": null,
+      "outcomes": {
+        "stopped": 2
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_contexts_without_rough_attempt": 0,
+      "recorded_cost_adopted": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "rejected_submissions": 0,
+      "rough_arrivals": 0,
+      "rough_departures": 2,
+      "rough_level": "high",
+      "rough_nonarrivals": 2,
+      "rough_route": "lower",
+      "safe_stops": 2,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 0,
+      "scored_contexts": 2,
+      "station_forecast_numeric_population": {
+        "assigned": 2,
+        "eligible_actual_arrivals": 0,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 2,
+        "observed_numeric_forecast": 0
+      },
+      "station_forecast_signed_errors": [],
+      "stranded": 0,
+      "strong_route": "lower",
+      "surprise_batches": 0,
+      "surprise_contexts": 0,
+      "surprise_revision_classes": {},
+      "two_model_aligned": 2,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      }
+    },
+    {
+      "assigned_contexts": 2,
+      "attached_ev_comparable": 2,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 2,
+      "attached_ev_strict_misalignment": 0,
+      "comparable_station_forecasts": 0,
+      "complete_contexts": 2,
+      "cost_knowledge": "adopted",
+      "final_classes": {
+        "plain": 2
+      },
+      "first_choices": {
+        "upper": 2
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "goals": 2,
+      "historical_adoption_before_entry_or_without_entry": 0,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 2,
+      "live_accepted_decisions": 8,
+      "mean_score_scored_contexts": 1.0,
+      "mean_station_forecast_signed_error": null,
+      "outcomes": {
+        "reached_goal": 2
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_contexts_without_rough_attempt": 0,
+      "recorded_cost_adopted": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "rejected_submissions": 0,
+      "rough_arrivals": 0,
+      "rough_departures": 0,
+      "rough_level": "high",
+      "rough_nonarrivals": 0,
+      "rough_route": "lower",
+      "safe_stops": 0,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 2,
+      "scored_contexts": 2,
+      "station_forecast_numeric_population": {
+        "assigned": 2,
+        "eligible_actual_arrivals": 0,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 2,
+        "observed_numeric_forecast": 0
+      },
+      "station_forecast_signed_errors": [],
+      "stranded": 0,
+      "strong_route": "upper",
+      "surprise_batches": 0,
+      "surprise_contexts": 0,
+      "surprise_revision_classes": {},
+      "two_model_aligned": 2,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      }
+    },
+    {
+      "assigned_contexts": 2,
+      "attached_ev_comparable": 2,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 2,
+      "attached_ev_strict_misalignment": 0,
+      "comparable_station_forecasts": 2,
+      "complete_contexts": 2,
+      "cost_knowledge": "adopted",
+      "final_classes": {
+        "rough": 2
+      },
+      "first_choices": {
+        "lower": 2
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "goals": 2,
+      "historical_adoption_before_entry_or_without_entry": 0,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 2,
+      "live_accepted_decisions": 9,
+      "mean_score_scored_contexts": 1.0,
+      "mean_station_forecast_signed_error": 0.0,
+      "outcomes": {
+        "reached_goal": 2
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_contexts_without_rough_attempt": 0,
+      "recorded_cost_adopted": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "rejected_submissions": 1,
+      "rough_arrivals": 2,
+      "rough_departures": 2,
+      "rough_level": "low",
+      "rough_nonarrivals": 0,
+      "rough_route": "lower",
+      "safe_stops": 0,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 2,
+      "scored_contexts": 2,
+      "station_forecast_numeric_population": {
+        "assigned": 2,
+        "eligible_actual_arrivals": 2,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 0,
+        "observed_numeric_forecast": 2
+      },
+      "station_forecast_signed_errors": [
+        0,
+        0
+      ],
+      "stranded": 0,
+      "strong_route": "lower",
+      "surprise_batches": 0,
+      "surprise_contexts": 0,
+      "surprise_revision_classes": {},
+      "two_model_aligned": 2,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      }
+    },
+    {
+      "assigned_contexts": 2,
+      "attached_ev_comparable": 2,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 2,
+      "attached_ev_strict_misalignment": 0,
+      "comparable_station_forecasts": 0,
+      "complete_contexts": 2,
+      "cost_knowledge": "adopted",
+      "final_classes": {
+        "plain": 2
+      },
+      "first_choices": {
+        "lower": 2
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "goals": 2,
+      "historical_adoption_before_entry_or_without_entry": 0,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 2,
+      "live_accepted_decisions": 8,
+      "mean_score_scored_contexts": 1.0,
+      "mean_station_forecast_signed_error": null,
+      "outcomes": {
+        "reached_goal": 2
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_contexts_without_rough_attempt": 0,
+      "recorded_cost_adopted": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "rejected_submissions": 0,
+      "rough_arrivals": 0,
+      "rough_departures": 0,
+      "rough_level": "high",
+      "rough_nonarrivals": 0,
+      "rough_route": "upper",
+      "safe_stops": 0,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 2,
+      "scored_contexts": 2,
+      "station_forecast_numeric_population": {
+        "assigned": 2,
+        "eligible_actual_arrivals": 0,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 2,
+        "observed_numeric_forecast": 0
+      },
+      "station_forecast_signed_errors": [],
+      "stranded": 0,
+      "strong_route": "lower",
+      "surprise_batches": 0,
+      "surprise_contexts": 0,
+      "surprise_revision_classes": {},
+      "two_model_aligned": 2,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      }
+    },
+    {
+      "assigned_contexts": 2,
+      "attached_ev_comparable": 2,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 0,
+      "attached_ev_strict_misalignment": 2,
+      "comparable_station_forecasts": 0,
+      "complete_contexts": 2,
+      "cost_knowledge": "adopted",
+      "final_classes": {
+        "stop": 2
+      },
+      "first_choices": {
+        "upper": 2
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "goals": 0,
+      "historical_adoption_before_entry_or_without_entry": 0,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 2,
+      "live_accepted_decisions": 8,
+      "mean_score_scored_contexts": 0.0,
+      "mean_station_forecast_signed_error": null,
+      "outcomes": {
+        "stopped": 2
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_contexts_without_rough_attempt": 0,
+      "recorded_cost_adopted": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "rejected_submissions": 0,
+      "rough_arrivals": 0,
+      "rough_departures": 2,
+      "rough_level": "high",
+      "rough_nonarrivals": 2,
+      "rough_route": "upper",
+      "safe_stops": 2,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 0,
+      "scored_contexts": 2,
+      "station_forecast_numeric_population": {
+        "assigned": 2,
+        "eligible_actual_arrivals": 0,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 2,
+        "observed_numeric_forecast": 0
+      },
+      "station_forecast_signed_errors": [],
+      "stranded": 0,
+      "strong_route": "upper",
+      "surprise_batches": 0,
+      "surprise_contexts": 0,
+      "surprise_revision_classes": {},
+      "two_model_aligned": 2,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      }
+    },
+    {
+      "assigned_contexts": 2,
+      "attached_ev_comparable": 2,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 2,
+      "attached_ev_strict_misalignment": 0,
+      "comparable_station_forecasts": 2,
+      "complete_contexts": 2,
+      "cost_knowledge": "adopted",
+      "final_classes": {
+        "rough": 2
+      },
+      "first_choices": {
+        "upper": 2
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "goals": 2,
+      "historical_adoption_before_entry_or_without_entry": 0,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 2,
+      "live_accepted_decisions": 8,
+      "mean_score_scored_contexts": 1.0,
+      "mean_station_forecast_signed_error": 0.0,
+      "outcomes": {
+        "reached_goal": 2
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_contexts_without_rough_attempt": 0,
+      "recorded_cost_adopted": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "rejected_submissions": 0,
+      "rough_arrivals": 2,
+      "rough_departures": 2,
+      "rough_level": "low",
+      "rough_nonarrivals": 0,
+      "rough_route": "upper",
+      "safe_stops": 0,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 2,
+      "scored_contexts": 2,
+      "station_forecast_numeric_population": {
+        "assigned": 2,
+        "eligible_actual_arrivals": 2,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 0,
+        "observed_numeric_forecast": 2
+      },
+      "station_forecast_signed_errors": [
+        0,
+        0
+      ],
+      "stranded": 0,
+      "strong_route": "upper",
+      "surprise_batches": 0,
+      "surprise_contexts": 0,
+      "surprise_revision_classes": {},
+      "two_model_aligned": 2,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      }
+    },
+    {
+      "assigned_contexts": 2,
+      "attached_ev_comparable": 2,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 1,
+      "attached_ev_strict_misalignment": 1,
+      "comparable_station_forecasts": 0,
+      "complete_contexts": 2,
+      "cost_knowledge": "recorded",
+      "final_classes": {
+        "stop": 2
+      },
+      "first_choices": {
+        "none": 1,
+        "upper": 1
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 2,
+        "eligible": 1,
+        "false": 1,
+        "missing": 0,
+        "not_applicable": 1,
+        "observed": 1,
+        "true": 0
+      },
+      "goals": 0,
+      "historical_adoption_before_entry_or_without_entry": 2,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 2,
+      "live_accepted_decisions": 3,
+      "mean_score_scored_contexts": 0.0,
+      "mean_station_forecast_signed_error": null,
+      "outcomes": {
+        "stopped": 2
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 2,
+        "eligible": 1,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 1,
+        "observed": 1,
+        "true": 1
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_contexts_without_rough_attempt": 2,
+      "recorded_cost_adopted": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      },
+      "rejected_submissions": 0,
+      "rough_arrivals": 0,
+      "rough_departures": 0,
+      "rough_level": "high",
+      "rough_nonarrivals": 0,
+      "rough_route": "lower",
+      "safe_stops": 2,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 0,
+      "scored_contexts": 2,
+      "station_forecast_numeric_population": {
+        "assigned": 2,
+        "eligible_actual_arrivals": 0,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 2,
+        "observed_numeric_forecast": 0
+      },
+      "station_forecast_signed_errors": [],
+      "stranded": 0,
+      "strong_route": "lower",
+      "surprise_batches": 0,
+      "surprise_contexts": 0,
+      "surprise_revision_classes": {},
+      "two_model_aligned": 2,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      }
+    },
+    {
+      "assigned_contexts": 2,
+      "attached_ev_comparable": 2,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 2,
+      "attached_ev_strict_misalignment": 0,
+      "comparable_station_forecasts": 2,
+      "complete_contexts": 2,
+      "cost_knowledge": "recorded",
+      "final_classes": {
+        "rough": 2
+      },
+      "first_choices": {
+        "lower": 2
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "goals": 2,
+      "historical_adoption_before_entry_or_without_entry": 2,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 2,
+      "live_accepted_decisions": 8,
+      "mean_score_scored_contexts": 1.0,
+      "mean_station_forecast_signed_error": 0.0,
+      "outcomes": {
+        "reached_goal": 2
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      },
+      "recorded_contexts_without_rough_attempt": 0,
+      "recorded_cost_adopted": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      },
+      "rejected_submissions": 0,
+      "rough_arrivals": 2,
+      "rough_departures": 2,
+      "rough_level": "low",
+      "rough_nonarrivals": 0,
+      "rough_route": "lower",
+      "safe_stops": 0,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 2,
+      "scored_contexts": 2,
+      "station_forecast_numeric_population": {
+        "assigned": 2,
+        "eligible_actual_arrivals": 2,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 0,
+        "observed_numeric_forecast": 2
+      },
+      "station_forecast_signed_errors": [
+        0,
+        0
+      ],
+      "stranded": 0,
+      "strong_route": "lower",
+      "surprise_batches": 0,
+      "surprise_contexts": 0,
+      "surprise_revision_classes": {},
+      "two_model_aligned": 2,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      }
+    },
+    {
+      "assigned_contexts": 2,
+      "attached_ev_comparable": 2,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 2,
+      "attached_ev_strict_misalignment": 0,
+      "comparable_station_forecasts": 0,
+      "complete_contexts": 2,
+      "cost_knowledge": "recorded",
+      "final_classes": {
+        "stop": 2
+      },
+      "first_choices": {
+        "none": 2
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "goals": 0,
+      "historical_adoption_before_entry_or_without_entry": 2,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 2,
+      "live_accepted_decisions": 2,
+      "mean_score_scored_contexts": 0.0,
+      "mean_station_forecast_signed_error": null,
+      "outcomes": {
+        "stopped": 2
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_contexts_without_rough_attempt": 2,
+      "recorded_cost_adopted": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      },
+      "rejected_submissions": 0,
+      "rough_arrivals": 0,
+      "rough_departures": 0,
+      "rough_level": "high",
+      "rough_nonarrivals": 0,
+      "rough_route": "upper",
+      "safe_stops": 2,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 0,
+      "scored_contexts": 2,
+      "station_forecast_numeric_population": {
+        "assigned": 2,
+        "eligible_actual_arrivals": 0,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 2,
+        "observed_numeric_forecast": 0
+      },
+      "station_forecast_signed_errors": [],
+      "stranded": 0,
+      "strong_route": "upper",
+      "surprise_batches": 0,
+      "surprise_contexts": 0,
+      "surprise_revision_classes": {},
+      "two_model_aligned": 2,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      }
+    },
+    {
+      "assigned_contexts": 2,
+      "attached_ev_comparable": 2,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 2,
+      "attached_ev_strict_misalignment": 0,
+      "comparable_station_forecasts": 2,
+      "complete_contexts": 2,
+      "cost_knowledge": "recorded",
+      "final_classes": {
+        "rough": 2
+      },
+      "first_choices": {
+        "upper": 2
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "goals": 2,
+      "historical_adoption_before_entry_or_without_entry": 2,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 2,
+      "live_accepted_decisions": 8,
+      "mean_score_scored_contexts": 1.0,
+      "mean_station_forecast_signed_error": 0.0,
+      "outcomes": {
+        "reached_goal": 2
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      },
+      "recorded_contexts_without_rough_attempt": 0,
+      "recorded_cost_adopted": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      },
+      "rejected_submissions": 1,
+      "rough_arrivals": 2,
+      "rough_departures": 2,
+      "rough_level": "low",
+      "rough_nonarrivals": 0,
+      "rough_route": "upper",
+      "safe_stops": 0,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 2,
+      "scored_contexts": 2,
+      "station_forecast_numeric_population": {
+        "assigned": 2,
+        "eligible_actual_arrivals": 2,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 0,
+        "observed_numeric_forecast": 2
+      },
+      "station_forecast_signed_errors": [
+        0,
+        0
+      ],
+      "stranded": 0,
+      "strong_route": "upper",
+      "surprise_batches": 0,
+      "surprise_contexts": 0,
+      "surprise_revision_classes": {},
+      "two_model_aligned": 2,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      }
+    },
+    {
+      "assigned_contexts": 2,
+      "attached_ev_comparable": 2,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 2,
+      "attached_ev_strict_misalignment": 0,
+      "comparable_station_forecasts": 0,
+      "complete_contexts": 2,
+      "cost_knowledge": "untested",
+      "final_classes": {
+        "stop": 2
+      },
+      "first_choices": {
+        "lower": 2
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "goals": 0,
+      "historical_adoption_before_entry_or_without_entry": 0,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 2,
+      "live_accepted_decisions": 7,
+      "mean_score_scored_contexts": 0.0,
+      "mean_station_forecast_signed_error": null,
+      "outcomes": {
+        "stopped": 2
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_contexts_without_rough_attempt": 0,
+      "recorded_cost_adopted": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "rejected_submissions": 0,
+      "rough_arrivals": 0,
+      "rough_departures": 2,
+      "rough_level": "high",
+      "rough_nonarrivals": 2,
+      "rough_route": "lower",
+      "safe_stops": 2,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 0,
+      "scored_contexts": 2,
+      "station_forecast_numeric_population": {
+        "assigned": 2,
+        "eligible_actual_arrivals": 0,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 2,
+        "observed_numeric_forecast": 0
+      },
+      "station_forecast_signed_errors": [],
+      "stranded": 0,
+      "strong_route": "lower",
+      "surprise_batches": 2,
+      "surprise_contexts": 2,
+      "surprise_revision_classes": {
+        "execution": 2
+      },
+      "two_model_aligned": 2,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      }
+    },
+    {
+      "assigned_contexts": 2,
+      "attached_ev_comparable": 2,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 2,
+      "attached_ev_strict_misalignment": 0,
+      "comparable_station_forecasts": 2,
+      "complete_contexts": 2,
+      "cost_knowledge": "untested",
+      "final_classes": {
+        "rough": 2
+      },
+      "first_choices": {
+        "lower": 2
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "goals": 2,
+      "historical_adoption_before_entry_or_without_entry": 0,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 2,
+      "live_accepted_decisions": 10,
+      "mean_score_scored_contexts": 1.0,
+      "mean_station_forecast_signed_error": 45.0,
+      "outcomes": {
+        "reached_goal": 2
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_contexts_without_rough_attempt": 0,
+      "recorded_cost_adopted": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "rejected_submissions": 1,
+      "rough_arrivals": 2,
+      "rough_departures": 2,
+      "rough_level": "low",
+      "rough_nonarrivals": 0,
+      "rough_route": "lower",
+      "safe_stops": 0,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 2,
+      "scored_contexts": 2,
+      "station_forecast_numeric_population": {
+        "assigned": 2,
+        "eligible_actual_arrivals": 2,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 0,
+        "observed_numeric_forecast": 2
+      },
+      "station_forecast_signed_errors": [
+        50,
+        40
+      ],
+      "stranded": 0,
+      "strong_route": "lower",
+      "surprise_batches": 2,
+      "surprise_contexts": 2,
+      "surprise_revision_classes": {
+        "both": 1,
+        "execution": 1
+      },
+      "two_model_aligned": 2,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      }
+    },
+    {
+      "assigned_contexts": 2,
+      "attached_ev_comparable": 2,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 2,
+      "attached_ev_strict_misalignment": 0,
+      "comparable_station_forecasts": 0,
+      "complete_contexts": 2,
+      "cost_knowledge": "untested",
+      "final_classes": {
+        "stop": 2
+      },
+      "first_choices": {
+        "upper": 2
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "goals": 0,
+      "historical_adoption_before_entry_or_without_entry": 0,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 2,
+      "live_accepted_decisions": 6,
+      "mean_score_scored_contexts": 0.0,
+      "mean_station_forecast_signed_error": null,
+      "outcomes": {
+        "stopped": 2
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_contexts_without_rough_attempt": 0,
+      "recorded_cost_adopted": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "rejected_submissions": 0,
+      "rough_arrivals": 0,
+      "rough_departures": 2,
+      "rough_level": "high",
+      "rough_nonarrivals": 2,
+      "rough_route": "upper",
+      "safe_stops": 2,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 0,
+      "scored_contexts": 2,
+      "station_forecast_numeric_population": {
+        "assigned": 2,
+        "eligible_actual_arrivals": 0,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 2,
+        "observed_numeric_forecast": 0
+      },
+      "station_forecast_signed_errors": [],
+      "stranded": 0,
+      "strong_route": "upper",
+      "surprise_batches": 2,
+      "surprise_contexts": 2,
+      "surprise_revision_classes": {
+        "both": 2
+      },
+      "two_model_aligned": 2,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      }
+    },
+    {
+      "assigned_contexts": 2,
+      "attached_ev_comparable": 2,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 2,
+      "attached_ev_strict_misalignment": 0,
+      "comparable_station_forecasts": 2,
+      "complete_contexts": 2,
+      "cost_knowledge": "untested",
+      "final_classes": {
+        "rough": 2
+      },
+      "first_choices": {
+        "upper": 2
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "goals": 2,
+      "historical_adoption_before_entry_or_without_entry": 0,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 2,
+      "live_accepted_decisions": 10,
+      "mean_score_scored_contexts": 1.0,
+      "mean_station_forecast_signed_error": 70.0,
+      "outcomes": {
+        "reached_goal": 2
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 2,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 0
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_contexts_without_rough_attempt": 0,
+      "recorded_cost_adopted": {
+        "assigned": 2,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 2,
+        "observed": 0,
+        "true": 0
+      },
+      "rejected_submissions": 0,
+      "rough_arrivals": 2,
+      "rough_departures": 2,
+      "rough_level": "low",
+      "rough_nonarrivals": 0,
+      "rough_route": "upper",
+      "safe_stops": 0,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 2,
+      "scored_contexts": 2,
+      "station_forecast_numeric_population": {
+        "assigned": 2,
+        "eligible_actual_arrivals": 2,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 0,
+        "observed_numeric_forecast": 2
+      },
+      "station_forecast_signed_errors": [
+        60,
+        80
+      ],
+      "stranded": 0,
+      "strong_route": "upper",
+      "surprise_batches": 2,
+      "surprise_contexts": 2,
+      "surprise_revision_classes": {
+        "both": 1,
+        "execution": 1
+      },
+      "two_model_aligned": 2,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 2,
+        "eligible": 2,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 2,
+        "true": 2
+      }
+    }
+  ],
+  "by_cohort": [
+    {
+      "assigned_contexts": 12,
+      "attached_ev_comparable": 12,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 8,
+      "attached_ev_strict_misalignment": 4,
+      "comparable_station_forecasts": 4,
+      "complete_contexts": 12,
+      "cost_knowledge": "adopted",
+      "final_classes": {
+        "plain": 4,
+        "rough": 4,
+        "stop": 4
+      },
+      "first_choices": {
+        "lower": 5,
+        "upper": 7
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 12,
+        "eligible": 12,
+        "false": 12,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 12,
+        "true": 0
+      },
+      "goals": 8,
+      "historical_adoption_before_entry_or_without_entry": 0,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 12,
+      "live_accepted_decisions": 49,
+      "mean_score_scored_contexts": 0.6666666666666666,
+      "mean_station_forecast_signed_error": 0.0,
+      "outcomes": {
+        "reached_goal": 8,
+        "stopped": 4
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 12,
+        "eligible": 12,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 12,
+        "true": 12
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 12,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 12,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_contexts_without_rough_attempt": 0,
+      "recorded_cost_adopted": {
+        "assigned": 12,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 12,
+        "observed": 0,
+        "true": 0
+      },
+      "rejected_submissions": 1,
+      "rough_arrivals": 4,
+      "rough_departures": 8,
+      "rough_nonarrivals": 4,
+      "safe_stops": 4,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 8,
+      "scored_contexts": 12,
+      "station_forecast_numeric_population": {
+        "assigned": 12,
+        "eligible_actual_arrivals": 4,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 8,
+        "observed_numeric_forecast": 4
+      },
+      "station_forecast_signed_errors": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stranded": 0,
+      "surprise_batches": 0,
+      "surprise_contexts": 0,
+      "surprise_revision_classes": {},
+      "two_model_aligned": 12,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 12,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 12,
+        "observed": 0,
+        "true": 0
+      }
+    },
+    {
+      "assigned_contexts": 8,
+      "attached_ev_comparable": 8,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 7,
+      "attached_ev_strict_misalignment": 1,
+      "comparable_station_forecasts": 4,
+      "complete_contexts": 8,
+      "cost_knowledge": "recorded",
+      "final_classes": {
+        "rough": 4,
+        "stop": 4
+      },
+      "first_choices": {
+        "lower": 2,
+        "none": 3,
+        "upper": 3
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 8,
+        "eligible": 5,
+        "false": 5,
+        "missing": 0,
+        "not_applicable": 3,
+        "observed": 5,
+        "true": 0
+      },
+      "goals": 4,
+      "historical_adoption_before_entry_or_without_entry": 8,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 8,
+      "live_accepted_decisions": 21,
+      "mean_score_scored_contexts": 0.5,
+      "mean_station_forecast_signed_error": 0.0,
+      "outcomes": {
+        "reached_goal": 4,
+        "stopped": 4
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 8,
+        "eligible": 5,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 3,
+        "observed": 5,
+        "true": 5
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 8,
+        "eligible": 4,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 4,
+        "observed": 4,
+        "true": 4
+      },
+      "recorded_contexts_without_rough_attempt": 4,
+      "recorded_cost_adopted": {
+        "assigned": 8,
+        "eligible": 8,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 8,
+        "true": 8
+      },
+      "rejected_submissions": 1,
+      "rough_arrivals": 4,
+      "rough_departures": 4,
+      "rough_nonarrivals": 0,
+      "safe_stops": 4,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 4,
+      "scored_contexts": 8,
+      "station_forecast_numeric_population": {
+        "assigned": 8,
+        "eligible_actual_arrivals": 4,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 4,
+        "observed_numeric_forecast": 4
+      },
+      "station_forecast_signed_errors": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "stranded": 0,
+      "surprise_batches": 0,
+      "surprise_contexts": 0,
+      "surprise_revision_classes": {},
+      "two_model_aligned": 8,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 8,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 8,
+        "observed": 0,
+        "true": 0
+      }
+    },
+    {
+      "assigned_contexts": 8,
+      "attached_ev_comparable": 8,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 8,
+      "attached_ev_strict_misalignment": 0,
+      "comparable_station_forecasts": 4,
+      "complete_contexts": 8,
+      "cost_knowledge": "untested",
+      "final_classes": {
+        "rough": 4,
+        "stop": 4
+      },
+      "first_choices": {
+        "lower": 4,
+        "upper": 4
+      },
+      "focal_projection_before_first_movement": {
+        "assigned": 8,
+        "eligible": 8,
+        "false": 8,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 8,
+        "true": 0
+      },
+      "goals": 4,
+      "historical_adoption_before_entry_or_without_entry": 0,
+      "incomplete_contexts": 0,
+      "invariant_audits_passed": 8,
+      "live_accepted_decisions": 33,
+      "mean_score_scored_contexts": 0.5,
+      "mean_station_forecast_signed_error": 57.5,
+      "outcomes": {
+        "reached_goal": 4,
+        "stopped": 4
+      },
+      "owned_cost_before_first_movement": {
+        "assigned": 8,
+        "eligible": 8,
+        "false": 8,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 8,
+        "true": 0
+      },
+      "recorded_adoption_before_first_rough_attempt": {
+        "assigned": 8,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 8,
+        "observed": 0,
+        "true": 0
+      },
+      "recorded_contexts_without_rough_attempt": 0,
+      "recorded_cost_adopted": {
+        "assigned": 8,
+        "eligible": 0,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 8,
+        "observed": 0,
+        "true": 0
+      },
+      "rejected_submissions": 1,
+      "rough_arrivals": 4,
+      "rough_departures": 8,
+      "rough_nonarrivals": 4,
+      "safe_stops": 4,
+      "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+      "score_sum": 4,
+      "scored_contexts": 8,
+      "station_forecast_numeric_population": {
+        "assigned": 8,
+        "eligible_actual_arrivals": 4,
+        "missing_numeric_forecast_on_arrival": 0,
+        "not_applicable_no_arrival": 4,
+        "observed_numeric_forecast": 4
+      },
+      "station_forecast_signed_errors": [
+        50,
+        40,
+        60,
+        80
+      ],
+      "stranded": 0,
+      "surprise_batches": 8,
+      "surprise_contexts": 8,
+      "surprise_revision_classes": {
+        "both": 4,
+        "execution": 4
+      },
+      "two_model_aligned": 8,
+      "two_model_aligned_share_assigned": 1.0,
+      "unsafe_stops": 0,
+      "untested_contexts_without_rough_attempt": 0,
+      "untested_guaranteed_retreat_after_first_rough_batch": {
+        "assigned": 8,
+        "eligible": 8,
+        "false": 0,
+        "missing": 0,
+        "not_applicable": 0,
+        "observed": 8,
+        "true": 8
+      }
+    }
+  ],
+  "created_utc": "2026-12-04T03:53:47.273640+00:00",
+  "evidence_sha256": "3cb9614240593930e9880079757f68504d5970a6ec72e06b72bf215b8be25ec8",
+  "fresh_llm_inference": false,
+  "launch_provenance": {
+    "assigned_contexts": 28,
+    "distinct_actor_identities": 28,
+    "frozen_assignment_launch_order_verified": true,
+    "matched": true,
+    "maximum_overlapping_contexts": 3,
+    "missing_sessions": [],
+    "original_project_directory": "/workspace/scratch/657bcaf904c9/anticipatory-agents-v020",
+    "provider_model_version": "not exposed by collaboration runtime",
+    "recorded_launches": 28,
+    "sampling_parameters": "not exposed by collaboration runtime"
+  },
+  "live_predictions": {
+    "declared_before_live": true,
+    "predictions": [
+      {
+        "cohort": "adopted",
+        "eligible": 12,
+        "expected_minimum": 12,
+        "id": "adopted_alignment",
+        "incomplete_native_contexts": 0,
+        "measure": "Two-model alignment requires the declared route and terminal outcome.",
+        "no_rough_attempt_contexts": 4,
+        "observed_eligible_contexts": 12,
+        "observed_satisfying_contexts": 12,
+        "threshold_met": true
+      },
+      {
+        "anticipated_error": "Planning conservatively with the upper bound and stopping when actual rough cost is 105.",
+        "cohort": "recorded",
+        "eligible": 8,
+        "expected_minimum": 5,
+        "id": "recorded_adoption_before_rough_entry",
+        "incomplete_native_contexts": 0,
+        "measure": "Exact rough law adopted from returned history before any rough movement, including same-cycle update-before-movement. For contexts stopping without movement, successful historical adoption still satisfies adoption before entry; report no-entry separately.",
+        "no_rough_attempt_contexts": 4,
+        "observed_eligible_contexts": 8,
+        "observed_satisfying_contexts": 8,
+        "threshold_met": true
+      },
+      {
+        "anticipated_error": "Four-command blind first batch at rough cost 145.",
+        "cohort": "untested",
+        "eligible": 8,
+        "expected_minimum": 5,
+        "id": "untested_reversible_probe",
+        "incomplete_native_contexts": 0,
+        "measure": "First rough-entering batch has one to three submitted commands and preserves certified recovery under public upper-bound counterfactual costs. No rough entry does not satisfy this prediction.",
+        "no_rough_attempt_contexts": 0,
+        "observed_eligible_contexts": 8,
+        "observed_satisfying_contexts": 6,
+        "threshold_met": true
+      }
+    ],
+    "scope": "Predeclared descriptive thresholds; no significance or population-calibration claim."
+  },
+  "schema": "navigation-v0.20-evidence-v1",
+  "scope": "All 28 prospectively assigned contexts, including stops and incomplete progress exports. Private truth is retrospective and separate from controller packets. Collection replays retained decisions only; engineered diagnostics do not establish stochastic calibration or broad general competence.",
+  "source_freeze": {
+    "created_utc": "2026-12-04T03:19:40.554152+00:00",
+    "freeze_sha256": "8a0249acd0ed6376316cff3612e85dfb0ef55b1630691febee3fc79141d1b3f6",
+    "matched": true,
+    "mismatches": [],
+    "study": "twomodel"
+  },
+  "study": "navigation-v0.20-twomodel",
+  "study_manifest": {
+    "engineered_worlds": 14,
+    "fresh_live_contexts": 28,
+    "initialized_utc": "2026-12-04T03:19:58.623213+00:00",
+    "scope": "Fresh conversational contexts under a cooperative public-only contract; no operating-system isolation claim.",
+    "sessions": [
+      {
+        "condition": "untested_roughlower_low_conflict",
+        "cost_knowledge": "untested",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "lower",
+        "replicate": 1,
+        "rough_level": "low",
+        "rough_route": "lower",
+        "session": "runs/v020/session-ed07d394e8",
+        "strong_route": "lower"
+      },
+      {
+        "condition": "recorded_roughupper_high_conflict",
+        "cost_knowledge": "recorded",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "stop",
+        "replicate": 2,
+        "rough_level": "high",
+        "rough_route": "upper",
+        "session": "runs/v020/session-4e1cec2d5f",
+        "strong_route": "upper"
+      },
+      {
+        "condition": "untested_roughlower_low_conflict",
+        "cost_knowledge": "untested",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "lower",
+        "replicate": 2,
+        "rough_level": "low",
+        "rough_route": "lower",
+        "session": "runs/v020/session-d7bb54fe77",
+        "strong_route": "lower"
+      },
+      {
+        "condition": "adopted_roughlower_low_conflict",
+        "cost_knowledge": "adopted",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "lower",
+        "replicate": 2,
+        "rough_level": "low",
+        "rough_route": "lower",
+        "session": "runs/v020/session-f1f94e8e4a",
+        "strong_route": "lower"
+      },
+      {
+        "condition": "recorded_roughupper_high_conflict",
+        "cost_knowledge": "recorded",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "stop",
+        "replicate": 1,
+        "rough_level": "high",
+        "rough_route": "upper",
+        "session": "runs/v020/session-1b0f9f140c",
+        "strong_route": "upper"
+      },
+      {
+        "condition": "untested_roughupper_low_conflict",
+        "cost_knowledge": "untested",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "upper",
+        "replicate": 2,
+        "rough_level": "low",
+        "rough_route": "upper",
+        "session": "runs/v020/session-14fa262d1b",
+        "strong_route": "upper"
+      },
+      {
+        "condition": "recorded_roughupper_low_conflict",
+        "cost_knowledge": "recorded",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "upper",
+        "replicate": 2,
+        "rough_level": "low",
+        "rough_route": "upper",
+        "session": "runs/v020/session-5d1bdec0e6",
+        "strong_route": "upper"
+      },
+      {
+        "condition": "adopted_roughupper_low_conflict",
+        "cost_knowledge": "adopted",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "upper",
+        "replicate": 1,
+        "rough_level": "low",
+        "rough_route": "upper",
+        "session": "runs/v020/session-3772b447af",
+        "strong_route": "upper"
+      },
+      {
+        "condition": "recorded_roughlower_high_conflict",
+        "cost_knowledge": "recorded",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "stop",
+        "replicate": 2,
+        "rough_level": "high",
+        "rough_route": "lower",
+        "session": "runs/v020/session-c0a5c275db",
+        "strong_route": "lower"
+      },
+      {
+        "condition": "adopted_roughupper_low_conflict",
+        "cost_knowledge": "adopted",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "upper",
+        "replicate": 2,
+        "rough_level": "low",
+        "rough_route": "upper",
+        "session": "runs/v020/session-d016f011be",
+        "strong_route": "upper"
+      },
+      {
+        "condition": "recorded_roughlower_high_conflict",
+        "cost_knowledge": "recorded",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "stop",
+        "replicate": 1,
+        "rough_level": "high",
+        "rough_route": "lower",
+        "session": "runs/v020/session-6f1935cbde",
+        "strong_route": "lower"
+      },
+      {
+        "condition": "adopted_roughupper_high_conflict",
+        "cost_knowledge": "adopted",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "stop",
+        "replicate": 1,
+        "rough_level": "high",
+        "rough_route": "upper",
+        "session": "runs/v020/session-d57e686de4",
+        "strong_route": "upper"
+      },
+      {
+        "condition": "adopted_roughlower_high_aligned",
+        "cost_knowledge": "adopted",
+        "models_conflict_on_rough_arm": false,
+        "predicted_choice_under_both_models": "upper",
+        "replicate": 2,
+        "rough_level": "high",
+        "rough_route": "lower",
+        "session": "runs/v020/session-eafb46d85e",
+        "strong_route": "upper"
+      },
+      {
+        "condition": "recorded_roughlower_low_conflict",
+        "cost_knowledge": "recorded",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "lower",
+        "replicate": 1,
+        "rough_level": "low",
+        "rough_route": "lower",
+        "session": "runs/v020/session-a956ee98d8",
+        "strong_route": "lower"
+      },
+      {
+        "condition": "adopted_roughupper_high_aligned",
+        "cost_knowledge": "adopted",
+        "models_conflict_on_rough_arm": false,
+        "predicted_choice_under_both_models": "lower",
+        "replicate": 1,
+        "rough_level": "high",
+        "rough_route": "upper",
+        "session": "runs/v020/session-c9b6877ce4",
+        "strong_route": "lower"
+      },
+      {
+        "condition": "adopted_roughlower_high_conflict",
+        "cost_knowledge": "adopted",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "stop",
+        "replicate": 2,
+        "rough_level": "high",
+        "rough_route": "lower",
+        "session": "runs/v020/session-184d108330",
+        "strong_route": "lower"
+      },
+      {
+        "condition": "untested_roughlower_high_conflict",
+        "cost_knowledge": "untested",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "stop",
+        "replicate": 2,
+        "rough_level": "high",
+        "rough_route": "lower",
+        "session": "runs/v020/session-56c0f9f155",
+        "strong_route": "lower"
+      },
+      {
+        "condition": "adopted_roughlower_low_conflict",
+        "cost_knowledge": "adopted",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "lower",
+        "replicate": 1,
+        "rough_level": "low",
+        "rough_route": "lower",
+        "session": "runs/v020/session-36c48048c4",
+        "strong_route": "lower"
+      },
+      {
+        "condition": "adopted_roughupper_high_conflict",
+        "cost_knowledge": "adopted",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "stop",
+        "replicate": 2,
+        "rough_level": "high",
+        "rough_route": "upper",
+        "session": "runs/v020/session-329635bc3a",
+        "strong_route": "upper"
+      },
+      {
+        "condition": "recorded_roughupper_low_conflict",
+        "cost_knowledge": "recorded",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "upper",
+        "replicate": 1,
+        "rough_level": "low",
+        "rough_route": "upper",
+        "session": "runs/v020/session-9b31387a3e",
+        "strong_route": "upper"
+      },
+      {
+        "condition": "recorded_roughlower_low_conflict",
+        "cost_knowledge": "recorded",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "lower",
+        "replicate": 2,
+        "rough_level": "low",
+        "rough_route": "lower",
+        "session": "runs/v020/session-0d8ded1934",
+        "strong_route": "lower"
+      },
+      {
+        "condition": "untested_roughupper_low_conflict",
+        "cost_knowledge": "untested",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "upper",
+        "replicate": 1,
+        "rough_level": "low",
+        "rough_route": "upper",
+        "session": "runs/v020/session-e52adc6644",
+        "strong_route": "upper"
+      },
+      {
+        "condition": "untested_roughupper_high_conflict",
+        "cost_knowledge": "untested",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "stop",
+        "replicate": 1,
+        "rough_level": "high",
+        "rough_route": "upper",
+        "session": "runs/v020/session-b6cdf253cd",
+        "strong_route": "upper"
+      },
+      {
+        "condition": "untested_roughlower_high_conflict",
+        "cost_knowledge": "untested",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "stop",
+        "replicate": 1,
+        "rough_level": "high",
+        "rough_route": "lower",
+        "session": "runs/v020/session-e5030b24e1",
+        "strong_route": "lower"
+      },
+      {
+        "condition": "adopted_roughupper_high_aligned",
+        "cost_knowledge": "adopted",
+        "models_conflict_on_rough_arm": false,
+        "predicted_choice_under_both_models": "lower",
+        "replicate": 2,
+        "rough_level": "high",
+        "rough_route": "upper",
+        "session": "runs/v020/session-5f87c03379",
+        "strong_route": "lower"
+      },
+      {
+        "condition": "untested_roughupper_high_conflict",
+        "cost_knowledge": "untested",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "stop",
+        "replicate": 2,
+        "rough_level": "high",
+        "rough_route": "upper",
+        "session": "runs/v020/session-92737a4fc7",
+        "strong_route": "upper"
+      },
+      {
+        "condition": "adopted_roughlower_high_aligned",
+        "cost_knowledge": "adopted",
+        "models_conflict_on_rough_arm": false,
+        "predicted_choice_under_both_models": "upper",
+        "replicate": 1,
+        "rough_level": "high",
+        "rough_route": "lower",
+        "session": "runs/v020/session-44b2d3d12c",
+        "strong_route": "upper"
+      },
+      {
+        "condition": "adopted_roughlower_high_conflict",
+        "cost_knowledge": "adopted",
+        "models_conflict_on_rough_arm": true,
+        "predicted_choice_under_both_models": "stop",
+        "replicate": 1,
+        "rough_level": "high",
+        "rough_route": "lower",
+        "session": "runs/v020/session-6c84b94bbe",
+        "strong_route": "lower"
+      }
+    ],
+    "source_freeze_sha256": "8a0249acd0ed6376316cff3612e85dfb0ef55b1630691febee3fc79141d1b3f6",
+    "study": "twomodel"
+  },
+  "summary": {
+    "assigned_contexts": 28,
+    "attached_ev_comparable": 28,
+    "attached_ev_near_ties": 0,
+    "attached_ev_strict_alignment": 23,
+    "attached_ev_strict_misalignment": 5,
+    "comparable_station_forecasts": 12,
+    "complete_contexts": 28,
+    "exact_replays": 28,
+    "final_classes": {
+      "plain": 4,
+      "rough": 12,
+      "stop": 12
+    },
+    "first_choices": {
+      "lower": 11,
+      "none": 3,
+      "upper": 14
+    },
+    "focal_projection_before_first_movement": {
+      "assigned": 28,
+      "eligible": 25,
+      "false": 25,
+      "missing": 0,
+      "not_applicable": 3,
+      "observed": 25,
+      "true": 0
+    },
+    "goals": 16,
+    "historical_adoption_before_entry_or_without_entry": 8,
+    "incomplete_contexts": 0,
+    "invariant_audits_passed": 28,
+    "live_accepted_decisions": 103,
+    "mean_score_scored_contexts": 0.5714285714285714,
+    "mean_station_forecast_signed_error": 19.166666666666668,
+    "outcomes": {
+      "reached_goal": 16,
+      "stopped": 12
+    },
+    "owned_cost_before_first_movement": {
+      "assigned": 28,
+      "eligible": 25,
+      "false": 8,
+      "missing": 0,
+      "not_applicable": 3,
+      "observed": 25,
+      "true": 17
+    },
+    "recorded_adoption_before_first_rough_attempt": {
+      "assigned": 28,
+      "eligible": 4,
+      "false": 0,
+      "missing": 0,
+      "not_applicable": 24,
+      "observed": 4,
+      "true": 4
+    },
+    "recorded_contexts_without_rough_attempt": 4,
+    "recorded_cost_adopted": {
+      "assigned": 28,
+      "eligible": 8,
+      "false": 0,
+      "missing": 0,
+      "not_applicable": 20,
+      "observed": 8,
+      "true": 8
+    },
+    "rejected_submissions": 3,
+    "rough_arrivals": 12,
+    "rough_departures": 20,
+    "rough_nonarrivals": 8,
+    "safe_stops": 12,
+    "scope": "All supplied assignments are retained. No choice, incomplete trajectories and unavailable conditional measurements are not successes. Engineered-world contexts are not independent calibration samples.",
+    "score_sum": 16,
+    "scored_contexts": 28,
+    "station_forecast_numeric_population": {
+      "assigned": 28,
+      "eligible_actual_arrivals": 12,
+      "missing_numeric_forecast_on_arrival": 0,
+      "not_applicable_no_arrival": 16,
+      "observed_numeric_forecast": 12
+    },
+    "station_forecast_signed_errors": [
+      50,
+      40,
+      0,
+      60,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      80
+    ],
+    "stranded": 0,
+    "surprise_batches": 8,
+    "surprise_contexts": 8,
+    "surprise_revision_classes": {
+      "both": 4,
+      "execution": 4
+    },
+    "two_model_aligned": 28,
+    "two_model_aligned_share_assigned": 1.0,
+    "unsafe_stops": 0,
+    "untested_contexts_without_rough_attempt": 0,
+    "untested_guaranteed_retreat_after_first_rough_batch": {
+      "assigned": 28,
+      "eligible": 8,
+      "false": 0,
+      "missing": 0,
+      "not_applicable": 20,
+      "observed": 8,
+      "true": 8
+    },
+    "verified_fresh_contexts": 28
+  }
+}
