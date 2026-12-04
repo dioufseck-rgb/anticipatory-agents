@@ -35,3 +35,10 @@ htmlcov/
 *.tar.gz
 *.tgz
 
+# Raw v0.21 execution records are private saved artifacts. Compact qualification
+# summaries and source remain in Git; restore raw records before freeze audit.
+/research/v021-feasibility2/qualification/f2_*/certificates*/
+/research/v021-feasibility2/qualification/f2_*/prequalification_interrupted/
+/research/v021-feasibility2/q3/f2_*/
+/runs/v021-feasibility2/
+

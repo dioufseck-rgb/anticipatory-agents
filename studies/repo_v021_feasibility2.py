@@ -373,14 +373,41 @@ def validate_freeze(freeze):
           "timing requires five distinct measured receipts for every file and suite")
     _need(len({row[0] for rows in groups.values() for row in rows}) == sum(len(rows) for rows in groups.values()),
           "one timing execution cannot count toward multiple selections")
-    file_median = statistics.median(statistics.median(row[1] for row in groups[name]) for name in files)
+    file_medians = [statistics.median(row[1] for row in groups[name]) for name in files]
+    file_median = statistics.median(file_medians)
     suite_median = statistics.median(row[1] for row in groups["suite"])
-    ratio = 10 * suite_median / file_median
     rounding = timing.get("rounding")
     _need(rounding in ("ceil", "none", "nearest_integer"), "suite-price rounding is unspecified")
-    computed = max(10, math.ceil(ratio) if rounding == "ceil" else round(ratio) if rounding == "nearest_integer" else ratio)
+
+    def rounded_price(denominator):
+        ratio = 10 * suite_median / denominator
+        return max(10, math.ceil(ratio) if rounding == "ceil" else round(ratio) if rounding == "nearest_integer" else ratio)
+
+    # The original benchmark remains immutable after a prospective pricing
+    # amendment. Validate its median-based result independently of the price
+    # selected for live collection.
+    raw_computed = rounded_price(file_median)
+    _need(timing_result.get("prices") == {"file": 10, "suite": raw_computed},
+          "original benchmark price does not follow measured receipts")
+    aggregation = timing.get("file_aggregation", "median_of_file_medians")
+    _need(aggregation in ("median_of_file_medians", "mean_of_file_medians"),
+          "unknown file-time aggregation for the live price")
+    computed = rounded_price(statistics.mean(file_medians) if aggregation == "mean_of_file_medians" else file_median)
+    if aggregation == "mean_of_file_medians":
+        amendment_path = timing.get("pricing_amendment_artifact")
+        _need(isinstance(amendment_path, str), "mean pricing requires a bound prospective user amendment")
+        amendment = bound(amendment_path)
+        _need(amendment.get("status") == "approved_by_user"
+              and amendment.get("authorization_source") and amendment.get("authorization_text")
+              and amendment.get("file_aggregation") == aggregation
+              and amendment.get("raw_plan_sha256") == artifacts[timing["plan_artifact"]]
+              and amendment.get("raw_result_sha256") == artifacts[timing["result_artifact"]]
+              and amendment.get("original_suite_price") == raw_computed
+              and amendment.get("approved_prices") == {"file": 10, "suite": computed}
+              and amendment.get("work_reserve") == freeze.get("work_reserve", 1000) == 1000,
+              "mean pricing amendment lacks its authorization or measured-input binding")
     _need(math.isclose(timing.get("computed_suite_price", -1), computed, rel_tol=1e-12)
-          and freeze.get("prices") == timing_result.get("prices") == {"file": 10, "suite": computed},
+          and freeze.get("prices") == {"file": 10, "suite": computed},
           "suite price does not follow measured receipts")
 
     expected_checks = {"q1_base_public_suite", "q1_base_hidden", "q1_reference_targets_1",

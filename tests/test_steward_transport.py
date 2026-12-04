@@ -350,6 +350,66 @@ class FreezeGateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "price does not follow"):
             runner.validate_freeze(freeze)
 
+    def mean_price_fixture(self):
+        freeze = self.fixture()
+        path = freeze["timing_artifact"]
+        timing = read_json(self.project / path)
+        plan = read_json(self.project / timing["plan_artifact"])
+        for name, elapsed in (("second", 1), ("slow", 28)):
+            target = "tests/test_" + name + ".py"
+            plan["files"].append(target)
+            timing["files"].append(target)
+            for repetition in range(1, 6):
+                record = self.put(freeze, "timing/%s_%d.json" % (name, repetition), {
+                    "selection": target, "repetition": repetition,
+                    "host_before": {"host_cpu_idle_fraction": .99},
+                    "receipt": {"clean_pass": True, "execution_seconds": elapsed,
+                                "infrastructure_failure": False}})
+                timing["runs"].append({"scope": "file", "target": target, "artifact": record})
+        self.put(freeze, timing["plan_artifact"], plan)
+        original = read_json(self.project / timing["result_artifact"])
+        original["plan_sha256"] = digest(plan)
+        self.put(freeze, timing["result_artifact"], original)
+        freeze["prices"] = {"file": 10, "suite": 20}
+        timing.update(file_aggregation="mean_of_file_medians", computed_suite_price=20)
+        amendment = {"status": "approved_by_user", "authorization_source": "synthetic test only",
+            "authorization_text": "Synthetic approval, not a real user decision.",
+            "file_aggregation": "mean_of_file_medians", "work_reserve": 1000,
+            "raw_plan_sha256": freeze["artifacts"][timing["plan_artifact"]],
+            "raw_result_sha256": freeze["artifacts"][timing["result_artifact"]],
+            "original_suite_price": 200, "approved_prices": freeze["prices"]}
+        timing["pricing_amendment_artifact"] = self.put(freeze, "timing/amendment.json", amendment)
+        self.put(freeze, path, timing)
+        return freeze
+
+    def test_approved_mean_price_preserves_original_median_benchmark(self):
+        freeze = self.mean_price_fixture()
+        runner.validate_freeze(freeze)
+        timing = read_json(self.project / freeze["timing_artifact"])
+        original = read_json(self.project / timing["result_artifact"])
+        self.assertEqual(original["prices"]["suite"], 200)
+        self.assertEqual(freeze["prices"]["suite"], 20)
+
+    def test_mean_price_without_authorization_or_with_rewritten_result_is_blocked(self):
+        for failure in ("no_authorization", "rewrite_raw_result", "wrong_selected_price"):
+            with self.subTest(failure=failure):
+                freeze = self.mean_price_fixture()
+                timing = read_json(self.project / freeze["timing_artifact"])
+                if failure == "no_authorization":
+                    path = timing["pricing_amendment_artifact"]
+                    record = read_json(self.project / path)
+                    record["status"] = "proposed"
+                    self.put(freeze, path, record)
+                elif failure == "rewrite_raw_result":
+                    path = timing["result_artifact"]
+                    record = read_json(self.project / path)
+                    record["prices"] = freeze["prices"]
+                    self.put(freeze, path, record)
+                else:
+                    freeze["prices"]["suite"] = 19
+                with self.assertRaisesRegex(ValueError, "pricing amendment|benchmark price|price does not follow"):
+                    runner.validate_freeze(freeze)
+
     def test_q5_nonexclusion_flag_cannot_contradict_overlap(self):
         freeze = self.fixture()
         task = freeze["tasks"][0]
