@@ -2,6 +2,8 @@
 
 Inspectable experiments in which an agent builds explicit claims about a world, plans against those claims and its remaining energy, executes a batch of actions, and updates its model from returned observations.
 
+**v0.21 main-study preflight:** the [new specification](docs/V021_MAIN_SPECIFICATION.md), [sizing audit](research/v021-main-sizing/SIZING_AUDIT.md), [implementation review](docs/V021_MAIN_PROTOCOL_REVIEW.md), and tested season-analysis prototype are available on this branch. The sizing script reproduces its table but does not use the specified exact-permutation-plus-Holm procedure. The [preflight report](docs/V021_MAIN_PREFLIGHT.md) records the recalculation, task screening and unresolved definitions. The earlier local v0.21 runner and pilot archive have not been recovered; this branch starts from published v0.20 and does not claim to restore those records or to have run Feasibility 2.
+
 **Current study: v0.20 — food forecasts and movement costs.** All **28 fresh controller contexts** finished: **16 goals, 12 certified safe stops, and zero stranded or unsafe stops**. Every final outcome matched the prospectively frozen two-model rule. All eight controllers with an untested rough cost probed safely, then adopted the observed law. A deterministic two-model rule achieved the same outcomes with fewer commands and paid cycles. See the [complete v0.20 findings](FINDINGS-v0.20.md) and [independent results review](docs/V020_RESULTS_REVIEW.md).
 
 ## v0.20: the completed two-model study

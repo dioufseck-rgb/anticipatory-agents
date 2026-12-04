@@ -1,0 +1,316 @@
+{
+  "jan_jun": {
+    "source_test_commits": 81,
+    "starts_fix": 38,
+    "starts_fix_churn_ge_10": 26,
+    "nonpilot_fix_churn_ge_10_q8": 20
+  },
+  "jul_dec": {
+    "source_test_commits": 97,
+    "starts_fix": 52,
+    "starts_fix_churn_ge_10": 25,
+    "nonpilot_fix_churn_ge_10_q8": 21
+  },
+  "appendix": {
+    "serialisation_round_trip": [
+      {
+        "pr": 1316,
+        "churn": 8,
+        "pilot": true,
+        "q8": true
+      },
+      {
+        "pr": 1213,
+        "churn": 9,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1356,
+        "churn": 13,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1510,
+        "churn": 18,
+        "pilot": true,
+        "q8": true
+      }
+    ],
+    "pickle_copy_state": [
+      {
+        "pr": 1242,
+        "churn": 1,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1328,
+        "churn": 8,
+        "pilot": false,
+        "q8": false
+      },
+      {
+        "pr": 1462,
+        "churn": 46,
+        "pilot": true,
+        "q8": true
+      },
+      {
+        "pr": 1504,
+        "churn": 87,
+        "pilot": false,
+        "q8": false
+      },
+      {
+        "pr": 1548,
+        "churn": 51,
+        "pilot": false,
+        "q8": false
+      }
+    ],
+    "exception_contract": [
+      {
+        "pr": 1301,
+        "churn": 5,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1265,
+        "churn": 8,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1319,
+        "churn": 14,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1241,
+        "churn": 11,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1238,
+        "churn": 14,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1332,
+        "churn": 7,
+        "pilot": true,
+        "q8": true
+      },
+      {
+        "pr": 1450,
+        "churn": 21,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1554,
+        "churn": 19,
+        "pilot": false,
+        "q8": true
+      }
+    ],
+    "malformed_input": [
+      {
+        "pr": 1244,
+        "churn": 5,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1297,
+        "churn": 25,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1329,
+        "churn": 24,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1345,
+        "churn": 2,
+        "pilot": false,
+        "q8": false
+      },
+      {
+        "pr": 1351,
+        "churn": 25,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1384,
+        "churn": 6,
+        "pilot": true,
+        "q8": false
+      },
+      {
+        "pr": 1379,
+        "churn": 2,
+        "pilot": false,
+        "q8": false
+      },
+      {
+        "pr": 1382,
+        "churn": 1,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1430,
+        "churn": 2,
+        "pilot": false,
+        "q8": false
+      },
+      {
+        "pr": 1507,
+        "churn": 10,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1481,
+        "churn": 3,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1403,
+        "churn": 4,
+        "pilot": false,
+        "q8": true
+      }
+    ],
+    "prerelease_policy": [
+      {
+        "pr": 1306,
+        "churn": 25,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1511,
+        "churn": 35,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1522,
+        "churn": 3,
+        "pilot": false,
+        "q8": true
+      }
+    ],
+    "error_aggregation": [
+      {
+        "pr": 1302,
+        "churn": 9,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1268,
+        "churn": 26,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1411,
+        "churn": 25,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1492,
+        "churn": 16,
+        "pilot": false,
+        "q8": true
+      }
+    ],
+    "normalisation": [
+      {
+        "pr": 1310,
+        "churn": 12,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1330,
+        "churn": 2,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1412,
+        "churn": 14,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1519,
+        "churn": 4,
+        "pilot": false,
+        "q8": true
+      }
+    ],
+    "explicitly_empty": [
+      {
+        "pr": 1349,
+        "churn": 4,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1362,
+        "churn": 2,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1360,
+        "churn": 6,
+        "pilot": false,
+        "q8": true
+      }
+    ],
+    "anchored_filenames": [
+      {
+        "pr": 1341,
+        "churn": 2,
+        "pilot": false,
+        "q8": false
+      },
+      {
+        "pr": 1427,
+        "churn": 2,
+        "pilot": false,
+        "q8": false
+      },
+      {
+        "pr": 1436,
+        "churn": 7,
+        "pilot": false,
+        "q8": true
+      },
+      {
+        "pr": 1446,
+        "churn": 2,
+        "pilot": false,
+        "q8": true
+      }
+    ]
+  }
+}
