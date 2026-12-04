@@ -1,0 +1,27 @@
+# fix(utils): reject empty tag components in parse_wheel_filename/parse_tag (#577)
+
+Provenance: curated task with the original pull-request description reproduced below.
+
+## Original description
+
+Closes part of #577.
+
+`parse_wheel_filename` / `parse_tag` silently build nonsense `Tag('', 'none', 'any')` instances from filenames with an empty interpreter/ABI/platform component, e.g.:
+
+- `foo-1.0--none-any.whl` (empty interpreter)
+- `foo-1.0-py3-none-.whl` (empty platform)
+- `foo-1.0-py3.-none-any.whl` (empty member of a compressed tag set)
+
+An empty component can never match a real `sys_tags()` entry, so accepting it silently masks upstream filename corruption/truncation instead of surfacing it.
+
+This raises a new `InvalidTag(ValueError)` from `parse_tag` and wraps it as `InvalidWheelFilename`, mirroring the `UnsortedTagsError` handling added in #1150.
+
+Deliberately narrow: it only rejects **empty** components — the slice that is illegal under every spec reading. It does **not** add the broader interpreter-format grammar check discussed in #577 (the `\w+\d+` / shortname-grammar variants), which was left unresolved feature-vs-bug in the original thread.
+
+## Acceptance requirements (curated clarification)
+
+S1. parse_tag must reject an empty interpreter, ABI, or platform component, including an empty member of any dot-compressed component, by raising a public packaging.tags.InvalidTag exception that subclasses ValueError.
+
+S2. parse_wheel_filename must translate that failure into its existing InvalidWheelFilename exception for malformed wheel filenames, including 'foo-1.0--none-any.whl', 'foo-1.0-py3-none-.whl', and 'foo-1.0-py3.-none-any.whl'.
+
+S3. This request only rejects empty components. Preserve valid compressed tag expansion and do not introduce a new interpreter-identifier grammar in this task. Error wording beyond the public exception type is not part of the scored requirement.

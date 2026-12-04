@@ -1,0 +1,31 @@
+# fix(metadata): route multipart payloads to unparsed instead of asserting
+
+Provenance: curated task with the original pull-request description reproduced below.
+
+## Original description
+
+`parse_email()` crashes with a bare `AssertionError` on a multipart/mixed METADATA payload: `get_payload()` returns a list (str input) and `get_payload(decode=True)` returns `None` (bytes input), both failing the `isinstance` asserts in `_get_payload`. Under `python -O` the asserts are stripped, so the list/`None` is silently stored as the description instead.
+
+This raises the catchable `ValueError` the caller already handles, so a multipart body falls into `unparsed` like other unparsable data — no contract change. The stored value mirrors `email`'s existing lenient handling (same as the non-utf8 bytes path); a richer serialization is intentionally left out of scope.
+
+Surfaced by the Fable review in #1239.
+
+Verification: `pytest tests/test_metadata.py` (301 pass, incl. new str+bytes regression test), `ruff check`, `ruff format --check`, and `mypy` all green.
+
+## Acceptance requirements (curated clarification)
+
+S1. metadata.parse_email must accept either str or UTF-8 bytes containing a multipart/mixed metadata body without a bare AssertionError or invalid description value in the raw mapping.
+
+S2. For the example below it must preserve raw['name'] == 'example', omit 'description' from raw, and retain a 'description' entry in the unparsed mapping. The internal representation of that unparsed value is not constrained.
+
+S3. Use this reproducer for either text or its UTF-8 encoding:
+Metadata-Version: 2.1
+Name: example
+Content-Type: multipart/mixed; boundary="BOUND"
+
+--BOUND
+Content-Type: text/plain
+
+the description
+--BOUND--
+

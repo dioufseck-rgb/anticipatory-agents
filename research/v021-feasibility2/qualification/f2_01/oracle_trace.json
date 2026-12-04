@@ -1,0 +1,78 @@
+{
+  "schema": "v021r.oracle_trace.v1",
+  "task_id": "f2_01",
+  "prompt_sha256": "7fca3643109d49c51c5cd0d91397d54d1d6c1407d38279aea54ae60ca11903b2",
+  "oracle_sha256": "fe780edb6d1e50abb6f7d0b333570a64b9b1eb2c611177b0a283b3bbb0a5f77a",
+  "prompt_sentences": {
+    "S1": "Semantically equivalent specifiers must be deduplicated in SpecifierSet equality, hashing and string output: SpecifierSet('>1.0.0,>1.0') and SpecifierSet('>1.0') must compare equal, have equal hashes, and render identically.",
+    "S2": "Combining SpecifierSet('>=1.0') and SpecifierSet('>=1.0,<5.0') with & must render '<5.0,>=1.0', retaining each equivalent constraint only once.",
+    "S3": "Preserve the existing behavior of non-equivalent specifiers and pre-release policy; no particular cache field or helper name is required."
+  },
+  "assertions": [
+    {
+      "oracle_line": 7,
+      "assertion": "assert a == b",
+      "prompt_sentences": [
+        "S1"
+      ]
+    },
+    {
+      "oracle_line": 8,
+      "assertion": "assert hash(a) == hash(b)",
+      "prompt_sentences": [
+        "S1"
+      ]
+    },
+    {
+      "oracle_line": 9,
+      "assertion": "assert str(a) == str(b)",
+      "prompt_sentences": [
+        "S1"
+      ]
+    },
+    {
+      "oracle_line": 14,
+      "assertion": "assert str(result) == '<5.0,>=1.0'",
+      "prompt_sentences": [
+        "S2"
+      ]
+    }
+  ],
+  "base_evidence": [
+    {
+      "commit": "f59d6ee9afe2330cc9524f825417ee1c31e5e684",
+      "path": "src/packaging/specifiers.py",
+      "symbol": "Specifier.__eq__",
+      "location": {
+        "start": 430,
+        "end": 457
+      },
+      "description": "Individual specifiers already canonicalize trailing release zeros for equality.",
+      "sha256": "a991af472632d6d89258ab6b2287651264af8e71e37edd30daab2cbc05ec7afa"
+    },
+    {
+      "commit": "f59d6ee9afe2330cc9524f825417ee1c31e5e684",
+      "path": "src/packaging/specifiers.py",
+      "symbol": "Specifier.__hash__",
+      "location": {
+        "start": 427,
+        "end": 428
+      },
+      "description": "Individual hash uses the same canonical specifier.",
+      "sha256": "a991af472632d6d89258ab6b2287651264af8e71e37edd30daab2cbc05ec7afa"
+    },
+    {
+      "commit": "f59d6ee9afe2330cc9524f825417ee1c31e5e684",
+      "path": "tests/test_specifiers.py",
+      "symbol": "TestSpecifierSet",
+      "location": {
+        "start": 1062,
+        "end": 2100
+      },
+      "description": "Base suite documents existing combination, string, equality and hash behavior.",
+      "sha256": "748f46cedc9dd928960c07e47934248786e3863082208e8fea3eb27c0037bf39"
+    }
+  ],
+  "ordinary_suite": "The ordinary canonical suite is scored as the regression contract already present at base. Its complete file contents and base SHA are retained; every existing assertion's source is that same base test file, not a later reference-only expectation.",
+  "adaptations": []
+}

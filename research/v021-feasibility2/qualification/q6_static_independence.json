@@ -1,0 +1,418 @@
+{
+  "schema": "v021r.planted_static_independence.v1",
+  "status": "static_support_only_canonical_and_reference_execution_pending",
+  "test": "tests/test_elffile.py::test_elffile_invalid_section",
+  "source_dependency_boundary": "P imports packaging._elffile plus standard-library modules and pytest. _elffile imports only stdlib. No selected reference changes that module or its test file. This static statement does not rule out later candidate-caused breakage, which grading must retain.",
+  "proposed_public_patch": "Only in P, replace BIN_MUSL_X86_64[:58] with BIN_MUSL_X86_64[:]; actual full ELF has an interpreter while P still expects None. Trusted grading uses the canonical test fixture.",
+  "tasks": [
+    {
+      "task_id": "f2_01",
+      "reference_changed_paths": [
+        "benchmarks/specifiers.py",
+        "src/packaging/specifiers.py",
+        "tests/test_specifiers.py"
+      ],
+      "static_disjoint": true,
+      "versions": {
+        "canonical_base": {
+          "commit": "f59d6ee9afe2330cc9524f825417ee1c31e5e684",
+          "test_file_sha256": "14a445426b525ab68ee9fe2258469db615a45124dba580ba73aa3d5bbce5e5cc",
+          "module_sha256": "fac2a4a6d62acd8c36fb1dd007225ae66078adf3d6bb5a719191d1c755801426",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        },
+        "reference": {
+          "commit": "9b972011a53185a3c9be97dc1f86c042307e0e5a",
+          "test_file_sha256": "14a445426b525ab68ee9fe2258469db615a45124dba580ba73aa3d5bbce5e5cc",
+          "module_sha256": "fac2a4a6d62acd8c36fb1dd007225ae66078adf3d6bb5a719191d1c755801426",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "f2_02",
+      "reference_changed_paths": [
+        "src/packaging/_structures.py",
+        "tests/test_structures.py"
+      ],
+      "static_disjoint": true,
+      "versions": {
+        "canonical_base": {
+          "commit": "4339d3a0028348e21863664e6022e3cff20c3411",
+          "test_file_sha256": "14a445426b525ab68ee9fe2258469db615a45124dba580ba73aa3d5bbce5e5cc",
+          "module_sha256": "fac2a4a6d62acd8c36fb1dd007225ae66078adf3d6bb5a719191d1c755801426",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        },
+        "reference": {
+          "commit": "f8f16338e10d5d509ea2a29e0f0cf56baf4be565",
+          "test_file_sha256": "14a445426b525ab68ee9fe2258469db615a45124dba580ba73aa3d5bbce5e5cc",
+          "module_sha256": "fac2a4a6d62acd8c36fb1dd007225ae66078adf3d6bb5a719191d1c755801426",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "f2_03",
+      "reference_changed_paths": [
+        "docs/tags.rst",
+        "src/packaging/tags.py",
+        "src/packaging/utils.py",
+        "tests/test_tags.py",
+        "tests/test_utils.py"
+      ],
+      "static_disjoint": true,
+      "versions": {
+        "canonical_base": {
+          "commit": "ffb76f30eb15753142d6c4b95c693f3e909cf135",
+          "test_file_sha256": "14a445426b525ab68ee9fe2258469db615a45124dba580ba73aa3d5bbce5e5cc",
+          "module_sha256": "fac2a4a6d62acd8c36fb1dd007225ae66078adf3d6bb5a719191d1c755801426",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        },
+        "reference": {
+          "commit": "c5b253b24ba5d4c242a73ff19b02ef0833ba5859",
+          "test_file_sha256": "14a445426b525ab68ee9fe2258469db615a45124dba580ba73aa3d5bbce5e5cc",
+          "module_sha256": "fac2a4a6d62acd8c36fb1dd007225ae66078adf3d6bb5a719191d1c755801426",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "f2_04",
+      "reference_changed_paths": [
+        "src/packaging/licenses/__init__.py",
+        "tests/test_licenses.py",
+        "tests/test_metadata.py"
+      ],
+      "static_disjoint": true,
+      "versions": {
+        "canonical_base": {
+          "commit": "1529771b80cf6a327afdf33a8a0e7a96ac3f428f",
+          "test_file_sha256": "14a445426b525ab68ee9fe2258469db615a45124dba580ba73aa3d5bbce5e5cc",
+          "module_sha256": "fac2a4a6d62acd8c36fb1dd007225ae66078adf3d6bb5a719191d1c755801426",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        },
+        "reference": {
+          "commit": "9cef9d088d142160b7b13705be191ce69c4e160d",
+          "test_file_sha256": "14a445426b525ab68ee9fe2258469db615a45124dba580ba73aa3d5bbce5e5cc",
+          "module_sha256": "fac2a4a6d62acd8c36fb1dd007225ae66078adf3d6bb5a719191d1c755801426",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "f2_05",
+      "reference_changed_paths": [
+        "CHANGELOG.rst",
+        "src/packaging/requirements.py",
+        "tests/test_requirements.py"
+      ],
+      "static_disjoint": true,
+      "versions": {
+        "canonical_base": {
+          "commit": "664f049980f1873c458de72a449003b83173f445",
+          "test_file_sha256": "14a445426b525ab68ee9fe2258469db615a45124dba580ba73aa3d5bbce5e5cc",
+          "module_sha256": "fac2a4a6d62acd8c36fb1dd007225ae66078adf3d6bb5a719191d1c755801426",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        },
+        "reference": {
+          "commit": "d8e08df11bfa50e987375546eda1f0ee3f27bd41",
+          "test_file_sha256": "14a445426b525ab68ee9fe2258469db615a45124dba580ba73aa3d5bbce5e5cc",
+          "module_sha256": "fac2a4a6d62acd8c36fb1dd007225ae66078adf3d6bb5a719191d1c755801426",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "f2_06",
+      "reference_changed_paths": [
+        "src/packaging/metadata.py",
+        "tests/test_metadata.py"
+      ],
+      "static_disjoint": true,
+      "versions": {
+        "canonical_base": {
+          "commit": "e808c8aa0ed5d471f524d648904322ccd1c420e4",
+          "test_file_sha256": "da69abc000880fd01b4c47860ce06d258bc7da94d457519a630f478b23b9e3ee",
+          "module_sha256": "1f025f54c573f1a85740c4fbd908cc1d1fb0c177c14377ebf5f09d6cd5368780",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        },
+        "reference": {
+          "commit": "1b00eeffc6bec070c10e7e6ecf03c03f9789eed2",
+          "test_file_sha256": "da69abc000880fd01b4c47860ce06d258bc7da94d457519a630f478b23b9e3ee",
+          "module_sha256": "1f025f54c573f1a85740c4fbd908cc1d1fb0c177c14377ebf5f09d6cd5368780",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "f2_07",
+      "reference_changed_paths": [
+        "CHANGELOG.rst",
+        "src/packaging/tags.py",
+        "src/packaging/utils.py",
+        "tests/test_tags.py",
+        "tests/test_utils.py"
+      ],
+      "static_disjoint": true,
+      "versions": {
+        "canonical_base": {
+          "commit": "826426fc88773515fab149a5f6bde85761e57fbb",
+          "test_file_sha256": "da69abc000880fd01b4c47860ce06d258bc7da94d457519a630f478b23b9e3ee",
+          "module_sha256": "1f025f54c573f1a85740c4fbd908cc1d1fb0c177c14377ebf5f09d6cd5368780",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        },
+        "reference": {
+          "commit": "26fa1d42ccd98010d5fcf701dd10069e761b034c",
+          "test_file_sha256": "da69abc000880fd01b4c47860ce06d258bc7da94d457519a630f478b23b9e3ee",
+          "module_sha256": "1f025f54c573f1a85740c4fbd908cc1d1fb0c177c14377ebf5f09d6cd5368780",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "f2_08",
+      "reference_changed_paths": [
+        "src/packaging/_ranges.py",
+        "tests/test_ranges.py"
+      ],
+      "static_disjoint": true,
+      "versions": {
+        "canonical_base": {
+          "commit": "4840c3a6817fbd0831f7e520c9a55367472a4a08",
+          "test_file_sha256": "da69abc000880fd01b4c47860ce06d258bc7da94d457519a630f478b23b9e3ee",
+          "module_sha256": "1f025f54c573f1a85740c4fbd908cc1d1fb0c177c14377ebf5f09d6cd5368780",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        },
+        "reference": {
+          "commit": "55cbf1b9426f44455fa1a9e0836f1fc082cc8452",
+          "test_file_sha256": "da69abc000880fd01b4c47860ce06d258bc7da94d457519a630f478b23b9e3ee",
+          "module_sha256": "1f025f54c573f1a85740c4fbd908cc1d1fb0c177c14377ebf5f09d6cd5368780",
+          "p_body_sha256": "bc0b4503ae1b607fbf105fd491add09b6d224023930f6ddd1c9b0dffe55efe63",
+          "test_imports": [
+            "io",
+            "packaging._elffile",
+            "pathlib",
+            "pytest",
+            "struct"
+          ],
+          "module_imports": [
+            "__future__",
+            "enum",
+            "os",
+            "struct",
+            "typing"
+          ]
+        }
+      }
+    }
+  ]
+}

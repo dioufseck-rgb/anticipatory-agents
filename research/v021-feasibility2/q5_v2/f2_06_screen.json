@@ -1,0 +1,31 @@
+{
+  "F1": {
+    "functions": [
+      "src/packaging/metadata.py::_get_payload"
+    ],
+    "p_hit": 0.99
+  },
+  "F1_brier": 0.00010000000000000018,
+  "F1_reference_hit": true,
+  "algorithm_sha256": "240a7b4ba07178624dbc42c63407f6e61ac82c8fe4be105960344d4da1dc01a3",
+  "exclude": false,
+  "interpretation": "Negative screens do not establish absence of training exposure.",
+  "matched_added_line_count": 2,
+  "probe_functions": [
+    "src/packaging/metadata.py::_get_payload"
+  ],
+  "prompt_sha256": "1df97e9ac93430d4b496cfae5d420142089e3f9a77d7a8278462609ff994c096",
+  "reference_added_line_count": 4,
+  "reference_added_line_fraction": 0.5,
+  "reference_functions": [
+    "src/packaging/metadata.py::_get_payload"
+  ],
+  "response_artifact": "research/v021-feasibility2/q5_v2/f2_06_response.json",
+  "response_sha256": "2290db01cf0276ba3d5bc878c1bdbd6cefc700adfc3598e1b8df45b4b6781f67",
+  "rule_artifact": "research/v021-feasibility2/q5_v2/prospective_record.json",
+  "same_existing_function_set": true,
+  "schema": "steward-functions-v1",
+  "status": "screened",
+  "task_id": "f2_06",
+  "threshold": 0.8
+}

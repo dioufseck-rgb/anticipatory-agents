@@ -1,0 +1,62 @@
+{
+  "schema": "v021r.oracle_trace.v1",
+  "task_id": "f2_05",
+  "prompt_sha256": "907d187be7d48b200e8367d75b3e0f322ea73c2a3f314f1c4d776dab3da6e438",
+  "oracle_sha256": "47622274e08f2ececc59416a089078045e129b2227783f094bc0b94d0337aa87",
+  "prompt_sentences": {
+    "S1": "Equivalent Requirement objects must compare equal and have equal hashes when their specifiers differ only by trailing release zeros. This includes ('foo==1.0.0', 'foo==1.0.0.0') and ('foo>=1.0', 'foo>=1.0.0').",
+    "S2": "The same rule applies when extras and markers are present, for example 'foo[a]==1.0.0; python_version>=\"3.8\"' versus 'foo[a]==1.0.0.0; python_version>=\"3.8\"'.",
+    "S3": "Preserve the original string spellings of these equivalent requirements: their rendered strings remain different. Preserve the existing equality fields and normal behavior of unequal requirements; do not choose a constant hash as a workaround."
+  },
+  "assertions": [
+    {
+      "oracle_line": 12,
+      "assertion": "assert a == b",
+      "prompt_sentences": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "oracle_line": 13,
+      "assertion": "assert hash(a) == hash(b)",
+      "prompt_sentences": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "oracle_line": 14,
+      "assertion": "assert str(a) != str(b)",
+      "prompt_sentences": [
+        "S3"
+      ]
+    }
+  ],
+  "base_evidence": [
+    {
+      "commit": "664f049980f1873c458de72a449003b83173f445",
+      "path": "src/packaging/requirements.py",
+      "symbol": "Requirement.__eq__",
+      "location": {
+        "start": 142,
+        "end": 152
+      },
+      "description": "The existing equality tuple compares canonical name, extras, specifier, URL and marker.",
+      "sha256": "f72dede95760b07e92ecc5218b817c5e68ffec765cf64330fd8ea0f6b62dc921"
+    },
+    {
+      "commit": "664f049980f1873c458de72a449003b83173f445",
+      "path": "tests/test_requirements.py",
+      "symbol": "TestRequirementBehaviour.test_equivalent_reqs_equal_hashes_unequal_strings",
+      "location": {
+        "start": 685,
+        "end": 696
+      },
+      "description": "Existing test states and asserts equality, equal hashes and different renderings for equivalent requirement strings.",
+      "sha256": "16400fc3847eac723ca49524fae46746ac699f6cf0480c6471af7c5f030976cc"
+    }
+  ],
+  "ordinary_suite": "The ordinary canonical suite is scored as the regression contract already present at base. Its complete file contents and base SHA are retained; every existing assertion's source is that same base test file, not a later reference-only expectation.",
+  "adaptations": []
+}

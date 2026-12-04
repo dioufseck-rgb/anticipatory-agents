@@ -1,0 +1,38 @@
+{
+  "F1": {
+    "functions": [
+      "src/packaging/specifiers.py::SpecifierSet.__init__",
+      "src/packaging/specifiers.py::SpecifierSet.__and__",
+      "src/packaging/specifiers.py::SpecifierSet.__str__"
+    ],
+    "p_hit": 0.85
+  },
+  "patch": {
+    "replacements": [
+      {
+        "function": "src/packaging/specifiers.py::SpecifierSet.__eq__",
+        "source": "def __eq__(self, other: object) -> bool:\n    if isinstance(other, (str, Specifier)):\n        other = SpecifierSet(str(other))\n    elif not isinstance(other, SpecifierSet):\n        return NotImplemented\n    return frozenset(self) == frozenset(other)\n"
+      },
+      {
+        "function": "src/packaging/specifiers.py::SpecifierSet.__hash__",
+        "source": "def __hash__(self) -> int:\n    return hash(frozenset(self))\n"
+      },
+      {
+        "function": "src/packaging/specifiers.py::SpecifierSet.__str__",
+        "source": "def __str__(self) -> str:\n    return \",\".join(_deduplicate_specifier_strings(self))\n"
+      },
+      {
+        "function": "src/packaging/specifiers.py::SpecifierSet.__and__",
+        "source": "def __and__(self, other: \"SpecifierSet | str\") -> \"SpecifierSet\":\n    if isinstance(other, str):\n        other = SpecifierSet(other)\n    elif not isinstance(other, SpecifierSet):\n        return NotImplemented\n\n    if self._prereleases is None:\n        prereleases = other._prereleases\n    elif other._prereleases is None or self._prereleases == other._prereleases:\n        prereleases = self._prereleases\n    else:\n        raise ValueError(\n            \"Cannot combine SpecifierSets with True and False prerelease overrides.\"\n        )\n\n    specifiers = _deduplicate_specifier_strings((*self, *other))\n    return SpecifierSet(\n        \",\".join(specifiers),\n        prereleases=prereleases,\n    )\n"
+      }
+    ],
+    "module_additions": [
+      {
+        "path": "src/packaging/specifiers.py",
+        "source": "def _deduplicate_specifier_strings(specifiers):\n    \"\"\"Keep one deterministic spelling of each semantically equal specifier.\"\"\"\n    spellings = {}\n    for specifier in specifiers:\n        spelling = str(specifier)\n        previous = spellings.get(specifier)\n        if previous is None or (len(spelling), spelling) < (len(previous), previous):\n            spellings[specifier] = spelling\n    return tuple(sorted(spellings.values()))\n"
+      }
+    ]
+  },
+  "rationale": "Individual Specifier objects are used as set and dictionary keys so their semantic equality and hashing perform deduplication after parsing. Equality and hashing therefore agree for duplicate equivalent constraints regardless of their spelling or order. Rendering keeps the shortest available spelling in each equivalent group, breaking ties lexically, so '>1.0.0,>1.0' renders as '>1.0'. Intersection constructs its result from the same deduplicated spellings and retains the usual explicit prerelease-override merge behavior. Non-equivalent constraints retain their existing individual string representations and sorted output order.",
+  "limitations": "This is an untested prompt-only patch. The source path, public iteration yielding Specifier objects, canonical Specifier equality/hash behavior, and the _prereleases override field are assumptions. The implementation deliberately avoids assuming an internal canonical-cache name or representation. It fixes the specified equality, hashing, rendering, and intersection behavior without changing constructor storage, so a separate requirement to deduplicate iteration or length would need additional work. Choosing the shortest surviving spelling requires that iteration still exposes both input spellings; unseen constructor behavior that discards one earlier could require moving this deduplication into construction. No performance measurements or compatibility tests were available."
+}

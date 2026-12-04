@@ -1,0 +1,48 @@
+# fix(markers): normalize extras/dependency_groups membership values at parse time
+
+Provenance: curated task with original issue/pull-request descriptions retained below.
+
+## Repository layout
+
+S0. Repository paths are relative to its root. Package source is under src/packaging/; tests under tests/.
+
+## Original pull-request description
+
+## Problem
+
+`_normalize_extras` (the parse-time normalizer run in `Marker.__init__` / `Requirement.__init__`) canonicalizes only the **singular** `extra == "X"` form. The **plural, set-valued membership** forms `"X" in extras` and `"X" in dependency_groups` are left un-normalized at parse time, so a marker's `__str__` / `__eq__` / `__hash__` disagree with its `evaluate()` result — and with PEP 685 (extras) / PEP 735 (dependency-groups), which mandate PEP 503 normalization of these names.
+
+```pycon
+>>> from packaging.markers import Marker
+>>> Marker('"Foo" in extras') == Marker('"foo" in extras')
+False                              # str/hash differ ...
+>>> Marker('"Foo" in extras').evaluate({"extras": {"foo"}})
+True
+>>> Marker('"foo" in extras').evaluate({"extras": {"foo"}})
+True                               # ... yet they evaluate identically
+>>> Marker('extra == "Foo"') == Marker('extra == "foo"')
+True                               # the singular form is already normalized
+```
+
+`evaluate()` is consistent because `_normalize` canonicalizes both operands whenever `key in MARKERS_ALLOWING_SET`; only the parse-time path was missing the plural case. The practical consequence is that equal extras/dependency-groups markers fail to dedup in sets/dicts and compare unequal in requirement/lock-file processing.
+
+## Fix
+
+Extend `_normalize_extras` to canonicalize the string-literal operand when the other operand is a `Variable` named `extras`/`dependency_groups`, mirroring the existing `extra` guards. The membership variable is always the right-hand operand (`Value in Variable`), so a single branch covers both `in` and `not in`. No operator check is needed because `_normalize` already normalizes these keys regardless of operator, so parse-time and eval-time now agree.
+
+This is a follow-up completing the plural-membership gap left by the recent PEP 685 normalization work (#1246 nested singular `extra`, #1278 `Requirement` extras).
+
+## Tests
+
+Added `test_membership_value_str_normalization` and `..._negated` (parametrized over `extras` / `dependency_groups`) asserting `str`, `==`, and `hash` consistency for both `in` and `not in`. Full `tests/test_markers.py` (2284 tests) passes; `ruff check` and `ruff format` are clean.
+
+
+## Acceptance requirements (curated clarification)
+
+S1. At parse time, normalize the literal name in plural membership markers using the existing canonicalize_name convention for extras and dependency_groups, so their rendering, equality and hashing agree with the already normalized evaluation behavior.
+
+S2. For each variable extras and dependency_groups, Marker('"S_P__A_M" in VARIABLE') must render as '"s-p-a-m" in VARIABLE', compare equal to that normalized marker, and have the same hash.
+
+S3. Apply the same rule to not in: for each variable extras and dependency_groups, Marker('"Foo_Bar" not in VARIABLE') must render as '"foo-bar" not in VARIABLE', compare equal to that normalized marker, and have the same hash.
+
+S4. Preserve the existing singular extra normalization and other marker behavior. No particular helper implementation or branch layout is required.

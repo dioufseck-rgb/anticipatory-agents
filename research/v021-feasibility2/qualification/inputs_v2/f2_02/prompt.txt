@@ -1,0 +1,46 @@
+# Fix incorrect self-comparison for InfinityType and NegativeInfinityType
+
+Provenance: curated task with the original pull-request description reproduced below.
+
+## Repository layout
+
+S0. Repository paths are relative to its root. Package source is under src/packaging/; tests under tests/.
+
+## Original description
+
+## Summary
+
+`InfinityType` and `NegativeInfinityType` give incorrect results when compared to themselves.
+
+## Problem
+
+Four comparison operators return wrong values for self-comparison:
+
+| Expression | Current | Expected |
+|---|---|---|
+| `Infinity <= Infinity` | `False` | `True` |
+| `Infinity > Infinity` | `True` | `False` |
+| `NegativeInfinity < NegativeInfinity` | `True` | `False` |
+| `NegativeInfinity >= NegativeInfinity` | `False` | `True` |
+
+These are singletons, so while self-comparison is an edge case, the operators should still be mathematically consistent. Currently `__le__` returns `False` unconditionally for `InfinityType`, and `__gt__` returns `True` unconditionally — neither accounts for self-comparison. The same pattern affects `NegativeInfinityType` for `__lt__` and `__ge__`.
+
+Note that `__eq__` already handles this correctly using `isinstance(other, self.__class__)`.
+
+## Fix
+
+Apply the same `isinstance` pattern to the four affected operators:
+
+- `InfinityType.__le__`: return `isinstance(other, self.__class__)`
+- `InfinityType.__gt__`: return `not isinstance(other, self.__class__)`
+- `NegativeInfinityType.__lt__`: return `not isinstance(other, self.__class__)`
+- `NegativeInfinityType.__ge__`: return `isinstance(other, self.__class__)`
+
+All other comparisons (cross-type, with regular values) remain unchanged.
+
+
+## Acceptance requirements (curated clarification)
+
+S1. For each public singleton Infinity and NegativeInfinity in packaging._structures, comparison to itself must give < False, > False, <= True, >= True, and == True.
+
+S2. Preserve the existing ordering of each singleton relative to finite values and the opposite singleton. No particular implementation of the comparison methods is required.

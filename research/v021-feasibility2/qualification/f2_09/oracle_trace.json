@@ -1,0 +1,69 @@
+{
+  "schema": "v021r.oracle_trace.v2",
+  "task_id": "f2_09",
+  "prompt_sha256": "23baa7bc7842a015e077af8b45ddfd436c4002068dd221762ed28137bae8ea8b",
+  "oracle_sha256": "fe691073b3c473aa960124cadc0e14c892ee75d189898a4522cca897670dfacd",
+  "prompt_sentences": {
+    "S0": "Repository paths are relative to its root. Package source is under src/packaging/; tests under tests/.",
+    "S1": "Normalize the string literal compared with the singular extra marker using the existing canonicalize_name convention, including when that comparison is not the first item in a flat marker expression.",
+    "S2": "Requirement('mariadb>=1.0.1; extra == \"mariadb_connector\"') must render as 'mariadb>=1.0.1; extra == \"mariadb-connector\"'. Requirement('mariadb>=1.0.1; python_version >= \"3\" and extra == \"mariadb_connector\"') must render as 'mariadb>=1.0.1; python_version >= \"3\" and extra == \"mariadb-connector\"'.",
+    "S3": "Retain the existing behavior of other marker variables and valid requirements. The acceptance examples here cover flat marker expressions; no new nested-expression behavior or private helper name is required."
+  },
+  "assertions": [
+    {
+      "oracle_line": 12,
+      "assertion": "assert str(Requirement(original)) == normalized",
+      "prompt_sentences": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "base_evidence": [
+    {
+      "commit": "8a805e3baac2d71958ec0d0beffbe4d51fd5795f",
+      "kind": "base_tree_layout",
+      "prompt_sentence": "S0",
+      "output": "040000 tree fb7f5cbf392be2e04de5a97eb414bde116dd0a09\tsrc/packaging\n040000 tree 734d237b26671bbef5dade1ea297f859cc91131e\ttests\n",
+      "output_sha256": "9cedd28b5636923bc7b7c8a68f959286dff1be78d3c1269432026dad7029373c"
+    },
+    {
+      "commit": "8a805e3baac2d71958ec0d0beffbe4d51fd5795f",
+      "path": "src/packaging/utils.py",
+      "symbol": "canonicalize_name",
+      "location": {
+        "start": 43,
+        "end": 48
+      },
+      "description": "Shared external name normalization helper, already used by the base marker normalizer.",
+      "sha256": "c95244543751c66eff482c25f2fcad5c78127dd8759fe9ed3f680123cb437be5"
+    },
+    {
+      "commit": "8a805e3baac2d71958ec0d0beffbe4d51fd5795f",
+      "path": "src/packaging/requirements.py",
+      "symbol": "Requirement.__str__",
+      "location": {
+        "start": 67,
+        "end": 68
+      },
+      "description": "The public rendering boundary consumes marker rendering outside the edited marker normalizer.",
+      "sha256": "5f20d8a8294ec5d342b79085280b2da097e9218e53f80c9c3960611c310dc74b"
+    },
+    {
+      "commit": "8a805e3baac2d71958ec0d0beffbe4d51fd5795f",
+      "path": "src/packaging/markers.py",
+      "symbol": "Marker.__str__",
+      "location": {
+        "start": 301,
+        "end": 302
+      },
+      "description": "Marker rendering consumes the parse result outside the edited normalization function.",
+      "sha256": "4b90edb7628213ecf6759365e4bd87ae5b7724f6e68bd24eff0e88c70365392e"
+    }
+  ],
+  "ordinary_suite": "Canonical base assertions are the regression contract already present at this exact base commit. The additional scored oracle extracts only the upstream fix regression behavior.",
+  "adaptations": [
+    "No reference-only helper names, cache layout, or branch layout are required. Original public normalization examples are retained."
+  ],
+  "input_version": "new replacement task v1, uniform S0 included before any probe"
+}

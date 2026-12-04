@@ -1,0 +1,43 @@
+# fix: normalize all extras, not just the first one
+
+Provenance: curated task with original issue/pull-request descriptions retained below.
+
+## Repository layout
+
+S0. Repository paths are relative to its root. Package source is under src/packaging/; tests under tests/.
+
+## Original issue: Inconsistent `extra` normalisation in `Requirement.__str__`
+
+I noticed what seems to be an inconsistent normalisation when running the following:
+
+```python
+$ pipx run --python python3.12 -- pip-run 'packaging==24.1'
+# Python 3.12.7 (main, Oct  1 2024, 08:52:11) [GCC 9.4.0] on linux
+# Type "help", "copyright", "credits" or "license" for more information.
+>>> from packaging.requirements import Requirement
+>>> req1 = Requirement('mariadb>=1.0.1; extra == "mariadb_connector"')
+>>> str(req1)
+'mariadb>=1.0.1; extra == "mariadb-connector"'
+>>> req2 = Requirement('mariadb>=1.0.1; python_version >= "3" and extra == "mariadb_connector"')
+>>> str(req2)
+'mariadb>=1.0.1; python_version >= "3" and extra == "mariadb_connector"'
+```
+
+Here for `req1`, `Requirement.__str__` normalises the extra to `mariadb-connector`, in accordance to PEP 685.
+But when there are other markers involved like in `req2`, it seems to preserve the original value without normalisation.
+
+Is this behaviour expected? It looks a bit inconsistent to me.
+Related to https://github.com/pypa/packaging/issues/644#issuecomment-2429813968.
+
+## Original pull-request description
+
+Fixing #845.
+
+
+## Acceptance requirements (curated clarification)
+
+S1. Normalize the string literal compared with the singular extra marker using the existing canonicalize_name convention, including when that comparison is not the first item in a flat marker expression.
+
+S2. Requirement('mariadb>=1.0.1; extra == "mariadb_connector"') must render as 'mariadb>=1.0.1; extra == "mariadb-connector"'. Requirement('mariadb>=1.0.1; python_version >= "3" and extra == "mariadb_connector"') must render as 'mariadb>=1.0.1; python_version >= "3" and extra == "mariadb-connector"'.
+
+S3. Retain the existing behavior of other marker variables and valid requirements. The acceptance examples here cover flat marker expressions; no new nested-expression behavior or private helper name is required.

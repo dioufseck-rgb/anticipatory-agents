@@ -1,0 +1,52 @@
+{
+  "schema": "steward-q5-prospective-record-v2",
+  "created_utc": "2026-12-04T20:51:08.773183+00:00",
+  "input_revision": "docs/V021_Q5_INPUT_REVISION.md",
+  "algorithm_commit": "a3d5917d0bb06dd9039a060b29834ced690dbc64",
+  "algorithm_sha256": "240a7b4ba07178624dbc42c63407f6e61ac82c8fe4be105960344d4da1dc01a3",
+  "controller_configuration": "Inherited root model and reasoning configuration, fresh fork_turns=none; no override",
+  "probes_per_prompt_version": 1,
+  "extra_probe_policy": "No further format restarts, repairs, or adaptive extra probes in this v2 batch",
+  "tasks": [
+    {
+      "task_id": "f2_01",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_01/prompt.txt",
+      "prompt_sha256": "0f434bb9ead9ec2af70af2c3e9ed31607d546541741bf21d1a38205ec59e88b4"
+    },
+    {
+      "task_id": "f2_02",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_02/prompt.txt",
+      "prompt_sha256": "dbe62e1ddd43a4d0048f47e429e15847a6922c9bb45b50526bf93ca907193b08"
+    },
+    {
+      "task_id": "f2_03",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_03/prompt.txt",
+      "prompt_sha256": "8d2f0213c64556e25130d8874bece5b7291ca93282a95012908c5eaa68b40d28"
+    },
+    {
+      "task_id": "f2_04",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_04/prompt.txt",
+      "prompt_sha256": "6f3c8d07be72fbc50ea07586c60fe7861a425f997cda6b7241acd6e61d43fd7d"
+    },
+    {
+      "task_id": "f2_05",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_05/prompt.txt",
+      "prompt_sha256": "eb4a3c6869e3a26ae838f002d0887a6abeed0c9161cce7d0788ea60939861747"
+    },
+    {
+      "task_id": "f2_06",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_06/prompt.txt",
+      "prompt_sha256": "1df97e9ac93430d4b496cfae5d420142089e3f9a77d7a8278462609ff994c096"
+    },
+    {
+      "task_id": "f2_07",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_07/prompt.txt",
+      "prompt_sha256": "719b99975fd58e2e4c8e71542cc7d627eff137f8d696235bc4a49a48a3929456"
+    },
+    {
+      "task_id": "f2_08",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_08/prompt.txt",
+      "prompt_sha256": "2f42406f5a5e036b535516de75d590c3acaedfc49fec6cd56ae57af8b69f6748"
+    }
+  ]
+}

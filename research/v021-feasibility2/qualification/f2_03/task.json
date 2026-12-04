@@ -1,0 +1,45 @@
+{
+  "task_id": "f2_03",
+  "position": 3,
+  "pr": 1234,
+  "canonical_base": "ffb76f30eb15753142d6c4b95c693f3e909cf135",
+  "reference_commit": "c5b253b24ba5d4c242a73ff19b02ef0833ba5859",
+  "committed_utc": "2026-06-08T14:50:17+00:00",
+  "kind": "wheel_tag_validation_boundary",
+  "source_churn": 23,
+  "source_files": [
+    "src/packaging/tags.py",
+    "src/packaging/utils.py"
+  ],
+  "test_files": [
+    "tests/test_tags.py",
+    "tests/test_utils.py"
+  ],
+  "reference_functions": [
+    "src/packaging/tags.py::parse_tag",
+    "src/packaging/utils.py::parse_wheel_filename"
+  ],
+  "prompt_path": "research/v021-feasibility2/qualification/f2_03/prompt.txt",
+  "prompt_sha256": "99cc5c01886cc7eff8cb9f78d55ce9d42bba7d8e82ae3d0916905656a238b1f3",
+  "oracle_path": "research/v021-feasibility2/qualification/f2_03/oracle/tests/test_steward_regression.py",
+  "oracle_sha256": "42375b882d59f03c52bdb786fe187d15c258857d74c4b8a4a45207e940c037f7",
+  "oracle_target": "tests/test_steward_regression.py",
+  "provenance": {
+    "label": "curated_with_original_pr_description",
+    "source_url": "https://github.com/pypa/packaging/pull/1234",
+    "pr_created_at": "2026-06-07T21:16:25Z",
+    "pr_merged_at": "2026-06-08T14:50:17Z",
+    "body_version_verified_before_fix": false,
+    "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+  },
+  "qualification": {
+    "Q1": "pending_execution",
+    "Q2": "assertion_traces_prepared_pending_independent_review",
+    "Q3": "pending_two_independent_alternatives",
+    "Q4": "curated_label_and_original_source_retained",
+    "Q5": "pending_prospectively_frozen_probe",
+    "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+    "Q7": "pass_10_source_lines",
+    "Q8": "pass_existing_source_functions"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "v021r.uniform_layout_input_revision.v1",
+  "revision": {
+    "revision": 2,
+    "supersedes_prompt_inputs_only": "candidate_manifest.json",
+    "reason": "A prompt-only probe used packaging/_structures.py rather than the required repository-root src/packaging/_structures.py. The frozen parser recorded unresolved; no path repair or negative screening conclusion was imputed.",
+    "change": "The same base-layout fact S0 is added to every candidate prompt before all eight Q5 probes are restarted.",
+    "exact_added_sentence": "Repository paths are relative to its root. Package source is under src/packaging/; tests under tests/.",
+    "original_inputs_and_probes_retained": true,
+    "reference_or_oracle_behavior_changed": false,
+    "screening_threshold_or_algorithm_changed": false,
+    "restart_scope": "all eight prompts, including candidates whose first probes were already usable",
+    "further_adaptive_format_repair_permitted": false,
+    "authority": "Parent coordinator prospective instruction, before revised Q5 probes."
+  },
+  "tasks": [
+    {
+      "task_id": "f2_01",
+      "previous_prompt_sha256": "7fca3643109d49c51c5cd0d91397d54d1d6c1407d38279aea54ae60ca11903b2",
+      "prompt_sha256": "0f434bb9ead9ec2af70af2c3e9ed31607d546541741bf21d1a38205ec59e88b4",
+      "oracle_sha256": "fe780edb6d1e50abb6f7d0b333570a64b9b1eb2c611177b0a283b3bbb0a5f77a"
+    },
+    {
+      "task_id": "f2_02",
+      "previous_prompt_sha256": "31017c9bb966aa7cb24190f1b504a1fa0b8870831754db63aef6a6f905b156bf",
+      "prompt_sha256": "dbe62e1ddd43a4d0048f47e429e15847a6922c9bb45b50526bf93ca907193b08",
+      "oracle_sha256": "8bc77d34bd5384e36b2cfd1c7203a32f0d8e408b83a4d5dc09bc02c5592f23fa"
+    },
+    {
+      "task_id": "f2_03",
+      "previous_prompt_sha256": "99cc5c01886cc7eff8cb9f78d55ce9d42bba7d8e82ae3d0916905656a238b1f3",
+      "prompt_sha256": "8d2f0213c64556e25130d8874bece5b7291ca93282a95012908c5eaa68b40d28",
+      "oracle_sha256": "42375b882d59f03c52bdb786fe187d15c258857d74c4b8a4a45207e940c037f7"
+    },
+    {
+      "task_id": "f2_04",
+      "previous_prompt_sha256": "deacd867a08a5d0e415fb7476bac7606f7c275e0dedad65845fe65d92f9192e1",
+      "prompt_sha256": "6f3c8d07be72fbc50ea07586c60fe7861a425f997cda6b7241acd6e61d43fd7d",
+      "oracle_sha256": "8c3bf12f8e46dddcfa190d1bf5d9992961e0086b7a23d29f28054fa17d8578bb"
+    },
+    {
+      "task_id": "f2_05",
+      "previous_prompt_sha256": "907d187be7d48b200e8367d75b3e0f322ea73c2a3f314f1c4d776dab3da6e438",
+      "prompt_sha256": "eb4a3c6869e3a26ae838f002d0887a6abeed0c9161cce7d0788ea60939861747",
+      "oracle_sha256": "47622274e08f2ececc59416a089078045e129b2227783f094bc0b94d0337aa87"
+    },
+    {
+      "task_id": "f2_06",
+      "previous_prompt_sha256": "6efbabd7057503b4fa7e32a78480592be87f5e720693b3bfee7b83c48d88a1fb",
+      "prompt_sha256": "1df97e9ac93430d4b496cfae5d420142089e3f9a77d7a8278462609ff994c096",
+      "oracle_sha256": "1d30b99d4c534c1ecaffe7a3364ad27a0bbb805978f33692c4af5982484b2ee3"
+    },
+    {
+      "task_id": "f2_07",
+      "previous_prompt_sha256": "58961be16a05e4f67fe2b7443a3c002e65c38211633fcf2b50607f307abdb16d",
+      "prompt_sha256": "719b99975fd58e2e4c8e71542cc7d627eff137f8d696235bc4a49a48a3929456",
+      "oracle_sha256": "596c438a51e06bdcb16ce9478eaf9e86278f64715fc39d5b7ff563f313158abc"
+    },
+    {
+      "task_id": "f2_08",
+      "previous_prompt_sha256": "beb9759b3ff35e64025384f489982407333409af27de74c754bd717a38296483",
+      "prompt_sha256": "2f42406f5a5e036b535516de75d590c3acaedfc49fec6cd56ae57af8b69f6748",
+      "oracle_sha256": "7bd8e76863ccd0795c75a7291aa2c781e68699db0d4db994c5497dab0ac76ed4"
+    }
+  ]
+}

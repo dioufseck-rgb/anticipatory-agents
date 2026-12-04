@@ -1,0 +1,1147 @@
+{
+  "schema": "v021r.independent_q2_review.v1",
+  "reviewed_date": "2026-12-04",
+  "reviewer": "/root/v021r_world",
+  "scope": "Independent read-only static Q2 audit of final inputs_v2 prompts, unchanged scored oracle overlays, trace records and historical canonical-base evidence; Q8 compatibility cross-check. This is not Q3.",
+  "manifest_path": "research/v021-feasibility2/qualification/candidate_manifest_v2.json",
+  "manifest_sha256": "4f200710f29e78940b77db4482bbc5e37fd836f1fd77d79984f7e581ae5ad0a4",
+  "executed_repository_code": false,
+  "ran_repository_tests": false,
+  "wrote_alternative_solutions": false,
+  "decision": "pass_with_documented_nonblocking_notes",
+  "blocking_findings": [],
+  "tasks": [
+    {
+      "task_id": "f2_01",
+      "pr": 1109,
+      "canonical_base": "f59d6ee9afe2330cc9524f825417ee1c31e5e684",
+      "reference_commit": "9b972011a53185a3c9be97dc1f86c042307e0e5a",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_01/prompt.txt",
+      "prompt_sha256": "0f434bb9ead9ec2af70af2c3e9ed31607d546541741bf21d1a38205ec59e88b4",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_01/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "fe780edb6d1e50abb6f7d0b333570a64b9b1eb2c611177b0a283b3bbb0a5f77a",
+      "trace_path": "research/v021-feasibility2/qualification/inputs_v2/f2_01/oracle_trace.json",
+      "trace_sha256": "0250ac62f991c1397df09ba7d1a4bb8bfe6c8c5b73a522abf051d18f76dc7710",
+      "prompt_hash_matches": true,
+      "oracle_hash_matches": true,
+      "decision": "pass_with_notes",
+      "reason": "S1 explicitly requires equality, equal hashes and equal rendering for the two supplied inputs; S2 explicitly fixes the combined rendering. Individual Specifier equality/hash already canonicalize trailing zeros at base. No cache, container, sorting helper or private-field assertion is scored.",
+      "assertion_sites": [
+        {
+          "oracle_line": 7,
+          "assertion": "assert a == b",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 8,
+          "assertion": "assert hash(a) == hash(b)",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 9,
+          "assertion": "assert str(a) == str(b)",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 14,
+          "assertion": "assert str(result) == '<5.0,>=1.0'",
+          "prompt_sentences": [
+            "S2"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        }
+      ],
+      "base_evidence_checks": [
+        {
+          "commit": "f59d6ee9afe2330cc9524f825417ee1c31e5e684",
+          "path": "src/packaging/specifiers.py",
+          "symbol": "Specifier.__eq__",
+          "sha256": "a991af472632d6d89258ab6b2287651264af8e71e37edd30daab2cbc05ec7afa",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 430,
+            "end": 457
+          },
+          "actual_span_with_decorators": {
+            "start": 430,
+            "end": 457
+          }
+        },
+        {
+          "commit": "f59d6ee9afe2330cc9524f825417ee1c31e5e684",
+          "path": "src/packaging/specifiers.py",
+          "symbol": "Specifier.__hash__",
+          "sha256": "a991af472632d6d89258ab6b2287651264af8e71e37edd30daab2cbc05ec7afa",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 427,
+            "end": 428
+          },
+          "actual_span_with_decorators": {
+            "start": 427,
+            "end": 428
+          }
+        },
+        {
+          "commit": "f59d6ee9afe2330cc9524f825417ee1c31e5e684",
+          "path": "tests/test_specifiers.py",
+          "symbol": "TestSpecifierSet",
+          "sha256": "748f46cedc9dd928960c07e47934248786e3863082208e8fea3eb27c0037bf39",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 1062,
+            "end": 2100
+          },
+          "actual_span_with_decorators": {
+            "start": 1062,
+            "end": 2100
+          }
+        }
+      ],
+      "Q8": "pass_existing_function_changed",
+      "reference_functions": [
+        {
+          "identity": "src/packaging/specifiers.py::SpecifierSet.__init__",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 856,
+            "end": 894
+          }
+        },
+        {
+          "identity": "src/packaging/specifiers.py::SpecifierSet._sort_specs",
+          "exists_at_base": true,
+          "reference_change": "deleted",
+          "base_span": {
+            "start": 896,
+            "end": 901
+          }
+        },
+        {
+          "identity": "src/packaging/specifiers.py::SpecifierSet.__str__",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 948,
+            "end": 959
+          }
+        },
+        {
+          "identity": "src/packaging/specifiers.py::SpecifierSet.__hash__",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 961,
+            "end": 962
+          }
+        },
+        {
+          "identity": "src/packaging/specifiers.py::SpecifierSet.__and__",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 964,
+            "end": 993
+          }
+        },
+        {
+          "identity": "src/packaging/specifiers.py::SpecifierSet.__eq__",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 995,
+            "end": 1022
+          }
+        }
+      ],
+      "ordinary_suite_review": {
+        "decision": "no_conflict_found_in_inspected_relevant_base_tests",
+        "inspected_ranges": [
+          {
+            "path": "src/packaging/specifiers.py",
+            "start": 415,
+            "end": 457
+          },
+          {
+            "path": "tests/test_specifiers.py",
+            "start": 1900,
+            "end": 1990
+          }
+        ],
+        "scored_overlay_adds_new_test_file_without_replacing_base_tests": true
+      },
+      "notes": [
+        {
+          "kind": "locator_note",
+          "blocking": false,
+          "text": "SpecifierSet._sort_specs exists at base and is removed by the reference. Removal is a change to an existing function for Q8/F1; it is not a missing-base-function error."
+        }
+      ]
+    },
+    {
+      "task_id": "f2_02",
+      "pr": 1093,
+      "canonical_base": "4339d3a0028348e21863664e6022e3cff20c3411",
+      "reference_commit": "f8f16338e10d5d509ea2a29e0f0cf56baf4be565",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_02/prompt.txt",
+      "prompt_sha256": "dbe62e1ddd43a4d0048f47e429e15847a6922c9bb45b50526bf93ca907193b08",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_02/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "8bc77d34bd5384e36b2cfd1c7203a32f0d8e408b83a4d5dc09bc02c5592f23fa",
+      "trace_path": "research/v021-feasibility2/qualification/inputs_v2/f2_02/oracle_trace.json",
+      "trace_sha256": "9cfddfa0f64e9ab119f60621f60ba1b20584a979ec406ba29583e3b704e41d2b",
+      "prompt_hash_matches": true,
+      "oracle_hash_matches": true,
+      "decision": "pass_with_notes",
+      "reason": "Every scored comparison is the exact singleton self-order truth table in S1, repeated for both sentinels. The finite-value tests and existing equality behavior support preserving the surrounding contract. The oracle does not require the original description's proposed isinstance implementation.",
+      "assertion_sites": [
+        {
+          "oracle_line": 7,
+          "assertion": "assert not value < value",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 8,
+          "assertion": "assert not value > value",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 9,
+          "assertion": "assert value <= value",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 10,
+          "assertion": "assert value >= value",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 11,
+          "assertion": "assert value == value",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        }
+      ],
+      "base_evidence_checks": [
+        {
+          "commit": "4339d3a0028348e21863664e6022e3cff20c3411",
+          "path": "src/packaging/version.py",
+          "symbol": "_cmpkey",
+          "sha256": "4547bcfb31d5f4b9f5488a7753b33ade374c83688f9089bba42883a0aa74a49f",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 1042,
+            "end": 1100
+          },
+          "actual_span_with_decorators": {
+            "start": 1042,
+            "end": 1100
+          }
+        },
+        {
+          "commit": "4339d3a0028348e21863664e6022e3cff20c3411",
+          "path": "tests/test_structures.py",
+          "symbol": "test_infinity_equal",
+          "sha256": "dc10d39dfdd7a87f47adac145a2c8adb491e4738dcc93da2e7064c6819feebac",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 48,
+            "end": 49
+          },
+          "actual_span_with_decorators": {
+            "start": 48,
+            "end": 49
+          }
+        }
+      ],
+      "Q8": "pass_existing_function_changed",
+      "reference_functions": [
+        {
+          "identity": "src/packaging/_structures.py::InfinityType.__le__",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 21,
+            "end": 22
+          }
+        },
+        {
+          "identity": "src/packaging/_structures.py::InfinityType.__eq__",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 24,
+            "end": 25
+          }
+        },
+        {
+          "identity": "src/packaging/_structures.py::InfinityType.__gt__",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 27,
+            "end": 28
+          }
+        },
+        {
+          "identity": "src/packaging/_structures.py::NegativeInfinityType.__lt__",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 50,
+            "end": 51
+          }
+        },
+        {
+          "identity": "src/packaging/_structures.py::NegativeInfinityType.__eq__",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 56,
+            "end": 57
+          }
+        },
+        {
+          "identity": "src/packaging/_structures.py::NegativeInfinityType.__ge__",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 62,
+            "end": 63
+          }
+        }
+      ],
+      "ordinary_suite_review": {
+        "decision": "no_conflict_found_in_inspected_relevant_base_tests",
+        "inspected_ranges": [
+          {
+            "path": "src/packaging/_structures.py",
+            "start": 8,
+            "end": 69
+          },
+          {
+            "path": "tests/test_structures.py",
+            "start": 9,
+            "end": 61
+          }
+        ],
+        "scored_overlay_adds_new_test_file_without_replacing_base_tests": true
+      },
+      "notes": [
+        {
+          "kind": "evidence_description_scope",
+          "blocking": false,
+          "text": "The trace description attached to tests/test_structures.py::test_infinity_equal (base lines 48-49) mentions finite/opposite behavior. That function only checks singleton equality. Finite-value comparisons are separately present at lines 28-45; this file contains no direct opposite-singleton comparison assertion. The scored self-comparison requirements remain fully traced to S1."
+        }
+      ]
+    },
+    {
+      "task_id": "f2_03",
+      "pr": 1234,
+      "canonical_base": "ffb76f30eb15753142d6c4b95c693f3e909cf135",
+      "reference_commit": "c5b253b24ba5d4c242a73ff19b02ef0833ba5859",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_03/prompt.txt",
+      "prompt_sha256": "8d2f0213c64556e25130d8874bece5b7291ca93282a95012908c5eaa68b40d28",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_03/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "42375b882d59f03c52bdb786fe187d15c258857d74c4b8a4a45207e940c037f7",
+      "trace_path": "research/v021-feasibility2/qualification/inputs_v2/f2_03/oracle_trace.json",
+      "trace_sha256": "96be4d95d99614dfe9d2c20512e3f56bb98863bd92d661e18430c8b315e48f4f",
+      "prompt_hash_matches": true,
+      "oracle_hash_matches": true,
+      "decision": "pass_with_notes",
+      "reason": "S1 explicitly requires the public InvalidTag ValueError subtype and rejection of empty components; every parametrized tag has a covered empty component. S2 names all three wheel examples. Catching the base-available ValueError before checking InvalidTag makes the new API requirement a behavior check. No new error message is asserted.",
+      "assertion_sites": [
+        {
+          "oracle_line": 10,
+          "assertion": "with pytest.raises(ValueError) as caught:",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 12,
+          "assertion": "assert hasattr(tags, 'InvalidTag')",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 13,
+          "assertion": "assert issubclass(tags.InvalidTag, ValueError)",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 14,
+          "assertion": "assert isinstance(caught.value, tags.InvalidTag)",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 19,
+          "assertion": "with pytest.raises(InvalidWheelFilename):",
+          "prompt_sentences": [
+            "S2"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        }
+      ],
+      "base_evidence_checks": [
+        {
+          "commit": "ffb76f30eb15753142d6c4b95c693f3e909cf135",
+          "path": "src/packaging/utils.py",
+          "symbol": "parse_wheel_filename",
+          "sha256": "9eda778284704f2d1a618cd0c25db13816277b418fe814fd2430759954120b1a",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 162,
+            "end": 251
+          },
+          "actual_span_with_decorators": {
+            "start": 162,
+            "end": 251
+          }
+        },
+        {
+          "commit": "ffb76f30eb15753142d6c4b95c693f3e909cf135",
+          "path": "tests/test_tags.py",
+          "symbol": "TestParseTag",
+          "sha256": "ffcfe24a87d62b7e145c73f83c049982efdb0d59db9a2bf90b55411d82023d92",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 143,
+            "end": 197
+          },
+          "actual_span_with_decorators": {
+            "start": 143,
+            "end": 197
+          }
+        }
+      ],
+      "Q8": "pass_existing_function_changed",
+      "reference_functions": [
+        {
+          "identity": "src/packaging/tags.py::parse_tag",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 202,
+            "end": 236
+          }
+        },
+        {
+          "identity": "src/packaging/utils.py::parse_wheel_filename",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 162,
+            "end": 251
+          }
+        }
+      ],
+      "ordinary_suite_review": {
+        "decision": "no_conflict_found_in_inspected_relevant_base_tests",
+        "inspected_ranges": [
+          {
+            "path": "tests/test_tags.py",
+            "start": 143,
+            "end": 197
+          },
+          {
+            "path": "src/packaging/utils.py",
+            "start": 238,
+            "end": 251
+          }
+        ],
+        "scored_overlay_adds_new_test_file_without_replacing_base_tests": true
+      },
+      "notes": [
+        {
+          "kind": "ordinary_suite_message_scope",
+          "blocking": false,
+          "text": "The no-error-wording sentence applies to the newly requested empty-component failures. Existing base ordinary tests still assert the older not-in-sorted-order message at tests/test_tags.py lines 176-191. Those existing assertions remain scored under the base-regression contract."
+        }
+      ]
+    },
+    {
+      "task_id": "f2_04",
+      "pr": 1219,
+      "canonical_base": "1529771b80cf6a327afdf33a8a0e7a96ac3f428f",
+      "reference_commit": "9cef9d088d142160b7b13705be191ce69c4e160d",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_04/prompt.txt",
+      "prompt_sha256": "6f3c8d07be72fbc50ea07586c60fe7861a425f997cda6b7241acd6e61d43fd7d",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_04/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "8c3bf12f8e46dddcfa190d1bf5d9992961e0086b7a23d29f28054fa17d8578bb",
+      "trace_path": "research/v021-feasibility2/qualification/inputs_v2/f2_04/oracle_trace.json",
+      "trace_sha256": "0503d552a30d156f4b69200a59adc2b0ea2b333d6a38b2f1053aaa12275d57e5",
+      "prompt_hash_matches": true,
+      "oracle_hash_matches": true,
+      "decision": "pass",
+      "reason": "S1 specifies the direct InvalidLicenseExpression boundary. S2 specifies the Metadata InvalidMetadata boundary. The existing _process_license_expression method catches ValueError, and the base public test already uses validate=False followed by lazy license_expression access. No private helper or error string is required.",
+      "assertion_sites": [
+        {
+          "oracle_line": 7,
+          "assertion": "with pytest.raises(InvalidLicenseExpression):",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 13,
+          "assertion": "with pytest.raises(InvalidMetadata):",
+          "prompt_sentences": [
+            "S2"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        }
+      ],
+      "base_evidence_checks": [
+        {
+          "commit": "1529771b80cf6a327afdf33a8a0e7a96ac3f428f",
+          "path": "src/packaging/metadata.py",
+          "symbol": "_Validator._process_license_expression",
+          "sha256": "628fbc0aad45d09044731d78a976d9b3e70feee79a40f2e072fa1fc04a6fded7",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 713,
+            "end": 719
+          },
+          "actual_span_with_decorators": {
+            "start": 713,
+            "end": 719
+          }
+        },
+        {
+          "commit": "1529771b80cf6a327afdf33a8a0e7a96ac3f428f",
+          "path": "tests/test_metadata.py",
+          "symbol": "TestMetadata",
+          "sha256": "75d1544e55d961d875092a2949be971131faa8e2642e6aae4e9108e720f011d1",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 283,
+            "end": 911
+          },
+          "actual_span_with_decorators": {
+            "start": 283,
+            "end": 911
+          }
+        }
+      ],
+      "Q8": "pass_existing_function_changed",
+      "reference_functions": [
+        {
+          "identity": "src/packaging/licenses/__init__.py::canonicalize_license_expression",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 71,
+            "end": 186
+          }
+        }
+      ],
+      "ordinary_suite_review": {
+        "decision": "no_conflict_found_in_inspected_relevant_base_tests",
+        "inspected_ranges": [
+          {
+            "path": "src/packaging/metadata.py",
+            "start": 713,
+            "end": 719
+          },
+          {
+            "path": "tests/test_metadata.py",
+            "start": 775,
+            "end": 843
+          }
+        ],
+        "scored_overlay_adds_new_test_file_without_replacing_base_tests": true
+      },
+      "notes": []
+    },
+    {
+      "task_id": "f2_05",
+      "pr": 1232,
+      "canonical_base": "664f049980f1873c458de72a449003b83173f445",
+      "reference_commit": "d8e08df11bfa50e987375546eda1f0ee3f27bd41",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_05/prompt.txt",
+      "prompt_sha256": "eb4a3c6869e3a26ae838f002d0887a6abeed0c9161cce7d0788ea60939861747",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_05/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "47622274e08f2ececc59416a089078045e129b2227783f094bc0b94d0337aa87",
+      "trace_path": "research/v021-feasibility2/qualification/inputs_v2/f2_05/oracle_trace.json",
+      "trace_sha256": "4d419d8cbee58ca09a3d3de5952bc9bad4e6f0b742ea1849727eca3593b4d0b8",
+      "prompt_hash_matches": true,
+      "oracle_hash_matches": true,
+      "decision": "pass_with_notes",
+      "reason": "S1 and S2 give all three compared pairs; S3 explicitly preserves unequal rendered strings. The base equality implementation and existing equivalent-requirement test already establish these contracts. The oracle fixes no hash value, tuple order or helper implementation.",
+      "assertion_sites": [
+        {
+          "oracle_line": 12,
+          "assertion": "assert a == b",
+          "prompt_sentences": [
+            "S1",
+            "S2"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 13,
+          "assertion": "assert hash(a) == hash(b)",
+          "prompt_sentences": [
+            "S1",
+            "S2"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 14,
+          "assertion": "assert str(a) != str(b)",
+          "prompt_sentences": [
+            "S3"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        }
+      ],
+      "base_evidence_checks": [
+        {
+          "commit": "664f049980f1873c458de72a449003b83173f445",
+          "path": "src/packaging/requirements.py",
+          "symbol": "Requirement.__eq__",
+          "sha256": "f72dede95760b07e92ecc5218b817c5e68ffec765cf64330fd8ea0f6b62dc921",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 142,
+            "end": 152
+          },
+          "actual_span_with_decorators": {
+            "start": 142,
+            "end": 152
+          }
+        },
+        {
+          "commit": "664f049980f1873c458de72a449003b83173f445",
+          "path": "tests/test_requirements.py",
+          "symbol": "TestRequirementBehaviour.test_equivalent_reqs_equal_hashes_unequal_strings",
+          "sha256": "16400fc3847eac723ca49524fae46746ac699f6cf0480c6471af7c5f030976cc",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 685,
+            "end": 696
+          },
+          "actual_span_with_decorators": {
+            "start": 685,
+            "end": 696
+          }
+        }
+      ],
+      "Q8": "pass_existing_function_changed",
+      "reference_functions": [
+        {
+          "identity": "src/packaging/requirements.py::Requirement.__hash__",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 139,
+            "end": 140
+          }
+        }
+      ],
+      "ordinary_suite_review": {
+        "decision": "no_conflict_found_in_inspected_relevant_base_tests",
+        "inspected_ranges": [
+          {
+            "path": "src/packaging/requirements.py",
+            "start": 133,
+            "end": 152
+          },
+          {
+            "path": "tests/test_requirements.py",
+            "start": 676,
+            "end": 706
+          }
+        ],
+        "scored_overlay_adds_new_test_file_without_replacing_base_tests": true
+      },
+      "notes": [
+        {
+          "kind": "existing_base_contract",
+          "blocking": false,
+          "text": "The base test_different_reqs_different_hashes also requires distinct hashes for its selected unequal pairs (tests/test_requirements.py lines 698-706), so S3's rejection of a constant-hash workaround is backed by an existing scored contract, not a hidden new representation rule."
+        }
+      ]
+    },
+    {
+      "task_id": "f2_06",
+      "pr": 1247,
+      "canonical_base": "e808c8aa0ed5d471f524d648904322ccd1c420e4",
+      "reference_commit": "1b00eeffc6bec070c10e7e6ecf03c03f9789eed2",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_06/prompt.txt",
+      "prompt_sha256": "1df97e9ac93430d4b496cfae5d420142089e3f9a77d7a8278462609ff994c096",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_06/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "1d30b99d4c534c1ecaffe7a3364ad27a0bbb805978f33692c4af5982484b2ee3",
+      "trace_path": "research/v021-feasibility2/qualification/inputs_v2/f2_06/oracle_trace.json",
+      "trace_sha256": "8c4e9cd6f9a534447c739891c0123135934278dd87ed4a1f8ab38bd0a2cd74d2",
+      "prompt_hash_matches": true,
+      "oracle_hash_matches": true,
+      "decision": "pass_with_notes",
+      "reason": "S1/S3 supply both text and UTF-8 bytes forms of the complete multipart reproducer. S2 states all three mapping assertions verbatim in substance. Base parse_email already routes a caught ValueError to unparsed description. The oracle does not inspect the unparsed value's internal representation.",
+      "assertion_sites": [
+        {
+          "oracle_line": 12,
+          "assertion": "assert raw['name'] == 'example'",
+          "prompt_sentences": [
+            "S2"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 13,
+          "assertion": "assert 'description' not in raw",
+          "prompt_sentences": [
+            "S2"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 14,
+          "assertion": "assert 'description' in unparsed",
+          "prompt_sentences": [
+            "S2"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        }
+      ],
+      "base_evidence_checks": [
+        {
+          "commit": "e808c8aa0ed5d471f524d648904322ccd1c420e4",
+          "path": "src/packaging/metadata.py",
+          "symbol": "parse_email",
+          "sha256": "d0b1d317e772a7a2e9ab907754b02c4b8c96233c423b11d060f607afd71db92e",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 332,
+            "end": 510
+          },
+          "actual_span_with_decorators": {
+            "start": 332,
+            "end": 510
+          }
+        },
+        {
+          "commit": "e808c8aa0ed5d471f524d648904322ccd1c420e4",
+          "path": "tests/test_metadata.py",
+          "symbol": "TestRawMetadata",
+          "sha256": "351ba0df9ab644f284b878ca1f90ec89ecac79708ca3a8a4e08ae4e57cb059ee",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 18,
+            "end": 260
+          },
+          "actual_span_with_decorators": {
+            "start": 18,
+            "end": 260
+          }
+        }
+      ],
+      "Q8": "pass_existing_function_changed",
+      "reference_functions": [
+        {
+          "identity": "src/packaging/metadata.py::_get_payload",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 225,
+            "end": 241
+          }
+        }
+      ],
+      "ordinary_suite_review": {
+        "decision": "no_conflict_found_in_inspected_relevant_base_tests",
+        "inspected_ranges": [
+          {
+            "path": "src/packaging/metadata.py",
+            "start": 482,
+            "end": 510
+          },
+          {
+            "path": "tests/test_metadata.py",
+            "start": 145,
+            "end": 178
+          }
+        ],
+        "scored_overlay_adds_new_test_file_without_replacing_base_tests": true
+      },
+      "notes": [
+        {
+          "kind": "implicit_success_condition",
+          "blocking": false,
+          "text": "The parse_email call at oracle line 11 is an implicit no-exception condition tagged Q2:S1,S3 in source; the three explicit assertion entries are S2. Both input encodings and the complete fixture are supplied in the prompt."
+        }
+      ]
+    },
+    {
+      "task_id": "f2_07",
+      "pr": 1351,
+      "canonical_base": "826426fc88773515fab149a5f6bde85761e57fbb",
+      "reference_commit": "26fa1d42ccd98010d5fcf701dd10069e761b034c",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_07/prompt.txt",
+      "prompt_sha256": "719b99975fd58e2e4c8e71542cc7d627eff137f8d696235bc4a49a48a3929456",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_07/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "596c438a51e06bdcb16ce9478eaf9e86278f64715fc39d5b7ff563f313158abc",
+      "trace_path": "research/v021-feasibility2/qualification/inputs_v2/f2_07/oracle_trace.json",
+      "trace_sha256": "c5122335a1f0134a0009c47156d3e4d434b8e483c64d84fd21a25fdfd2b6a5ae",
+      "prompt_hash_matches": true,
+      "oracle_hash_matches": true,
+      "decision": "pass_with_notes",
+      "reason": "S1 enumerates the four malformed interpreter examples and the InvalidTag boundary; S2 enumerates the three custom identifiers; S3 supplies the malformed wheel and InvalidWheelFilename requirement. Tag construction/equality and existing error translation are visible at base. No new error text or private helper is asserted.",
+      "assertion_sites": [
+        {
+          "oracle_line": 8,
+          "assertion": "with pytest.raises(tags.InvalidTag):",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 14,
+          "assertion": "assert tags.parse_tag(f'{interpreter}-none-any') == {tags.Tag(interpreter, 'none', 'any')}",
+          "prompt_sentences": [
+            "S2"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 18,
+          "assertion": "with pytest.raises(InvalidWheelFilename):",
+          "prompt_sentences": [
+            "S3"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        }
+      ],
+      "base_evidence_checks": [
+        {
+          "commit": "826426fc88773515fab149a5f6bde85761e57fbb",
+          "path": "src/packaging/utils.py",
+          "symbol": "parse_wheel_filename",
+          "sha256": "0074d32bf98c4bc4a400507c499615ac8c29b09a456d538422d82fd39640c8aa",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 177,
+            "end": 274
+          },
+          "actual_span_with_decorators": {
+            "start": 177,
+            "end": 274
+          }
+        },
+        {
+          "commit": "826426fc88773515fab149a5f6bde85761e57fbb",
+          "path": "src/packaging/tags.py",
+          "symbol": "Tag.__init__",
+          "sha256": "cb6d67388b647f87e4e83b89a005949e682c6b804f4b7f2bb0a2853e6d15b590",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 133,
+            "end": 150
+          },
+          "actual_span_with_decorators": {
+            "start": 133,
+            "end": 150
+          }
+        }
+      ],
+      "Q8": "pass_existing_function_changed",
+      "reference_functions": [
+        {
+          "identity": "src/packaging/tags.py::parse_tag",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 228,
+            "end": 301
+          }
+        },
+        {
+          "identity": "src/packaging/utils.py::parse_wheel_filename",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 177,
+            "end": 274
+          }
+        }
+      ],
+      "ordinary_suite_review": {
+        "decision": "no_conflict_found_in_inspected_relevant_base_tests",
+        "inspected_ranges": [
+          {
+            "path": "tests/test_tags.py",
+            "start": 143,
+            "end": 246
+          },
+          {
+            "path": "src/packaging/utils.py",
+            "start": 262,
+            "end": 274
+          },
+          {
+            "path": "tests/test_utils.py",
+            "start": 205,
+            "end": 231
+          }
+        ],
+        "scored_overlay_adds_new_test_file_without_replacing_base_tests": true
+      },
+      "notes": [
+        {
+          "kind": "ordinary_suite_message_scope",
+          "blocking": false,
+          "text": "The no-exact-error-wording sentence applies to the newly malformed interpreter cases. Existing canonical tests still match older empty component, exactly three components, not in sorted order, and limit error wording. Their source is the base test file, not a new hidden oracle expectation."
+        }
+      ]
+    },
+    {
+      "task_id": "f2_08",
+      "pr": 1392,
+      "canonical_base": "4840c3a6817fbd0831f7e520c9a55367472a4a08",
+      "reference_commit": "55cbf1b9426f44455fa1a9e0836f1fc082cc8452",
+      "prompt_path": "research/v021-feasibility2/qualification/inputs_v2/f2_08/prompt.txt",
+      "prompt_sha256": "2f42406f5a5e036b535516de75d590c3acaedfc49fec6cd56ae57af8b69f6748",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_08/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "7bd8e76863ccd0795c75a7291aa2c781e68699db0d4db994c5497dab0ac76ed4",
+      "trace_path": "research/v021-feasibility2/qualification/inputs_v2/f2_08/oracle_trace.json",
+      "trace_sha256": "9715567fb9c347d5bcb81a74e835e327990b0295b8ceb9f2ae31489a42e52624",
+      "prompt_hash_matches": true,
+      "oracle_hash_matches": true,
+      "decision": "pass_with_notes",
+      "reason": "S1 explicitly covers equality to the unbounded sentinel, matching hashes and set deduplication. S2 explicitly gives both-direction ordering. The base class docstrings define None as unbounded and base constants define the sentinels. The oracle intentionally omits the upstream inclusive-is-False representation assertion.",
+      "assertion_sites": [
+        {
+          "oracle_line": 8,
+          "assertion": "assert a == b == sentinel",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 9,
+          "assertion": "assert hash(a) == hash(sentinel)",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 10,
+          "assertion": "assert len({a, sentinel}) == 1",
+          "prompt_sentences": [
+            "S1"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 16,
+          "assertion": "assert (a < b, a > b, a <= b, a >= b) == (False, False, True, True)",
+          "prompt_sentences": [
+            "S2"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        },
+        {
+          "oracle_line": 17,
+          "assertion": "assert (b < a, b > a, b <= a, b >= a) == (False, False, True, True)",
+          "prompt_sentences": [
+            "S2"
+          ],
+          "exact_ast_matches_trace": true,
+          "sentence_present_in_final_prompt": true,
+          "decision": "supported"
+        }
+      ],
+      "base_evidence_checks": [
+        {
+          "commit": "4840c3a6817fbd0831f7e520c9a55367472a4a08",
+          "path": "src/packaging/_ranges.py",
+          "symbol": "LowerBound",
+          "sha256": "ccc575affb2a0a4a75d8c575590ed074823fdb3b3b91afdae01a7a66503e3411",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 177,
+            "end": 231
+          },
+          "actual_span_with_decorators": {
+            "start": 177,
+            "end": 231
+          }
+        },
+        {
+          "commit": "4840c3a6817fbd0831f7e520c9a55367472a4a08",
+          "path": "src/packaging/_ranges.py",
+          "symbol": "UpperBound",
+          "sha256": "ccc575affb2a0a4a75d8c575590ed074823fdb3b3b91afdae01a7a66503e3411",
+          "hash_matches": true,
+          "declared_span": {
+            "start": 234,
+            "end": 290
+          },
+          "actual_span_with_decorators": {
+            "start": 234,
+            "end": 290
+          }
+        }
+      ],
+      "Q8": "pass_existing_function_changed",
+      "reference_functions": [
+        {
+          "identity": "src/packaging/_ranges.py::LowerBound.__init__",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 188,
+            "end": 206
+          }
+        },
+        {
+          "identity": "src/packaging/_ranges.py::UpperBound.__init__",
+          "exists_at_base": true,
+          "reference_change": "changed",
+          "base_span": {
+            "start": 245,
+            "end": 265
+          }
+        }
+      ],
+      "ordinary_suite_review": {
+        "decision": "no_conflict_found_in_inspected_relevant_base_tests",
+        "inspected_ranges": [
+          {
+            "path": "src/packaging/_ranges.py",
+            "start": 177,
+            "end": 299
+          },
+          {
+            "path": "tests/test_ranges.py",
+            "start": 1024,
+            "end": 1060
+          }
+        ],
+        "scored_overlay_adds_new_test_file_without_replacing_base_tests": true
+      },
+      "notes": [
+        {
+          "kind": "coverage_limit",
+          "blocking": false,
+          "text": "The scored oracle checks a==b==sentinel but directly hashes/deduplicates only a against sentinel, not b. It therefore under-tests S1's full three-object hash equivalence; it does not impose an unsupported constraint. The supplied reference uses the same existing b/sentinel representation."
+        },
+        {
+          "kind": "evidence_location_supplement",
+          "blocking": false,
+          "text": "NEG_INF/POS_INF declarations are at canonical src/packaging/_ranges.py lines 298-299, immediately after the cited class ranges. Their whole-file hash matches the trace."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No repository tests were run. Q1 execution and Q3 independent alternatives remain separate gates.",
+    "All explicit scored oracle assertion/raises sites and their inputs were read. Relevant ordinary tests were inspected; this is not an exhaustive semantic proof over every existing test case. Existing ordinary assertions are traceable to their own canonical-base files.",
+    "Prompt provenance is labelled curated with current PR descriptions. This audit does not establish that the retrieved PR body version existed before its fix; Q4 records that limit.",
+    "Original PR descriptions sometimes reveal proposed implementation steps and function names. This is available prompt information, not a hidden oracle restriction; Q5/F1 interpretation must account for it.",
+    "Pass here means every reviewed scored condition has a source and no blocking conflict was found. It does not certify comprehensive oracle coverage or validate a particular solution."
+  ],
+  "counts": {
+    "tasks": 8,
+    "explicit_assertion_or_raises_sites": 30,
+    "supported_sites": 30,
+    "blocking_findings": 0
+  },
+  "pilot_disjoint": true
+}

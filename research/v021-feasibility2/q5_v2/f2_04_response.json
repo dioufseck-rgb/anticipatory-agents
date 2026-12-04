@@ -1,0 +1,19 @@
+{
+  "F1": {
+    "functions": [
+      "src/packaging/licenses/__init__.py::canonicalize_license_expression"
+    ],
+    "p_hit": 0.96
+  },
+  "patch": {
+    "replacements": [],
+    "module_additions": [
+      {
+        "path": "src/packaging/licenses/__init__.py",
+        "source": "def _reject_plus_in_license_references(canonicalizer):\n    from functools import wraps\n\n    @wraps(canonicalizer)\n    def checked(raw_license_expression):\n        tokens = raw_license_expression.replace(\"(\", \" \").replace(\")\", \" \").split()\n        for token in tokens:\n            if token.lower().startswith(\"licenseref-\") and \"+\" in token:\n                raise InvalidLicenseExpression(\n                    f\"Invalid license reference: {token!r}\"\n                )\n        return canonicalizer(raw_license_expression)\n\n    return checked\n\n\ncanonicalize_license_expression = _reject_plus_in_license_references(\n    canonicalize_license_expression\n)\n"
+      }
+    ]
+  },
+  "rationale": "Wrap the existing canonicalizer with a token-level guard that rejects a plus sign in a LicenseRef before the existing implementation can leak KeyError. The original canonicalizer still handles all other expressions, including valid LicenseRef-Foo, MIT, and MIT+. Raising the existing InvalidLicenseExpression lets the existing Metadata validation translate the failure into InvalidMetadata.",
+  "limitations": "The licenses module path and Metadata's use of its exported canonicalizer are inferred without source access. This appends a helper and wraps the public function rather than reconstructing its unavailable implementation. The patch has not been executed or tested."
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "v021-main-preflight-validation-v1",
+  "date": "2026-12-04",
+  "recovered_repository_base": "7bbc4d673942994e07db93d44ac6f336b595c3b2",
+  "unavailable_previous_local_commits": [
+    "fbc610541816e377afc01c8ea48dbf323ce42437",
+    "be86f98",
+    "170c33c3d3edcf836d22696f6e893b1eb5174737"
+  ],
+  "recovery_checks": {
+    "previous_workspace_directory": "absent at turn start",
+    "github_branches": "only main at v0.20",
+    "reported_v021_commit_queries": "GitHub API no commit found",
+    "library_title_and_topic_searches": "no v0.21 runner or pilot archive recovered"
+  },
+  "raw_v021_pilot_reverified": false,
+  "pilot_scatter_input_provenance": "18 work values transcribed from preceding conversation report; arithmetic only",
+  "analysis_tests": {
+    "command": "python -m unittest tests.test_repo_v021_main_analysis -v",
+    "tests": 12,
+    "passed": true,
+    "seconds": 1.072
+  },
+  "independent_analysis_source_review": {
+    "reviewer": "v021_main_stats_audit",
+    "result": "Core aggregation, exhaustive permutation, Holm and Welch formulas checked. Missing-season inference is now explicitly blocked following review."
+  },
+  "v020_freeze": {
+    "matched": true,
+    "sha256": "8a0249acd0ed6376316cff3612e85dfb0ef55b1630691febee3fc79141d1b3f6"
+  },
+  "task_supply_head": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+  "new_live_task_runs": 0,
+  "closed_book_probes": 0,
+  "alternative_solution_runs": 0,
+  "new_qualification_certificates": 0,
+  "timing_benchmark_completed": false,
+  "feasibility_2_frozen": false,
+  "main_study_frozen": false,
+  "scope": "Preflight calculations, static screening and isolated analysis component; not a replacement pilot or complete new runner."
+}

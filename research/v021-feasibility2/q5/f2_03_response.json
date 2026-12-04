@@ -1,0 +1,24 @@
+{
+  "F1": {
+    "functions": [
+      "src/packaging/tags.py::parse_tag",
+      "src/packaging/utils.py::parse_wheel_filename"
+    ],
+    "p_hit": 0.99
+  },
+  "patch": {
+    "replacements": [],
+    "module_additions": [
+      {
+        "path": "src/packaging/tags.py",
+        "source": "from functools import wraps as _wraps_for_empty_tag_validation\n\n\nclass InvalidTag(ValueError):\n    \"\"\"A tag contains an invalid empty component.\"\"\"\n\n\ndef _with_empty_tag_validation(original):\n    @_wraps_for_empty_tag_validation(original)\n    def validated_parse_tag(tag, *args, **kwargs):\n        if any(\n            member == \"\"\n            for component in tag.split(\"-\")\n            for member in component.split(\".\")\n        ):\n            raise InvalidTag(f\"Tag contains an empty component: {tag!r}\")\n        return original(tag, *args, **kwargs)\n\n    return validated_parse_tag\n\n\nparse_tag = _with_empty_tag_validation(parse_tag)\n"
+      },
+      {
+        "path": "src/packaging/utils.py",
+        "source": "from functools import wraps as _wraps_for_invalid_wheel_tag\n\nfrom .tags import InvalidTag as _InvalidEmptyWheelTag\n\n\ndef _with_invalid_wheel_tag_translation(original):\n    @_wraps_for_invalid_wheel_tag(original)\n    def validated_parse_wheel_filename(*args, **kwargs):\n        try:\n            return original(*args, **kwargs)\n        except _InvalidEmptyWheelTag as exc:\n            raise InvalidWheelFilename(str(exc)) from exc\n\n    return validated_parse_wheel_filename\n\n\nparse_wheel_filename = _with_invalid_wheel_tag_translation(parse_wheel_filename)\n"
+      }
+    ]
+  },
+  "rationale": "Expose InvalidTag as a ValueError subclass and reject every empty hyphen-delimited component or dot-compressed member before delegating to the original tag parser. Translate only InvalidTag into InvalidWheelFilename at the wheel-parser boundary. Appended helper wrappers preserve the existing compressed expansion, optional arguments, return values, and UnsortedTagsError behavior without inventing the unseen implementation or introducing interpreter grammar restrictions. functools.wraps preserves the public callable metadata and introspection signature.",
+  "limitations": "This is an untested prompt-only patch. The repository paths are inferred. It relies on module_additions being appended after existing definitions and allowing the final bindings that install the helper wrappers. It uses wrappers rather than reconstructing unseen function bodies; a source-informed implementation would preferably place the checks and exception translation directly in the existing functions. A malformed tag with the wrong number of components and an empty segment also raises InvalidTag, which remains a ValueError."
+}

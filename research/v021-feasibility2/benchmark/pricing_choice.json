@@ -1,0 +1,12 @@
+{
+  "schema": "steward-price-decision-preparation-v1",
+  "status": "awaiting_user_choice",
+  "specified_formula_price": 1371,
+  "specified_work_reserve": 1000,
+  "median_suite_seconds": 46.842421076999926,
+  "median_file_seconds": 0.34167070599960425,
+  "mean_file_median_seconds": 3.0143764949412692,
+  "mean_denominator_price": 156,
+  "all_files_separately_with_cycles": 270,
+  "note": "Raw benchmark remains unchanged. Mean denominator or reserve changes require the user decision requested during ongoing work."
+}

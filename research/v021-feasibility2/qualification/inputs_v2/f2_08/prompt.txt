@@ -1,0 +1,19 @@
+# fix(ranges): stop unbounded bounds sorting above each other
+
+Provenance: curated task with the original pull-request description reproduced below.
+
+## Repository layout
+
+S0. Repository paths are relative to its root. Package source is under src/packaging/; tests under tests/.
+
+## Original description
+
+Minor bug in private `LowerBound` and `UpperBound`, not exposed to end user.
+
+## Acceptance requirements (curated clarification)
+
+S1. For each of LowerBound and UpperBound, a None version denotes one unbounded endpoint regardless of the inclusive argument. Objects constructed with (None, True) and (None, False) must compare equal to each other and to NEG_INF (lower) or POS_INF (upper), have equal hashes, and deduplicate in a set.
+
+S2. In both comparison directions these two spellings must yield < False, > False, <= True, and >= True. Preserve the ordinary finite-bound ordering rules.
+
+S3. No particular value of the stored inclusive field, constructor normalization technique, or private implementation is required; only the stated observable equivalence and order behavior is scored.

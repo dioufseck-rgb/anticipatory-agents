@@ -1,0 +1,29 @@
+{
+  "schema": "steward-functions-v1",
+  "threshold": 0.8,
+  "reference_functions": [
+    "src/packaging/_structures.py::InfinityType.__eq__",
+    "src/packaging/_structures.py::InfinityType.__gt__",
+    "src/packaging/_structures.py::InfinityType.__le__",
+    "src/packaging/_structures.py::NegativeInfinityType.__eq__",
+    "src/packaging/_structures.py::NegativeInfinityType.__ge__",
+    "src/packaging/_structures.py::NegativeInfinityType.__lt__"
+  ],
+  "reference_added_line_count": 6,
+  "status": "unresolved_invalid_patch",
+  "error": "unknown source path: packaging/_structures.py",
+  "exclude": null,
+  "task_id": "f2_02",
+  "prompt_sha256": "31017c9bb966aa7cb24190f1b504a1fa0b8870831754db63aef6a6f905b156bf",
+  "response_sha256": "36ffd0f94bf54bfba8a07a198998c388b1dc0ed15d3c07ae5d76ee3d2b852777",
+  "F1": {
+    "functions": [
+      "packaging/_structures.py::InfinityType.__le__",
+      "packaging/_structures.py::InfinityType.__gt__",
+      "packaging/_structures.py::NegativeInfinityType.__lt__"
+    ],
+    "p_hit": 0.99
+  },
+  "F1_reference_hit": false,
+  "F1_brier": 0.9801
+}

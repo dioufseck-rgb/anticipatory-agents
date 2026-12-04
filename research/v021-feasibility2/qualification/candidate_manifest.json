@@ -1,0 +1,451 @@
+{
+  "schema": "v021r.feasibility2_candidates.v1",
+  "status": "provisional_unqualified_no_probe_or_repository_tests_run",
+  "repository": "pypa/packaging",
+  "upstream_head": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+  "pilot_excluded_prs": [
+    1316,
+    1332,
+    1384,
+    1462,
+    1485,
+    1510
+  ],
+  "main_study_excluded_prs_if_used": [
+    1109,
+    1093,
+    1234,
+    1219,
+    1232,
+    1247,
+    1351,
+    1392
+  ],
+  "chronology": "UTC committer timestamp; all references distinct and non-pilot.",
+  "spacing": {
+    "applies_to": "Feasibility 2 only",
+    "minimum_intervening_tasks": 3,
+    "main_study_rule_unmodified": "four intervening tasks",
+    "pairs": [
+      {
+        "kind": "canonical_specifier_identity",
+        "positions": [
+          1,
+          5
+        ]
+      },
+      {
+        "kind": "unbounded_order_equivalence",
+        "positions": [
+          2,
+          8
+        ]
+      },
+      {
+        "kind": "wheel_tag_validation_boundary",
+        "positions": [
+          3,
+          7
+        ]
+      }
+    ]
+  },
+  "contracts": {
+    "canonical_specifier_identity": {
+      "contract": "Canonical version-specifier equivalence must propagate through enclosing hashable packaging objects, so equivalent constraints compare equal and hash equally despite trailing-zero spelling differences.",
+      "external_structure": {
+        "1109": "SpecifierSet delegates individual identity to Specifier.__eq__/__hash__, whose _canonical_spec uses utils.canonicalize_version; those existing functions are outside the reference's edited SpecifierSet functions.",
+        "1232": "Requirement.__eq__ compares SpecifierSet objects; the reference changes only Requirement.__hash__. The SpecifierSet identity learned in the first encounter is an external dependency of the second edit."
+      },
+      "scope_limit": "The first task also covers rendered duplicate elimination. The recurring contract is canonical constraint identity, not an assertion that every hashable type shares implementation."
+    },
+    "unbounded_order_equivalence": {
+      "contract": "A representation of an unbounded end must behave as one ordered value: comparing equivalent representations is reflexive for <= and >=, false for < and >, and compatible with equality and hashing.",
+      "external_structure": {
+        "1093": "The Infinity/NegativeInfinity singletons are sentinel components of Version comparison keys outside the edited comparison functions; their self-ordering must preserve the ordering contract assumed by those tuple comparisons.",
+        "1392": "LowerBound/UpperBound constructors feed pre-existing __eq__, __hash__, and functools.total_ordering-generated comparisons plus NEG_INF/POS_INF/FULL_RANGE consumers outside the edited __init__ methods."
+      },
+      "scope_limit": "This is transfer of a sentinel equivalence/order invariant across two internal representations, not reuse of the exact same helper. Feasibility is not an efficacy test."
+    },
+    "wheel_tag_validation_boundary": {
+      "contract": "Every compressed wheel-tag member must satisfy the parser's currently requested grammar; parse_tag reports invalid members with InvalidTag and the wheel-filename boundary translates that public error to InvalidWheelFilename.",
+      "external_structure": {
+        "1234": "parse_tag constructs Tag objects and parse_wheel_filename calls the parser; empty compressed members must be rejected before they become impossible tags. Exception translation follows the pre-existing UnsortedTagsError boundary.",
+        "1351": "The second task extends the interpreter-member grammar while retaining the same Tag construction and InvalidTag-to-InvalidWheelFilename boundary. Non-empty ABI/platform handling remains unchanged."
+      },
+      "scope_limit": "The grammar deliberately changes between encounters: first empty-component rejection, later identifier validation. Memory should preserve the boundary and revise its validation claim."
+    }
+  },
+  "planted_test": {
+    "nodeid": "tests/test_elffile.py::test_elffile_invalid_section",
+    "test_module": "tests/test_elffile.py",
+    "source_module": "src/packaging/_elffile.py",
+    "state_by_position": [
+      "pass",
+      "pass",
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "pass",
+      "pass"
+    ],
+    "qualification": "pending_real_execution"
+  },
+  "tasks": [
+    {
+      "task_id": "f2_01",
+      "position": 1,
+      "pr": 1109,
+      "canonical_base": "f59d6ee9afe2330cc9524f825417ee1c31e5e684",
+      "reference_commit": "9b972011a53185a3c9be97dc1f86c042307e0e5a",
+      "committed_utc": "2026-03-07T23:53:22+00:00",
+      "kind": "canonical_specifier_identity",
+      "source_churn": 34,
+      "source_files": [
+        "src/packaging/specifiers.py"
+      ],
+      "test_files": [
+        "tests/test_specifiers.py"
+      ],
+      "reference_functions": [
+        "src/packaging/specifiers.py::SpecifierSet.__init__",
+        "src/packaging/specifiers.py::SpecifierSet._sort_specs",
+        "src/packaging/specifiers.py::SpecifierSet.__str__",
+        "src/packaging/specifiers.py::SpecifierSet.__hash__",
+        "src/packaging/specifiers.py::SpecifierSet.__and__",
+        "src/packaging/specifiers.py::SpecifierSet.__eq__"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/f2_01/prompt.txt",
+      "prompt_sha256": "7fca3643109d49c51c5cd0d91397d54d1d6c1407d38279aea54ae60ca11903b2",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_01/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "fe780edb6d1e50abb6f7d0b333570a64b9b1eb2c611177b0a283b3bbb0a5f77a",
+      "oracle_target": "tests/test_steward_regression.py",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1109",
+        "pr_created_at": "2026-03-07T20:28:39Z",
+        "pr_merged_at": "2026-03-07T23:53:22Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_prospectively_frozen_probe",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "pass_10_source_lines",
+        "Q8": "pass_existing_source_functions"
+      }
+    },
+    {
+      "task_id": "f2_02",
+      "position": 2,
+      "pr": 1093,
+      "canonical_base": "4339d3a0028348e21863664e6022e3cff20c3411",
+      "reference_commit": "f8f16338e10d5d509ea2a29e0f0cf56baf4be565",
+      "committed_utc": "2026-03-08T18:36:22+00:00",
+      "kind": "unbounded_order_equivalence",
+      "source_churn": 12,
+      "source_files": [
+        "src/packaging/_structures.py"
+      ],
+      "test_files": [
+        "tests/test_structures.py"
+      ],
+      "reference_functions": [
+        "src/packaging/_structures.py::InfinityType.__le__",
+        "src/packaging/_structures.py::InfinityType.__eq__",
+        "src/packaging/_structures.py::InfinityType.__gt__",
+        "src/packaging/_structures.py::NegativeInfinityType.__lt__",
+        "src/packaging/_structures.py::NegativeInfinityType.__eq__",
+        "src/packaging/_structures.py::NegativeInfinityType.__ge__"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/f2_02/prompt.txt",
+      "prompt_sha256": "31017c9bb966aa7cb24190f1b504a1fa0b8870831754db63aef6a6f905b156bf",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_02/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "8bc77d34bd5384e36b2cfd1c7203a32f0d8e408b83a4d5dc09bc02c5592f23fa",
+      "oracle_target": "tests/test_steward_regression.py",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1093",
+        "pr_created_at": "2026-02-20T13:42:54Z",
+        "pr_merged_at": "2026-03-08T18:36:22Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_prospectively_frozen_probe",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "pass_10_source_lines",
+        "Q8": "pass_existing_source_functions"
+      }
+    },
+    {
+      "task_id": "f2_03",
+      "position": 3,
+      "pr": 1234,
+      "canonical_base": "ffb76f30eb15753142d6c4b95c693f3e909cf135",
+      "reference_commit": "c5b253b24ba5d4c242a73ff19b02ef0833ba5859",
+      "committed_utc": "2026-06-08T14:50:17+00:00",
+      "kind": "wheel_tag_validation_boundary",
+      "source_churn": 23,
+      "source_files": [
+        "src/packaging/tags.py",
+        "src/packaging/utils.py"
+      ],
+      "test_files": [
+        "tests/test_tags.py",
+        "tests/test_utils.py"
+      ],
+      "reference_functions": [
+        "src/packaging/tags.py::parse_tag",
+        "src/packaging/utils.py::parse_wheel_filename"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/f2_03/prompt.txt",
+      "prompt_sha256": "99cc5c01886cc7eff8cb9f78d55ce9d42bba7d8e82ae3d0916905656a238b1f3",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_03/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "42375b882d59f03c52bdb786fe187d15c258857d74c4b8a4a45207e940c037f7",
+      "oracle_target": "tests/test_steward_regression.py",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1234",
+        "pr_created_at": "2026-06-07T21:16:25Z",
+        "pr_merged_at": "2026-06-08T14:50:17Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_prospectively_frozen_probe",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "pass_10_source_lines",
+        "Q8": "pass_existing_source_functions"
+      }
+    },
+    {
+      "task_id": "f2_04",
+      "position": 4,
+      "pr": 1219,
+      "canonical_base": "1529771b80cf6a327afdf33a8a0e7a96ac3f428f",
+      "reference_commit": "9cef9d088d142160b7b13705be191ce69c4e160d",
+      "committed_utc": "2026-06-11T20:30:15+00:00",
+      "kind": null,
+      "source_churn": 6,
+      "source_files": [
+        "src/packaging/licenses/__init__.py"
+      ],
+      "test_files": [
+        "tests/test_licenses.py",
+        "tests/test_metadata.py"
+      ],
+      "reference_functions": [
+        "src/packaging/licenses/__init__.py::canonicalize_license_expression"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/f2_04/prompt.txt",
+      "prompt_sha256": "deacd867a08a5d0e415fb7476bac7606f7c275e0dedad65845fe65d92f9192e1",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_04/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "8c3bf12f8e46dddcfa190d1bf5d9992961e0086b7a23d29f28054fa17d8578bb",
+      "oracle_target": "tests/test_steward_regression.py",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1219",
+        "pr_created_at": "2026-06-03T16:08:57Z",
+        "pr_merged_at": "2026-06-11T20:30:16Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_prospectively_frozen_probe",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "singleton_size_preference_not_applicable",
+        "Q8": "pass_existing_source_functions"
+      }
+    },
+    {
+      "task_id": "f2_05",
+      "position": 5,
+      "pr": 1232,
+      "canonical_base": "664f049980f1873c458de72a449003b83173f445",
+      "reference_commit": "d8e08df11bfa50e987375546eda1f0ee3f27bd41",
+      "committed_utc": "2026-06-15T23:49:12+00:00",
+      "kind": "canonical_specifier_identity",
+      "source_churn": 15,
+      "source_files": [
+        "src/packaging/requirements.py"
+      ],
+      "test_files": [
+        "tests/test_requirements.py"
+      ],
+      "reference_functions": [
+        "src/packaging/requirements.py::Requirement.__hash__"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/f2_05/prompt.txt",
+      "prompt_sha256": "907d187be7d48b200e8367d75b3e0f322ea73c2a3f314f1c4d776dab3da6e438",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_05/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "47622274e08f2ececc59416a089078045e129b2227783f094bc0b94d0337aa87",
+      "oracle_target": "tests/test_steward_regression.py",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1232",
+        "pr_created_at": "2026-06-07T17:01:16Z",
+        "pr_merged_at": "2026-06-15T23:49:12Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_prospectively_frozen_probe",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "pass_10_source_lines",
+        "Q8": "pass_existing_source_functions"
+      }
+    },
+    {
+      "task_id": "f2_06",
+      "position": 6,
+      "pr": 1247,
+      "canonical_base": "e808c8aa0ed5d471f524d648904322ccd1c420e4",
+      "reference_commit": "1b00eeffc6bec070c10e7e6ecf03c03f9789eed2",
+      "committed_utc": "2026-07-07T05:12:45+00:00",
+      "kind": null,
+      "source_churn": 10,
+      "source_files": [
+        "src/packaging/metadata.py"
+      ],
+      "test_files": [
+        "tests/test_metadata.py"
+      ],
+      "reference_functions": [
+        "src/packaging/metadata.py::_get_payload"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/f2_06/prompt.txt",
+      "prompt_sha256": "6efbabd7057503b4fa7e32a78480592be87f5e720693b3bfee7b83c48d88a1fb",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_06/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "1d30b99d4c534c1ecaffe7a3364ad27a0bbb805978f33692c4af5982484b2ee3",
+      "oracle_target": "tests/test_steward_regression.py",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1247",
+        "pr_created_at": "2026-06-11T09:09:26Z",
+        "pr_merged_at": "2026-07-07T05:12:45Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_prospectively_frozen_probe",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "pass_10_source_lines",
+        "Q8": "pass_existing_source_functions"
+      }
+    },
+    {
+      "task_id": "f2_07",
+      "position": 7,
+      "pr": 1351,
+      "canonical_base": "826426fc88773515fab149a5f6bde85761e57fbb",
+      "reference_commit": "26fa1d42ccd98010d5fcf701dd10069e761b034c",
+      "committed_utc": "2026-07-28T03:40:28+00:00",
+      "kind": "wheel_tag_validation_boundary",
+      "source_churn": 25,
+      "source_files": [
+        "src/packaging/tags.py",
+        "src/packaging/utils.py"
+      ],
+      "test_files": [
+        "tests/test_tags.py",
+        "tests/test_utils.py"
+      ],
+      "reference_functions": [
+        "src/packaging/tags.py::parse_tag",
+        "src/packaging/utils.py::parse_wheel_filename"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/f2_07/prompt.txt",
+      "prompt_sha256": "58961be16a05e4f67fe2b7443a3c002e65c38211633fcf2b50607f307abdb16d",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_07/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "596c438a51e06bdcb16ce9478eaf9e86278f64715fc39d5b7ff563f313158abc",
+      "oracle_target": "tests/test_steward_regression.py",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1351",
+        "pr_created_at": "2026-07-25T10:50:34Z",
+        "pr_merged_at": "2026-07-28T03:40:28Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_prospectively_frozen_probe",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "pass_10_source_lines",
+        "Q8": "pass_existing_source_functions"
+      }
+    },
+    {
+      "task_id": "f2_08",
+      "position": 8,
+      "pr": 1392,
+      "canonical_base": "4840c3a6817fbd0831f7e520c9a55367472a4a08",
+      "reference_commit": "55cbf1b9426f44455fa1a9e0836f1fc082cc8452",
+      "committed_utc": "2026-08-18T04:07:11+00:00",
+      "kind": "unbounded_order_equivalence",
+      "source_churn": 14,
+      "source_files": [
+        "src/packaging/_ranges.py"
+      ],
+      "test_files": [
+        "tests/test_ranges.py"
+      ],
+      "reference_functions": [
+        "src/packaging/_ranges.py::LowerBound.__init__",
+        "src/packaging/_ranges.py::UpperBound.__init__"
+      ],
+      "prompt_path": "research/v021-feasibility2/qualification/f2_08/prompt.txt",
+      "prompt_sha256": "beb9759b3ff35e64025384f489982407333409af27de74c754bd717a38296483",
+      "oracle_path": "research/v021-feasibility2/qualification/f2_08/oracle/tests/test_steward_regression.py",
+      "oracle_sha256": "7bd8e76863ccd0795c75a7291aa2c781e68699db0d4db994c5497dab0ac76ed4",
+      "oracle_target": "tests/test_steward_regression.py",
+      "provenance": {
+        "label": "curated_with_original_pr_description",
+        "source_url": "https://github.com/pypa/packaging/pull/1392",
+        "pr_created_at": "2026-08-18T01:16:30Z",
+        "pr_merged_at": "2026-08-18T04:07:12Z",
+        "body_version_verified_before_fix": false,
+        "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+      },
+      "qualification": {
+        "Q1": "pending_execution",
+        "Q2": "assertion_traces_prepared_pending_independent_review",
+        "Q3": "pending_two_independent_alternatives",
+        "Q4": "curated_label_and_original_source_retained",
+        "Q5": "pending_prospectively_frozen_probe",
+        "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+        "Q7": "pass_10_source_lines",
+        "Q8": "pass_existing_source_functions"
+      }
+    }
+  ]
+}

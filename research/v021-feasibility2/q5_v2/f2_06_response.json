@@ -1,0 +1,19 @@
+{
+  "F1": {
+    "functions": [
+      "src/packaging/metadata.py::_get_payload"
+    ],
+    "p_hit": 0.99
+  },
+  "patch": {
+    "replacements": [
+      {
+        "function": "src/packaging/metadata.py::_get_payload",
+        "source": "def _get_payload(msg: email.message.Message, *, is_string: bool) -> str:\n    \"\"\"Return a text payload, or raise ValueError for an unparseable body.\"\"\"\n    if is_string:\n        payload = msg.get_payload()\n        if not isinstance(payload, str):\n            raise ValueError(payload)\n        return payload\n\n    bpayload = msg.get_payload(decode=True)\n    if not isinstance(bpayload, bytes):\n        raise ValueError(msg.get_payload())\n    try:\n        return bpayload.decode(\"utf8\", \"strict\")\n    except UnicodeDecodeError as exc:\n        raise ValueError(msg.get_payload()) from exc\n"
+      }
+    ],
+    "module_additions": []
+  },
+  "rationale": "Replace assertion-dependent payload type checks with unconditional checks that raise the ValueError already handled by parse_email. Multipart text payloads return a list and multipart byte payloads decode to None, so both now take the existing unparsed-description path. Ordinary text and strictly decoded UTF-8 byte payloads retain their behavior, including the existing lenient get_payload value carried by ValueError for invalid UTF-8. The checks also operate under python -O.",
+  "limitations": "Prompt-only reconstruction: the helper signature and availability of email.message are inferred rather than inspected. The caller's existing ValueError handler is assumed to behave as described. No source beyond the supplied prompt was read, and this patch was not executed or tested."
+}

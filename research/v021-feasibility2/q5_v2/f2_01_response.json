@@ -1,0 +1,29 @@
+{
+  "F1": {
+    "functions": [
+      "src/packaging/specifiers.py::SpecifierSet.__init__",
+      "src/packaging/specifiers.py::SpecifierSet.__str__",
+      "src/packaging/specifiers.py::SpecifierSet.__and__"
+    ],
+    "p_hit": 0.9
+  },
+  "patch": {
+    "replacements": [
+      {
+        "function": "src/packaging/specifiers.py::SpecifierSet.__eq__",
+        "source": "def __eq__(self, other):\n    if isinstance(other, (str, Specifier)):\n        other = SpecifierSet(str(other))\n    elif not isinstance(other, SpecifierSet):\n        return NotImplemented\n    return frozenset(self) == frozenset(other)\n"
+      },
+      {
+        "function": "src/packaging/specifiers.py::SpecifierSet.__hash__",
+        "source": "def __hash__(self):\n    return hash(frozenset(self))\n"
+      },
+      {
+        "function": "src/packaging/specifiers.py::SpecifierSet.__str__",
+        "source": "def __str__(self):\n    rendered = {}\n    for specifier in sorted(self, key=str):\n        rendered.setdefault(specifier, str(specifier))\n    return \",\".join(rendered.values())\n"
+      }
+    ],
+    "module_additions": []
+  },
+  "rationale": "Use Specifier's canonical equality and hashing to deduplicate the comparison and hash keys. Sort the original spellings before deduplicating display entries, giving a deterministic representative and retaining >1.0 for the stated >1.0.0,>1.0 example. The same string conversion removes equivalent duplicates from an intersection and preserves the requested <5.0,>=1.0 ordering. Prerelease policy continues through the existing policy methods.",
+  "limitations": "This is an untested prompt-only patch. It assumes SpecifierSet iteration yields Specifier objects and that Specifier equality and hashing already canonicalize equivalent versions. Existing construction, intersection, iterator implementation and equality coercion could not be inspected. Display retains the lexicographically smallest supplied spelling for each equivalence class; it does not rewrite singleton specifiers into a universal version spelling."
+}

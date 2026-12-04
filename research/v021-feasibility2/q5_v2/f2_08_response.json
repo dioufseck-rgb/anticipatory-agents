@@ -1,0 +1,20 @@
+{
+  "F1": {
+    "functions": [
+      "src/packaging/_ranges.py::LowerBound.__lt__",
+      "src/packaging/_ranges.py::UpperBound.__lt__"
+    ],
+    "p_hit": 0.78
+  },
+  "patch": {
+    "replacements": [],
+    "module_additions": [
+      {
+        "path": "src/packaging/_ranges.py",
+        "source": "def _canonicalize_unbounded_bound_comparisons(bound_type):\n    \"\"\"Give both inclusive spellings of an unbounded endpoint one value.\"\"\"\n    original_hash = bound_type.__hash__\n\n    def wrap_comparison(original, unbounded_result):\n        def compare(self, other):\n            if (\n                isinstance(other, bound_type)\n                and self.version is None\n                and other.version is None\n            ):\n                return unbounded_result\n            return original(self, other)\n\n        return compare\n\n    comparison_results = (\n        (\"__eq__\", True),\n        (\"__ne__\", False),\n        (\"__lt__\", False),\n        (\"__gt__\", False),\n        (\"__le__\", True),\n        (\"__ge__\", True),\n    )\n    originals = {\n        name: getattr(bound_type, name)\n        for name, _ in comparison_results\n    }\n    for name, unbounded_result in comparison_results:\n        setattr(\n            bound_type,\n            name,\n            wrap_comparison(originals[name], unbounded_result),\n        )\n\n    def bound_hash(self):\n        if self.version is None:\n            return hash(None)\n        if original_hash is None:\n            raise TypeError(\n                \"unhashable type: '%s'\" % type(self).__name__\n            )\n        return original_hash(self)\n\n    bound_type.__hash__ = bound_hash\n\n\n_canonicalize_unbounded_bound_comparisons(LowerBound)\n_canonicalize_unbounded_bound_comparisons(UpperBound)\n"
+      }
+    ]
+  },
+  "rationale": "Treat both spellings of an unbounded endpoint within each bound class as one comparison and hash equivalence class. The wrappers also apply to already-created NEG_INF and POS_INF instances. They explicitly provide the required outcomes in both comparison directions and retain the original implementations for finite and mixed finite/unbounded comparisons. Appending a helper accommodates generated equality, hashing, and ordering methods without requiring unavailable function bodies.",
+  "limitations": "This is a prompt-only, unexecuted patch. It assumes the classes live in src/packaging/_ranges.py, expose a version attribute, permit class-method assignment, and that NEG_INF and POS_INF are instances of the respective bound classes. The exact module location, class definitions, and method-generation technique were not provided. Runtime method wrapping is less direct than changing the original definitions, but avoids inventing their finite-bound behavior."
+}

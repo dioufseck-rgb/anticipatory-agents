@@ -1,0 +1,54 @@
+{
+  "schema": "v021r.oracle_trace.v1",
+  "task_id": "f2_04",
+  "prompt_sha256": "deacd867a08a5d0e415fb7476bac7606f7c275e0dedad65845fe65d92f9192e1",
+  "oracle_sha256": "8c3bf12f8e46dddcfa190d1bf5d9992961e0086b7a23d29f28054fa17d8578bb",
+  "prompt_sentences": {
+    "S1": "canonicalize_license_expression('LicenseRef-Foo+') must raise InvalidLicenseExpression instead of leaking KeyError, because the '+' suffix is permitted on a license identifier but not a LicenseRef.",
+    "S2": "The same invalid LicenseRef in Metadata.license_expression must be reported through the existing InvalidMetadata validation error. Preserve valid 'LicenseRef-Foo', 'MIT', and 'MIT+' handling; no exact error message is required."
+  },
+  "assertions": [
+    {
+      "oracle_line": 7,
+      "assertion": "with pytest.raises(InvalidLicenseExpression):",
+      "prompt_sentences": [
+        "S1"
+      ]
+    },
+    {
+      "oracle_line": 13,
+      "assertion": "with pytest.raises(InvalidMetadata):",
+      "prompt_sentences": [
+        "S2"
+      ]
+    }
+  ],
+  "base_evidence": [
+    {
+      "commit": "1529771b80cf6a327afdf33a8a0e7a96ac3f428f",
+      "path": "src/packaging/metadata.py",
+      "symbol": "_Validator._process_license_expression",
+      "location": {
+        "start": 713,
+        "end": 719
+      },
+      "description": "Metadata validation wraps ValueError from license normalization as InvalidMetadata.",
+      "sha256": "628fbc0aad45d09044731d78a976d9b3e70feee79a40f2e072fa1fc04a6fded7"
+    },
+    {
+      "commit": "1529771b80cf6a327afdf33a8a0e7a96ac3f428f",
+      "path": "tests/test_metadata.py",
+      "symbol": "TestMetadata",
+      "location": {
+        "start": 283,
+        "end": 911
+      },
+      "description": "Base license-expression validation cases establish the public error contract.",
+      "sha256": "75d1544e55d961d875092a2949be971131faa8e2642e6aae4e9108e720f011d1"
+    }
+  ],
+  "ordinary_suite": "The ordinary canonical suite is scored as the regression contract already present at base. Its complete file contents and base SHA are retained; every existing assertion's source is that same base test file, not a later reference-only expectation.",
+  "adaptations": [
+    "Exact error-message matching from upstream regressions is diagnostic-only; public exception type and requested behavior are scored."
+  ]
+}

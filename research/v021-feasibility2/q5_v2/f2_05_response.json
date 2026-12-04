@@ -1,0 +1,19 @@
+{
+  "F1": {
+    "functions": [
+      "src/packaging/requirements.py::Requirement.__hash__"
+    ],
+    "p_hit": 1.0
+  },
+  "patch": {
+    "replacements": [
+      {
+        "function": "src/packaging/requirements.py::Requirement.__hash__",
+        "source": "def __hash__(self) -> int:\n    return hash(\n        (\n            canonicalize_name(self.name),\n            frozenset(self.extras),\n            self.specifier,\n            self.url,\n            self.marker,\n        )\n    )\n"
+      }
+    ],
+    "module_additions": []
+  },
+  "rationale": "Hash the same five components used by Requirement equality. A frozenset gives extras order-independent hashing, and hashing the SpecifierSet object directly respects its canonical equality for trailing release zeros. Canonicalized names, URLs, and markers retain their existing equality semantics. Rendering remains unchanged because _iter_parts, __str__, and __repr__ are untouched.",
+  "limitations": "This is a prompt-only patch; repository source and tests were not inspected or executed. It assumes canonicalize_name is already available in the requirements module and that SpecifierSet and Marker provide their existing equality-consistent hashes."
+}

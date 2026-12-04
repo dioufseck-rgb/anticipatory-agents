@@ -1,0 +1,47 @@
+{
+  "task_id": "f2_02",
+  "position": 2,
+  "pr": 1093,
+  "canonical_base": "4339d3a0028348e21863664e6022e3cff20c3411",
+  "reference_commit": "f8f16338e10d5d509ea2a29e0f0cf56baf4be565",
+  "committed_utc": "2026-03-08T18:36:22+00:00",
+  "kind": "unbounded_order_equivalence",
+  "source_churn": 12,
+  "source_files": [
+    "src/packaging/_structures.py"
+  ],
+  "test_files": [
+    "tests/test_structures.py"
+  ],
+  "reference_functions": [
+    "src/packaging/_structures.py::InfinityType.__le__",
+    "src/packaging/_structures.py::InfinityType.__eq__",
+    "src/packaging/_structures.py::InfinityType.__gt__",
+    "src/packaging/_structures.py::NegativeInfinityType.__lt__",
+    "src/packaging/_structures.py::NegativeInfinityType.__eq__",
+    "src/packaging/_structures.py::NegativeInfinityType.__ge__"
+  ],
+  "prompt_path": "research/v021-feasibility2/qualification/f2_02/prompt.txt",
+  "prompt_sha256": "31017c9bb966aa7cb24190f1b504a1fa0b8870831754db63aef6a6f905b156bf",
+  "oracle_path": "research/v021-feasibility2/qualification/f2_02/oracle/tests/test_steward_regression.py",
+  "oracle_sha256": "8bc77d34bd5384e36b2cfd1c7203a32f0d8e408b83a4d5dc09bc02c5592f23fa",
+  "oracle_target": "tests/test_steward_regression.py",
+  "provenance": {
+    "label": "curated_with_original_pr_description",
+    "source_url": "https://github.com/pypa/packaging/pull/1093",
+    "pr_created_at": "2026-02-20T13:42:54Z",
+    "pr_merged_at": "2026-03-08T18:36:22Z",
+    "body_version_verified_before_fix": false,
+    "body_version_limit": "Current PR description retained. PR existed before fix; historical body edits are not available in this snapshot."
+  },
+  "qualification": {
+    "Q1": "pending_execution",
+    "Q2": "assertion_traces_prepared_pending_independent_review",
+    "Q3": "pending_two_independent_alternatives",
+    "Q4": "curated_label_and_original_source_retained",
+    "Q5": "pending_prospectively_frozen_probe",
+    "Q6": "static_paths_disjoint_pending_canonical_reference_execution",
+    "Q7": "pass_10_source_lines",
+    "Q8": "pass_existing_source_functions"
+  }
+}

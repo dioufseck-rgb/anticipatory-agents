@@ -1,0 +1,79 @@
+{
+  "schema": "v021r.oracle_trace.v2",
+  "task_id": "f2_06",
+  "prompt_sha256": "1df97e9ac93430d4b496cfae5d420142089e3f9a77d7a8278462609ff994c096",
+  "oracle_sha256": "1d30b99d4c534c1ecaffe7a3364ad27a0bbb805978f33692c4af5982484b2ee3",
+  "prompt_sentences": {
+    "S0": "Repository paths are relative to its root. Package source is under src/packaging/; tests under tests/.",
+    "S1": "metadata.parse_email must accept either str or UTF-8 bytes containing a multipart/mixed metadata body without a bare AssertionError or invalid description value in the raw mapping.",
+    "S2": "For the example below it must preserve raw['name'] == 'example', omit 'description' from raw, and retain a 'description' entry in the unparsed mapping. The internal representation of that unparsed value is not constrained.",
+    "S3": "Use this reproducer for either text or its UTF-8 encoding:\nMetadata-Version: 2.1\nName: example\nContent-Type: multipart/mixed; boundary=\"BOUND\"\n\n--BOUND\nContent-Type: text/plain\n\nthe description\n--BOUND--\n"
+  },
+  "assertions": [
+    {
+      "oracle_line": 12,
+      "assertion": "assert raw['name'] == 'example'",
+      "prompt_sentences": [
+        "S2"
+      ]
+    },
+    {
+      "oracle_line": 13,
+      "assertion": "assert 'description' not in raw",
+      "prompt_sentences": [
+        "S2"
+      ]
+    },
+    {
+      "oracle_line": 14,
+      "assertion": "assert 'description' in unparsed",
+      "prompt_sentences": [
+        "S2"
+      ]
+    }
+  ],
+  "base_evidence": [
+    {
+      "commit": "e808c8aa0ed5d471f524d648904322ccd1c420e4",
+      "path": "src/packaging/metadata.py",
+      "symbol": "parse_email",
+      "location": {
+        "start": 332,
+        "end": 510
+      },
+      "description": "The caller catches ValueError from _get_payload and routes descriptions to unparsed.",
+      "sha256": "d0b1d317e772a7a2e9ab907754b02c4b8c96233c423b11d060f607afd71db92e"
+    },
+    {
+      "commit": "e808c8aa0ed5d471f524d648904322ccd1c420e4",
+      "path": "tests/test_metadata.py",
+      "symbol": "TestRawMetadata",
+      "location": {
+        "start": 18,
+        "end": 260
+      },
+      "description": "Base contains unparsed-description and raw-name behavior.",
+      "sha256": "351ba0df9ab644f284b878ca1f90ec89ecac79708ca3a8a4e08ae4e57cb059ee"
+    },
+    {
+      "commit": "e808c8aa0ed5d471f524d648904322ccd1c420e4",
+      "kind": "base_tree_layout",
+      "prompt_sentence": "S0",
+      "git_command": [
+        "git",
+        "ls-tree",
+        "-d",
+        "e808c8aa0ed5d471f524d648904322ccd1c420e4",
+        "src/packaging",
+        "tests"
+      ],
+      "output": "040000 tree 57c916fc77eca6309a882f6d361086b6f2960667\tsrc/packaging\n040000 tree eb2c59a1373f0f2597fc7770edaafd6f5eb336e0\ttests\n",
+      "output_sha256": "d1f4f088f99c81e605be321b80ad36cec9cf8564728333c0701e6b93f0ddfd01",
+      "description": "Both repository-relative directories exist in the canonical base; this adds no function-level location evidence."
+    }
+  ],
+  "ordinary_suite": "The ordinary canonical suite is scored as the regression contract already present at base. Its complete file contents and base SHA are retained; every existing assertion's source is that same base test file, not a later reference-only expectation.",
+  "adaptations": [],
+  "previous_prompt_sha256": "6efbabd7057503b4fa7e32a78480592be87f5e720693b3bfee7b83c48d88a1fb",
+  "input_revision_note": "Only uniform S0 layout fact added. All scored assertions, their S1+ requirement traces, and oracle hash are unchanged."
+}
