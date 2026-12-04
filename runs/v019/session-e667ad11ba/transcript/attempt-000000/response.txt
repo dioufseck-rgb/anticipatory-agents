@@ -1,0 +1,91 @@
+{
+  "packet_id": "a9da547e24ef91dec1b49cdce2f58edf2c3a65673e5369c00d7f743afce9c4d8",
+  "action": "cycle",
+  "rationale": "The integrated tour records five food-positive A markers out of five and one food-positive B marker out of five. My explicitly chosen add-one smoothing gives upper 6/7 and lower 2/7, not supplied priors. Upper has positive expected score under a binary refill bet. Move four commands toward upper while launch-depot return remains affordable. Capture representative positive A and negative B cells for later explicit projections.",
+  "anticipation": {
+    "expected": "Four movements cost 400 plus this 20 fee, ending at [35,3] with 580. Newly returned corridor observations should not yet disclose the focal station.",
+    "could_refute": "An unexpected corridor food receipt would change the recovery options; later exact station absence would refute the upper food expectation."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.8571428571428571
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "selected_route": "upper",
+  "p_leg": 0.8571428571428571,
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_stranded_if_bet": 0.1428571428571429,
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 0.8571428571428571,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_stranded_if_bet": 0.1428571428571429,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    },
+    {
+      "route": "lower",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    }
+  ],
+  "leg_target": [
+    39,
+    3
+  ],
+  "return_affordable": true,
+  "depends_on_prediction": false,
+  "updates": {
+    "integrate": true,
+    "capture": [
+      {
+        "anchor": [
+          25,
+          6
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "label": "Food-positive A station example"
+      },
+      {
+        "anchor": [
+          28,
+          6
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "label": "Food-negative B station example"
+      }
+    ]
+  },
+  "commands": [
+    "N",
+    "N",
+    "N",
+    "E"
+  ],
+  "execute": 4
+}

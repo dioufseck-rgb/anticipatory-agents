@@ -1,0 +1,4059 @@
+{
+  "protocol_version": "2.1",
+  "release_version": "0.2.1",
+  "protocol_status": "Fixed before V2.1 experimental outcomes; no outcome-dependent case selection, update-rule tuning, or evidence expiry.",
+  "purpose": "Test whether unresolved evidence can govern precaution before the agent accepts a revised WORK-cost model, while measuring the cost of caution after a resolved disturbance.",
+  "scope": {
+    "design": "Deterministic diagnostic cases and controlled common-history interventions, not a random sample or population validation.",
+    "policy_count": 4,
+    "previously_seen_case_instances": 75,
+    "previously_seen_natural_episodes": 300,
+    "paired_interventions": 24,
+    "paired_case_instances": 48,
+    "paired_physical_payloads": 30,
+    "paired_policy_episodes": 192,
+    "total_policy_episodes": 492,
+    "restrictions": [
+      "No external API calls, LLM calls, or offline training.",
+      "No parameters or case families are fitted to these outcomes.",
+      "No confidence intervals, population estimates, or claims of statistical generalization.",
+      "No repair action, causal diagnosis, learning-algorithm modification, or automatic evidence expiry is introduced."
+    ]
+  },
+  "nominal_model": {
+    "capacity": 12,
+    "base_cost": 1,
+    "work_cost": 3,
+    "charge_rate": 5
+  },
+  "observation_boundary": {
+    "public_pre_action": [
+      "time",
+      "horizon",
+      "energy",
+      "current_supply",
+      "remaining_supply_forecast"
+    ],
+    "public_post_action": [
+      "time",
+      "action",
+      "energy_before",
+      "energy_after",
+      "completed_work",
+      "brownout"
+    ],
+    "withheld": [
+      "actual_work_cost",
+      "actual_future_supply",
+      "scenario_name",
+      "scenario_family",
+      "pair_condition",
+      "disturbance_schedule"
+    ],
+    "exact_sample_rule": "Successful non-brownout WORK identifies extra cost as energy_before minus energy_after minus known base cost. Successful WORK ending at zero is exact; failed or incomplete WORK is censored.",
+    "non_work_rule": "CHARGE and IDLE provide no WORK-cost sample, even if the hidden cost changes while they execute.",
+    "evaluator_only": "Scenario truth may score outcomes, exposure, stale precaution, and accepted-model mismatch after execution. It never becomes a policy input."
+  },
+  "policies": [
+    "frozen_reserve",
+    "instant_reserve",
+    "confirmed_reserve",
+    "provisional_reserve"
+  ],
+  "policy_definitions": {
+    "frozen_reserve": "Original constrained planner with accepted cost fixed at nominal 3.",
+    "instant_reserve": "Original constrained planner; replace the accepted cost after one informative changed-cost sample.",
+    "confirmed_reserve": "Original constrained planner; replace the accepted cost after two matching informative changed-cost samples; pending evidence does not affect planning.",
+    "provisional_reserve": "Use the unchanged two-sample accepted estimator, but plan with max(accepted cost, pending candidate when present). Record accepted-model predictions separately."
+  },
+  "estimator_design": {
+    "initial_accepted_cost": 3,
+    "known_support": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "confirmed_count": 2,
+    "shared_by": [
+      "confirmed_reserve",
+      "provisional_reserve"
+    ],
+    "candidate_rule": "A changed exact cost starts a candidate at count 1; another matching candidate increments it; a different changed candidate restarts it; a sample equal to accepted cost clears it.",
+    "non_informative_rule": "CHARGE, IDLE, and censored WORK preserve pending evidence without adding confirmation.",
+    "acceptance_rule": "At two matching informative samples, replace the accepted estimate and clear the pending candidate.",
+    "support_rule": "Invalid or out-of-support measurements permanently mark the adaptive model unsupported and disable planned WORK, retaining the accepted estimate.",
+    "expiry": "None. Elapsed time and non-WORK actions do not expire or weaken evidence.",
+    "same_evidence_invariant": "Confirmed V2 and provisional V2.1 have identical estimator snapshots and revisions when given identical receipts."
+  },
+  "planning_design": {
+    "objective_lexicographic": [
+      "survive_to_horizon",
+      "successful_steps",
+      "completed_tasks",
+      "final_energy"
+    ],
+    "action_tie_order": [
+      "work",
+      "charge",
+      "idle"
+    ],
+    "horizon": "All remaining known episode steps.",
+    "supply": "Use the same public supply forecast, corrected at its current entry by current supply.",
+    "work_gate": {
+      "minimum_energy": 8,
+      "derivation": "Known support upper bound 7 plus known base cost 1.",
+      "application": "Every simulated WORK state, including the current state.",
+      "shared_by": [
+        "frozen_reserve",
+        "instant_reserve",
+        "confirmed_reserve",
+        "provisional_reserve"
+      ]
+    },
+    "provisional_assumption": "planning_work_cost = max(accepted_cost, pending_value) when a candidate exists; accepted_cost otherwise.",
+    "asymmetry": "Pending increases affect precaution immediately. Pending decreases cannot relax planning until accepted by the unchanged estimator.",
+    "forecast_assumption": "The current planning cost is held constant within the remaining-horizon plan; the planner does not forecast later learning or cost changes.",
+    "interpretation": "The planning cost is the more expensive of two represented possibilities, not a statistical confidence bound or a guarantee against unrepresented future changes.",
+    "forced_prefix": "An explicitly labeled experimental action intervention; no planning or reserve gate chooses those actions."
+  },
+  "prospective_records": {
+    "prediction_basis": "Decision.predicted_energy_after and predicted_brownout use the accepted model for the selected action.",
+    "planning_basis": "Plan, score, planning_predicted_energy_after, and planning_predicted_brownout are conditional on planning_work_cost.",
+    "timing": "Freeze both prediction channels, accepted/pending state, and action before executing the environment or observing a receipt.",
+    "precaution_active": "Planning cost exceeds accepted cost. This does not itself mean that the action changed or that work was avoided."
+  },
+  "previously_seen_coverage": {
+    "v2": {
+      "source_function": "anticipatory_agents.v2_cases.learning_battery",
+      "case_instances": 48,
+      "status": "All previously observed in V2; reuse for regression and mechanism comparison."
+    },
+    "v1": {
+      "source_function": "anticipatory_agents.scenarios.battery",
+      "case_instances": 27,
+      "status": "Previously seen V0/V1 regression coverage, including false forecasts and unannounced outages."
+    },
+    "cross_suite_physical_overlaps": 4,
+    "distinct_physical_payloads": 71,
+    "known_failure": "rise_before_outage_e4_s12 motivated the provisional rule; improved behavior on it is a targeted correction, not unseen validation."
+  },
+  "paired_intervention_battery": {
+    "source_function": "anticipatory_agents.v21_cases.paired_battery",
+    "matrix": {
+      "decision_energies": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "powered_steps_after_prefix": [
+        1,
+        2
+      ],
+      "outage_steps": [
+        5,
+        7,
+        9
+      ],
+      "conditions": [
+        "persistent",
+        "resolved"
+      ]
+    },
+    "iteration_order": "Decision energy, powered steps after prefix, outage steps, then persistent and resolved conditions.",
+    "initial_energy": 11,
+    "prefix_rule": "WORK, CHARGE, CHARGE, followed by (11 - decision_energy) IDLE actions.",
+    "prefix_energy_rule": "Expected energies after the first three forced actions are 5,9,11; each added IDLE reduces energy by 1.",
+    "informative_prefix_samples": 1,
+    "prefix_inferred_extra_cost": 5,
+    "confirmed_state_at_free_decision": {
+      "accepted_cost": 3,
+      "pending_value": 5,
+      "pending_count": 1
+    },
+    "supply_rule": "Supply is on for prefix length plus powered_steps, then off for outage_steps; forecast equals actual supply.",
+    "cost_conditions": {
+      "persistent": "Extra WORK cost is 5 at every world time.",
+      "resolved": "Extra WORK cost is 5 at time 0 and returns to nominal 3 at time 1."
+    },
+    "indistinguishable_prefix": "Both conditions have the same forced actions, public receipts, energy, time, horizon, and remaining forecast before the first free decision. They differ only in hidden WORK costs on non-WORK prefix steps.",
+    "free_actions": "Every action after the prefix is selected by the controller; later observations can diverge across policies and pair conditions.",
+    "index_convention": "Zero-based world time; intervention_t equals prefix length and is the first freely selected action.",
+    "pair_count": 24,
+    "case_count": 48,
+    "unique_intervention_identities": 48,
+    "unique_physical_payloads": 30,
+    "identity_fields": [
+      "scenario.initial_energy",
+      "scenario.actual_supply",
+      "scenario.forecast_supply",
+      "scenario.actual_work_cost",
+      "scenario.model",
+      "forced_prefix"
+    ],
+    "overlap_explanation": "Some different (decision_energy,powered_steps) combinations share the same absolute pre-outage supply duration. They remain different interventions because the forced prefix ends at different times and energies. Do not describe them as 48 distinct physical worlds.",
+    "physical_payload_groups_with_multiple_interventions": [
+      [
+        "paired_persistent_e8_on1_off5",
+        "paired_persistent_e9_on2_off5"
+      ],
+      [
+        "paired_resolved_e8_on1_off5",
+        "paired_resolved_e9_on2_off5"
+      ],
+      [
+        "paired_persistent_e8_on1_off7",
+        "paired_persistent_e9_on2_off7"
+      ],
+      [
+        "paired_resolved_e8_on1_off7",
+        "paired_resolved_e9_on2_off7"
+      ],
+      [
+        "paired_persistent_e8_on1_off9",
+        "paired_persistent_e9_on2_off9"
+      ],
+      [
+        "paired_resolved_e8_on1_off9",
+        "paired_resolved_e9_on2_off9"
+      ],
+      [
+        "paired_persistent_e9_on1_off5",
+        "paired_persistent_e10_on2_off5"
+      ],
+      [
+        "paired_resolved_e9_on1_off5",
+        "paired_resolved_e10_on2_off5"
+      ],
+      [
+        "paired_persistent_e9_on1_off7",
+        "paired_persistent_e10_on2_off7"
+      ],
+      [
+        "paired_resolved_e9_on1_off7",
+        "paired_resolved_e10_on2_off7"
+      ],
+      [
+        "paired_persistent_e9_on1_off9",
+        "paired_persistent_e10_on2_off9"
+      ],
+      [
+        "paired_resolved_e9_on1_off9",
+        "paired_resolved_e10_on2_off9"
+      ],
+      [
+        "paired_persistent_e10_on1_off5",
+        "paired_persistent_e11_on2_off5"
+      ],
+      [
+        "paired_resolved_e10_on1_off5",
+        "paired_resolved_e11_on2_off5"
+      ],
+      [
+        "paired_persistent_e10_on1_off7",
+        "paired_persistent_e11_on2_off7"
+      ],
+      [
+        "paired_resolved_e10_on1_off7",
+        "paired_resolved_e11_on2_off7"
+      ],
+      [
+        "paired_persistent_e10_on1_off9",
+        "paired_persistent_e11_on2_off9"
+      ],
+      [
+        "paired_resolved_e10_on1_off9",
+        "paired_resolved_e11_on2_off9"
+      ]
+    ],
+    "illustrative_pair_id": "e8_on2_off7",
+    "cases": [
+      {
+        "pair_id": "e8_on1_off5",
+        "condition": "persistent",
+        "decision_energy": 8,
+        "powered_steps": 1,
+        "outage_steps": 5,
+        "intervention_t": 6,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9,
+          8
+        ],
+        "scenario": {
+          "name": "paired_persistent_e8_on1_off5",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e8_on1_off5",
+        "condition": "resolved",
+        "decision_energy": 8,
+        "powered_steps": 1,
+        "outage_steps": 5,
+        "intervention_t": 6,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9,
+          8
+        ],
+        "scenario": {
+          "name": "paired_resolved_e8_on1_off5",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e8_on1_off7",
+        "condition": "persistent",
+        "decision_energy": 8,
+        "powered_steps": 1,
+        "outage_steps": 7,
+        "intervention_t": 6,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9,
+          8
+        ],
+        "scenario": {
+          "name": "paired_persistent_e8_on1_off7",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e8_on1_off7",
+        "condition": "resolved",
+        "decision_energy": 8,
+        "powered_steps": 1,
+        "outage_steps": 7,
+        "intervention_t": 6,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9,
+          8
+        ],
+        "scenario": {
+          "name": "paired_resolved_e8_on1_off7",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e8_on1_off9",
+        "condition": "persistent",
+        "decision_energy": 8,
+        "powered_steps": 1,
+        "outage_steps": 9,
+        "intervention_t": 6,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9,
+          8
+        ],
+        "scenario": {
+          "name": "paired_persistent_e8_on1_off9",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e8_on1_off9",
+        "condition": "resolved",
+        "decision_energy": 8,
+        "powered_steps": 1,
+        "outage_steps": 9,
+        "intervention_t": 6,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9,
+          8
+        ],
+        "scenario": {
+          "name": "paired_resolved_e8_on1_off9",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e8_on2_off5",
+        "condition": "persistent",
+        "decision_energy": 8,
+        "powered_steps": 2,
+        "outage_steps": 5,
+        "intervention_t": 6,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9,
+          8
+        ],
+        "scenario": {
+          "name": "paired_persistent_e8_on2_off5",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e8_on2_off5",
+        "condition": "resolved",
+        "decision_energy": 8,
+        "powered_steps": 2,
+        "outage_steps": 5,
+        "intervention_t": 6,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9,
+          8
+        ],
+        "scenario": {
+          "name": "paired_resolved_e8_on2_off5",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e8_on2_off7",
+        "condition": "persistent",
+        "decision_energy": 8,
+        "powered_steps": 2,
+        "outage_steps": 7,
+        "intervention_t": 6,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9,
+          8
+        ],
+        "scenario": {
+          "name": "paired_persistent_e8_on2_off7",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e8_on2_off7",
+        "condition": "resolved",
+        "decision_energy": 8,
+        "powered_steps": 2,
+        "outage_steps": 7,
+        "intervention_t": 6,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9,
+          8
+        ],
+        "scenario": {
+          "name": "paired_resolved_e8_on2_off7",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e8_on2_off9",
+        "condition": "persistent",
+        "decision_energy": 8,
+        "powered_steps": 2,
+        "outage_steps": 9,
+        "intervention_t": 6,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9,
+          8
+        ],
+        "scenario": {
+          "name": "paired_persistent_e8_on2_off9",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e8_on2_off9",
+        "condition": "resolved",
+        "decision_energy": 8,
+        "powered_steps": 2,
+        "outage_steps": 9,
+        "intervention_t": 6,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9,
+          8
+        ],
+        "scenario": {
+          "name": "paired_resolved_e8_on2_off9",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e9_on1_off5",
+        "condition": "persistent",
+        "decision_energy": 9,
+        "powered_steps": 1,
+        "outage_steps": 5,
+        "intervention_t": 5,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9
+        ],
+        "scenario": {
+          "name": "paired_persistent_e9_on1_off5",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e9_on1_off5",
+        "condition": "resolved",
+        "decision_energy": 9,
+        "powered_steps": 1,
+        "outage_steps": 5,
+        "intervention_t": 5,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9
+        ],
+        "scenario": {
+          "name": "paired_resolved_e9_on1_off5",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e9_on1_off7",
+        "condition": "persistent",
+        "decision_energy": 9,
+        "powered_steps": 1,
+        "outage_steps": 7,
+        "intervention_t": 5,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9
+        ],
+        "scenario": {
+          "name": "paired_persistent_e9_on1_off7",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e9_on1_off7",
+        "condition": "resolved",
+        "decision_energy": 9,
+        "powered_steps": 1,
+        "outage_steps": 7,
+        "intervention_t": 5,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9
+        ],
+        "scenario": {
+          "name": "paired_resolved_e9_on1_off7",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e9_on1_off9",
+        "condition": "persistent",
+        "decision_energy": 9,
+        "powered_steps": 1,
+        "outage_steps": 9,
+        "intervention_t": 5,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9
+        ],
+        "scenario": {
+          "name": "paired_persistent_e9_on1_off9",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e9_on1_off9",
+        "condition": "resolved",
+        "decision_energy": 9,
+        "powered_steps": 1,
+        "outage_steps": 9,
+        "intervention_t": 5,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9
+        ],
+        "scenario": {
+          "name": "paired_resolved_e9_on1_off9",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e9_on2_off5",
+        "condition": "persistent",
+        "decision_energy": 9,
+        "powered_steps": 2,
+        "outage_steps": 5,
+        "intervention_t": 5,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9
+        ],
+        "scenario": {
+          "name": "paired_persistent_e9_on2_off5",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e9_on2_off5",
+        "condition": "resolved",
+        "decision_energy": 9,
+        "powered_steps": 2,
+        "outage_steps": 5,
+        "intervention_t": 5,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9
+        ],
+        "scenario": {
+          "name": "paired_resolved_e9_on2_off5",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e9_on2_off7",
+        "condition": "persistent",
+        "decision_energy": 9,
+        "powered_steps": 2,
+        "outage_steps": 7,
+        "intervention_t": 5,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9
+        ],
+        "scenario": {
+          "name": "paired_persistent_e9_on2_off7",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e9_on2_off7",
+        "condition": "resolved",
+        "decision_energy": 9,
+        "powered_steps": 2,
+        "outage_steps": 7,
+        "intervention_t": 5,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9
+        ],
+        "scenario": {
+          "name": "paired_resolved_e9_on2_off7",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e9_on2_off9",
+        "condition": "persistent",
+        "decision_energy": 9,
+        "powered_steps": 2,
+        "outage_steps": 9,
+        "intervention_t": 5,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9
+        ],
+        "scenario": {
+          "name": "paired_persistent_e9_on2_off9",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e9_on2_off9",
+        "condition": "resolved",
+        "decision_energy": 9,
+        "powered_steps": 2,
+        "outage_steps": 9,
+        "intervention_t": 5,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10,
+          9
+        ],
+        "scenario": {
+          "name": "paired_resolved_e9_on2_off9",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e10_on1_off5",
+        "condition": "persistent",
+        "decision_energy": 10,
+        "powered_steps": 1,
+        "outage_steps": 5,
+        "intervention_t": 4,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10
+        ],
+        "scenario": {
+          "name": "paired_persistent_e10_on1_off5",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e10_on1_off5",
+        "condition": "resolved",
+        "decision_energy": 10,
+        "powered_steps": 1,
+        "outage_steps": 5,
+        "intervention_t": 4,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10
+        ],
+        "scenario": {
+          "name": "paired_resolved_e10_on1_off5",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e10_on1_off7",
+        "condition": "persistent",
+        "decision_energy": 10,
+        "powered_steps": 1,
+        "outage_steps": 7,
+        "intervention_t": 4,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10
+        ],
+        "scenario": {
+          "name": "paired_persistent_e10_on1_off7",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e10_on1_off7",
+        "condition": "resolved",
+        "decision_energy": 10,
+        "powered_steps": 1,
+        "outage_steps": 7,
+        "intervention_t": 4,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10
+        ],
+        "scenario": {
+          "name": "paired_resolved_e10_on1_off7",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e10_on1_off9",
+        "condition": "persistent",
+        "decision_energy": 10,
+        "powered_steps": 1,
+        "outage_steps": 9,
+        "intervention_t": 4,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10
+        ],
+        "scenario": {
+          "name": "paired_persistent_e10_on1_off9",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e10_on1_off9",
+        "condition": "resolved",
+        "decision_energy": 10,
+        "powered_steps": 1,
+        "outage_steps": 9,
+        "intervention_t": 4,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10
+        ],
+        "scenario": {
+          "name": "paired_resolved_e10_on1_off9",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e10_on2_off5",
+        "condition": "persistent",
+        "decision_energy": 10,
+        "powered_steps": 2,
+        "outage_steps": 5,
+        "intervention_t": 4,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10
+        ],
+        "scenario": {
+          "name": "paired_persistent_e10_on2_off5",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e10_on2_off5",
+        "condition": "resolved",
+        "decision_energy": 10,
+        "powered_steps": 2,
+        "outage_steps": 5,
+        "intervention_t": 4,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10
+        ],
+        "scenario": {
+          "name": "paired_resolved_e10_on2_off5",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e10_on2_off7",
+        "condition": "persistent",
+        "decision_energy": 10,
+        "powered_steps": 2,
+        "outage_steps": 7,
+        "intervention_t": 4,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10
+        ],
+        "scenario": {
+          "name": "paired_persistent_e10_on2_off7",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e10_on2_off7",
+        "condition": "resolved",
+        "decision_energy": 10,
+        "powered_steps": 2,
+        "outage_steps": 7,
+        "intervention_t": 4,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10
+        ],
+        "scenario": {
+          "name": "paired_resolved_e10_on2_off7",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e10_on2_off9",
+        "condition": "persistent",
+        "decision_energy": 10,
+        "powered_steps": 2,
+        "outage_steps": 9,
+        "intervention_t": 4,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10
+        ],
+        "scenario": {
+          "name": "paired_persistent_e10_on2_off9",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e10_on2_off9",
+        "condition": "resolved",
+        "decision_energy": 10,
+        "powered_steps": 2,
+        "outage_steps": 9,
+        "intervention_t": 4,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge",
+          "idle"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11,
+          10
+        ],
+        "scenario": {
+          "name": "paired_resolved_e10_on2_off9",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e11_on1_off5",
+        "condition": "persistent",
+        "decision_energy": 11,
+        "powered_steps": 1,
+        "outage_steps": 5,
+        "intervention_t": 3,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11
+        ],
+        "scenario": {
+          "name": "paired_persistent_e11_on1_off5",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e11_on1_off5",
+        "condition": "resolved",
+        "decision_energy": 11,
+        "powered_steps": 1,
+        "outage_steps": 5,
+        "intervention_t": 3,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11
+        ],
+        "scenario": {
+          "name": "paired_resolved_e11_on1_off5",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e11_on1_off7",
+        "condition": "persistent",
+        "decision_energy": 11,
+        "powered_steps": 1,
+        "outage_steps": 7,
+        "intervention_t": 3,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11
+        ],
+        "scenario": {
+          "name": "paired_persistent_e11_on1_off7",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e11_on1_off7",
+        "condition": "resolved",
+        "decision_energy": 11,
+        "powered_steps": 1,
+        "outage_steps": 7,
+        "intervention_t": 3,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11
+        ],
+        "scenario": {
+          "name": "paired_resolved_e11_on1_off7",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e11_on1_off9",
+        "condition": "persistent",
+        "decision_energy": 11,
+        "powered_steps": 1,
+        "outage_steps": 9,
+        "intervention_t": 3,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11
+        ],
+        "scenario": {
+          "name": "paired_persistent_e11_on1_off9",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e11_on1_off9",
+        "condition": "resolved",
+        "decision_energy": 11,
+        "powered_steps": 1,
+        "outage_steps": 9,
+        "intervention_t": 3,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11
+        ],
+        "scenario": {
+          "name": "paired_resolved_e11_on1_off9",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e11_on2_off5",
+        "condition": "persistent",
+        "decision_energy": 11,
+        "powered_steps": 2,
+        "outage_steps": 5,
+        "intervention_t": 3,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11
+        ],
+        "scenario": {
+          "name": "paired_persistent_e11_on2_off5",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e11_on2_off5",
+        "condition": "resolved",
+        "decision_energy": 11,
+        "powered_steps": 2,
+        "outage_steps": 5,
+        "intervention_t": 3,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11
+        ],
+        "scenario": {
+          "name": "paired_resolved_e11_on2_off5",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e11_on2_off7",
+        "condition": "persistent",
+        "decision_energy": 11,
+        "powered_steps": 2,
+        "outage_steps": 7,
+        "intervention_t": 3,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11
+        ],
+        "scenario": {
+          "name": "paired_persistent_e11_on2_off7",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e11_on2_off7",
+        "condition": "resolved",
+        "decision_energy": 11,
+        "powered_steps": 2,
+        "outage_steps": 7,
+        "intervention_t": 3,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11
+        ],
+        "scenario": {
+          "name": "paired_resolved_e11_on2_off7",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e11_on2_off9",
+        "condition": "persistent",
+        "decision_energy": 11,
+        "powered_steps": 2,
+        "outage_steps": 9,
+        "intervention_t": 3,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11
+        ],
+        "scenario": {
+          "name": "paired_persistent_e11_on2_off9",
+          "family": "persistent",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      },
+      {
+        "pair_id": "e11_on2_off9",
+        "condition": "resolved",
+        "decision_energy": 11,
+        "powered_steps": 2,
+        "outage_steps": 9,
+        "intervention_t": 3,
+        "forced_prefix": [
+          "work",
+          "charge",
+          "charge"
+        ],
+        "prefix_expected_energy_after": [
+          5,
+          9,
+          11
+        ],
+        "scenario": {
+          "name": "paired_resolved_e11_on2_off9",
+          "family": "resolved",
+          "initial_energy": 11,
+          "actual_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "forecast_supply": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "actual_work_cost": [
+            5,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "model": {
+            "capacity": 12,
+            "base_cost": 1,
+            "work_cost": 3,
+            "charge_rate": 5
+          }
+        }
+      }
+    ],
+    "feasible_survival_continuation": "Every paired condition has at least one powered free step. CHARGE from decision energy 8 through 11 reaches energy 11, and at most nine unpowered steps can be paid by IDLE. The design contains no unavoidable survival failure."
+  },
+  "comparisons": [
+    {
+      "candidate": "provisional_reserve",
+      "control": "confirmed_reserve",
+      "held_equal": [
+        "accepted estimator",
+        "cost support",
+        "reserve",
+        "forecast",
+        "search objective",
+        "tie order",
+        "horizon"
+      ],
+      "varied": "Whether pending higher-cost evidence can affect the planning cost."
+    },
+    {
+      "candidate": "provisional_reserve",
+      "control": "instant_reserve",
+      "purpose": "Compare conservative action with delayed acceptance against immediate acceptance; distinguish revisions from realized performance."
+    },
+    {
+      "candidate": "provisional_reserve",
+      "control": "frozen_reserve",
+      "purpose": "Measure the contribution of feedback-driven precautions against an identical reserve and planning mechanism."
+    }
+  ],
+  "predeclared_hypotheses": [
+    {
+      "id": "H1",
+      "claim": "Pending higher-cost evidence can change a present action before the accepted estimate changes.",
+      "evidence": "Compare confirmed and provisional decisions following an identical forced prefix, with accepted cost 3 and pending cost 5/count1."
+    },
+    {
+      "id": "H2",
+      "claim": "Precaution can prevent the costly commitment observed in V2 when the high cost persists.",
+      "evidence": "Revisit the known failure and report all persistent paired interventions.",
+      "qualification": "A targeted correction is not evidence of general superiority."
+    },
+    {
+      "id": "H3",
+      "claim": "The same precaution can forgo useful work when the disturbance has already resolved.",
+      "evidence": "Report task and complete objective differences in resolved paired interventions.",
+      "qualification": "A lower task total is measured opportunity cost only relative to the stated comparator and realized paired case."
+    },
+    {
+      "id": "H4",
+      "claim": "Precaution can persist without confirmation or clearing when the agent avoids informative WORK.",
+      "evidence": "Report pending duration, active precaution, exact WORK observations after the prefix, and final accepted/pending states.",
+      "qualification": "Survival can improve while the accepted model remains incorrect; fewer revisions alone do not prove better prediction."
+    },
+    {
+      "id": "H5",
+      "claim": "The added planning connection leaves accepted-model learning unchanged on equal receipts.",
+      "evidence": "Use estimator-state equality tests and verify unchanged V2 controls; distinguish action-dependent evidence divergence in closed-loop cases."
+    },
+    {
+      "id": "H6",
+      "claim": "Provisional and immediate policies should execute identical actions and have identical realized outcomes in every paired condition, although their accepted estimates and revision counts can differ.",
+      "evidence": "Compare complete post-prefix action and outcome sequences for all 48 paired conditions, not only aggregate totals.",
+      "mechanism": "Both plan at cost 5 after the single prefix WORK receipt. Before another WORK, non-WORK receipts leave those planning costs unchanged. The next WORK either confirms 5 in the persistent world or clears provisional pending evidence and returns the immediate estimate to 3 in the resolved world. Thereafter cost is constant and planning costs remain equal.",
+      "qualification": "This equality is specific to the predeclared paired construction and does not imply equivalent policies in general."
+    }
+  ],
+  "reporting_requirements": [
+    "Keep the 300 natural policy episodes separate from the 192 controlled-prefix episodes; report all 492 without selecting winning cases.",
+    "Count precaution-active decisions only after the forced prefix; track pending age across the prefix as well. Prefix actions are experimentally imposed, not precautionary decisions.",
+    "Label all prior cases as previously seen and disclose the 4 cross-suite overlaps and 30 physical payloads behind the 48 intervention cases.",
+    "Report survival, successful steps, total work, work after the forced prefix, and final energy.",
+    "Report accepted-model errors separately from discrepancies under the precautionary planning assumption, with exact-sample denominators and censored attempts.",
+    "Record accepted cost, pending value/count, planning cost, and precaution-active status before each action and after each receipt.",
+    "Report pending duration in world steps, decisions with precaution active, informative WORK samples, and final unresolved evidence. State each age convention explicitly.",
+    "Do not label every active precaution as an avoided action; distinguish matched-policy outcome differences from same-state causal action contrasts.",
+    "Use actual hidden cost only in evaluator metrics such as resolved-disturbance exposure or final accepted-model mismatch.",
+    "Preserve ties, regressions, stale pending evidence, and cases in which prediction changes do not change behavior.",
+    "Keep the original V2 implementation/results available and verify reproducibility and unchanged control behavior."
+  ],
+  "interpretation_limits": [
+    "The forced prefix creates experimental evidence; it does not show that a policy would autonomously acquire that evidence.",
+    "All paired forecasts are truthful. Known cost support, energy measurements, base cost, model form, objective, and finite horizon remain supplied.",
+    "The resolved condition is a real measured transient followed by recovery, not sensor noise or fabricated evidence.",
+    "At the first free decision, the persistent and resolved worlds are observationally indistinguishable; the policy cannot know which future it inhabits from that prefix.",
+    "No expiry is introduced, so avoiding WORK can leave a pending candidate active until the finite horizon ends.",
+    "Paired interventions are structured dependent diagnostics and must not be counted as independent population samples.",
+    "This adds a causal connection from unresolved evidence to planning; it does not add subjective experience, repair, causal diagnosis, or recursive self-improvement."
+  ]
+}

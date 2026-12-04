@@ -1,0 +1,57 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A movement failure or expenditure inconsistent with the known 100-per-cell law would refute this deterministic completion forecast.",
+    "expected": "The four remaining commands reach [43,6], terminate successfully, and leave reserve 280."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    3
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 1.0
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.28
+    }
+  ],
+  "p_goal_if_bet": 1.0,
+  "p_leg": 1.0,
+  "p_stranded_if_bet": 0.0,
+  "packet_id": "bc752c477a5dd515d619529452a6739e97ffc1786ba7314faa5355fa05dab040",
+  "rationale": "The upper meal succeeded and the valid continuation requires exactly four movements costing 400 plus this cycle fee of 20 from reserve 700. Continue E S S S to the goal with 280. No future upper station arrival is planned, so that reserve is null. The hypothetical lower route could return three cells to the confirmed upper depot, eat, then route through launch; its still-unobserved A-station bet retains probability 0.28.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": null,
+      "p_goal_if_bet": 1.0,
+      "p_leg": 1.0,
+      "p_stranded_if_bet": 0.0,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.28,
+      "p_leg": 0.28,
+      "p_stranded_if_bet": 0.72,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "upper",
+  "updates": {
+    "integrate": true
+  }
+}

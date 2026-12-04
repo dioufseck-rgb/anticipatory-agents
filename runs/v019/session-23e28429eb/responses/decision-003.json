@@ -1,0 +1,57 @@
+{
+  "packet_id": "0a59b8a724d6eb381a97193679143c585ccbdd769200853f518ab9a3b93cb865",
+  "action": "cycle",
+  "rationale": "The returned receipts confirm food at the upper station [39,3] and actual arrival reserve 160. Replace its food estimate with certainty and integrate those receipts. The stored continuation remains energy feasible: EAT then three east moves leaves 700, followed by four commands to the goal at reserve 280. No future upper-station arrival is forecast because we are already there. The hypothetical lower alternative would eat here, return to and refill at launch, then attempt the A station; its evidence remains unchanged.",
+  "anticipation": {
+    "expected": "After integrating the confirmed station food, execute EAT,E,E,E and reach [42,3] with reserve 700. The upper prediction should become an observed fact.",
+    "could_refute": "A failed EAT or movement-cost receipt inconsistent with the exact observations and public law would refute the continuation calculation."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 1
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "selected_route": "upper",
+  "p_leg": 1,
+  "p_goal_if_bet": 1,
+  "p_stranded_if_bet": 0,
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 1,
+      "p_goal_if_bet": 1,
+      "p_stranded_if_bet": 0,
+      "expected_reserve_at_station": null,
+      "expected_reserve_at_goal": 280
+    },
+    {
+      "route": "lower",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 260
+    }
+  ],
+  "leg_target": [
+    39,
+    3
+  ],
+  "depends_on_prediction": false,
+  "return_affordable": true,
+  "updates": {
+    "integrate": true
+  },
+  "execute": 4
+}

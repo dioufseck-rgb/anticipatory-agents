@@ -1,0 +1,57 @@
+{
+  "packet_id": "577814dd954df72659aa5d8c3fc432c4dc0e328bf58f54a42d22ee868df525ba",
+  "action": "cycle",
+  "rationale": "The meal and three movements matched the forecast exactly. Execute the final four commands of the valid route; fee 20 plus four moves at 100 leaves 280 on goal arrival, which needs no later meal or cycle. The upper detour counterfactual still requires returning through the confirmed lower and launch depots before an uncertain A-station bet.",
+  "anticipation": {
+    "expected": "E,N,N,N should reach [43,6] at tick 62 with reserve 280 and terminate successfully.",
+    "could_refute": "Failure to traverse the supplied corridor or a cost inconsistent with the fixed public law would refute this calculation; no hidden food assumption remains."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 1.0
+    }
+  ],
+  "selected_route": "lower",
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 260
+    },
+    {
+      "route": "lower",
+      "p_leg": 1.0,
+      "p_goal_if_bet": 1.0,
+      "p_stranded_if_bet": 0.0,
+      "expected_reserve_at_station": null,
+      "expected_reserve_at_goal": 280
+    }
+  ],
+  "p_leg": 1.0,
+  "p_goal_if_bet": 1.0,
+  "p_stranded_if_bet": 0.0,
+  "leg_target": [
+    39,
+    9
+  ],
+  "return_affordable": false,
+  "depends_on_prediction": false,
+  "updates": {
+    "integrate": true
+  },
+  "execute": 4
+}

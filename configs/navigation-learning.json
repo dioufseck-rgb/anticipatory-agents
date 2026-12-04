@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "domain": "navigation-learning",
+  "agent": {
+    "id": "navigator",
+    "budgets": {
+      "diagnostics": 16,
+      "model_revisions": 100,
+      "plan_installations": 100
+    }
+  },
+  "scenario": {"name": "regular_upper"},
+  "initialization": {}
+}

@@ -1,0 +1,86 @@
+{
+  "generated_at_utc": "2026-12-03T02:52:05.950639+00:00",
+  "independent_review": "docs/V013_POSTRUN_REVIEW.md",
+  "live_summary": {
+    "accepted_decisions": 87,
+    "action_informativeness_matches": 87,
+    "equivalent_trapped_twins": 2,
+    "exact_replays": 12,
+    "live_runs": 12,
+    "model_plan_basis_matches": 87,
+    "navigable_runs": 10,
+    "navigable_successes": 10,
+    "physical_forecast_mean_set_size": 2.169230769230769,
+    "physical_forecasts": 65,
+    "physical_forecasts_covered": 65,
+    "rejected_submissions": 0,
+    "rotation_alternative_sets_exact": 87,
+    "structural_plan_status_matches": 87,
+    "trapped_runs": 2,
+    "unsupported_identification_attempts": 0,
+    "unsupported_supported_adoption_attempts": 0
+  },
+  "package": {
+    "details": "validation/v013-package.json",
+    "equivalent_trapped_twins": 2,
+    "exact_replays": 12,
+    "navigation_tests": 89,
+    "relocated_instruction_checks": 12,
+    "status": "passed"
+  },
+  "prelive": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_navigation*.py"
+    ],
+    "elapsed_seconds": 0.9163663387298584,
+    "exit_code": 0,
+    "preserved_files_equal_to_v012": {
+      "anticipatory_agents/__main__.py": true,
+      "anticipatory_agents/bridge.py": true,
+      "anticipatory_agents/kernel.py": true,
+      "anticipatory_agents/navigation_agent.py": true,
+      "anticipatory_agents/navigation_bridge.py": true,
+      "anticipatory_agents/navigation_cases.py": true,
+      "anticipatory_agents/navigation_planner.py": true,
+      "anticipatory_agents/navigation_world.py": true,
+      "anticipatory_agents/runtime.py": true,
+      "anticipatory_agents/serialization.py": true
+    },
+    "recorded_at_unix": 1796265152.2543383,
+    "stderr": ".........................................................................................\n----------------------------------------------------------------------\nRan 89 tests in 0.771s\n\nOK\n",
+    "stdout": "",
+    "v012_source_archive_sha256": "6760984418abf26acbaf0c981b90d7508a3671e5ac3bb63e7357452019b54320"
+  },
+  "release": "0.13",
+  "report": {
+    "browser_layout_check": "Unavailable: no installed browser binary. Static structure, embedded-data consistency, JavaScript syntax, and exported figures were checked.",
+    "embedded_data_exactly_matches_evidence_json": true,
+    "evidence_sha256": "1599caed815e61a1678c9e90d4dfbaa07be6810979f853fc6e545f2e265e5d3f",
+    "html_sha256": "41d3cf2aef146bb3a750e3b11f63dc093126c60f757fee525a5d6a6f31be7761",
+    "inline_javascript_syntax": {
+      "exit_code": 0,
+      "stderr": ""
+    },
+    "no_external_script_dependencies": true,
+    "twelve_episodes_and_all_accepted_frames_present": true,
+    "unique_dom_ids": true,
+    "visual_checks": [
+      "Both exported PNG figures inspected for legibility and clipping."
+    ]
+  },
+  "research_date": "2026-12-02",
+  "research_timezone": "America/New_York",
+  "scope": "Twelve live pilot trajectories, one per condition and view. Only the redundant ownership display is ablated. Replays are not fresh controller trials.",
+  "source_freeze": {
+    "freeze_sha256": "0650fe8c8afff0dc38a144fa82b107a2a670716ff37b57aea633d4670764c726",
+    "matched": true,
+    "mismatches": []
+  }
+}

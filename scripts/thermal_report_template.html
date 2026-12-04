@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V0.10 · Thermal models and anticipatory control</title>
+<style>
+:root{--ink:#153c36;--muted:#526b65;--line:#d6e2dc;--paper:#f5f8f4;--white:#fff;--teal:#067a70;--gold:#c9802b}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1240px;margin:auto;padding:54px 32px 72px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(34px,4.6vw,59px);line-height:1.08;letter-spacing:-.045em;max-width:960px;margin-bottom:22px}h2{font-size:28px;line-height:1.25;letter-spacing:-.025em;margin-bottom:15px}h3{font-size:18px;margin-bottom:12px}.eyebrow{font:700 12px/1.5 system-ui;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}.lead{font-size:20px;line-height:1.65;max-width:930px;color:var(--muted)}.subtle,.caption{color:var(--muted);font-size:14px}.caption{margin:12px 0 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.metric{padding:21px 22px;background:var(--white);border:1px solid var(--line);border-radius:14px}.metric strong{display:block;font-size:29px;letter-spacing:-.03em;line-height:1.2}.metric span{font-size:13px;color:var(--muted)}section{margin-top:42px}.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:28px}.controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}button{font:600 14px system-ui;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:10px 17px;background:#fff;color:var(--ink)}button.active{background:var(--ink);color:white;border-color:var(--ink)}button:focus-visible,input:focus-visible{outline:3px solid #d99b46;outline-offset:3px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;margin-bottom:12px}.legend i{display:inline-block;width:19px;height:3px;vertical-align:middle;margin-right:7px}.chart{width:100%;min-height:290px}.chart svg{width:100%;height:auto;display:block}input[type=range]{width:100%;accent-color:var(--teal);margin:10px 0 16px}.slider-label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}.detail{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid var(--line);padding-top:16px}.detail strong{font-size:23px;display:block;line-height:1.3}.detail small{color:var(--muted);font-size:12px}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:13px 10px;border-bottom:2px solid var(--line)}td{padding:12px 10px;border-bottom:1px solid #e9eeeb;vertical-align:top}td.number,th.number{text-align:right;font-variant-numeric:tabular-nums}tr.emphasis{background:#edf7f2}tr.privileged{color:#6d618c}td .note{font-size:11px;display:block;color:var(--muted)}.table-wrap{overflow:auto}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}.equation{padding:18px 24px;background:#edf3ef;border-radius:12px;font:18px/1.9 ui-monospace,monospace;overflow:auto;margin:16px 0 22px}.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}.flow div{padding:12px 17px;border:1px solid var(--line);border-radius:9px;background:white;flex:1;min-width:140px}.flow strong{display:block;font-size:14px}.flow span{font-size:12px;color:var(--muted)}ul{padding-left:21px}li{margin-bottom:8px}.scope{border-left:4px solid var(--gold);padding:14px 18px;background:#fff6e9;font-size:14px}pre{padding:18px 21px;background:#173e36;color:#edf7ee;border-radius:12px;overflow:auto;font-size:13px;line-height:1.8}code{font: .91em ui-monospace,SFMono-Regular,Consolas,monospace}figure{margin:22px 0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px}.decision-list{max-height:420px;overflow:auto;margin-top:15px}.decision{padding:15px 0;border-bottom:1px solid var(--line)}.decision header{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px;font-size:13px}.decision p{font-size:13px;margin:0;color:var(--muted)}.decision.past{opacity:.63}.badge{display:inline-block;padding:3px 9px;background:#edf3ef;border-radius:5px;font-size:11px;font-weight:600}.hash{overflow-wrap:anywhere;font-size:11px;color:var(--muted)}footer{margin-top:42px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}@media(max-width:760px){main{padding:30px 17px}.grid,.detail{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.panel{padding:19px}h2{font-size:24px}.chart{min-height:180px}.metric{padding:18px}.equation{font-size:14px}th,td{padding:10px 8px}}@media print{main{max-width:none;padding:0}.panel{break-inside:avoid}button,input{display:none}.decision-list{max-height:none}section{break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Anticipatory agents / V0.10 / fourth configured domain</div>
+<h1>A model of the room.<br>A model of the heat still inside the heater.</h1>
+<p class="lead">Thermal inertia adds memory to action. The controller must anticipate future temperature requirements while maintaining two owned models: the room’s heat loss, and its own heater’s gain and retained heating contribution.</p>
+<div class="grid" aria-label="Validation summary">
+<div class="metric"><strong>4</strong><span>Fresh LLM episodes, one per condition</span></div>
+<div class="metric"><strong>16</strong><span>Ordinary control and privileged reference runs</span></div>
+<div class="metric"><strong>@@TESTS@@</strong><span>Tests passed before live operation</span></div>
+<div class="metric"><strong>5 unchanged</strong><span>Shared kernel, runtime, bridge, serialization, CLI</span></div>
+</div>
+
+<section class="panel">
+<h2>Explore the recorded episodes</h2>
+<p class="subtle">Select a condition and move the cursor to inspect the LLM’s recorded trajectory. Every line below is a completed physical run of the same declared simulator.</p>
+<div class="controls" id="conditions" aria-label="Condition selector"></div>
+<div class="legend" id="legend"></div>
+<div class="chart" id="temperatureChart" role="img" aria-label="Recorded room temperature across controller strategies"></div>
+<div class="slider-label"><label for="cursor">Inspect elapsed time</label><span id="cursorTime"></span></div>
+<input id="cursor" type="range" min="0" max="24" value="10" step="1" aria-label="Episode interval cursor">
+<div class="detail" id="pointDetails"></div>
+<p class="caption">Green shading is the required band. The gray dashed line marks the private change time, shown here by the evaluator. In the unchanged condition there is no fault. The purple reference receives current physical truth for free.</p>
+</section>
+
+<section>
+<h2>One framework, four different physical situations</h2>
+<div class="two-col">
+<div><p>The physical process retains heat between actions. Power removal therefore has a delayed effect. A current room-temperature observation does not reveal all the internal state needed for prediction.</p>
+<div class="equation">q<sub>t+1</sub> = ρq<sub>t</sub> + (1−ρ)gu<sub>t</sub><br>T<sub>t+1</sub> = T<sub>t</sub> + a(O<sub>t</sub>−T<sub>t</sub>) + q<sub>t+1</sub></div>
+<p class="subtle">The owned world model estimates <b>a</b>, the heat-loss coefficient. The owned execution model estimates <b>g</b>, the heater gain, and anchors an estimate of <b>q</b>, the retained heating contribution. Known ρ = 0.5 supplies inertia. This q is a synthetic contribution in °C per interval.</p></div>
+<div class="panel"><h3>Private conditions, identical public setup</h3><table><thead><tr><th>Condition</th><th>After interval 8 begins</th></tr></thead><tbody>
+<tr><td>Unchanged</td><td>a = 0.05, g = 1.40</td></tr><tr><td>More heat loss</td><td>a = 0.075, g = 1.40</td></tr><tr><td>Weaker heater</td><td>a = 0.05, g = 1.05</td></tr><tr><td>Both changes</td><td>a = 0.075, g = 1.05</td></tr></tbody></table>
+<p class="caption">Interval 8 is the ninth transition, starting at simulated minute 80. The LLM receives neither the condition label, change time, nor altered coefficients. All initial public packets and organizational views were identical.</p></div>
+</div>
+<div class="flow"><div><strong>Observe</strong><span>Temperature, issued commands, prediction errors</span></div><div><strong>Diagnose</strong><span>Pay one interval to measure retained heat</span></div><div><strong>Adopt</strong><span>Explicitly revise coefficients and/or heat estimate</span></div><div><strong>Prepare</strong><span>Explicitly install a new plan using owned models</span></div><div><strong>Act</strong><span>Execute immutable prepared commands</span></div></div>
+<p class="caption">Model adoption and replanning are distinct operations. A changed belief leaves the previously installed commands intact until a new plan is installed. The organizational self-reference records both model versions, plans, dependencies, memory and budgets.</p>
+</section>
+
+<section class="panel">
+<h2>Complete outcome table</h2>
+<p class="subtle">The primary score is total degree-minutes outside the required temperature bands, covering occupied and unoccupied intervals. Electricity cost breaks ties. One degree outside the band for ten minutes contributes ten degree-minutes. Cost is in declared synthetic currency units.</p>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>Controller</th><th class="number">Violation<br>°C·min</th><th class="number">Cost</th><th class="number">kWh</th><th class="number">Diagnoses</th><th class="number">Revisions</th><th class="number">Plans</th></tr></thead><tbody id="resultsTable"></tbody></table></div>
+<p class="caption">All ordinary controllers receive 4 diagnostics, 8 revision operations and 32 plan installations. The shared initial plan is charged: the thermostat replaces it, so it uses one additional installation. All runs remain within the common budget.</p>
+<p class="scope">Separate architecture smoke check: the unchanged generic periodic controller also completed the clean thermal case with zero violation, 4.0 kWh and cost 0.685, using six plans and no diagnostics. That single clean run is outside the prespecified 16-run comparison matrix. It provides a useful reminder that the per-interval predictive rules and the privileged finite-horizon reference are not globally optimal.</p>
+</section>
+
+<section class="panel">
+<h2>What the LLM actually decided</h2>
+<p class="subtle" id="decisionHeading"></p>
+<div class="decision-list" id="decisions"></div>
+<p class="caption">These are the rationales from the actual accepted JSON submissions. Raw responses, requests, results, commitments and replay checkpoints are retained in the source archive.</p>
+<p class="caption">In the clean episode, a full-power heater test at clock 15 supplied extra inexpensive heat despite matching model predictions. Its value was a deliberate control intervention, with a measurement attached; it did not demonstrate a need to repair either model.</p>
+</section>
+
+<section class="panel">
+<h2>Model correspondence and local consequences</h2>
+<p class="subtle">At a replan following a model change, matched branches begin at the same physical checkpoint and execute at most six prepared intervals. The prediction column separately compares every model variant against the <b>same command sequence from the frozen accepted-plan branch</b>. That branch keeps the accepted plan fixed; a continuing LLM can later choose different commands.</p>
+<div id="localChecks"></div>
+<p class="scope">A branch that keeps the previous plan can run out of prepared commands and then apply zero power; that count is displayed. Execution-model replacement changes both gain and heat-state anchor. These local branches do not estimate a complete alternative adaptive policy or isolate the information value of the heating diagnostic.</p>
+</section>
+
+<section>
+<h2>Figures for inspection and sharing</h2>
+<figure><img src="data:image/png;base64,@@COMPARISON@@" alt="Temperature trajectories and total required-band violation for all four conditions and all five controller strategies"><figcaption class="caption">All 20 episodes, with common scales and declared temperature bands. One LLM episode per condition provides a pilot observation, without a statistical performance claim.</figcaption></figure>
+<figure><img src="data:image/png;base64,@@SELF_MODEL@@" alt="Detailed both-change LLM episode showing prospective predictions, latent heat estimates and owned parameter revisions"><figcaption class="caption">The LLM episode with both physical changes. The model of the execution apparatus includes a state estimate as well as its response coefficient.</figcaption></figure>
+</section>
+
+<section class="two-col">
+<div class="panel"><h2>What is held fixed</h2><ul>
+<li>24 ten-minute intervals, three power levels, a six-interval numerical planning horizon.</li>
+<li>Occupied outcomes 4–10 and 14–24 require 19–21 °C; other outcomes require 16–23 °C. These bands are synthetic task choices.</li>
+<li>The same public schedule and exact weather forecast; noiseless measured heater state.</li>
+<li>A reactive thermostat, a fixed-model predictive controller, and a public-data adaptive predictive rule. The adaptive rule diagnoses after a current-model residual exceeds 0.02 °C.</li>
+<li>All cases, source, controller instructions and evaluation rules frozen before fresh LLM submissions.</li>
+</ul></div>
+<div class="panel"><h2>What this pilot can establish</h2><ul>
+<li>The fourth domain uses the existing transaction, organization and bridge interfaces.</li>
+<li>Actual LLM responses can drive evidence gathering, explicit model revision and plan replacement within a supplied model family.</li>
+<li>Saved trajectories can be exactly replayed, and numerical outcomes can be independently recomputed.</li>
+</ul><h3>Limits</h3><p class="subtle">This is a small synthetic process, with one fresh LLM run per condition. The LLM does not invent the equations or numerical planner. There is no measured advantage in learning transfer, general intelligence, consciousness, or Rosen-style organizational closure. The paid diagnostic also heats the room. The privileged reference bypasses detection delay and diagnosis; finite-horizon planning is not a global-optimum guarantee. The public/private separation is protocol-enforced in a shared filesystem.</p></div>
+</section>
+
+<section class="panel"><h2>Reproduce and inspect</h2>
+<p class="subtle" id="validationText"></p>
+<pre><code>python -m unittest discover -s tests -v
+python scripts/freeze_thermal.py --verify
+python scripts/run_thermal_experiment.py baselines
+python scripts/run_thermal_experiment.py collect
+python scripts/build_thermal_report.py
+python scripts/validate_consolidation.py \
+  --output validation/rechecked-historical-equivalence.json
+
+# Start your own separate controller session:
+python -m anticipatory_agents start --config thermal \
+  --session /tmp/my-thermal-episode</code></pre>
+<p class="subtle">Run from the extracted project root. The thermal runtime uses Python’s standard library; the full historical energy replay additionally uses the recorded SciPy version in <code>requirements-runtime.txt</code>. Figure generation uses Matplotlib and NumPy. Collect replays saved decisions; fresh LLM inference requires operating a new session through the bridge.</p>
+<p class="caption">Evidence: <code>results-v0.10/thermal/summary.json</code>, <code>plot-data.json</code>, the four <code>live-thermal/</code> transcripts, <code>validation/v010-postrun.json</code>, and the frozen design and prelive audit in <code>docs/</code>.</p>
+<p class="hash">Frozen source-set SHA-256: @@FREEZE@@</p>
+</section>
+<footer>Anticipatory agents V0.10 · Source-backed simulation report · All plots and interactive data are embedded; this file works offline.</footer>
+</main>
+<script id="report-data" type="application/json">@@PAYLOAD@@</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('report-data').textContent);
+const $=id=>document.getElementById(id);
+const fmt=(v,n=3)=>v==null?'—':Number(v).toFixed(n);
+const escapeText=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let selected='both';
+const lookup=(scenario,controller)=>data.runs.find(r=>r.scenario===scenario&&r.controller===controller);
+const branches={actual_replan:'Accepted models + fresh plan',prior_environment:'Prior environment model',prior_execution:'Prior execution model + heat anchor',prior_both:'Both prior models',retain_installed_plan:'Previously installed commands'};
+function rowTable(){
+  $('resultsTable').innerHTML=data.scenarios.flatMap(s=>data.order.map(c=>{
+    const r=lookup(s,c),v=r.summary;
+    return `<tr class="${c==='fresh_llm'?'emphasis':c==='current_truth_reference'?'privileged':''}"><td>${data.names[s]}</td><td>${data.labels[c]}${c==='current_truth_reference'?'<span class="note">Free current truth</span>':''}</td><td class="number">${fmt(v.comfort_violation_degree_minutes)}</td><td class="number">${fmt(v.electricity_cost,4)}</td><td class="number">${fmt(v.energy_kwh)}</td><td class="number">${v.diagnostics_used}</td><td class="number">${v.model_revision_operations}</td><td class="number">${v.plan_installations}</td></tr>`;
+  })).join('');
+}
+function chart(){
+  const width=1000,height=340,left=55,right=19,top=19,bottom=42;
+  const x=t=>left+t/240*(width-left-right),y=t=>top+(23.5-t)/9*(height-top-bottom);
+  let svg=`<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" aria-label="${escapeText(data.names[selected])}: recorded room temperatures">`;
+  data.task.occupied.forEach((occupied,i)=>{const b=occupied?data.task.occupied_band_c:data.task.unoccupied_band_c;svg+=`<rect x="${x(i*10)}" y="${y(b[1])}" width="${x(10)-x(0)}" height="${y(b[0])-y(b[1])}" fill="#e6f1e9"/>`;});
+  for(let t=15;t<=23;t+=2){svg+=`<line x1="${left}" x2="${width-right}" y1="${y(t)}" y2="${y(t)}" stroke="#dae4de"/><text x="${left-11}" y="${y(t)+4}" text-anchor="end" fill="#536d64" font-size="12">${t}°</text>`;}
+  for(let t=0;t<=240;t+=40){svg+=`<text x="${x(t)}" y="${height-17}" text-anchor="middle" fill="#536d64" font-size="12">${t} min</text>`;}
+  svg+=`<line x1="${x(80)}" x2="${x(80)}" y1="${top}" y2="${height-bottom}" stroke="#899c94" stroke-dasharray="4 4"/>`;
+  [...data.order].reverse().forEach(c=>{
+    const r=lookup(selected,c),points=[[0,data.task.initial_temperature_c],...r.observations.map(o=>[o.return_step*10,o.temperature_after_c])];
+    const d=points.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(2)+','+y(p[1]).toFixed(2)).join(' ');
+    svg+=`<path d="${d}" fill="none" stroke="${data.colors[c]}" stroke-width="${c==='fresh_llm'?3:1.7}" opacity="${c==='fresh_llm'?1:.78}" ${c==='adaptive_predictive'?'stroke-dasharray="6 4"':c==='current_truth_reference'?'stroke-dasharray="2 4"':''}/>`;
+  });
+  const clock=Number($('cursor').value),run=lookup(selected,'fresh_llm');
+  const temp=clock?run.observations[clock-1].temperature_after_c:data.task.initial_temperature_c;
+  svg+=`<line x1="${x(clock*10)}" x2="${x(clock*10)}" y1="${top}" y2="${height-bottom}" stroke="#153c36" opacity=".65"/><circle cx="${x(clock*10)}" cy="${y(temp)}" r="5" fill="#067a70" stroke="white" stroke-width="2"/>`;
+  $('temperatureChart').innerHTML=svg+'</svg>';
+  $('cursorTime').textContent=`${clock*10} minutes · clock ${clock}`;
+  const world=run.world_models.filter(m=>m.created_at_step<=clock).at(-1);
+  const execution=run.execution_models.filter(m=>m.created_at_step<=clock).at(-1);
+  const violation=run.observations.slice(0,clock).reduce((s,o)=>s+o.comfort_violation_degree_minutes,0);
+  $('pointDetails').innerHTML=`<div><strong>${fmt(temp,2)} °C</strong><small>LLM room temperature</small></div><div><strong>${fmt(world.loss_rate,4)}</strong><small>Latest owned loss coefficient</small></div><div><strong>${fmt(execution.gain_c,3)}</strong><small>Latest owned heater gain</small></div><div><strong>${fmt(violation)}</strong><small>Cumulative required-band °C·min</small></div>`;
+}
+function decisions(){
+  const r=lookup(selected,'fresh_llm');
+  $('decisionHeading').textContent=`${data.names[selected]} · ${r.summary.accepted_decisions} accepted decisions · ${r.summary.diagnostics_used} diagnostic intervals · ${r.summary.model_revision_operations} model revision operations`;
+  $('decisions').innerHTML=r.decisions.map(e=>`<article class="decision"><header><strong>${escapeText(e.decision.action.replaceAll('_',' '))}</strong><span class="badge">clock ${e.step} → ${e.return_step}</span></header><p>${escapeText(e.decision.rationale)}</p></article>`).join('');
+}
+function localChecks(){
+  const checks=data.local.filter(c=>c.scenario===selected);
+  if(!checks.length){$('localChecks').innerHTML='<p class="subtle">No replan following a model-version change was recorded in this condition.</p>';return;}
+  $('localChecks').innerHTML=checks.map(c=>`<h3>Checkpoint at clock ${c.step} · ${c.intervals} frozen intervals</h3><div class="table-wrap"><table><thead><tr><th>Branch</th><th class="number">Violation °C·min</th><th class="number">Cost</th><th class="number">Zero fallback</th><th class="number">Same-command forecast MAE °C</th></tr></thead><tbody>${Object.entries(c.branches).map(([name,b])=>`<tr class="${name==='actual_replan'?'emphasis':''}"><td>${branches[name]}</td><td class="number">${fmt(b.metrics.comfort_violation_degree_minutes)}</td><td class="number">${fmt(b.metrics.electricity_cost,4)}</td><td class="number">${b.fallback}</td><td class="number">${fmt(c.prediction[name]?.mae_c,6)}</td></tr>`).join('')}</tbody></table></div>`).join('');
+}
+function update(){
+  document.querySelectorAll('#conditions button').forEach(b=>{const active=b.dataset.scenario===selected;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+  chart();decisions();localChecks();
+}
+$('conditions').innerHTML=data.scenarios.map(s=>`<button type="button" data-scenario="${s}" aria-pressed="false">${data.names[s]}</button>`).join('');
+document.querySelectorAll('#conditions button').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.scenario;update();}));
+$('cursor').addEventListener('input',chart);
+$('legend').innerHTML=data.order.map(c=>`<span><i style="background:${data.colors[c]}"></i>${data.labels[c]}</span>`).join('');
+const v=data.validation;
+$('validationText').textContent=`All four live bridge replays matched: ${v.live_accepted_decisions} accepted and ${v.live_rejected_decisions} rejected submissions. Independent arithmetic checked ${v.arithmetic_comparisons.toLocaleString()} values across ${v.physical_intervals} physical intervals. The earlier 18 historical sessions also match across 4,650 exact comparisons. The shared V0.9 core remains unchanged.`;
+rowTable();update();
+</script>
+</body></html>

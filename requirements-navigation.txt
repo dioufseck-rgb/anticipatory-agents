@@ -1,0 +1,4 @@
+# Navigation simulation, A*, bridge and controls use Python's standard library.
+# These packages are needed only for the saved report and scientific figures.
+matplotlib==3.10.8
+numpy==2.3.5

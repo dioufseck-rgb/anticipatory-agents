@@ -1,0 +1,139 @@
+{
+  "engineering_preview": false,
+  "input": "/workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/results/v019/navigation-v0.19-evidence.json",
+  "input_sha256": "21cc615d7e9bd2c4a0e429e7fd801e30f157b2d69835e0122efd9f1efb93bf18",
+  "renderer_sha256": "110b0563a4cd3b4710bf37555a351befc2b1eacf80b6e4be5ee40d0c66865010",
+  "selected_pair": [
+    [
+      "A",
+      "A",
+      1
+    ],
+    [
+      "B",
+      "A",
+      1
+    ]
+  ],
+  "cohort_rows": 12,
+  "video": "navigation-v0.19-paired-replay.mp4",
+  "video_probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      }
+    ],
+    "format": {
+      "duration": "74.000000",
+      "size": "1304392"
+    }
+  },
+  "poster": "navigation-v0.19-paired-replay-poster.png",
+  "timeline": "navigation-v0.19-paired-replay-timeline.json",
+  "inspection_contact_sheet": "navigation-v0.19-paired-replay-inspection-contact-sheet.jpg",
+  "inspection_frames": [
+    {
+      "time_seconds": 2.0,
+      "label": "matched-handoff",
+      "file": "navigation-v0.19-paired-replay-matched-handoff.png"
+    },
+    {
+      "time_seconds": 7.5801,
+      "label": "actor-1-first-locked-report",
+      "file": "navigation-v0.19-paired-replay-actor-1-first-locked-report.png"
+    },
+    {
+      "time_seconds": 10.3181,
+      "label": "actor-1-first-installed-plan",
+      "file": "navigation-v0.19-paired-replay-actor-1-first-installed-plan.png"
+    },
+    {
+      "time_seconds": 12.3378,
+      "label": "actor-1-first-movement",
+      "file": "navigation-v0.19-paired-replay-actor-1-first-movement.png"
+    },
+    {
+      "time_seconds": 23.973,
+      "label": "actor-1-first-projection-and-installed-plan",
+      "file": "navigation-v0.19-paired-replay-actor-1-first-projection-and-installed-plan.png"
+    },
+    {
+      "time_seconds": 28.2865,
+      "label": "actor-1-first-candidate-sample-held",
+      "file": "navigation-v0.19-paired-replay-actor-1-first-candidate-sample-held.png"
+    },
+    {
+      "time_seconds": 33.3038,
+      "label": "actor-1-candidate-receipt-delivered",
+      "file": "navigation-v0.19-paired-replay-actor-1-candidate-receipt-delivered.png"
+    },
+    {
+      "time_seconds": 37.5416,
+      "label": "actor-1-candidate-receipt-adopted",
+      "file": "navigation-v0.19-paired-replay-actor-1-candidate-receipt-adopted.png"
+    },
+    {
+      "time_seconds": 7.5801,
+      "label": "actor-2-first-locked-report",
+      "file": "navigation-v0.19-paired-replay-actor-2-first-locked-report.png"
+    },
+    {
+      "time_seconds": 10.3181,
+      "label": "actor-2-first-installed-plan",
+      "file": "navigation-v0.19-paired-replay-actor-2-first-installed-plan.png"
+    },
+    {
+      "time_seconds": 12.3378,
+      "label": "actor-2-first-movement",
+      "file": "navigation-v0.19-paired-replay-actor-2-first-movement.png"
+    },
+    {
+      "time_seconds": 23.973,
+      "label": "actor-2-first-projection-and-installed-plan",
+      "file": "navigation-v0.19-paired-replay-actor-2-first-projection-and-installed-plan.png"
+    },
+    {
+      "time_seconds": 28.2865,
+      "label": "actor-2-first-candidate-sample-held",
+      "file": "navigation-v0.19-paired-replay-actor-2-first-candidate-sample-held.png"
+    },
+    {
+      "time_seconds": 33.3038,
+      "label": "actor-2-candidate-receipt-delivered",
+      "file": "navigation-v0.19-paired-replay-actor-2-candidate-receipt-delivered.png"
+    },
+    {
+      "time_seconds": 37.5416,
+      "label": "actor-2-candidate-receipt-adopted",
+      "file": "navigation-v0.19-paired-replay-actor-2-candidate-receipt-adopted.png"
+    },
+    {
+      "time_seconds": 65.0,
+      "label": "final-pair",
+      "file": "navigation-v0.19-paired-replay-final-pair.png"
+    },
+    {
+      "time_seconds": 72.0,
+      "label": "complete-cohort",
+      "file": "navigation-v0.19-paired-replay-complete-cohort.png"
+    }
+  ],
+  "validation": {
+    "all_selected_native_commands_displayed": true,
+    "every_owned_observation_has_delivered_provenance": true,
+    "no_hidden_fixture_food_read": true,
+    "fixed_pair_not_replaced": true
+  },
+  "notes": [
+    "Silent captioned video; native physical ticks shown relative to handoff at tick 46.",
+    "Shown forecasts are controller reports, not inferred private reasoning.",
+    "A full-map overview and following camera retain actual westward retreats.",
+    "Sensor samples are held during execution; returned receipts are separate from later model adoption."
+  ]
+}

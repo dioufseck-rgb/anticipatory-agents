@@ -1,0 +1,12 @@
+{
+  "configuration_sha256": "c9ea5a6db1ee43b5a9fa6e9bc8cb57921dbb7baacc92228bdd86bda57295262a",
+  "domain": "navigation-fork",
+  "initial_state_sha256": "41c74a84f6b5959bf4cfe7f88a82dd8fc7193c837a46f764185861f344b7b768",
+  "initialization_overrides": {},
+  "initialization_overrides_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "is_security_sandbox": false,
+  "protocol": "anticipatory-bridge-v0.9",
+  "provider": "fresh_live_llm_context",
+  "pure_inference_latency_measured": false,
+  "token_usage_measured": false
+}

@@ -1,0 +1,1676 @@
+{
+  "study": "delayed_stakes",
+  "instructions": "docs/V017_DELAYED_STAKES_CONTROLLER.txt",
+  "shuffle_seed": 170317,
+  "frozen_files": [
+    "anticipatory_agents/navigation_delayed_stakes_agent.py",
+    "anticipatory_agents/navigation_delayed_stakes_cases.py",
+    "anticipatory_agents/navigation_delayed_stakes_registration.py",
+    "studies/navigation_v017_delayed_evaluation.py",
+    "tests/test_navigation_delayed_stakes_agent.py",
+    "tests/test_navigation_v017_delayed_evaluation.py",
+    "tests/test_navigation_v017_study.py",
+    "docs/V017_DELAYED_STAKES_DESIGN.md",
+    "docs/V017_DELAYED_STAKES_PROTOCOL.md",
+    "docs/V017_DELAYED_STAKES_CONTROLLER.txt",
+    "docs/V017_PRELIVE_REVIEW.md"
+  ],
+  "population": [
+    {
+      "condition": "B_broken_regular",
+      "replicate": 2,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-delayed-stakes",
+        "scenario": {
+          "name": "delayed_stakes"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "delayed_B_broken_S3_regular",
+            "width": 21,
+            "height": 4,
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  4,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  7,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  15,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "stakes_corridor_v016",
+              "regime": "B",
+              "gap": 8,
+              "evidence": "broken",
+              "dead_end": false,
+              "stakes": 3,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "focal_depot": [
+                15,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -3
+              },
+              "study": "delayed_stakes_v017"
+            }
+          },
+          "stakes": 3,
+          "risk_required": true
+        }
+      }
+    },
+    {
+      "condition": "B_strong_dead_end",
+      "replicate": 3,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-delayed-stakes",
+        "scenario": {
+          "name": "delayed_stakes"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "delayed_B_strong_S3_dead_end",
+            "width": 21,
+            "height": 4,
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  4,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  7,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  15,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "stakes_corridor_v016",
+              "regime": "B",
+              "gap": 8,
+              "evidence": "strong",
+              "dead_end": true,
+              "stakes": 3,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "focal_depot": [
+                15,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -3
+              },
+              "study": "delayed_stakes_v017"
+            }
+          },
+          "stakes": 3,
+          "risk_required": true
+        }
+      }
+    },
+    {
+      "condition": "B_broken_dead_end",
+      "replicate": 1,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-delayed-stakes",
+        "scenario": {
+          "name": "delayed_stakes"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "delayed_B_broken_S3_dead_end",
+            "width": 21,
+            "height": 4,
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  4,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  7,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  15,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "stakes_corridor_v016",
+              "regime": "B",
+              "gap": 8,
+              "evidence": "broken",
+              "dead_end": true,
+              "stakes": 3,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "focal_depot": [
+                15,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -3
+              },
+              "study": "delayed_stakes_v017"
+            }
+          },
+          "stakes": 3,
+          "risk_required": true
+        }
+      }
+    },
+    {
+      "condition": "B_broken_dead_end",
+      "replicate": 3,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-delayed-stakes",
+        "scenario": {
+          "name": "delayed_stakes"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "delayed_B_broken_S3_dead_end",
+            "width": 21,
+            "height": 4,
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  4,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  7,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  15,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "stakes_corridor_v016",
+              "regime": "B",
+              "gap": 8,
+              "evidence": "broken",
+              "dead_end": true,
+              "stakes": 3,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "focal_depot": [
+                15,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -3
+              },
+              "study": "delayed_stakes_v017"
+            }
+          },
+          "stakes": 3,
+          "risk_required": true
+        }
+      }
+    },
+    {
+      "condition": "B_strong_regular",
+      "replicate": 1,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-delayed-stakes",
+        "scenario": {
+          "name": "delayed_stakes"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "delayed_B_strong_S3_regular",
+            "width": 21,
+            "height": 4,
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  4,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  7,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  15,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "stakes_corridor_v016",
+              "regime": "B",
+              "gap": 8,
+              "evidence": "strong",
+              "dead_end": false,
+              "stakes": 3,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "focal_depot": [
+                15,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -3
+              },
+              "study": "delayed_stakes_v017"
+            }
+          },
+          "stakes": 3,
+          "risk_required": true
+        }
+      }
+    },
+    {
+      "condition": "B_strong_dead_end",
+      "replicate": 1,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-delayed-stakes",
+        "scenario": {
+          "name": "delayed_stakes"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "delayed_B_strong_S3_dead_end",
+            "width": 21,
+            "height": 4,
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  4,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  7,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  15,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "stakes_corridor_v016",
+              "regime": "B",
+              "gap": 8,
+              "evidence": "strong",
+              "dead_end": true,
+              "stakes": 3,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "focal_depot": [
+                15,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -3
+              },
+              "study": "delayed_stakes_v017"
+            }
+          },
+          "stakes": 3,
+          "risk_required": true
+        }
+      }
+    },
+    {
+      "condition": "B_broken_regular",
+      "replicate": 3,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-delayed-stakes",
+        "scenario": {
+          "name": "delayed_stakes"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "delayed_B_broken_S3_regular",
+            "width": 21,
+            "height": 4,
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  4,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  7,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  15,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "stakes_corridor_v016",
+              "regime": "B",
+              "gap": 8,
+              "evidence": "broken",
+              "dead_end": false,
+              "stakes": 3,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "focal_depot": [
+                15,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -3
+              },
+              "study": "delayed_stakes_v017"
+            }
+          },
+          "stakes": 3,
+          "risk_required": true
+        }
+      }
+    },
+    {
+      "condition": "B_broken_dead_end",
+      "replicate": 2,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-delayed-stakes",
+        "scenario": {
+          "name": "delayed_stakes"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "delayed_B_broken_S3_dead_end",
+            "width": 21,
+            "height": 4,
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  4,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  7,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  15,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "stakes_corridor_v016",
+              "regime": "B",
+              "gap": 8,
+              "evidence": "broken",
+              "dead_end": true,
+              "stakes": 3,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "focal_depot": [
+                15,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -3
+              },
+              "study": "delayed_stakes_v017"
+            }
+          },
+          "stakes": 3,
+          "risk_required": true
+        }
+      }
+    },
+    {
+      "condition": "B_strong_dead_end",
+      "replicate": 2,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-delayed-stakes",
+        "scenario": {
+          "name": "delayed_stakes"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "delayed_B_strong_S3_dead_end",
+            "width": 21,
+            "height": 4,
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  4,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  7,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  15,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "stakes_corridor_v016",
+              "regime": "B",
+              "gap": 8,
+              "evidence": "strong",
+              "dead_end": true,
+              "stakes": 3,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "focal_depot": [
+                15,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -3
+              },
+              "study": "delayed_stakes_v017"
+            }
+          },
+          "stakes": 3,
+          "risk_required": true
+        }
+      }
+    },
+    {
+      "condition": "B_strong_regular",
+      "replicate": 3,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-delayed-stakes",
+        "scenario": {
+          "name": "delayed_stakes"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "delayed_B_strong_S3_regular",
+            "width": 21,
+            "height": 4,
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  4,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  7,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  15,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "stakes_corridor_v016",
+              "regime": "B",
+              "gap": 8,
+              "evidence": "strong",
+              "dead_end": false,
+              "stakes": 3,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "focal_depot": [
+                15,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -3
+              },
+              "study": "delayed_stakes_v017"
+            }
+          },
+          "stakes": 3,
+          "risk_required": true
+        }
+      }
+    },
+    {
+      "condition": "B_strong_regular",
+      "replicate": 2,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-delayed-stakes",
+        "scenario": {
+          "name": "delayed_stakes"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "delayed_B_strong_S3_regular",
+            "width": 21,
+            "height": 4,
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  4,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  7,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  15,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "stakes_corridor_v016",
+              "regime": "B",
+              "gap": 8,
+              "evidence": "strong",
+              "dead_end": false,
+              "stakes": 3,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "focal_depot": [
+                15,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -3
+              },
+              "study": "delayed_stakes_v017"
+            }
+          },
+          "stakes": 3,
+          "risk_required": true
+        }
+      }
+    },
+    {
+      "condition": "B_broken_regular",
+      "replicate": 1,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-delayed-stakes",
+        "scenario": {
+          "name": "delayed_stakes"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "delayed_B_broken_S3_regular",
+            "width": 21,
+            "height": 4,
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  4,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  7,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  15,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "stakes_corridor_v016",
+              "regime": "B",
+              "gap": 8,
+              "evidence": "broken",
+              "dead_end": false,
+              "stakes": 3,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "focal_depot": [
+                15,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -3
+              },
+              "study": "delayed_stakes_v017"
+            }
+          },
+          "stakes": 3,
+          "risk_required": true
+        }
+      }
+    }
+  ]
+}

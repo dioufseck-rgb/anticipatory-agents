@@ -1,0 +1,36 @@
+{
+  "actors": [
+    {
+      "role": "controller",
+      "session": "runs/v012/session-a",
+      "task": "/root/commitments_live_a"
+    },
+    {
+      "role": "controller",
+      "session": "runs/v012/session-b",
+      "task": "/root/commitments_live_b"
+    },
+    {
+      "role": "controller",
+      "session": "runs/v012/session-c",
+      "task": "/root/commitments_live_c"
+    }
+  ],
+  "context_setup": "Three separately spawned actors with fork_turns=none; identical task instructions except assigned opaque session path.",
+  "controller_inputs": "Own public packets/organization, own public history, and fixed protocol; no scenario mapping or private simulator source.",
+  "environment": "Deterministic fictional project events and review/owner receipts; no separate human or LLM reviewer.",
+  "fresh_contexts": true,
+  "instruction_file": "docs/COMMITMENTS_CONTROLLER_INSTRUCTIONS.txt",
+  "instruction_sha256": "497d9285be8b815a359d03ffc5b4817e57dd50f836640d07de836c473cdeca3b",
+  "measures_not_collected": [
+    "token usage",
+    "pure inference latency",
+    "task quality rating",
+    "causal effect of explicit models"
+  ],
+  "provider_label": "fresh_llm_commitments_v012",
+  "provider_label_scope": "A local provenance label, not a model/version attestation or performance measure.",
+  "recorded_at_utc": "2026-12-02T23:35:31.169762+00:00",
+  "schema": "commitments-actor-provenance-v0.12",
+  "source_freeze": "experiments/commitments_freeze.json"
+}

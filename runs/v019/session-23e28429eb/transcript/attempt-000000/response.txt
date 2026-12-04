@@ -1,0 +1,91 @@
+{
+  "packet_id": "244f65f1982d0ae36807b999fac9dd194f03e350ef6e8d1205f885a8383c69db",
+  "action": "cycle",
+  "rationale": "Five distinct B station trials contain food; one of five A trials contains food, excluding guaranteed public depots. Using my own Beta(1,1) smoothing and an exchangeability approximation gives upper 6/7 and lower 2/7. The upper onward bet has positive expected score. Move N,N,N,E to inspect its approach while preserving affordable return. Capture one observed B food cell and one observed A absence for possible explicit projections.",
+  "anticipation": {
+    "expected": "After N,N,N,E I expect position [35,3], reserve 580, and no need for an unobserved refill within this batch. B-linked food remains uncertain.",
+    "could_refute": "New local food receipts can refute a transferred station or background expectation; a movement receipt differing from 100 would refute the cost calculation."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.8571428571428571
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "selected_route": "upper",
+  "p_leg": 0.8571428571428571,
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 0.8571428571428571,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    },
+    {
+      "route": "lower",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    }
+  ],
+  "leg_target": [
+    39,
+    3
+  ],
+  "depends_on_prediction": false,
+  "return_affordable": true,
+  "updates": {
+    "integrate": true,
+    "capture": [
+      {
+        "anchor": [
+          28,
+          6
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "label": "Observed B station food"
+      },
+      {
+        "anchor": [
+          25,
+          6
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "label": "Observed A station absence"
+      }
+    ]
+  },
+  "commands": [
+    "N",
+    "N",
+    "N",
+    "E"
+  ],
+  "execute": 4
+}

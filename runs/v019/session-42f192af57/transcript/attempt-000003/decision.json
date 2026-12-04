@@ -1,0 +1,57 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A movement failure would contradict the known traversable geometry or exact movement costs; no unobserved food assumption remains in the chosen route.",
+    "expected": "Reach [43,6] after four commands, finish successfully with reserve 280 and score +1."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    9
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 1
+    }
+  ],
+  "p_goal_if_bet": 1,
+  "p_leg": 1,
+  "p_stranded_if_bet": 0,
+  "packet_id": "dbced6ec810c732e93e7ab124d24a85c373061f9ba6f882f7a71b7af8489ecf4",
+  "rationale": "The meal and all movements matched the exact model. The remaining E,N,N,N commands cost 400 plus this cycle fee 20, leaving 280 at the goal. Continue the installed route. Upper forecasts retain the hypothetical deliberate return through the lower refill and launch depot before committing to the upper station.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": null,
+      "p_goal_if_bet": 1,
+      "p_leg": 1,
+      "p_stranded_if_bet": 0,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "lower",
+  "updates": {
+    "integrate": true
+  }
+}

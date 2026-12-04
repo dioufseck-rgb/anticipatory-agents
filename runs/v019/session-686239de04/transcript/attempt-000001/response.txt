@@ -1,0 +1,84 @@
+{
+  "packet_id": "b4b897ca89c707d2d2165a0ddf1bdf1f8b909be5fed0c26dd28ea7bdeacf2940",
+  "action": "cycle",
+  "rationale": "The first four moves matched the cost forecast and disclosed no corridor food. Retain lower probability 6/7 from the five distinct A examples. Commit along lower because its estimated score remains positive; moving beyond this point gives up affordable return to the launch depot. The upper hypothetical alternative would first return to and refill at launch, then depart in full batches.",
+  "anticipation": {
+    "expected": "Project the captured A food at lower with confidence 6/7 and B absence at upper with confidence 5/7. Conditional search should use lower. Four east moves reach [39,9] with reserve 160; a successful meal next cycle permits goal arrival at reserve 280.",
+    "could_refute": "The station will enter the sensor radius during this batch. A receipt of no food at [39,9] would refute its projection and materially change available survival routes, while its presence would make the remaining seven-move goal leg certain under known costs."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.8571428571428571
+    }
+  ],
+  "selected_route": "lower",
+  "p_leg": 0.8571428571428571,
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    },
+    {
+      "route": "lower",
+      "p_leg": 0.8571428571428571,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    }
+  ],
+  "leg_target": [
+    39,
+    9
+  ],
+  "depends_on_prediction": false,
+  "return_affordable": false,
+  "updates": {
+    "integrate": true,
+    "project": [
+      {
+        "pattern_id": "pattern-000",
+        "anchor": [
+          39,
+          9
+        ],
+        "probability": 0.8571428571428571
+      },
+      {
+        "pattern_id": "pattern-001",
+        "anchor": [
+          39,
+          3
+        ],
+        "probability": 0.7142857142857143
+      }
+    ]
+  },
+  "plan": {
+    "target": [
+      43,
+      6
+    ],
+    "mode": "conditional",
+    "cost_basis": "upper",
+    "min_probability": 0.75
+  },
+  "execute": 4
+}

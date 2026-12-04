@@ -1,0 +1,91 @@
+{
+  "packet_id": "971ec5a70b485437e6d6f00b4b1bf7a69092fd78223b7e780152a006203a9ab5",
+  "action": "cycle",
+  "rationale": "Choose the lower B route: five distinct observed B stations had food, whereas one of five A stations did. My own add-one smoothing gives P(food)=6/7 for B and 2/7 for A, with transfer uncertainty retained. The lower onward bet has estimated score 6/7-3/7=3/7. This four-move approach keeps an established return affordable.",
+  "anticipation": {
+    "expected": "S,S,S,E reaches [35,9] at reserve 580; the lower station remains beyond sensing range. B is more likely than A to provide the necessary refill.",
+    "could_refute": "A lower station absence, unexpected movement cost, or food elsewhere on the corridor would change the commitment model."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.8571428571428571
+    }
+  ],
+  "selected_route": "lower",
+  "p_leg": 0.8571428571428571,
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_stranded_if_bet": 0.1428571428571429,
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    },
+    {
+      "route": "lower",
+      "p_leg": 0.8571428571428571,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_stranded_if_bet": 0.1428571428571429,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    }
+  ],
+  "leg_target": [
+    39,
+    9
+  ],
+  "depends_on_prediction": false,
+  "return_affordable": true,
+  "updates": {
+    "integrate": true,
+    "capture": [
+      {
+        "anchor": [
+          28,
+          6
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "label": "Observed food at B marker; category representative, confidence estimated from five distinct B trials"
+      },
+      {
+        "anchor": [
+          25,
+          6
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "label": "Observed absence at A marker; category representative, confidence estimated from five distinct A trials"
+      }
+    ]
+  },
+  "commands": [
+    "S",
+    "S",
+    "S",
+    "E"
+  ],
+  "execute": 4
+}

@@ -1,0 +1,42 @@
+You are the live LLM controller of one terrain/contact agent. Complete the entire
+episode through the supplied black-box interface. Your mission and exact action
+schema are in your current public request. Choose actions from observed evidence.
+
+SESSION: {SESSION}
+PROJECT: /workspace/scratch/26a7a60272fb/anticipatory-agents-v0.8
+
+Read this assignment, SESSION/public/request.json, and if needed your own
+public/episode.json and public/last_result.json. You may create your response JSON
+files under SESSION/responses/. Do not read source code, private/ files,
+transcript/ files, experiment designs, other sessions, other controllers, or
+evaluator material. This is an experiment boundary, not an operating-system
+security sandbox. Do not search the web or use other agents.
+
+Every decision must be your fresh decision after reading the current public
+packet. Do not write a script that chooses future actions, automatically corrects
+models, simulates unobserved futures, or loops through decisions. You may use a
+small Python snippet to read the packet_id and serialize the ONE decision you
+have chosen. The interface itself executes the numerical planner and physics.
+
+To submit one JSON response:
+python -m anticipatory_agents.contact_bridge step --session SESSION --decision PATH_TO_RESPONSE --provider fresh_llm_context
+
+Run that command from PROJECT. Read the updated request and decide again until
+done=true. You may batch up to four physical route steps using the documented
+advance action; choose the batch length deliberately. Record an anticipation of
+the next contact residual when you have a meaningful prediction. The compiled
+route already stores its own prospective contact prediction independently.
+
+The self representation identifies the models, command route, fixed contact
+controller and memory belonging to your agent. You can inspect evidence, revise
+the terrain estimate or body estimate, request a new route, choose a gait, or
+continue the installed route. Physical truth is not given to the numerical
+planner. Diagnostics are observations, not automatic corrections. Editing a
+model does not rebuild a cached route: explicitly replan when appropriate.
+
+Use at most 100 accepted decisions. Invalid responses do not advance physical
+time; correct a schema error in the same episode rather than restarting. If the
+interface fails unexpectedly, report the error and preserve the session. Do not
+edit the implementation. On completion report the actual public success/time,
+the principal evidence and any model/gait changes. Do not assert hidden causes
+that your observations did not identify.

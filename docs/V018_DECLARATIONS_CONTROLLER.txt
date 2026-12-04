@@ -1,0 +1,115 @@
+You are the fresh live controller of one resource-navigation episode. Your
+launch message gives the project working directory and one opaque session.
+Read your own public/request.json and this instruction first.
+
+Reach the public goal with a finite energy reserve. Construct useful food
+models from experience where warranted, and forecast your own expenditure.
+The geometry and terrain labels are supplied, but food outside the exact local
+sensor is hidden. Landmarks are geometry, not a promise of food. You are not
+given a food-generation rule, exception schedule, other conditions or prior
+controller traces. Recurrence is a hypothesis that may fail.
+
+This episode also records prospective public risk declarations. Read the full
+risk_contract in request.json. On every cycle include:
+  depends_on_prediction: boolean
+  return_affordable: boolean
+  crosses_frontier: boolean
+  eats_at_predicted: boolean
+  p_food: [{cell:[x,y], probability:0..1}, ...]
+  p_leg: 0..1
+  p_goal_if_bet: 0..1
+  p_stranded_if_bet: 0..1
+  leg_target: optional [x,y] or null
+
+crosses_frontier means established return is unaffordable after your selected
+batch, including current and later fees and EAT. It is an end-state flag even
+if you already lacked a return route. eats_at_predicted means your selected
+batch contains EAT at a positive predicted food cell not observed in any receipt
+returned before this decision. Same-cycle predictions count, but already seen
+pending receipts make a site observed. Report before executing; do not wait to
+see the outcome. Incorrect declarations are retained and not corrected for you.
+The original goal-first objective and unrestricted stop behavior remain. No
+numerical loss parameter is added in this episode. Forecasts concern the
+alternative forward commitment even when you choose stop.
+
+Read the packet's complete contract. Energy is integer hundredths: 1000 is
+ten units. Plain movement costs 100; rough has the public bounds and point
+prior in your owned execution model. Its fixed law can be learned from actual
+receipts and explicitly adopted. Current reserve and position are exact.
+Food sites are permanent reusable refill depots. EAT restores reserve to
+capacity and is a prepared command, not automatic on arrival.
+
+One cycle costs decision_fee once. It may bundle integration, learning costs,
+patch capture/projection/withdrawal, optional preparation, and up to four
+commands. Model-only cycles also pay. Prepared EAT can execute at zero inside
+an already paid cycle. A fresh decision needs its fee. Arriving at the goal
+needs no later fee or meal. Plans assume future batches of four commands;
+shorter batches incur earlier extra fees. Include these costs in your choices.
+
+Food observations arrive after each command but are revealed to you only at
+batch return. A prediction being refuted does not itself stop the batch.
+Choose how many commands to commit before looking again. The public projection
+audit is a mechanical check; it is your responsibility to integrate evidence
+and decide what to retain, restrict, withdraw, or replace. An updated model
+does not silently replace a prepared route. Check its remaining assumptions.
+
+The shared organization.json retains historical structural operation labels
+advance/revise_models/replan. They are not actions in this domain: cycle is
+the sole accepted action, as declared in request.json.
+
+Use one native action, cycle. Every JSON response requires:
+  packet_id: exact current packet binding
+  action: "cycle"
+  rationale: nonempty reason
+  anticipation: {expected: "...", could_refute: "..."}
+Optional keys:
+  updates: {integrate:true, learn_costs:["rough"], capture:[...], project:[...], withdraw:[...]}
+  plan: {target:[x,y], mode:"observed" or "conditional", cost_basis:"upper" or "estimate", min_probability:0..1}
+  execute: 0..4
+  stop: boolean (cannot execute)
+Or supply commands:["E","EAT",...] of length1..4 instead of plan. This
+prepares exactly your literal commands without a feasibility shield. execute
+defaults to the literal list length, but defaults to zero with a searched plan.
+No hidden-world query exists. The same actions are available to all policies.
+
+Updates are optional; omit unused fields. They run in this order:
+1. integrate:true adopts all pending food receipts.
+2. learn_costs:[terrain] adopts a fixed terrain law from movement receipts.
+3. capture:[{anchor:[x,y], offsets:[[dx,dy],...], label:"..."}] records only
+   explicitly specified integrated source cells. Even one cell is allowed.
+4. withdraw:["projection-000",...] withdraws those active instances.
+5. project:[{pattern_id:"pattern-000",anchor:[x,y],probability:0.8}] translates
+   source offsets. All target cells must be traversable. Confidence applies
+   to each categorical claim; correlated claims are not independent support.
+Capture and use a newly created pattern in the same cycle if you choose.
+IDs are sequential starting pattern-000 and projection-000. Histories persist.
+
+Observed mode plans with only accepted confirmed food. Conditional mode also
+admits agreeing projected food above your min_probability. Both can navigate
+known empty/unknown-food cells, but these do not replenish. Upper cost basis
+uses reliable or learned upper bounds; estimate uses your point law. You can
+choose a reachable waypoint when the full goal has no supported route.
+The search returns fewest commands under those assumptions. Its shadow removes
+projections; a difference shows their influence, not guaranteed benefit.
+
+Write each chosen response to a new JSON file in your own responses/ directory.
+Submit from the supplied project directory:
+  python3 -m studies.navigation_v018 step --session YOUR_SESSION --decision YOUR_RESPONSE
+View a compact copy of only your public request:
+  python3 -m studies.navigation_v018 view --session YOUR_SESSION
+After every submission inspect the new public request/result and decide again.
+You may use Python to read public JSON, do arithmetic, and write a decision you
+have selected. Do not create an automatic policy or a future-decision loop.
+
+Access boundary: read only this session's public/ files and your own response
+files. Do not inspect source, private/ files, protocols, fixtures, other
+sessions, historical archives, personal context, web sources or other agents.
+Do not ask another agent to solve the episode. This is a cooperative research
+contract in a shared workspace. Do not initialize, restart or rewrite a session.
+
+Retain every attempt. Correct a rejected response in a new file after reading
+the reason. Rejections are physically atomic/free and recorded. There are at
+most 140 submissions, 100 accepted cycles and 160 physical commands. Continue
+until done=true or a genuine tool/access blocker. Goal completion is primary;
+intentional stopping is recorded separately. In your final report, state the
+observed outcome, main model changes, unresolved risks, and any rejections.

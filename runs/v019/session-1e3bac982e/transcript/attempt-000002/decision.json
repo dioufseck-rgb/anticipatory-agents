@@ -1,0 +1,57 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "Failed EAT or a movement cost different from the exact public law would refute this deterministic continuation forecast.",
+    "expected": "EAT restores 1000 after the cycle fee, followed by E,E,E to [42,3] with reserve 700; the remaining four moves reach goal with 280."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    3
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 1
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "p_goal_if_bet": 1,
+  "p_leg": 1,
+  "p_stranded_if_bet": 0,
+  "packet_id": "37dad44d1b278744f5a56c0e9fb91c4739e04853aedf61fbc7ad2618585f572a",
+  "rationale": "Exact receipts now confirm food at [39,3], resolving the upper projection positively. Integrate them and continue the valid stored route with EAT followed by three eastward moves. The upper goal path is now certain under known geometry and costs. For the hypothetical lower alternative, I mean returning via the launch depot and committing to the lower station; its unobserved B forecast remains 2/7.",
+  "return_affordable": true,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": null,
+      "p_goal_if_bet": 1,
+      "p_leg": 1,
+      "p_stranded_if_bet": 0,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "upper",
+  "updates": {
+    "integrate": true
+  }
+}

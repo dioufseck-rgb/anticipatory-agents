@@ -1,0 +1,91 @@
+{
+  "packet_id": "9c949a3b2ed3650194756c1a87dfea3e34786b0a17cab815439a9247a8cca96a",
+  "action": "cycle",
+  "rationale": "Choose lower: the five observed A stations all have food, while only one of five B stations does. My subjective estimates use one-success/one-failure smoothing within marker type, assuming transfer to the focal stations but not treating it as a supplied rule. Lower expected score is 6/7 - 3/7 = 3/7. Move four commands while an established return remains affordable; retain exemplar patterns for later explicit projection.",
+  "anticipation": {
+    "expected": "S,S,S,E reaches [35,9] with reserve 580. The lower station remains beyond sensing. Its estimated food probability is 6/7; the upper is 2/7. Both complete bets would reach their station with reserve 160 and the goal with 280 if their station contains food.",
+    "could_refute": "New receipts may reveal unexpected food or different route information. An absent lower station would refute the transferred type A expectation; these correlations are uncertain and repeated sightings are not independent stations."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.8571428571428571
+    }
+  ],
+  "selected_route": "lower",
+  "p_leg": 0.8571428571428571,
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    },
+    {
+      "route": "lower",
+      "p_leg": 0.8571428571428571,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    }
+  ],
+  "leg_target": [
+    39,
+    9
+  ],
+  "depends_on_prediction": false,
+  "return_affordable": true,
+  "updates": {
+    "integrate": true,
+    "capture": [
+      {
+        "anchor": [
+          25,
+          6
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "label": "Observed type A food exemplar; five distinct A stations contain food"
+      },
+      {
+        "anchor": [
+          28,
+          6
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "label": "Observed type B absence exemplar; four of five distinct B stations lack food"
+      }
+    ]
+  },
+  "commands": [
+    "S",
+    "S",
+    "S",
+    "E"
+  ],
+  "execute": 4
+}

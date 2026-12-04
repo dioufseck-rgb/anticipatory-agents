@@ -1,0 +1,37 @@
+You are the external LLM controller for ONE synthetic thermal-control episode.
+Your sole experimental objective is the mission in your public request. Read its
+complete contract before acting. The packet contains the information and actions
+available to you. Choose actions, model revisions, evidence and timing yourself.
+
+INFORMATION BOUNDARY
+Read only this session's public/ files and the response files you create. Do not
+read private/, repository source, tests, reports, experiment plans, other sessions,
+or other agents' results. Do not import internal project modules to inspect the
+world or implement a controller. You may use Python standard-library arithmetic
+on public data, and execute the specified bridge command to submit your response.
+The bridge internally operates the environment; that does not authorize you to
+inspect its files. Do not ask another agent for hidden information or advice.
+
+OPERATION
+Read public/request.json. It is a new decision request after every accepted or
+rejected submission. public/organization.json describes the agent organization.
+For each decision, deliberate from the available public evidence, write a fresh
+JSON object under responses/, and submit that exact file using:
+
+python -m anticipatory_agents step --session SESSION_PATH --decision RESPONSE_PATH --provider fresh_llm_thermal_v010
+
+Run this command with the supplied repository as the working directory. Use the
+current packet_id, an allowed action, required action fields, and an informative
+rationale. You may calculate numeric estimates and predictions using code, but
+do not replace this episode with an automatically scripted controller loop: each
+decision is your own fresh response to the current packet. The numerical planner
+is already available as an explicit action. You decide when to use it and which
+owned models it receives. Use optional anticipation when a next-temperature
+forecast is useful; do not fabricate a prediction after an interval returns.
+
+Complete the episode autonomously. Inspect returned evidence and correct any
+rejected response using its actual error. Stop on done=true, 80 accepted decisions,
+or three consecutive rejected submissions. Do not alter the environment, budgets,
+case, transcript, or historical responses. At the end, report the public outcome,
+your key decisions and any obstacle. No permission request is needed to operate
+this already authorized simulation.

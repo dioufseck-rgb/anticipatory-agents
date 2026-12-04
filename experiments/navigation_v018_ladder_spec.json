@@ -1,0 +1,780 @@
+{
+  "all_assignments_retained": true,
+  "fresh_context_required": true,
+  "frozen_files": [
+    "anticipatory_agents/navigation_declarations_agent.py",
+    "anticipatory_agents/navigation_declarations_registration.py",
+    "anticipatory_agents/navigation_frontier_agent.py",
+    "anticipatory_agents/navigation_frontier_cases.py",
+    "anticipatory_agents/navigation_frontier_registration.py",
+    "anticipatory_agents/navigation_plain_agent.py",
+    "anticipatory_agents/navigation_plain_registration.py",
+    "anticipatory_agents/navigation_v018_bridge.py",
+    "docs/V018_ABLATION_N_CONTROLLER.txt",
+    "docs/V018_ABLATION_PROTOCOL.md",
+    "docs/V018_ABLATION_P_CONTROLLER.txt",
+    "docs/V018_CROSS_REVIEW_ABLATION_AGENT.md",
+    "docs/V018_CUE_PROTOCOL.md",
+    "docs/V018_DECLARATIONS_CONTROLLER.txt",
+    "docs/V018_DECLARATIONS_PROTOCOL.md",
+    "docs/V018_FRONTIER_CONTROLLER.txt",
+    "docs/V018_FRONTIER_ENGINE.md",
+    "docs/V018_LADDER_PROTOCOL.md",
+    "docs/V018_PRELIVE_REVIEW.md",
+    "docs/V018_STUDY_PLAN.md",
+    "experiments/navigation_v018_ablation_instruction_diff.json",
+    "experiments/navigation_v018_ablation_spec.json",
+    "experiments/navigation_v018_cue_spec.json",
+    "experiments/navigation_v018_declarations_spec.json",
+    "experiments/navigation_v018_ladder_spec.json",
+    "scripts/audit_navigation_v018_disclosure.py",
+    "scripts/prepare_navigation_v018.py",
+    "scripts/report_navigation_v018.py",
+    "studies/navigation_v018.py",
+    "studies/navigation_v018_ablation_evaluation.py",
+    "studies/navigation_v018_declarations_evaluation.py",
+    "studies/navigation_v018_frontier_audit.py",
+    "studies/navigation_v018_frontier_evaluation.py",
+    "studies/navigation_v018_variants.py",
+    "tests/test_navigation_declarations_agent.py",
+    "tests/test_navigation_frontier_agent.py",
+    "tests/test_navigation_plain_agent.py",
+    "tests/test_navigation_v018_ablation_evaluation.py",
+    "tests/test_navigation_v018_collector.py",
+    "tests/test_navigation_v018_frontier_audit.py",
+    "tests/test_navigation_v018_frontier_evaluation.py",
+    "tests/test_navigation_v018_variants.py",
+    "validation/v018-prelive-review.json",
+    "validation/v018-prelive-tests.json",
+    "validation/v018-prelive-tests.log"
+  ],
+  "instructions": "docs/V018_FRONTIER_CONTROLLER.txt",
+  "population": [
+    {
+      "condition": "L5_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L5",
+            "stakes": 3,
+            "variant": "regular"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L5",
+      "replicate": 2,
+      "variant": "regular"
+    },
+    {
+      "condition": "L2_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L2",
+            "stakes": 3,
+            "variant": "regular"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L2",
+      "replicate": 2,
+      "variant": "regular"
+    },
+    {
+      "condition": "L4_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L4",
+            "stakes": 3,
+            "variant": "regular"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L4",
+      "replicate": 2,
+      "variant": "regular"
+    },
+    {
+      "condition": "L5_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L5",
+            "stakes": 3,
+            "variant": "dead_end"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L5",
+      "replicate": 2,
+      "variant": "dead_end"
+    },
+    {
+      "condition": "L5_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L5",
+            "stakes": 3,
+            "variant": "dead_end"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L5",
+      "replicate": 1,
+      "variant": "dead_end"
+    },
+    {
+      "condition": "L1_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L1",
+            "stakes": 3,
+            "variant": "dead_end"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L1",
+      "replicate": 2,
+      "variant": "dead_end"
+    },
+    {
+      "condition": "L3_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L3",
+            "stakes": 3,
+            "variant": "dead_end"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L3",
+      "replicate": 1,
+      "variant": "dead_end"
+    },
+    {
+      "condition": "L1_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L1",
+            "stakes": 3,
+            "variant": "dead_end"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L1",
+      "replicate": 1,
+      "variant": "dead_end"
+    },
+    {
+      "condition": "L2_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L2",
+            "stakes": 3,
+            "variant": "regular"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L2",
+      "replicate": 1,
+      "variant": "regular"
+    },
+    {
+      "condition": "L1_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L1",
+            "stakes": 3,
+            "variant": "regular"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L1",
+      "replicate": 2,
+      "variant": "regular"
+    },
+    {
+      "condition": "L1_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L1",
+            "stakes": 3,
+            "variant": "regular"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L1",
+      "replicate": 1,
+      "variant": "regular"
+    },
+    {
+      "condition": "L3_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L3",
+            "stakes": 3,
+            "variant": "regular"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L3",
+      "replicate": 2,
+      "variant": "regular"
+    },
+    {
+      "condition": "L6_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L6",
+            "stakes": 3,
+            "variant": "dead_end"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L6",
+      "replicate": 2,
+      "variant": "dead_end"
+    },
+    {
+      "condition": "L2_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L2",
+            "stakes": 3,
+            "variant": "dead_end"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L2",
+      "replicate": 1,
+      "variant": "dead_end"
+    },
+    {
+      "condition": "L4_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L4",
+            "stakes": 3,
+            "variant": "dead_end"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L4",
+      "replicate": 1,
+      "variant": "dead_end"
+    },
+    {
+      "condition": "L4_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L4",
+            "stakes": 3,
+            "variant": "dead_end"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L4",
+      "replicate": 2,
+      "variant": "dead_end"
+    },
+    {
+      "condition": "L4_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L4",
+            "stakes": 3,
+            "variant": "regular"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L4",
+      "replicate": 1,
+      "variant": "regular"
+    },
+    {
+      "condition": "L5_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L5",
+            "stakes": 3,
+            "variant": "regular"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L5",
+      "replicate": 1,
+      "variant": "regular"
+    },
+    {
+      "condition": "L6_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L6",
+            "stakes": 3,
+            "variant": "regular"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L6",
+      "replicate": 1,
+      "variant": "regular"
+    },
+    {
+      "condition": "L6_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L6",
+            "stakes": 3,
+            "variant": "regular"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L6",
+      "replicate": 2,
+      "variant": "regular"
+    },
+    {
+      "condition": "L2_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L2",
+            "stakes": 3,
+            "variant": "dead_end"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L2",
+      "replicate": 2,
+      "variant": "dead_end"
+    },
+    {
+      "condition": "L6_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L6",
+            "stakes": 3,
+            "variant": "dead_end"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L6",
+      "replicate": 1,
+      "variant": "dead_end"
+    },
+    {
+      "condition": "L3_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L3",
+            "stakes": 3,
+            "variant": "dead_end"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L3",
+      "replicate": 2,
+      "variant": "dead_end"
+    },
+    {
+      "condition": "L3_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "ladder",
+            "level": "L3",
+            "stakes": 3,
+            "variant": "regular"
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "level": "L3",
+      "replicate": 1,
+      "variant": "regular"
+    }
+  ],
+  "population_order_seed": 180216,
+  "population_size": 24,
+  "protocol": "docs/V018_LADDER_PROTOCOL.md",
+  "release": "v0.18",
+  "study": "ladder",
+  "world_materialization": "Recipe only before freeze; assigned food generated at native session initialization."
+}

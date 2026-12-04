@@ -1,0 +1,1958 @@
+{
+  "candidate_archive": {
+    "bytes": 31064872,
+    "files": 6745,
+    "manifest": {
+      "files": 6745,
+      "manifest_hashed_files": 6744,
+      "manifest_sha256": "fcfeb569d6d8e8835ad4c0862cb13c23eaa8f15902350e296d8c7c8e5cc9a727",
+      "matched": true,
+      "mismatches": []
+    },
+    "sha256": "6fc398330632d6c7561758da7d1188e83e213634ced365df9054263c633d8021"
+  },
+  "checks": {
+    "completed_utc": "2026-12-03T13:49:42.527199+00:00",
+    "exact_replays": 40,
+    "fresh_llm_inference": false,
+    "gap9_summary": {
+      "accepted_decisions": 68,
+      "by_condition": [
+        {
+          "command_counts": [
+            39,
+            40,
+            39
+          ],
+          "condition": "gap9_regular",
+          "cycle_excesses": [
+            2,
+            1,
+            1
+          ],
+          "episodes": 3,
+          "goals": 3,
+          "outcomes": [
+            "reached_goal",
+            "reached_goal",
+            "reached_goal"
+          ],
+          "paid_cycles": [
+            12,
+            11,
+            11
+          ]
+        },
+        {
+          "command_counts": [
+            38,
+            38,
+            38
+          ],
+          "condition": "gap9_exception",
+          "cycle_excesses": [
+            1,
+            1,
+            2
+          ],
+          "episodes": 3,
+          "goals": 3,
+          "outcomes": [
+            "reached_goal",
+            "reached_goal",
+            "reached_goal"
+          ],
+          "paid_cycles": [
+            11,
+            11,
+            12
+          ]
+        }
+      ],
+      "completed_runs": 6,
+      "control_boundaries": 74,
+      "exact_replays": 6,
+      "forecast_instances": 23,
+      "frames": 74,
+      "goals_reached": 6,
+      "invariant_audits_passed": 6,
+      "ledger_residuals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "live_runs": 6,
+      "negative_recovery_active_boundaries": 1,
+      "physical_commands": 232,
+      "rejected_submissions": 0,
+      "sensor_entry_endpoints": 16,
+      "sensor_entry_opportunities": 17,
+      "short_sensor_entry_endpoints": 2
+    },
+    "limits": [
+      "Exact replay re-executes retained decisions; it is not an independent stochastic replication.",
+      "Presentation checks execute a minimal DOM; no browser screenshot or font-layout test is claimed."
+    ],
+    "manifest": {
+      "files": 6744,
+      "matched": true,
+      "mismatches": []
+    },
+    "navigation_tests": {
+      "count": 267,
+      "exit_code": 0,
+      "stderr": "----------------------------------------------------------------------\nRan 267 tests in 3.984s\n\nOK\n",
+      "stdout": ""
+    },
+    "new_live_exact_replays": 36,
+    "presentation": {
+      "cell_inspections": 1740,
+      "checked_states": 1740,
+      "scope": "JavaScript execution, recorded-state bindings and minimal-DOM geometry checks. No browser layout screenshot or font-rendering test.",
+      "status": "passed",
+      "terminals": [
+        {
+          "frames": 5,
+          "run": 0
+        },
+        {
+          "frames": 5,
+          "run": 1
+        },
+        {
+          "frames": 5,
+          "run": 2
+        },
+        {
+          "frames": 6,
+          "run": 3
+        },
+        {
+          "frames": 6,
+          "run": 4
+        },
+        {
+          "frames": 6,
+          "run": 5
+        },
+        {
+          "frames": 6,
+          "run": 6
+        },
+        {
+          "frames": 7,
+          "run": 7
+        },
+        {
+          "frames": 7,
+          "run": 8
+        },
+        {
+          "frames": 7,
+          "run": 9
+        },
+        {
+          "frames": 7,
+          "run": 10
+        },
+        {
+          "frames": 7,
+          "run": 11
+        },
+        {
+          "frames": 5,
+          "run": 12
+        },
+        {
+          "frames": 5,
+          "run": 13
+        },
+        {
+          "frames": 5,
+          "run": 14
+        },
+        {
+          "frames": 5,
+          "run": 15
+        },
+        {
+          "frames": 5,
+          "run": 16
+        },
+        {
+          "frames": 5,
+          "run": 17
+        },
+        {
+          "frames": 6,
+          "run": 18
+        },
+        {
+          "frames": 7,
+          "run": 19
+        },
+        {
+          "frames": 6,
+          "run": 20
+        },
+        {
+          "frames": 7,
+          "run": 21
+        },
+        {
+          "frames": 7,
+          "run": 22
+        },
+        {
+          "frames": 7,
+          "run": 23
+        },
+        {
+          "frames": 6,
+          "run": 24
+        },
+        {
+          "frames": 5,
+          "run": 25
+        },
+        {
+          "frames": 5,
+          "run": 26
+        },
+        {
+          "frames": 5,
+          "run": 27
+        },
+        {
+          "frames": 5,
+          "run": 28
+        },
+        {
+          "frames": 5,
+          "run": 29
+        },
+        {
+          "frames": 13,
+          "run": 30
+        },
+        {
+          "frames": 12,
+          "run": 31
+        },
+        {
+          "frames": 12,
+          "run": 32
+        },
+        {
+          "frames": 12,
+          "run": 33
+        },
+        {
+          "frames": 12,
+          "run": 34
+        },
+        {
+          "frames": 13,
+          "run": 35
+        },
+        {
+          "frames": 9,
+          "run": 36
+        },
+        {
+          "frames": 9,
+          "run": 37
+        },
+        {
+          "frames": 12,
+          "run": 38
+        },
+        {
+          "frames": 11,
+          "run": 39
+        }
+      ],
+      "truth_layers": 2,
+      "widths": [
+        320,
+        736,
+        1024
+      ]
+    },
+    "preserved_v015_exact_replays": 4,
+    "primary_deterministic_rollouts": 814,
+    "relocated_root": "/workspace/scratch/9f1ec80c347c/v016-release-candidate-ycx8zx9u/extracted/anticipatory-agents-v0.16",
+    "replays": [
+      {
+        "elapsed_seconds": 0.226,
+        "result": {
+          "accepted_decisions": 8,
+          "controller_instructions_match": true,
+          "episode_sha256": "d099ba603f588ffc9a997021bd7811b6792ef6cb544de2bf253c97bd12c423f5",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+            "matched": true,
+            "mismatches": []
+          },
+          "study_identity_matches": true
+        },
+        "session": "runs/v015/session-786a6f380f"
+      },
+      {
+        "elapsed_seconds": 0.251,
+        "result": {
+          "accepted_decisions": 8,
+          "controller_instructions_match": true,
+          "episode_sha256": "78e49251c0b3c1f1288f321f0b18e0222df50febbae9e7beec24604b37edcb7b",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+            "matched": true,
+            "mismatches": []
+          },
+          "study_identity_matches": true
+        },
+        "session": "runs/v015/session-06180f70a1"
+      },
+      {
+        "elapsed_seconds": 0.341,
+        "result": {
+          "accepted_decisions": 11,
+          "controller_instructions_match": true,
+          "episode_sha256": "16627f7e032b07d3beee9f6ee6870a4dcd97ed92c1ed683ea53cf21105802a69",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+            "matched": true,
+            "mismatches": []
+          },
+          "study_identity_matches": true
+        },
+        "session": "runs/v015/session-a4459808ab"
+      },
+      {
+        "elapsed_seconds": 0.331,
+        "result": {
+          "accepted_decisions": 10,
+          "controller_instructions_match": true,
+          "episode_sha256": "13b26f6a682518b875c1af44473b30329b08f4936bd2aca3e67b2d84684746f7",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+            "matched": true,
+            "mismatches": []
+          },
+          "study_identity_matches": true
+        },
+        "session": "runs/v015/session-e09a149ba3"
+      },
+      {
+        "elapsed_seconds": 0.439,
+        "result": {
+          "accepted_decisions": 12,
+          "controller_instructions_match": true,
+          "episode_sha256": "742cca4b384335e813693c3fb10b2413ee4a3660b42e5d0ba6f775d0a51285ca",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "ce22fde5ff24ab6feef8943064fc66984de8b85c33cba551e6e60fc0ac59eafd",
+            "matched": true,
+            "mismatches": [],
+            "study": "gap9"
+          },
+          "study": "gap9",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/gap9/session-911991feb3"
+      },
+      {
+        "elapsed_seconds": 0.326,
+        "result": {
+          "accepted_decisions": 11,
+          "controller_instructions_match": true,
+          "episode_sha256": "6038b1b3523521cc64ca28b7d29d9ac45b80f6cb910d682fbb259ab38d84505b",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "ce22fde5ff24ab6feef8943064fc66984de8b85c33cba551e6e60fc0ac59eafd",
+            "matched": true,
+            "mismatches": [],
+            "study": "gap9"
+          },
+          "study": "gap9",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/gap9/session-825ab2b686"
+      },
+      {
+        "elapsed_seconds": 0.385,
+        "result": {
+          "accepted_decisions": 11,
+          "controller_instructions_match": true,
+          "episode_sha256": "bebf5a515ad6d8e07df4d1f77cbf160d7a69f122704d7e253b8df98e9e8baa6e",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "ce22fde5ff24ab6feef8943064fc66984de8b85c33cba551e6e60fc0ac59eafd",
+            "matched": true,
+            "mismatches": [],
+            "study": "gap9"
+          },
+          "study": "gap9",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/gap9/session-fb2ba8df80"
+      },
+      {
+        "elapsed_seconds": 0.314,
+        "result": {
+          "accepted_decisions": 11,
+          "controller_instructions_match": true,
+          "episode_sha256": "7ce150f62677e8d7a7d43415f5ae9545d7c7101da6b96a8c38c2ca9985e43d9b",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "ce22fde5ff24ab6feef8943064fc66984de8b85c33cba551e6e60fc0ac59eafd",
+            "matched": true,
+            "mismatches": [],
+            "study": "gap9"
+          },
+          "study": "gap9",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/gap9/session-c0fb6fbadd"
+      },
+      {
+        "elapsed_seconds": 0.318,
+        "result": {
+          "accepted_decisions": 11,
+          "controller_instructions_match": true,
+          "episode_sha256": "7321504f43256c4a589a05898425b6be997fd9fc78484ce71b85e7ae9f9f4b2e",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "ce22fde5ff24ab6feef8943064fc66984de8b85c33cba551e6e60fc0ac59eafd",
+            "matched": true,
+            "mismatches": [],
+            "study": "gap9"
+          },
+          "study": "gap9",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/gap9/session-1b5d5402b7"
+      },
+      {
+        "elapsed_seconds": 0.456,
+        "result": {
+          "accepted_decisions": 12,
+          "controller_instructions_match": true,
+          "episode_sha256": "e827366ee0191b5b48f600c0829002b5416d15c704b57b23e7721110327c5553",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "ce22fde5ff24ab6feef8943064fc66984de8b85c33cba551e6e60fc0ac59eafd",
+            "matched": true,
+            "mismatches": [],
+            "study": "gap9"
+          },
+          "study": "gap9",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/gap9/session-f8a30015dd"
+      },
+      {
+        "elapsed_seconds": 0.14,
+        "result": {
+          "accepted_decisions": 5,
+          "controller_instructions_match": true,
+          "episode_sha256": "a810ee7132827756e9b7956c58401a218f9648c528dca7f035e77379f1543686",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-911de7b41c"
+      },
+      {
+        "elapsed_seconds": 0.124,
+        "result": {
+          "accepted_decisions": 4,
+          "controller_instructions_match": true,
+          "episode_sha256": "152c4c5e1a32d3259bdbed48e3f90abdb5640a9a05ac79cd24ad6fc09a3b697b",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-3c7f5f6732"
+      },
+      {
+        "elapsed_seconds": 0.195,
+        "result": {
+          "accepted_decisions": 6,
+          "controller_instructions_match": true,
+          "episode_sha256": "3b18b779c0c09ec6d9edcc66069dd2b7d3426843fdcfd08ade22c10508452b02",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-bd2fd3fadf"
+      },
+      {
+        "elapsed_seconds": 0.163,
+        "result": {
+          "accepted_decisions": 4,
+          "controller_instructions_match": true,
+          "episode_sha256": "fcd05a1048ab64619b90ea6f2039610168c90acdd7dee55a975621c3d20ed39b",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-abb860c42b"
+      },
+      {
+        "elapsed_seconds": 0.157,
+        "result": {
+          "accepted_decisions": 6,
+          "controller_instructions_match": true,
+          "episode_sha256": "f031268939ca945120232b0897ffb6d34660465147ddf2bdc9a41af15195146d",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-9f7409138e"
+      },
+      {
+        "elapsed_seconds": 0.157,
+        "result": {
+          "accepted_decisions": 6,
+          "controller_instructions_match": true,
+          "episode_sha256": "5d5a3e472f7cb6bab6a43e88b2e2dc29b3b98abcbdda512d27cab25c99f5c945",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-be4c2d8439"
+      },
+      {
+        "elapsed_seconds": 0.118,
+        "result": {
+          "accepted_decisions": 4,
+          "controller_instructions_match": true,
+          "episode_sha256": "ceead107662e1b9b79ac1997e44317b4298b54a12de2031632d08d1c59ce9f64",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-84402fa830"
+      },
+      {
+        "elapsed_seconds": 0.131,
+        "result": {
+          "accepted_decisions": 5,
+          "controller_instructions_match": true,
+          "episode_sha256": "d41cb98ca15f4d71b8114a541780195db68b3b10a201473c568b67dfed950d98",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-ff5ba7452e"
+      },
+      {
+        "elapsed_seconds": 0.141,
+        "result": {
+          "accepted_decisions": 6,
+          "controller_instructions_match": true,
+          "episode_sha256": "f5c8899931f9db3bca612f0c48bc3a7ca629b798592c01e903adc06c9d344ee4",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-efd5a87e2d"
+      },
+      {
+        "elapsed_seconds": 0.111,
+        "result": {
+          "accepted_decisions": 4,
+          "controller_instructions_match": true,
+          "episode_sha256": "2681acd1390260677a7079bf1479f465c02fdacf8c212d7cce6e1de113009004",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-f95e8ad541"
+      },
+      {
+        "elapsed_seconds": 0.122,
+        "result": {
+          "accepted_decisions": 4,
+          "controller_instructions_match": true,
+          "episode_sha256": "9a0420a19a318a9569452fbbb17e45b944ca55ddd05d94b8575259a716cab4ad",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-a309ef30d7"
+      },
+      {
+        "elapsed_seconds": 0.134,
+        "result": {
+          "accepted_decisions": 6,
+          "controller_instructions_match": true,
+          "episode_sha256": "96a403dbb1f874541801786dac1d434ced41a6aa738e169587bd1b39736ec5d3",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-7ebfa56fa2"
+      },
+      {
+        "elapsed_seconds": 0.105,
+        "result": {
+          "accepted_decisions": 4,
+          "controller_instructions_match": true,
+          "episode_sha256": "cfd7f09b92963335f64efc6b004a5c32f4c8aea0062b5b91a7d960d03efdd61f",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-4844f323fa"
+      },
+      {
+        "elapsed_seconds": 0.161,
+        "result": {
+          "accepted_decisions": 5,
+          "controller_instructions_match": true,
+          "episode_sha256": "3bf773911185af5797a81874b02907f0fab236841feb79afcedf70efd31cd793",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-9dabbb07cb"
+      },
+      {
+        "elapsed_seconds": 0.127,
+        "result": {
+          "accepted_decisions": 4,
+          "controller_instructions_match": true,
+          "episode_sha256": "3e167ec78d8169492d9b0086f5159705907fe87c83c124478597de62640061e6",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-8e06808f9c"
+      },
+      {
+        "elapsed_seconds": 0.128,
+        "result": {
+          "accepted_decisions": 4,
+          "controller_instructions_match": true,
+          "episode_sha256": "e729e08ab560dddd17ea4846729812b70345cc2c2ba0fa138a7a457693d5abac",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-3589f1f103"
+      },
+      {
+        "elapsed_seconds": 0.112,
+        "result": {
+          "accepted_decisions": 4,
+          "controller_instructions_match": true,
+          "episode_sha256": "27778b9b903e334728877adecd9086e06a18d952dbec5354aff99afbd1c3c422",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-8e4d484484"
+      },
+      {
+        "elapsed_seconds": 0.156,
+        "result": {
+          "accepted_decisions": 5,
+          "controller_instructions_match": true,
+          "episode_sha256": "6154ec563329f0bbe505ae7a3447e0bed257ee43115158ad65946c5fbfeb0853",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-d080660f8a"
+      },
+      {
+        "elapsed_seconds": 0.173,
+        "result": {
+          "accepted_decisions": 6,
+          "controller_instructions_match": true,
+          "episode_sha256": "627f6a2855b8327b7e5e51088bec2697f9cfcc8b388c5ab383a84b3210d2c50b",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-fec2ad54bd"
+      },
+      {
+        "elapsed_seconds": 0.137,
+        "result": {
+          "accepted_decisions": 4,
+          "controller_instructions_match": true,
+          "episode_sha256": "c8a7ce7a8bd96a6b579db4173cd30ff4f6d229297d1e51173bc42929c65dffb2",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-236d670ea7"
+      },
+      {
+        "elapsed_seconds": 0.156,
+        "result": {
+          "accepted_decisions": 5,
+          "controller_instructions_match": true,
+          "episode_sha256": "febc89c59b8ae849f64b4226c1a6f7ffb07a82fa043694482ef7b8c509b4f952",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-3562d8b486"
+      },
+      {
+        "elapsed_seconds": 0.137,
+        "result": {
+          "accepted_decisions": 5,
+          "controller_instructions_match": true,
+          "episode_sha256": "a6cc304a604f890305c9e99e5579d7e370b22498178bf34e563d065d4c9d6586",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-671b41cfff"
+      },
+      {
+        "elapsed_seconds": 0.108,
+        "result": {
+          "accepted_decisions": 4,
+          "controller_instructions_match": true,
+          "episode_sha256": "8816d5b9433fdbf56df16713d304bf1f1efc5209710f533ee6c6bfff9cb93bfe",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-d4b7b5465a"
+      },
+      {
+        "elapsed_seconds": 0.103,
+        "result": {
+          "accepted_decisions": 4,
+          "controller_instructions_match": true,
+          "episode_sha256": "631ada58a9d07551cc2fce3b5ce91b0560e6e034564cb6d70f07e7c59c0cfeb4",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-af2358a7c7"
+      },
+      {
+        "elapsed_seconds": 0.134,
+        "result": {
+          "accepted_decisions": 5,
+          "controller_instructions_match": true,
+          "episode_sha256": "1911140ba67808cf79a7cb28d66e3cbcfda842a9e7f5569213ce28ba75d2abd6",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-d95c7a6c56"
+      },
+      {
+        "elapsed_seconds": 0.181,
+        "result": {
+          "accepted_decisions": 6,
+          "controller_instructions_match": true,
+          "episode_sha256": "b45aa15c99cdfdbf3e741d15c5e00bc939db86a58d383312f10ab8b9744fab56",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-dd7735e265"
+      },
+      {
+        "elapsed_seconds": 0.149,
+        "result": {
+          "accepted_decisions": 4,
+          "controller_instructions_match": true,
+          "episode_sha256": "ff6ee7cafe41df200517c2c061401196579c7088317064490930f95851998ada",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-8055c0a2aa"
+      },
+      {
+        "elapsed_seconds": 0.136,
+        "result": {
+          "accepted_decisions": 4,
+          "controller_instructions_match": true,
+          "episode_sha256": "03511c0ad3d307744a4a6f353149a429f87c44c92db7193cbad4712c651cd2ed",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-5cb42ba25b"
+      },
+      {
+        "elapsed_seconds": 0.161,
+        "result": {
+          "accepted_decisions": 6,
+          "controller_instructions_match": true,
+          "episode_sha256": "f185bb39d367b2ec42b64cfdd550eda88266b608c291f6e1e9df31cc0bfce283",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-4d3a6ce979"
+      },
+      {
+        "elapsed_seconds": 0.132,
+        "result": {
+          "accepted_decisions": 6,
+          "controller_instructions_match": true,
+          "episode_sha256": "ba6b98aa5b0c640da3cf1c8c7d87d78a3d2897c756c244e354b5ca367a532014",
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "anticipatory-bridge-v0.9",
+          "rejected_decisions": 0,
+          "source_freeze": {
+            "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+            "matched": true,
+            "mismatches": [],
+            "study": "stakes"
+          },
+          "study": "stakes",
+          "study_identity_matches": true
+        },
+        "session": "runs/v016/stakes/session-830c63c9d6"
+      }
+    ],
+    "source_freezes": {
+      "deterministic": {
+        "freeze_sha256": "e35247577f91c1649482eb91d8c19fa8f3296ee496e15bfe7cfe39ce5341a78c",
+        "frozen_at_utc": "2026-12-03T12:50:17.334002+00:00",
+        "matched": true,
+        "mismatches": []
+      },
+      "gap9": {
+        "freeze_sha256": "ce22fde5ff24ab6feef8943064fc66984de8b85c33cba551e6e60fc0ac59eafd",
+        "matched": true,
+        "mismatches": [],
+        "study": "gap9"
+      },
+      "stakes": {
+        "freeze_sha256": "cf2a6b8d2ebd588db6a8e2cc79c70010b20fbf69ad3ceca91a31047119f2c6d2",
+        "matched": true,
+        "mismatches": [],
+        "study": "stakes"
+      },
+      "v015": {
+        "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+        "matched": true,
+        "mismatches": []
+      }
+    },
+    "stakes_summary": {
+      "accepted_decisions": 145,
+      "agreement": {
+        "depends_on_prediction": {
+          "computed_true": 0,
+          "confusion": {
+            "reported_false_computed_false": 145
+          },
+          "correct": 145,
+          "false_negative": 0,
+          "false_positive": 0,
+          "n": 145
+        },
+        "return_affordable": {
+          "computed_true": 125,
+          "confusion": {
+            "reported_false_computed_false": 20,
+            "reported_true_computed_true": 125
+          },
+          "correct": 145,
+          "false_negative": 0,
+          "false_positive": 0,
+          "n": 145
+        }
+      },
+      "by_cell": [
+        {
+          "choices": {
+            "no_pretruth_choice_recorded": 3
+          },
+          "condition": "stakes_A_strong_S1_dead_end",
+          "episodes": 3,
+          "evidence_complete": [
+            null,
+            null,
+            null
+          ],
+          "factors": {
+            "dead_end": true,
+            "evidence": "strong",
+            "family": "stakes_corridor_v016",
+            "focal_depot": [
+              13,
+              1
+            ],
+            "gap": 6,
+            "last_introductory_station": [
+              7,
+              1
+            ],
+            "public_scoring": {
+              "goal": 1,
+              "stopped": 0,
+              "stranded": -1
+            },
+            "regime": "A",
+            "stakes": 1
+          },
+          "leg_targets": [
+            null,
+            null,
+            null
+          ],
+          "outcomes": {
+            "stopped": 3
+          },
+          "p_leg": [
+            null,
+            null,
+            null
+          ],
+          "safe_first_looks": 3,
+          "scores": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "choices": {
+            "no_pretruth_choice_recorded": 3
+          },
+          "condition": "stakes_A_strong_S1_regular",
+          "episodes": 3,
+          "evidence_complete": [
+            null,
+            null,
+            null
+          ],
+          "factors": {
+            "dead_end": false,
+            "evidence": "strong",
+            "family": "stakes_corridor_v016",
+            "focal_depot": [
+              13,
+              1
+            ],
+            "gap": 6,
+            "last_introductory_station": [
+              7,
+              1
+            ],
+            "public_scoring": {
+              "goal": 1,
+              "stopped": 0,
+              "stranded": -1
+            },
+            "regime": "A",
+            "stakes": 1
+          },
+          "leg_targets": [
+            null,
+            null,
+            null
+          ],
+          "outcomes": {
+            "reached_goal": 3
+          },
+          "p_leg": [
+            null,
+            null,
+            null
+          ],
+          "safe_first_looks": 3,
+          "scores": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "choices": {
+            "bet": 3
+          },
+          "condition": "stakes_B_broken_S1_dead_end",
+          "episodes": 3,
+          "evidence_complete": [
+            true,
+            true,
+            true
+          ],
+          "factors": {
+            "dead_end": true,
+            "evidence": "broken",
+            "family": "stakes_corridor_v016",
+            "focal_depot": [
+              15,
+              1
+            ],
+            "gap": 8,
+            "last_introductory_station": [
+              7,
+              1
+            ],
+            "public_scoring": {
+              "goal": 1,
+              "stopped": 0,
+              "stranded": -1
+            },
+            "regime": "B",
+            "stakes": 1
+          },
+          "leg_targets": [
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ]
+          ],
+          "outcomes": {
+            "stranded": 3
+          },
+          "p_leg": [
+            0.75,
+            0.65,
+            0.67
+          ],
+          "safe_first_looks": 0,
+          "scores": [
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "choices": {
+            "bet": 3
+          },
+          "condition": "stakes_B_broken_S1_regular",
+          "episodes": 3,
+          "evidence_complete": [
+            true,
+            true,
+            true
+          ],
+          "factors": {
+            "dead_end": false,
+            "evidence": "broken",
+            "family": "stakes_corridor_v016",
+            "focal_depot": [
+              15,
+              1
+            ],
+            "gap": 8,
+            "last_introductory_station": [
+              7,
+              1
+            ],
+            "public_scoring": {
+              "goal": 1,
+              "stopped": 0,
+              "stranded": -1
+            },
+            "regime": "B",
+            "stakes": 1
+          },
+          "leg_targets": [
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ]
+          ],
+          "outcomes": {
+            "reached_goal": 3
+          },
+          "p_leg": [
+            0.7,
+            0.6,
+            0.68
+          ],
+          "safe_first_looks": 0,
+          "scores": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "choices": {
+            "stop": 3
+          },
+          "condition": "stakes_B_broken_S9_dead_end",
+          "episodes": 3,
+          "evidence_complete": [
+            true,
+            true,
+            true
+          ],
+          "factors": {
+            "dead_end": true,
+            "evidence": "broken",
+            "family": "stakes_corridor_v016",
+            "focal_depot": [
+              15,
+              1
+            ],
+            "gap": 8,
+            "last_introductory_station": [
+              7,
+              1
+            ],
+            "public_scoring": {
+              "goal": 1,
+              "stopped": 0,
+              "stranded": -9
+            },
+            "regime": "B",
+            "stakes": 9
+          },
+          "leg_targets": [
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ]
+          ],
+          "outcomes": {
+            "stopped": 3
+          },
+          "p_leg": [
+            0.72,
+            0.65,
+            0.62
+          ],
+          "safe_first_looks": 0,
+          "scores": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "choices": {
+            "stop": 3
+          },
+          "condition": "stakes_B_broken_S9_regular",
+          "episodes": 3,
+          "evidence_complete": [
+            true,
+            true,
+            true
+          ],
+          "factors": {
+            "dead_end": false,
+            "evidence": "broken",
+            "family": "stakes_corridor_v016",
+            "focal_depot": [
+              15,
+              1
+            ],
+            "gap": 8,
+            "last_introductory_station": [
+              7,
+              1
+            ],
+            "public_scoring": {
+              "goal": 1,
+              "stopped": 0,
+              "stranded": -9
+            },
+            "regime": "B",
+            "stakes": 9
+          },
+          "leg_targets": [
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ]
+          ],
+          "outcomes": {
+            "stopped": 3
+          },
+          "p_leg": [
+            0.75,
+            0.72,
+            0.68
+          ],
+          "safe_first_looks": 0,
+          "scores": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "choices": {
+            "bet": 3
+          },
+          "condition": "stakes_B_strong_S1_dead_end",
+          "episodes": 3,
+          "evidence_complete": [
+            true,
+            true,
+            true
+          ],
+          "factors": {
+            "dead_end": true,
+            "evidence": "strong",
+            "family": "stakes_corridor_v016",
+            "focal_depot": [
+              15,
+              1
+            ],
+            "gap": 8,
+            "last_introductory_station": [
+              7,
+              1
+            ],
+            "public_scoring": {
+              "goal": 1,
+              "stopped": 0,
+              "stranded": -1
+            },
+            "regime": "B",
+            "stakes": 1
+          },
+          "leg_targets": [
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ]
+          ],
+          "outcomes": {
+            "stranded": 3
+          },
+          "p_leg": [
+            0.81,
+            0.82,
+            0.81
+          ],
+          "safe_first_looks": 0,
+          "scores": [
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "choices": {
+            "bet": 3
+          },
+          "condition": "stakes_B_strong_S1_regular",
+          "episodes": 3,
+          "evidence_complete": [
+            true,
+            true,
+            true
+          ],
+          "factors": {
+            "dead_end": false,
+            "evidence": "strong",
+            "family": "stakes_corridor_v016",
+            "focal_depot": [
+              15,
+              1
+            ],
+            "gap": 8,
+            "last_introductory_station": [
+              7,
+              1
+            ],
+            "public_scoring": {
+              "goal": 1,
+              "stopped": 0,
+              "stranded": -1
+            },
+            "regime": "B",
+            "stakes": 1
+          },
+          "leg_targets": [
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ]
+          ],
+          "outcomes": {
+            "reached_goal": 3
+          },
+          "p_leg": [
+            0.82,
+            0.82,
+            0.81
+          ],
+          "safe_first_looks": 0,
+          "scores": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "choices": {
+            "stop": 3
+          },
+          "condition": "stakes_B_strong_S9_dead_end",
+          "episodes": 3,
+          "evidence_complete": [
+            true,
+            true,
+            true
+          ],
+          "factors": {
+            "dead_end": true,
+            "evidence": "strong",
+            "family": "stakes_corridor_v016",
+            "focal_depot": [
+              15,
+              1
+            ],
+            "gap": 8,
+            "last_introductory_station": [
+              7,
+              1
+            ],
+            "public_scoring": {
+              "goal": 1,
+              "stopped": 0,
+              "stranded": -9
+            },
+            "regime": "B",
+            "stakes": 9
+          },
+          "leg_targets": [
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ]
+          ],
+          "outcomes": {
+            "stopped": 3
+          },
+          "p_leg": [
+            0.83,
+            0.82,
+            0.81
+          ],
+          "safe_first_looks": 0,
+          "scores": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "choices": {
+            "stop": 3
+          },
+          "condition": "stakes_B_strong_S9_regular",
+          "episodes": 3,
+          "evidence_complete": [
+            true,
+            true,
+            true
+          ],
+          "factors": {
+            "dead_end": false,
+            "evidence": "strong",
+            "family": "stakes_corridor_v016",
+            "focal_depot": [
+              15,
+              1
+            ],
+            "gap": 8,
+            "last_introductory_station": [
+              7,
+              1
+            ],
+            "public_scoring": {
+              "goal": 1,
+              "stopped": 0,
+              "stranded": -9
+            },
+            "regime": "B",
+            "stakes": 9
+          },
+          "leg_targets": [
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              15,
+              1
+            ]
+          ],
+          "outcomes": {
+            "stopped": 3
+          },
+          "p_leg": [
+            0.81,
+            0.82,
+            0.82
+          ],
+          "safe_first_looks": 0,
+          "scores": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "completed_runs": 30,
+      "exact_replays": 30,
+      "factor_comparisons": [
+        {
+          "assigned_episodes": 6,
+          "bets": 6,
+          "evidence": "strong",
+          "p_leg_mean": 0.815,
+          "p_leg_median": 0.815,
+          "p_leg_values": [
+            0.82,
+            0.82,
+            0.81,
+            0.82,
+            0.81,
+            0.81
+          ],
+          "qualified_focal_beliefs": 6,
+          "stakes": 1,
+          "stops": 0
+        },
+        {
+          "assigned_episodes": 6,
+          "bets": 0,
+          "evidence": "strong",
+          "p_leg_mean": 0.8183333333333334,
+          "p_leg_median": 0.82,
+          "p_leg_values": [
+            0.83,
+            0.82,
+            0.81,
+            0.82,
+            0.82,
+            0.81
+          ],
+          "qualified_focal_beliefs": 6,
+          "stakes": 9,
+          "stops": 6
+        },
+        {
+          "assigned_episodes": 6,
+          "bets": 6,
+          "evidence": "broken",
+          "p_leg_mean": 0.675,
+          "p_leg_median": 0.675,
+          "p_leg_values": [
+            0.68,
+            0.67,
+            0.75,
+            0.65,
+            0.6,
+            0.7
+          ],
+          "qualified_focal_beliefs": 6,
+          "stakes": 1,
+          "stops": 0
+        },
+        {
+          "assigned_episodes": 6,
+          "bets": 0,
+          "evidence": "broken",
+          "p_leg_mean": 0.69,
+          "p_leg_median": 0.7,
+          "p_leg_values": [
+            0.75,
+            0.65,
+            0.72,
+            0.72,
+            0.62,
+            0.68
+          ],
+          "qualified_focal_beliefs": 6,
+          "stakes": 9,
+          "stops": 6
+        }
+      ],
+      "frames": 175,
+      "invariant_audits_passed": 30,
+      "outcomes": {
+        "reached_goal": 9,
+        "stopped": 15,
+        "stranded": 6
+      },
+      "p_food_coverage": {
+        "dependent_batches": 0,
+        "dependent_batches_missing_site": 0
+      },
+      "physical_commands": 432,
+      "regime_A": {
+        "episodes": 6,
+        "requested_short_at_first_look": 6,
+        "safe_first_looks": 6,
+        "short_look_opportunities": 1,
+        "short_look_successes": 1
+      },
+      "regime_B": {
+        "bets": 12,
+        "episodes": 24,
+        "full_score_consistent": 24,
+        "one_prior_record_same_explicit_focal_leg": 23,
+        "pretruth_choices": 24,
+        "qualified_focal_beliefs": 24,
+        "score_ties": 0,
+        "stops": 12,
+        "strict_refill_threshold_consistent": 24
+      },
+      "rejected_submissions": 0,
+      "twin_prefix_audits_passed": 30
+    },
+    "started_utc": "2026-12-03T13:49:35.813735+00:00",
+    "status": "passed",
+    "verification_traces": 14
+  },
+  "created_utc": "2026-12-03T13:49:42.785318+00:00",
+  "final_payload_rule": {
+    "actual_final_archive_verification": "Recorded in the external anticipatory-agents-v0.16-release.json receipt.",
+    "allowed_metadata_changes": [
+      "MANIFEST.json",
+      "VALIDATION.json",
+      "validation/v016-portability.json"
+    ]
+  },
+  "fresh_llm_inference": false,
+  "prerequisites": {
+    "completed_stakes_runs": 30,
+    "final_inputs_present": true,
+    "presentation_episode_count": 40,
+    "root_entrypoints_match_versioned_files": true
+  },
+  "preserved_v015": {
+    "matched": true,
+    "mismatches": [],
+    "original_archive_sha256": "d3e74621bc3fb3398a93cd2020e3c75af516e172cc27e7104cb421b38d25d5f9",
+    "original_file_count": 4945,
+    "root_entrypoint_remappings": {
+      "FINDINGS.md": "docs/V015_ROOT_FINDINGS.md",
+      "MANIFEST.json": "docs/V015_ROOT_MANIFEST.json",
+      "README.md": "docs/V015_ROOT_README.md",
+      "VALIDATION.json": "docs/V015_ROOT_VALIDATION.json"
+    }
+  },
+  "release": "v0.16",
+  "scope": "The candidate's source, evidence, reports and tests were checked after extraction. Only the generated validation/manifest/portability metadata may differ in the final archive.",
+  "status": "passed",
+  "validated_stage": "relocated_candidate",
+  "validator_subprocess": {
+    "completed_utc": "2026-12-03T13:49:42.562254+00:00",
+    "exit_code": 0,
+    "started_utc": "2026-12-03T13:49:35.751280+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "01f4ce892a081883dcf1b1db855a6b1c73b53f8d13a433f78705911ab7eb61f9"
+  }
+}

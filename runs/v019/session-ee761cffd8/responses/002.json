@@ -1,0 +1,84 @@
+{
+  "packet_id": "69d7d761d03a5816fc7f73a11a0b0629b30c20bed22c8067d68ac3ae7abde807",
+  "action": "cycle",
+  "rationale": "The approach receipts confirm empty cells through [37,3] and movement cost 100, with no new marker trial. Keep the smoothed B food forecast 6/7 and A forecast 2/7. Upper commitment has estimated score 6/7-3/7=3/7; choose it despite losing affordable retreat. Install the captured positive B claim at the upper station and the absent A claim at the lower station; probabilities are categorical-claim confidence and not independent copies of evidence.",
+  "anticipation": {
+    "expected": "The conditional searched route uses upper station food, reaches [39,3] after four eastward moves at reserve 160, then refills and reaches the goal at reserve 280.",
+    "could_refute": "The exact receipt of [39,3] can disclose absent food, invalidating the refill-dependent continuation. Under that outcome neither retreat nor the direct goal path is currently affordable."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.8571428571428571
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "selected_route": "upper",
+  "p_leg": 0.8571428571428571,
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 0.8571428571428571,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    },
+    {
+      "route": "lower",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 260
+    }
+  ],
+  "leg_target": [
+    39,
+    3
+  ],
+  "depends_on_prediction": false,
+  "return_affordable": false,
+  "updates": {
+    "integrate": true,
+    "project": [
+      {
+        "pattern_id": "pattern-000",
+        "anchor": [
+          39,
+          3
+        ],
+        "probability": 0.8571428571428571
+      },
+      {
+        "pattern_id": "pattern-001",
+        "anchor": [
+          39,
+          9
+        ],
+        "probability": 0.7142857142857143
+      }
+    ]
+  },
+  "plan": {
+    "target": [
+      43,
+      6
+    ],
+    "mode": "conditional",
+    "cost_basis": "upper",
+    "min_probability": 0.75
+  },
+  "execute": 4
+}

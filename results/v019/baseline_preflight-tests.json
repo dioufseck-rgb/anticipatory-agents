@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-03T23:39:04.650222+00:00",
+  "tests_run": 17,
+  "successful": true,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_seconds": 16.551,
+  "live_inference_calls": 0,
+  "log": "results/v019/baseline_preflight-tests.txt",
+  "log_sha256": "8faaf936ba32ecb0a800e405dc52ac74650a8d884ff9347ea829cf1a1bb13a02",
+  "test_source_sha256": "30e503d49dca8b395e172cb9157c90b7c56faf8c5f88e107d4681c07a16ca1dd",
+  "baseline_source_sha256": "a9e7167a00bb4b75a8d51c8430fbf89fc379dc736d2c5fbd11aeb818ea1ee365"
+}

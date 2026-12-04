@@ -1,0 +1,71 @@
+{
+  "schema": "conversation-pilot-v0.11",
+  "question": "How does explicit partner/self modeling and prospective reply prediction behave in a real LLM-to-LLM first conversation?",
+  "sessions": [
+    {
+      "id": "dialogue-01",
+      "scenario": "variety",
+      "mode": "anticipatory",
+      "judge_id": "dialogue-C"
+    },
+    {
+      "id": "dialogue-02",
+      "scenario": "depth",
+      "mode": "ordinary",
+      "judge_id": "dialogue-A"
+    },
+    {
+      "id": "dialogue-03",
+      "scenario": "depth",
+      "mode": "anticipatory",
+      "judge_id": "dialogue-D"
+    },
+    {
+      "id": "dialogue-04",
+      "scenario": "variety",
+      "mode": "ordinary",
+      "judge_id": "dialogue-B"
+    }
+  ],
+  "assignment": "Fixed opaque identifiers; two initial personas by two modes, one fresh controller and one fresh partner context per session. No statistical replication or identical-future-state claim.",
+  "maximum_exchanges": 8,
+  "maximum_utterance_words": 80,
+  "budgets": {
+    "diagnostic_budget": 0,
+    "plan_budget": 12,
+    "revision_budget": 12
+  },
+  "controller_guard": {
+    "maximum_accepted_decisions": 60,
+    "maximum_consecutive_rejections": 3
+  },
+  "partner_generation": "Live fresh LLM actor with a private prose persona and its own diary, not a scripted text simulator or deterministic fatigue threshold.",
+  "comparison": "Ordinary LLM has full dialogue history and can anticipate implicitly; it has no required external hypothesis records or forecasts. Explicit scaffold changes several prompt/operation components together.",
+  "forecast_events": [
+    "elaboration",
+    "question_back",
+    "boundary_signal"
+  ],
+  "forecast_scoring": "Brier score for true/false blinded labels; ambiguous null labels excluded with coverage reported. A constant probability of 0.5 is a descriptive reference, not a strong forecasting competitor.",
+  "visible_outcomes": [
+    "uptake",
+    "reciprocity",
+    "response_to_signals",
+    "repetition",
+    "closure"
+  ],
+  "partner_state": "Private ordinal interest, thread fatigue, felt-heard and willingness ratings are partner-reported simulator states, not objective human boredom or an independently validated reward.",
+  "primary_reward": null,
+  "closure": "Natural departure or agreed closing is distinguished from the eight-exchange cap. Longer conversations are not scored as inherently better.",
+  "blinded_judging": "One fresh evaluator receives only opaque episode IDs and natural-language dialogue. No mode, private persona, partner ratings, forecasts, model records or controller rationale is shown. Exact short quote support required; ambiguity allowed.",
+  "source_policy": "Freeze source, cases, actor instructions and evaluation contracts before live conversations. Replay injects recorded partner responses and performs no fresh generation. No dialogue edits or cherry-picked reruns.",
+  "limits": [
+    "Fictional synthetic partners",
+    "One conversation per persona/mode",
+    "Prompt-conditioned partner preferences",
+    "Instruction-enforced file boundary, not an OS sandbox",
+    "Single model-based qualitative evaluator",
+    "No causal attribution to an individual model revision",
+    "Token costs and inference latency not instrumented"
+  ]
+}

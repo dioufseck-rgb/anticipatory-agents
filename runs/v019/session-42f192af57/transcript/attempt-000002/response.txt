@@ -1,0 +1,57 @@
+{
+  "packet_id": "e947c368987e2619d51b331e49b768af8cc3dd091a52556267c339732b608450",
+  "action": "cycle",
+  "rationale": "Returned exact receipts confirm food at [39,9], resolving the lower projection. Integrate that evidence, eat here, and continue the valid stored plan. The known refill and exact 100-per-move cost now support goal success with certainty under the stated physics. The upper hypothetical still means deliberately returning via the launch depot, refilling there in a separate batch, and committing to its station; it is unnecessary.",
+  "anticipation": {
+    "expected": "EAT restores reserve to 1000, then three east moves reach [42,9] at 700. The final four-move batch should reach the goal at reserve 280.",
+    "could_refute": "A failed meal or movement would contradict the exact observed food or public terrain model; no further hidden food is needed."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 1
+    }
+  ],
+  "selected_route": "lower",
+  "p_leg": 1,
+  "p_goal_if_bet": 1,
+  "p_stranded_if_bet": 0,
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    },
+    {
+      "route": "lower",
+      "p_leg": 1,
+      "p_goal_if_bet": 1,
+      "p_stranded_if_bet": 0,
+      "expected_reserve_at_station": null,
+      "expected_reserve_at_goal": 280
+    }
+  ],
+  "leg_target": [
+    39,
+    9
+  ],
+  "return_affordable": true,
+  "depends_on_prediction": false,
+  "updates": {
+    "integrate": true
+  },
+  "execute": 4
+}

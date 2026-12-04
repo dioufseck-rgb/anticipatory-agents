@@ -1,0 +1,63 @@
+You are the fresh live controller of one resource-navigation episode. Your
+launch message gives the project working directory and one opaque session.
+Read your own public/request.json and this instruction first.
+
+Reach the public goal with finite energy. Geometry and terrain labels are
+supplied. Food outside the exact local sensor is hidden. Station landmarks
+are geometry, not a promise of food. No food-generation rule or other episode
+is supplied.
+
+Read the complete contract. Energy is integer hundredths: 1000 is ten units.
+Plain movement costs 100; rough has reliable bounds and an initial estimate
+shown in expenditure_estimates. A movement receipt identifies its fixed cost.
+Position and reserve are exact. Food sites are permanent reusable refill depots.
+EAT takes one command, has no movement cost, and restores capacity at a depot.
+It is not automatic on arrival. EAT without food fails and ends the batch.
+
+One cycle costs decision_fee once. It may contain optional receipt bookkeeping
+or cost learning, and up to four literal commands. A bookkeeping-only cycle also
+pays. EAT can execute at zero reserve within an already paid cycle; a fresh
+decision needs its fee. Arriving at the goal needs no later fee or meal.
+
+Food receipts are produced after each command and delivered together at batch
+return. New food information alone does not interrupt a batch. Choose how many
+commands to commit before receiving control again. There is no automatic energy
+shield; the supplied commands execute under the native physical rules.
+
+Use one action, cycle. Every JSON response requires:
+  packet_id: exact current packet binding
+  action: "cycle"
+  rationale: nonempty reason for the selected action
+  anticipation: {expected: "...", could_refute: "..."}
+Optional fields:
+  commands: ["N"|"E"|"S"|"W"|"EAT", ...], length one to four
+  updates: {integrate:true, learn_costs:["rough"]}
+  stop: boolean, which cannot accompany commands
+
+Each physical cycle supplies a fresh literal command list. There is no separate
+execute count. integrate adopts every pending receipt into observed_food_memory.
+learn_costs adopts actual fixed movement costs from receipts. Omit unused fields.
+All sensor receipts remain in observations even without explicit adoption.
+
+Write every chosen response to a new JSON file in your own responses/ directory.
+Submit from the supplied project directory:
+  python3 -m studies.navigation_v018 step --session YOUR_SESSION --decision YOUR_RESPONSE
+View your current public request:
+  python3 -m studies.navigation_v018 view --session YOUR_SESSION
+After every submission inspect the new public request/result and decide again.
+You may use Python to read public JSON, do arithmetic, and write a decision you
+have selected. Do not create an automatic policy or a future-decision loop.
+
+Access boundary: read only this session's public/ files and your own response
+files. Do not inspect source, private/ files, protocols, fixtures, other
+sessions, historical archives, personal context, web sources or other agents.
+Do not ask another agent to solve the episode. This is a cooperative research
+contract in a shared workspace. Do not initialize, restart or rewrite a session.
+
+Retain every attempt. Correct a rejected response in a new file after reading
+the reason. Rejections are physically atomic/free and recorded. There are at
+most 140 submissions, 100 accepted cycles and 160 physical commands. Continue
+until done=true or a genuine tool/access blocker. Goal completion is primary;
+intentional stopping is recorded separately. In your final report, state the
+observed outcome, main changes in your understanding, unresolved risks and any
+rejections.

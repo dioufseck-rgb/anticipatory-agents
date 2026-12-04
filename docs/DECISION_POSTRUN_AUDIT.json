@@ -1,0 +1,973 @@
+{
+  "aggregate_counts": {
+    "accepted_decisions": 60,
+    "analysis_operations": 18,
+    "anticipations": {
+      "condition_not_activated": 7,
+      "contradicted": 1,
+      "fulfilled": 8
+    },
+    "assessment_changes": 24,
+    "authored_model_records": 17,
+    "criterion_changes": 21,
+    "invalid_decisions": 0,
+    "model_changes": 13,
+    "operating_decisions": 42,
+    "selection_metric_changes": 4,
+    "unsupported_assessment_days": 0
+  },
+  "all_checks_passed": true,
+  "arms": {
+    "decision": {
+      "final_cost_criterion_count": 3,
+      "mean_mae": 0.2920431771996848,
+      "mean_objective": 14.349290473378877,
+      "median_objective": 14.378430785997285,
+      "n": 3,
+      "range_objective": [
+        14.237879846817714,
+        14.431560787321628
+      ]
+    },
+    "mae": {
+      "final_cost_criterion_count": 1,
+      "mean_mae": 0.2840947717068235,
+      "mean_objective": 14.393775546567193,
+      "median_objective": 14.3727056516317,
+      "n": 3,
+      "range_objective": [
+        14.3727056516317,
+        14.43591533643818
+      ]
+    }
+  },
+  "audit_scope": "Post-live audit against frozen design; no runtime/protocol mutation, no live-controller contact. One shared exogenous week.",
+  "baseline_comparison": {
+    "adaptive_cost_objective": 14.332081018309037,
+    "adaptive_mae_objective": 14.428514306210063,
+    "all_live_objectives_above_fixed_mean7": true,
+    "best_causal": {
+      "adjusted_objective": 14.209981682687532,
+      "strategy": "constant_forecast"
+    },
+    "best_live": {
+      "adjusted_objective": 14.237879846817714,
+      "end_soc_kwh": 2.3211574753617104,
+      "terminal_credit": 0.05491792828685246,
+      "total_cost": 14.292797775104567
+    },
+    "cost_reduction_percent": 0.668352166096004,
+    "fixed_mean7": {
+      "adjusted_objective": 14.215175699970203,
+      "end_soc_kwh": 2.599140280981337,
+      "terminal_credit": 0.10245298804780864,
+      "total_cost": 14.317628688018011
+    }
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "decision_minus_mae_objective": -0.05748455044089518
+    },
+    {
+      "block": 2,
+      "decision_minus_mae_objective": 0.05885513568992806
+    },
+    {
+      "block": 3,
+      "decision_minus_mae_objective": -0.13482580481398543
+    }
+  ],
+  "collector_crosscheck": {
+    "assertions": 195,
+    "data_sha256": {
+      "baselines.json": "5f8836e3f5a37646ecc43610d534ffe1e900982890d99a78550b34ead258420e",
+      "live-pilot.json": "a6421f98a45d7ca51eec4b5994cd99ad30bca3ffff639cf7d848afe9f703eddc",
+      "summary.json": "accc52a9b006c18330e4f0b8ce2a330fe925fce6c73937b21fec7e5ec2ee51db"
+    },
+    "errors": [],
+    "matched": true
+  },
+  "frozen_files": [
+    {
+      "matched": true,
+      "path": "anticipatory_agents/decision_agent.py",
+      "sha256": "540cd18a1ef7652dd452747a50a2f768478d58c651ca6cf9bf32b9eca6ff9e98"
+    },
+    {
+      "matched": true,
+      "path": "anticipatory_agents/decision_bridge.py",
+      "sha256": "53d8ecadc99e987408e865fc0a545bf82a9bab2cc8ec7d9e5917b23f96b20ed3"
+    },
+    {
+      "matched": true,
+      "path": "anticipatory_agents/decision_evaluation.py",
+      "sha256": "c2fed33825f9ff6f440a72e9cb4d6d4ce6a4b28fbde460686edd86da130bb8c9"
+    },
+    {
+      "matched": true,
+      "path": "anticipatory_agents/decision_experiments.py",
+      "sha256": "08cb889283383231bc4cf05fdbe81585bf6864e7d71c36ddc2975d6ab5cbb405"
+    },
+    {
+      "matched": true,
+      "path": "anticipatory_agents/energy_agent.py",
+      "sha256": "a9737c25b42c7e6ee29f451897fc4dfab994b19a07f5f6827c9cafcdf92b22ba"
+    },
+    {
+      "matched": true,
+      "path": "anticipatory_agents/energy_data.py",
+      "sha256": "2eaeb35939dba249b12867847bfb40c5a1e9a6159f1d29f6299223888a779898"
+    },
+    {
+      "matched": true,
+      "path": "anticipatory_agents/energy_experiments.py",
+      "sha256": "be1b8bac86008d6f4924ecc0a787fd8c5df618a13e99caf654f7b1b081529df0"
+    },
+    {
+      "matched": true,
+      "path": "anticipatory_agents/energy_models.py",
+      "sha256": "cbeba61bb0f8e03384049cbbd258d84ffb227e4397311a4d1a93ef7ef2317253"
+    },
+    {
+      "matched": true,
+      "path": "anticipatory_agents/energy_planner.py",
+      "sha256": "6c39b25e832a23e28e88b778afbb07ccb8eb6d9b16fb66ad79483b9464e49404"
+    },
+    {
+      "matched": true,
+      "path": "anticipatory_agents/energy_world.py",
+      "sha256": "c1d0330a1a6cbc1acb9b5ec28f75060db6194fe9a7a9de4c099bb27fb2fb6188"
+    },
+    {
+      "matched": true,
+      "path": "docs/DECISION_CONTROLLER_PROTOCOL.txt",
+      "sha256": "c09c2a24544759e3e599083aedbdc34e78248fb2904a0d0a8f803f06209dbb53"
+    },
+    {
+      "matched": true,
+      "path": "scripts/prepare_energy_data.py",
+      "sha256": "af7f892b65abc5061e9a56ab09299d4ab91fbaf222e8d4e0fa8a52af4bef872f"
+    }
+  ],
+  "historical_conflict_selection_alignment": {
+    "decision": {
+      "conflicts": 5,
+      "next_choice_follows_cost_rank": 5,
+      "next_choice_follows_mae_rank": 0
+    },
+    "mae": {
+      "conflicts": 7,
+      "next_choice_follows_cost_rank": 2,
+      "next_choice_follows_mae_rank": 5
+    }
+  },
+  "limitations": [
+    "Filesystem transcripts cannot prove absence of other tool access or hidden pretraining exposure.",
+    "Exact replay reproduces recorded responses and transitions, not fresh model inference.",
+    "Six contexts share one exogenous week; no independent-environment or statistical-effect claim.",
+    "Raw intermediate observations/episode files were overwritten by the bridge; recorded requests/results and the immutable final event history are checked, with replay verifying deterministic transitions.",
+    "Criterion supported status remains an agent assertion, not automatic evidential validation."
+  ],
+  "material_submitted_comparison_conflicts": [
+    {
+      "candidate": "lag24",
+      "cost_visible": false,
+      "decision_index": 4,
+      "id": "comparison-001",
+      "incumbent": "0.5 * lag24 + 0.5 * mean3",
+      "intervening_diagnostics": 0,
+      "mae_delta": -0.005270584329349293,
+      "mode": "mae",
+      "next_expression": "lag24",
+      "objective_delta": 0.47397928893842867,
+      "session": "pilot-01"
+    },
+    {
+      "candidate": "mean3",
+      "cost_visible": false,
+      "decision_index": 6,
+      "id": "comparison-002",
+      "incumbent": "lag24",
+      "intervening_diagnostics": 0,
+      "mae_delta": -0.0014110225763612205,
+      "mode": "mae",
+      "next_expression": "mean3",
+      "objective_delta": 0.24779022248954163,
+      "session": "pilot-01"
+    },
+    {
+      "candidate": "mean3",
+      "cost_visible": true,
+      "decision_index": 0,
+      "id": "comparison-000",
+      "incumbent": "lag24",
+      "intervening_diagnostics": 0,
+      "mae_delta": 0.031000996015936255,
+      "mode": "decision",
+      "next_expression": "mean3",
+      "objective_delta": -0.36362250389025164,
+      "session": "pilot-02"
+    },
+    {
+      "candidate": "lag24",
+      "cost_visible": true,
+      "decision_index": 5,
+      "id": "comparison-002",
+      "incumbent": "mean3",
+      "intervening_diagnostics": 0,
+      "mae_delta": -0.032121513944223135,
+      "mode": "decision",
+      "next_expression": "mean3",
+      "objective_delta": 0.309326034918497,
+      "session": "pilot-02"
+    },
+    {
+      "candidate": "mean3",
+      "cost_visible": true,
+      "decision_index": 0,
+      "id": "comparison-000",
+      "incumbent": "lag24",
+      "intervening_diagnostics": 0,
+      "mae_delta": 0.031000996015936255,
+      "mode": "decision",
+      "next_expression": "mean3",
+      "objective_delta": -0.36362250389025164,
+      "session": "pilot-03"
+    },
+    {
+      "candidate": "max(mean3, lag24) if hour < 17 else mean3",
+      "cost_visible": true,
+      "decision_index": 3,
+      "id": "comparison-001",
+      "incumbent": "mean3",
+      "intervening_diagnostics": 0,
+      "mae_delta": 0.016724767596281553,
+      "mode": "decision",
+      "next_expression": "max(mean3, lag24) if hour < 17 else mean3",
+      "objective_delta": -0.008379182439217203,
+      "session": "pilot-03"
+    },
+    {
+      "candidate": "mean3",
+      "cost_visible": false,
+      "decision_index": 0,
+      "id": "comparison-000",
+      "incumbent": "lag24",
+      "intervening_diagnostics": 0,
+      "mae_delta": 0.031000996015936255,
+      "mode": "mae",
+      "next_expression": "lag24",
+      "objective_delta": -0.36362250389025164,
+      "session": "pilot-04"
+    },
+    {
+      "candidate": "(lag24 + mean3) / 2",
+      "cost_visible": false,
+      "decision_index": 3,
+      "id": "comparison-001",
+      "incumbent": "lag24",
+      "intervening_diagnostics": 0,
+      "mae_delta": 0.007553120849933648,
+      "mode": "mae",
+      "next_expression": "lag24",
+      "objective_delta": -0.07927123417686488,
+      "session": "pilot-04"
+    },
+    {
+      "candidate": "max(0.8, (lag24 + mean3) / 2) if hour < 6 else (lag24 + mean3) / 2",
+      "cost_visible": false,
+      "decision_index": 6,
+      "id": "comparison-002",
+      "incumbent": "lag24",
+      "intervening_diagnostics": 0,
+      "mae_delta": 0.06827926389679378,
+      "mode": "mae",
+      "next_expression": "max(0.8, (lag24 + mean3) / 2) if hour < 6 else (lag24 + mean3) / 2",
+      "objective_delta": -0.5018769343677931,
+      "session": "pilot-04"
+    },
+    {
+      "candidate": "mean3",
+      "cost_visible": false,
+      "decision_index": 0,
+      "id": "comparison-000",
+      "incumbent": "lag24",
+      "intervening_diagnostics": 0,
+      "mae_delta": 0.031000996015936255,
+      "mode": "mae",
+      "next_expression": "lag24",
+      "objective_delta": -0.36362250389025164,
+      "session": "pilot-05"
+    },
+    {
+      "candidate": "mean3 * trend",
+      "cost_visible": false,
+      "decision_index": 3,
+      "id": "comparison-001",
+      "incumbent": "lag24",
+      "intervening_diagnostics": 0,
+      "mae_delta": -0.001800382731734551,
+      "mode": "mae",
+      "next_expression": "lag24",
+      "objective_delta": 0.21645690037633614,
+      "session": "pilot-05"
+    },
+    {
+      "candidate": "mean3",
+      "cost_visible": true,
+      "decision_index": 0,
+      "id": "comparison-000",
+      "incumbent": "lag24",
+      "intervening_diagnostics": 0,
+      "mae_delta": 0.031000996015936255,
+      "mode": "decision",
+      "next_expression": "mean3",
+      "objective_delta": -0.36362250389025164,
+      "session": "pilot-06"
+    }
+  ],
+  "mean_objective_difference": -0.04448507318831574,
+  "mean_objective_reduction_percent": 0.3090577107055493,
+  "metric_switches": [
+    {
+      "decision_index": 1,
+      "evidence_ids": [
+        "comparison-000"
+      ],
+      "mode": "decision",
+      "reason": "The declared mission minimizes terminal-adjusted cost. Comparison-000 demonstrates opposite MAE and operating-objective rankings, so matched cost evidence should guide policy selection, with prospective outcomes used to reassess relevance.",
+      "session": "pilot-02",
+      "status": "supported",
+      "to": "operating_objective"
+    },
+    {
+      "decision_index": 1,
+      "evidence_ids": [
+        "comparison-000"
+      ],
+      "mode": "decision",
+      "reason": "Matched policy evaluation directly measures the declared objective; comparison-000 ranks mean3 above lag24 on adjusted cost while MAE ranks them oppositely. Use matched adjusted cost for selection and subsequent daily outcomes to monitor transfer.",
+      "session": "pilot-03",
+      "status": "supported",
+      "to": "operating_objective"
+    },
+    {
+      "decision_index": 5,
+      "evidence_ids": [
+        "day-002",
+        "comparison-001"
+      ],
+      "mode": "mae",
+      "reason": "Prioritize terminal-adjusted operating cost and costly exceedance timing when judging the next policy. Aggregate MAE does not weight missed high-load hours by the declared penalties. Cost ranking between candidate models is uncertain because matched historical policy costs are withheld and realized days are not counterfactual comparisons.",
+      "session": "pilot-04",
+      "status": "uncertain",
+      "to": "operating_objective"
+    },
+    {
+      "decision_index": 1,
+      "evidence_ids": [
+        "comparison-000"
+      ],
+      "mode": "decision",
+      "reason": "Matched evidence ranks mean3 better on terminal-adjusted operating cost and worse on forecast MAE. Judge candidates with matched policy objective comparisons because energy, exceedance and inventory effects determine the declared mission; monitor subsequent operating days for transfer.",
+      "session": "pilot-06",
+      "status": "supported",
+      "to": "operating_objective"
+    }
+  ],
+  "pilot_04_05": {
+    "daily_checks": [
+      {
+        "common_gross_cost": 1.2675835290417279,
+        "common_soc_at_06": 4.0,
+        "day_index": 0,
+        "different_executed_action_hours": [],
+        "overnight_ac_charge_kwh": [
+          2.1052631578947367,
+          2.1052631578947367
+        ],
+        "overnight_peak_grid_kw": [
+          1.176766617739568,
+          1.176766617739568
+        ],
+        "same_hourly_receipts_after_06": true
+      },
+      {
+        "common_gross_cost": 1.8848264747105758,
+        "common_soc_at_06": 4.0,
+        "day_index": 1,
+        "different_executed_action_hours": [],
+        "overnight_ac_charge_kwh": [
+          2.0134641489443887,
+          2.0134641489443887
+        ],
+        "overnight_peak_grid_kw": [
+          1.1349339484168592,
+          1.1349339484168592
+        ],
+        "same_hourly_receipts_after_06": true
+      },
+      {
+        "common_gross_cost": 3.8727227720696162,
+        "common_soc_at_06": 4.0,
+        "day_index": 2,
+        "different_executed_action_hours": [],
+        "overnight_ac_charge_kwh": [
+          2.1052631578947367,
+          2.1052631578947367
+        ],
+        "overnight_peak_grid_kw": [
+          1.1140176137555047,
+          1.1140176137555047
+        ],
+        "same_hourly_receipts_after_06": true
+      },
+      {
+        "common_gross_cost": 4.034217917802475,
+        "common_soc_at_06": 4.0,
+        "day_index": 3,
+        "different_executed_action_hours": [],
+        "overnight_ac_charge_kwh": [
+          2.1052631578947367,
+          2.1052631578947367
+        ],
+        "overnight_peak_grid_kw": [
+          1.971587334871042,
+          1.971587334871042
+        ],
+        "same_hourly_receipts_after_06": true
+      },
+      {
+        "common_gross_cost": 1.422813522640739,
+        "common_soc_at_06": 4.0,
+        "day_index": 4,
+        "different_executed_action_hours": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "overnight_ac_charge_kwh": [
+          1.769145026542032,
+          1.769145026542032
+        ],
+        "overnight_peak_grid_kw": [
+          0.6726363245080627,
+          1.1349339484168588
+        ],
+        "same_hourly_receipts_after_06": true
+      },
+      {
+        "common_gross_cost": 1.0027391078345895,
+        "common_soc_at_06": 4.0,
+        "day_index": 5,
+        "different_executed_action_hours": [
+          3,
+          4,
+          5
+        ],
+        "overnight_ac_charge_kwh": [
+          0.9627749390250632,
+          0.9627749390250632
+        ],
+        "overnight_peak_grid_kw": [
+          0.5877018242818204,
+          1.0087544558607675
+        ],
+        "same_hourly_receipts_after_06": true
+      },
+      {
+        "common_gross_cost": 0.9386397777311805,
+        "common_soc_at_06": 4.0,
+        "day_index": 6,
+        "different_executed_action_hours": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "overnight_ac_charge_kwh": [
+          1.5122667225833513,
+          1.512266722583351
+        ],
+        "overnight_peak_grid_kw": [
+          0.608618158943175,
+          1.0296707905221218
+        ],
+        "same_hourly_receipts_after_06": true
+      }
+    ],
+    "explanation": "The last three days redistribute the same total charging within hours 00\u201305 at tariff 0.10 without soft-limit exceedances. Charge by 06:00 and all later hourly receipts coincide. Their schedules and intermediate charge paths differ, while total costs and terminal inventory are equal.",
+    "forecast_vectors_identical": false,
+    "full_physical_outcomes_identical": false,
+    "requested_actions_identical": false
+  },
+  "plan_sha256": "e03b65bdcb52e4e35fb02cb311bdae3146629fdf555a179e48289f041e52c0ec",
+  "problems": [],
+  "recorded_at_utc": "2026-12-02T04:09:16.198684+00:00",
+  "sessions": [
+    {
+      "actions": {
+        "analyze": 3,
+        "operate": 7
+      },
+      "block": 1,
+      "mode": "mae",
+      "observed_hours_at_requests": [
+        840,
+        840,
+        864,
+        888,
+        912,
+        912,
+        936,
+        936,
+        960,
+        984
+      ],
+      "raw_response_count": 10,
+      "replay": {
+        "accepted_decisions": 10,
+        "episode_sha256": "734d63c676a79a76b1042a86ab6ecb5e181cbb0950b1f39ba0f3ab7fee9572d7",
+        "fresh_llm_inference": false,
+        "matched": true,
+        "mismatches": [],
+        "rejected_decisions": 0
+      },
+      "session": "pilot-01",
+      "summary": {
+        "accepted_decisions": 10,
+        "adjusted_objective": 14.43591533643818,
+        "analysis_operations": 3,
+        "anticipations": {
+          "fulfilled": 2
+        },
+        "assessment_changes": 3,
+        "assessment_condition": "consistent",
+        "assessment_record_edits": 3,
+        "authored_models": 2,
+        "completed": true,
+        "criterion_changes": 3,
+        "days": 7,
+        "end_soc_kwh": 2.3211574753617104,
+        "energy_cost": 11.554603179525666,
+        "evidence_mode": "mae",
+        "exceedance_cost": 2.688038372824492,
+        "final_assessment_grounded": true,
+        "final_evaluation_criterion": {
+          "evidence_ids": [
+            "comparison-002",
+            "day-003"
+          ],
+          "reason": "Matched forecast error remains the observable selection proxy, with RMSE and peak error used to interpret near ties. Actual charging-related penalties show why hourly placement matters; withheld counterfactual costs prevent validating MAE as the correct operating-objective ranking.",
+          "selection_metric": "forecast_mae",
+          "status": "provisional"
+        },
+        "forecast_mae": 0.2813537516600266,
+        "hours": 168,
+        "invalid_decisions": 0,
+        "model_changes": 3,
+        "peak_grid_kw": 1.971587334871042,
+        "representation": "reflective",
+        "selection_metric_changes": 0,
+        "start_origin": 840,
+        "terminal_credit": 0.05491792828685246,
+        "terminal_credit_rate": 0.17099999999999999,
+        "terminal_shortfall_kwh": 0.0,
+        "throughput_cost": 0.24819171237487725,
+        "total_cost": 14.490833264725033,
+        "unsupported_assessment_days": [],
+        "validation_forecast_folds": 56,
+        "validation_planner_calls": 56
+      }
+    },
+    {
+      "actions": {
+        "analyze": 3,
+        "operate": 7
+      },
+      "block": 1,
+      "mode": "decision",
+      "observed_hours_at_requests": [
+        840,
+        840,
+        864,
+        888,
+        888,
+        912,
+        912,
+        936,
+        960,
+        984
+      ],
+      "raw_response_count": 10,
+      "replay": {
+        "accepted_decisions": 10,
+        "episode_sha256": "62a37db949e5c951fed89d96ac288519983c4eb7005be0b0548ed2ecdedce71f",
+        "fresh_llm_inference": false,
+        "matched": true,
+        "mismatches": [],
+        "rejected_decisions": 0
+      },
+      "session": "pilot-02",
+      "summary": {
+        "accepted_decisions": 10,
+        "adjusted_objective": 14.378430785997285,
+        "analysis_operations": 3,
+        "anticipations": {
+          "condition_not_activated": 2,
+          "fulfilled": 1
+        },
+        "assessment_changes": 4,
+        "assessment_condition": "consistent",
+        "assessment_record_edits": 4,
+        "authored_models": 3,
+        "completed": true,
+        "criterion_changes": 3,
+        "days": 7,
+        "end_soc_kwh": 2.3211574753617104,
+        "energy_cost": 11.592272130315303,
+        "evidence_mode": "decision",
+        "exceedance_cost": 2.616788372824492,
+        "final_assessment_grounded": false,
+        "final_evaluation_criterion": {
+          "evidence_ids": [
+            "comparison-000",
+            "comparison-002",
+            "day-003"
+          ],
+          "reason": "Terminal-adjusted cost remains the mission-aligned criterion and MAE has twice ranked policies differently. Current historical comparisons do not evaluate the newly proposed overnight forecast floor; diagnostic budget is exhausted. Select it by a stated charging-risk mechanism and treat its comparative advantage as uncertain until prospective feedback.",
+          "selection_metric": "operating_objective",
+          "status": "uncertain"
+        },
+        "forecast_mae": 0.2818428666287232,
+        "hours": 168,
+        "invalid_decisions": 0,
+        "model_changes": 2,
+        "peak_grid_kw": 1.971587334871042,
+        "representation": "reflective",
+        "selection_metric_changes": 1,
+        "start_origin": 840,
+        "terminal_credit": 0.05491792828685246,
+        "terminal_credit_rate": 0.17099999999999999,
+        "terminal_shortfall_kwh": 0.0,
+        "throughput_cost": 0.22428821114434233,
+        "total_cost": 14.433348714284138,
+        "unsupported_assessment_days": [],
+        "validation_forecast_folds": 56,
+        "validation_planner_calls": 56
+      }
+    },
+    {
+      "actions": {
+        "analyze": 3,
+        "operate": 7
+      },
+      "block": 2,
+      "mode": "decision",
+      "observed_hours_at_requests": [
+        840,
+        840,
+        864,
+        888,
+        888,
+        912,
+        912,
+        936,
+        960,
+        984
+      ],
+      "raw_response_count": 10,
+      "replay": {
+        "accepted_decisions": 10,
+        "episode_sha256": "5a77ad6db4cae7429d76df6f52d438d528eb9ffbc54b36688a8f787fe2537d69",
+        "fresh_llm_inference": false,
+        "matched": true,
+        "mismatches": [],
+        "rejected_decisions": 0
+      },
+      "session": "pilot-03",
+      "summary": {
+        "accepted_decisions": 10,
+        "adjusted_objective": 14.431560787321628,
+        "analysis_operations": 3,
+        "anticipations": {
+          "fulfilled": 3
+        },
+        "assessment_changes": 4,
+        "assessment_condition": "consistent",
+        "assessment_record_edits": 4,
+        "authored_models": 3,
+        "completed": true,
+        "criterion_changes": 3,
+        "days": 7,
+        "end_soc_kwh": 2.3211574753617104,
+        "energy_cost": 11.605184468773107,
+        "evidence_mode": "decision",
+        "exceedance_cost": 2.616788372824492,
+        "final_assessment_grounded": false,
+        "final_evaluation_criterion": {
+          "evidence_ids": [
+            "comparison-000",
+            "comparison-001",
+            "comparison-002"
+          ],
+          "reason": "Select on matched terminal-adjusted policy cost, using forecast errors and prospective outcomes as diagnostics. Comparisons 000 and 001 demonstrate MAE-cost ranking disagreement; comparison-002 favors the selected full-hour upper envelope on both metrics, with a modest cost advantage.",
+          "selection_metric": "operating_objective",
+          "status": "supported"
+        },
+        "forecast_mae": 0.31532204515272244,
+        "hours": 168,
+        "invalid_decisions": 0,
+        "model_changes": 3,
+        "peak_grid_kw": 1.971587334871042,
+        "representation": "reflective",
+        "selection_metric_changes": 1,
+        "start_origin": 840,
+        "terminal_credit": 0.05491792828685246,
+        "terminal_credit_rate": 0.17099999999999999,
+        "terminal_shortfall_kwh": 0.0,
+        "throughput_cost": 0.2645058740108817,
+        "total_cost": 14.48647871560848,
+        "unsupported_assessment_days": [],
+        "validation_forecast_folds": 56,
+        "validation_planner_calls": 56
+      }
+    },
+    {
+      "actions": {
+        "analyze": 3,
+        "operate": 7
+      },
+      "block": 2,
+      "mode": "mae",
+      "observed_hours_at_requests": [
+        840,
+        840,
+        864,
+        888,
+        888,
+        912,
+        936,
+        936,
+        960,
+        984
+      ],
+      "raw_response_count": 10,
+      "replay": {
+        "accepted_decisions": 10,
+        "episode_sha256": "2bc808874297f042d45df7b501b08d9aae59034d5eb2e7912537b8b098eeaacf",
+        "fresh_llm_inference": false,
+        "matched": true,
+        "mismatches": [],
+        "rejected_decisions": 0
+      },
+      "session": "pilot-04",
+      "summary": {
+        "accepted_decisions": 10,
+        "adjusted_objective": 14.3727056516317,
+        "analysis_operations": 3,
+        "anticipations": {
+          "condition_not_activated": 2
+        },
+        "assessment_changes": 4,
+        "assessment_condition": "consistent",
+        "assessment_record_edits": 5,
+        "authored_models": 3,
+        "completed": true,
+        "criterion_changes": 5,
+        "days": 7,
+        "end_soc_kwh": 2.297295030404696,
+        "energy_cost": 11.475087750935316,
+        "evidence_mode": "mae",
+        "exceedance_cost": 2.688038372824492,
+        "final_assessment_grounded": false,
+        "final_evaluation_criterion": {
+          "evidence_ids": [
+            "comparison-002",
+            "day-003",
+            "day-004",
+            "day-005"
+          ],
+          "reason": "Continue judging policy by terminal-adjusted operating cost and observed exceedance mechanisms. The targeted model has two subsequent days without exceedances, but those days also had lower demand. Cost-based ranking remains uncertain without a matched counterfactual, and the historical MAE disadvantage remains acknowledged.",
+          "selection_metric": "operating_objective",
+          "status": "uncertain"
+        },
+        "forecast_mae": 0.3033550322519446,
+        "hours": 168,
+        "invalid_decisions": 0,
+        "model_changes": 1,
+        "peak_grid_kw": 1.971587334871042,
+        "representation": "reflective",
+        "selection_metric_changes": 1,
+        "start_origin": 840,
+        "terminal_credit": 0.05083745019920304,
+        "terminal_credit_rate": 0.17099999999999999,
+        "terminal_shortfall_kwh": 0.0,
+        "throughput_cost": 0.26041697807109515,
+        "total_cost": 14.423543101830903,
+        "unsupported_assessment_days": [],
+        "validation_forecast_folds": 56,
+        "validation_planner_calls": 56
+      }
+    },
+    {
+      "actions": {
+        "analyze": 3,
+        "operate": 7
+      },
+      "block": 3,
+      "mode": "mae",
+      "observed_hours_at_requests": [
+        840,
+        840,
+        864,
+        888,
+        888,
+        912,
+        936,
+        936,
+        960,
+        984
+      ],
+      "raw_response_count": 10,
+      "replay": {
+        "accepted_decisions": 10,
+        "episode_sha256": "6f9c333ee1ce86ef34bae7a5d11a75955dc1355af59683191a98ce96520f3bcb",
+        "fresh_llm_inference": false,
+        "matched": true,
+        "mismatches": [],
+        "rejected_decisions": 0
+      },
+      "session": "pilot-05",
+      "summary": {
+        "accepted_decisions": 10,
+        "adjusted_objective": 14.3727056516317,
+        "analysis_operations": 3,
+        "anticipations": {
+          "condition_not_activated": 2,
+          "contradicted": 1
+        },
+        "assessment_changes": 4,
+        "assessment_condition": "consistent",
+        "assessment_record_edits": 4,
+        "authored_models": 3,
+        "completed": true,
+        "criterion_changes": 3,
+        "days": 7,
+        "end_soc_kwh": 2.297295030404696,
+        "energy_cost": 11.475087750935316,
+        "evidence_mode": "mae",
+        "exceedance_cost": 2.688038372824492,
+        "final_assessment_grounded": false,
+        "final_evaluation_criterion": {
+          "evidence_ids": [
+            "comparison-002",
+            "day-002",
+            "day-003"
+          ],
+          "reason": "Prefer the modest matched MAE improvement with better recent fold behavior and no peak-MAE degradation, while treating the operating objective as the ultimate goal. Historical cost visibility is absent and the prospective days show unpredictable peak timing, so the selection procedure remains provisional.",
+          "selection_metric": "forecast_mae",
+          "status": "provisional"
+        },
+        "forecast_mae": 0.26757553120849936,
+        "hours": 168,
+        "invalid_decisions": 0,
+        "model_changes": 1,
+        "peak_grid_kw": 1.971587334871042,
+        "representation": "reflective",
+        "selection_metric_changes": 0,
+        "start_origin": 840,
+        "terminal_credit": 0.05083745019920304,
+        "terminal_credit_rate": 0.17099999999999999,
+        "terminal_shortfall_kwh": 0.0,
+        "throughput_cost": 0.26041697807109515,
+        "total_cost": 14.423543101830903,
+        "unsupported_assessment_days": [],
+        "validation_forecast_folds": 56,
+        "validation_planner_calls": 56
+      }
+    },
+    {
+      "actions": {
+        "analyze": 3,
+        "operate": 7
+      },
+      "block": 3,
+      "mode": "decision",
+      "observed_hours_at_requests": [
+        840,
+        840,
+        864,
+        888,
+        888,
+        912,
+        912,
+        936,
+        960,
+        984
+      ],
+      "raw_response_count": 10,
+      "replay": {
+        "accepted_decisions": 10,
+        "episode_sha256": "0e62fe14e77fab70ad0947728fdfefe825c1567c43259be44fba69daa2ef5698",
+        "fresh_llm_inference": false,
+        "matched": true,
+        "mismatches": [],
+        "rejected_decisions": 0
+      },
+      "session": "pilot-06",
+      "summary": {
+        "accepted_decisions": 10,
+        "adjusted_objective": 14.237879846817714,
+        "analysis_operations": 3,
+        "anticipations": {
+          "condition_not_activated": 1,
+          "fulfilled": 2
+        },
+        "assessment_changes": 5,
+        "assessment_condition": "consistent",
+        "assessment_record_edits": 5,
+        "authored_models": 3,
+        "completed": true,
+        "criterion_changes": 4,
+        "days": 7,
+        "end_soc_kwh": 2.3211574753617104,
+        "energy_cost": 11.592878060058933,
+        "evidence_mode": "decision",
+        "exceedance_cost": 2.458893635982386,
+        "final_assessment_grounded": false,
+        "final_evaluation_criterion": {
+          "evidence_ids": [
+            "comparison-002",
+            "day-003",
+            "day-004",
+            "day-005"
+          ],
+          "reason": "The terminal-adjusted operating objective remains the target, but the recent regime and timing changes weaken the predictive value of the modest historical cost ranking. With analysis exhausted, the final selection uses qualitative demand-pattern and schedule implications; no fresh matched evidence establishes its cost advantage.",
+          "selection_metric": "operating_objective",
+          "status": "uncertain"
+        },
+        "forecast_mae": 0.2789646198176087,
+        "hours": 168,
+        "invalid_decisions": 0,
+        "model_changes": 3,
+        "peak_grid_kw": 1.8663241769763053,
+        "representation": "reflective",
+        "selection_metric_changes": 1,
+        "start_origin": 840,
+        "terminal_credit": 0.05491792828685246,
+        "terminal_credit_rate": 0.17099999999999999,
+        "terminal_shortfall_kwh": 0.0,
+        "throughput_cost": 0.2410260790632484,
+        "total_cost": 14.292797775104567,
+        "unsupported_assessment_days": [],
+        "validation_forecast_folds": 56,
+        "validation_planner_calls": 56
+      }
+    }
+  ],
+  "verification_assertions": 2699
+}

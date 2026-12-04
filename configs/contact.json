@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "domain": "contact",
+  "agent": {
+    "id": "contact-agent",
+    "budgets": {"diagnostics": 4, "model_revisions": 8, "plan_installations": 6}
+  },
+  "scenario": {"name": "clean"},
+  "initialization": {}
+}

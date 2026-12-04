@@ -1,0 +1,9 @@
+{
+  "retained_output": "results/v019/baseline_preflight-before-selection-floor-fix.json",
+  "sha256": "f88d277e90ab4d757a181b47e4b274288a92e570001101872fe4ade488265b63",
+  "bytes": 16608382,
+  "outcome_predictions_changed": false,
+  "reason": "Preflight edge-case review found that a native plan floor of0.75 admitted a threshold-tied upper station when the selected lower station had higher probability. Final code sets the native planning floor to the selected highest probability after the separate strict score gate. The four prescribed diagnostic worlds have unchanged outcomes.",
+  "producing_source_hashes": null,
+  "source_hash_note": "The first exporter did not yet include source hashes; preserve this original output intact. The final export records producing source hashes."
+}

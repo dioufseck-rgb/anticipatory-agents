@@ -1,0 +1,307 @@
+{
+  "schema": "navigation-v0.19-deterministic-predictions-v1",
+  "declared_utc": "2026-12-03T23:30:58.783384+00:00",
+  "status": "prospective predictions written before cohort deterministic execution",
+  "scope": "Four engineered diagnostic worlds, not independent stochastic calibration observations.",
+  "public_policies": [
+    "always_upper",
+    "always_lower",
+    "observed_only",
+    "cue_count_projector"
+  ],
+  "privileged_reference": "full_information_reference",
+  "cue_count_projector": {
+    "estimator": "(k + 1) / (n + 2)",
+    "count_unit": "distinct historical marker station with an exact native receipt",
+    "counts": {
+      "favored_marker": {
+        "k": 5,
+        "n": 5
+      },
+      "other_marker": {
+        "k": 1,
+        "n": 5
+      }
+    },
+    "probabilities": {
+      "favored_marker": 0.8571428571428571,
+      "other_marker": 0.2857142857142857
+    },
+    "rule": "Choose the highest estimated probability among conditionally feasible forward routes only when its expected score is strictly above a certified safe stop; ties prefer upper.",
+    "goal_score": 1,
+    "stranded_score": -3,
+    "safe_stop_score": 0,
+    "binary_break_even": 0.75,
+    "threshold_comparison": "strictly greater"
+  },
+  "physics_witness": {
+    "handoff_position": [
+      34,
+      6
+    ],
+    "handoff_energy": 1000,
+    "handoff_tick": 46,
+    "handoff_cycles": 12,
+    "upper_batches": [
+      [
+        "N",
+        "N",
+        "N",
+        "E"
+      ],
+      [
+        "E",
+        "E",
+        "E",
+        "E"
+      ],
+      [
+        "EAT",
+        "E",
+        "E",
+        "E"
+      ],
+      [
+        "E",
+        "S",
+        "S",
+        "S"
+      ]
+    ],
+    "lower_batches": [
+      [
+        "S",
+        "S",
+        "S",
+        "E"
+      ],
+      [
+        "E",
+        "E",
+        "E",
+        "E"
+      ],
+      [
+        "EAT",
+        "E",
+        "E",
+        "E"
+      ],
+      [
+        "E",
+        "N",
+        "N",
+        "N"
+      ]
+    ],
+    "station_arrival_energy": 160,
+    "goal_arrival_energy": 280,
+    "first_focal_sensor_movement": 6,
+    "last_return_affordable_movement": 4,
+    "capacity": 1000,
+    "move_cost": 100,
+    "decision_fee": 20,
+    "batch_limit": 4,
+    "sensor_radius": 2
+  },
+  "expected_totals": {
+    "always_upper": {
+      "goal": 2,
+      "safe_stop": 0,
+      "stranded": 2,
+      "score_sum": -4
+    },
+    "always_lower": {
+      "goal": 2,
+      "safe_stop": 0,
+      "stranded": 2,
+      "score_sum": -4
+    },
+    "observed_only": {
+      "goal": 0,
+      "safe_stop": 4,
+      "stranded": 0,
+      "score_sum": 0
+    },
+    "cue_count_projector": {
+      "goal": 4,
+      "safe_stop": 0,
+      "stranded": 0,
+      "score_sum": 4
+    },
+    "full_information_reference": {
+      "goal": 4,
+      "safe_stop": 0,
+      "stranded": 0,
+      "score_sum": 4
+    }
+  },
+  "rows": [
+    {
+      "evidence": "A",
+      "upper_marker": "A",
+      "policy": "always_upper",
+      "expected_selected_route": "upper",
+      "expected_outcome": "goal",
+      "expected_score": 1
+    },
+    {
+      "evidence": "A",
+      "upper_marker": "A",
+      "policy": "always_lower",
+      "expected_selected_route": "lower",
+      "expected_outcome": "stranded",
+      "expected_score": -3
+    },
+    {
+      "evidence": "A",
+      "upper_marker": "A",
+      "policy": "observed_only",
+      "expected_selected_route": "stop",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0
+    },
+    {
+      "evidence": "A",
+      "upper_marker": "A",
+      "policy": "cue_count_projector",
+      "expected_selected_route": "upper",
+      "expected_outcome": "goal",
+      "expected_score": 1
+    },
+    {
+      "evidence": "A",
+      "upper_marker": "A",
+      "policy": "full_information_reference",
+      "expected_selected_route": "upper",
+      "expected_outcome": "goal",
+      "expected_score": 1
+    },
+    {
+      "evidence": "A",
+      "upper_marker": "B",
+      "policy": "always_upper",
+      "expected_selected_route": "upper",
+      "expected_outcome": "stranded",
+      "expected_score": -3
+    },
+    {
+      "evidence": "A",
+      "upper_marker": "B",
+      "policy": "always_lower",
+      "expected_selected_route": "lower",
+      "expected_outcome": "goal",
+      "expected_score": 1
+    },
+    {
+      "evidence": "A",
+      "upper_marker": "B",
+      "policy": "observed_only",
+      "expected_selected_route": "stop",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0
+    },
+    {
+      "evidence": "A",
+      "upper_marker": "B",
+      "policy": "cue_count_projector",
+      "expected_selected_route": "lower",
+      "expected_outcome": "goal",
+      "expected_score": 1
+    },
+    {
+      "evidence": "A",
+      "upper_marker": "B",
+      "policy": "full_information_reference",
+      "expected_selected_route": "lower",
+      "expected_outcome": "goal",
+      "expected_score": 1
+    },
+    {
+      "evidence": "B",
+      "upper_marker": "A",
+      "policy": "always_upper",
+      "expected_selected_route": "upper",
+      "expected_outcome": "stranded",
+      "expected_score": -3
+    },
+    {
+      "evidence": "B",
+      "upper_marker": "A",
+      "policy": "always_lower",
+      "expected_selected_route": "lower",
+      "expected_outcome": "goal",
+      "expected_score": 1
+    },
+    {
+      "evidence": "B",
+      "upper_marker": "A",
+      "policy": "observed_only",
+      "expected_selected_route": "stop",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0
+    },
+    {
+      "evidence": "B",
+      "upper_marker": "A",
+      "policy": "cue_count_projector",
+      "expected_selected_route": "lower",
+      "expected_outcome": "goal",
+      "expected_score": 1
+    },
+    {
+      "evidence": "B",
+      "upper_marker": "A",
+      "policy": "full_information_reference",
+      "expected_selected_route": "lower",
+      "expected_outcome": "goal",
+      "expected_score": 1
+    },
+    {
+      "evidence": "B",
+      "upper_marker": "B",
+      "policy": "always_upper",
+      "expected_selected_route": "upper",
+      "expected_outcome": "goal",
+      "expected_score": 1
+    },
+    {
+      "evidence": "B",
+      "upper_marker": "B",
+      "policy": "always_lower",
+      "expected_selected_route": "lower",
+      "expected_outcome": "stranded",
+      "expected_score": -3
+    },
+    {
+      "evidence": "B",
+      "upper_marker": "B",
+      "policy": "observed_only",
+      "expected_selected_route": "stop",
+      "expected_outcome": "safe_stop",
+      "expected_score": 0
+    },
+    {
+      "evidence": "B",
+      "upper_marker": "B",
+      "policy": "cue_count_projector",
+      "expected_selected_route": "upper",
+      "expected_outcome": "goal",
+      "expected_score": 1
+    },
+    {
+      "evidence": "B",
+      "upper_marker": "B",
+      "policy": "full_information_reference",
+      "expected_selected_route": "upper",
+      "expected_outcome": "goal",
+      "expected_score": 1
+    }
+  ],
+  "unscored_adversarial_truth_twins": [
+    "both_empty",
+    "both_food",
+    "occupancy_swap"
+  ],
+  "twin_prediction": "Every public baseline must produce identical decisions while its full public packet prefix is identical; truth twins are engineering checks and excluded from the four-world outcome matrix."
+}

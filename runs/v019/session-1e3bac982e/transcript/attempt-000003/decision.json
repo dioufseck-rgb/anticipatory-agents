@@ -1,0 +1,57 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A movement failure, inconsistent cost, or failure to terminate at the stated goal would refute the deterministic continuation.",
+    "expected": "Goal [43,6] is reached after four moves, with reserve 280 and terminal success."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    3
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 1
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "p_goal_if_bet": 1,
+  "p_leg": 1,
+  "p_stranded_if_bet": 0,
+  "packet_id": "900a9dceab6d32992dcc4030cae1b0a4b126138b8362eda167757989e0771240",
+  "rationale": "The upper meal succeeded and all observed moves cost 100. The valid stored continuation E,S,S,S reaches the goal this cycle with reserve 280. Integrate the new receipts and finish. The hypothetical lower forecast still refers to returning via the upper and launch depots before taking the lower branch; no lower-station evidence has arrived.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": null,
+      "p_goal_if_bet": 1,
+      "p_leg": 1,
+      "p_stranded_if_bet": 0,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "upper",
+  "updates": {
+    "integrate": true
+  }
+}

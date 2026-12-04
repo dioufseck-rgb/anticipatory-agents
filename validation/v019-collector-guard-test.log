@@ -1,0 +1,8 @@
+test_frozen_population_rejects_initialization_overrides (tests.test_navigation_v019_evaluation.RetainedCollector.test_frozen_population_rejects_initialization_overrides) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+
+Exit code: 0

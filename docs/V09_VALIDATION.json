@@ -1,0 +1,32 @@
+{
+  "baseline_archive_sha256": "30ccd2232b70dc601aca20ad79f50283bc52f15fc63725cf2c642ed6f69834bc",
+  "common_controller_demo": "results-v0.9/summary.json",
+  "historical_equivalence": {
+    "accepted_decisions": 376,
+    "exact_checks": 4650,
+    "fresh_llm_inference": false,
+    "historical_session_counts": {
+      "contact": 4,
+      "energy": 6,
+      "navigation": 8
+    },
+    "matched": true,
+    "rejected_decisions": 1,
+    "runtime_source_sha256": "2e168ab291bfafe3c1456c8122ab778f886b5f116c1febec3a3a269aa48c6fa0"
+  },
+  "scope": "Shared-runtime consolidation, unchanged recorded trajectories; no fresh LLM experiment.",
+  "tests": {
+    "duration_seconds": 27.855,
+    "errors": 0,
+    "failures": 0,
+    "log": "validation/v09-tests.log",
+    "python": "3.12.16",
+    "schema": "v09-tests",
+    "scipy": "1.17.0",
+    "skipped": 0,
+    "successful": true,
+    "tests_run": 487,
+    "timestamp_utc": "2026-12-02T18:52:38.164910+00:00"
+  },
+  "version": "0.9.0"
+}

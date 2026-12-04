@@ -1,0 +1,47 @@
+{
+  "version": "0.7.0",
+  "task": "Reach a known goal on a discrete map while maintaining explicit models of terrain and command execution.",
+  "environment": "Two hand-authored, deterministic synthetic layouts, not a sample of real navigation environments.",
+  "layouts": ["A", "B"],
+  "scenarios": ["clean", "closure", "rotation", "both"],
+  "horizon_ticks": 64,
+  "change_tick": 4,
+  "closing_cell": [6, 1],
+  "changed_execution": "One clockwise quarter turn; initial execution is unrotated. Changes persist.",
+  "observability": "Reliable world-coordinate position and goal; complete supplied initial map is a provisional model. Requested command and resulting displacement are observed. Blocked attempts do not reveal attempted direction or target. Intervention labels and time are private.",
+  "model_languages": {
+    "environment": "Explicit Boolean traversability patches to the owned grid.",
+    "execution": "An integer 0..3 clockwise command-to-world quarter-turn mapping.",
+    "confidence": "provisional, uncertain, or supported with existing evidence citations; no truth certification."
+  },
+  "agent_boundary": "LLM controller, owned map and execution models, finite self-representation, memory, A* planner, installed route and command adapter.",
+  "self_representation": "References the same agent, itself, its owned models, memory and route dependencies. No claim of consciousness; no self-reference ablation in this version.",
+  "planner": "Deterministic A* over owned map, current observed position, goal and owned rotation only. Unit edge costs, Manhattan heuristic, N/E/S/W neighbor order, insertion-order heap ties. Inverse rotation compiles world-coordinate edges into commands.",
+  "route_semantics": "Installed commands and cursor persist across diagnostics and model revisions. Attempted route commands consume an item even when blocked. Explicit replanning replaces the route from current position. A no-path or inconsistent-map plan replaces it with an empty recoverable route. Exhausted routes idle when advanced.",
+  "diagnostics": {
+    "scan_map": "One tick then sample current cell and four adjacent in-bounds cells at the returned clock; no automatic map revision.",
+    "probe_move": "One cardinal command through actual execution mapping at starting clock, one tick; can move position but consumes no route item."
+  },
+  "budgets": {"diagnostics": 4, "plan_installations_including_initial": 6, "model_revision_operations": 8, "max_advance_batch": 4},
+  "time_accounting": "Physical route attempts, waits and diagnostics each cost one tick. Revisions and replans consume counts but no simulated time. Stop on actual goal immediately, including final permitted tick. LLM latency and token use unmeasured.",
+  "live_design": "Eight fresh contexts, one per layout/situation. No repeated stochastic controller samples within a case. No inherited experiment context. Identical protocol and budgets; choose each decision separately from current public evidence.",
+  "ordinary_controls": ["fixed_models_replan", "map_repair_only", "joint_adaptive"],
+  "comparison_summary": "Show all ordinary policies individually. Best ordinary per case is a retrospective envelope over the three declared controls, not one prospectively deployable policy.",
+  "ordinary_control_resources": "The same 4 diagnostics, 6 plan installations and 8 model revisions as live controllers; each observes movement after one tick.",
+  "privileged_references": {
+    "current_state_reference": "Free true current occupancy and rotation, same count budgets, explicit causal replanning; no future truth.",
+    "hindsight_optimal": "Time-expanded BFS over position/tick, full future occupancy and rotation, WAIT permitted, independently replayed. Noncausal shortest arrival for this bounded deterministic task; not an ordinary equal-information control."
+  },
+  "primary_score": "Goal attainment first, then arrival tick. All failures reach tick64 and tie on the primary score. Do not substitute final Manhattan distance for task success.",
+  "secondary_reporting": ["failed movement attempts", "successful movement distance", "idle ticks", "scans", "probes", "model revisions", "plan installations", "A* expanded and generated nodes"],
+  "frozen_route_checks": {
+    "selection": "Every recorded replan whose active map or execution model ID differs from the current installed route dependencies.",
+    "branches": ["actual_replan", "prior_map", "prior_execution", "prior_both", "retain_installed_route"],
+    "common_state": "Identical observed position, clock, goal, physical case and future changes immediately before the factual replan.",
+    "prior_model_reference": "The identities on the previous installed route, not necessarily the immediately previous registry records.",
+    "rollout": "Freeze each command route and run until actual goal or time limit; exhaustion idles. Retained branch preserves cursor. No subsequent LLM decisions or diagnostics regenerated.",
+    "interpretation": "Route executability under recorded future physics, not a full adaptive-policy counterfactual. Count dimension-specific comparisons only where that dimension changed; retain all branch records."
+  },
+  "freeze_rule": "Freeze maps, runtime, baselines, protocol, assignments, scoring and branch rules after independent pre-live review and tests, before complete A/B benchmark controller outcomes. Structural reachability and declared-map prefixes are allowed pre-freeze.",
+  "figure_selection": "All eight registered LLM episodes, irrespective of performance."
+}

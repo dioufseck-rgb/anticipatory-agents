@@ -1,0 +1,84 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "The radius-two receipts will disclose [39,3]; an absence would refute the B-food projection and require reassessing all disclosed rescue options before another action.",
+    "expected": "The conditional planner should use [39,3] as its sole forward refill and execute four east moves to that station, ending at reserve 160. If the station has food, eating next cycle permits goal arrival with reserve 280."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    3
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.8571428571428571
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_leg": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "packet_id": "95c8207145f5e99df97f2111929b2109f21a574b8cd8eef978b4484c93e55733",
+  "plan": {
+    "cost_basis": "upper",
+    "min_probability": 0.8,
+    "mode": "conditional",
+    "target": [
+      43,
+      6
+    ]
+  },
+  "rationale": "The first batch confirmed the 100-per-move expenditure and an empty upper approach through [37,3]; it added no station trial. Retain upper food probability 6/7 versus lower 2/7. Commit to the upper route: projected success has expected score 3/7, and after four east moves reserve should be 160. This crosses the affordable-return boundary, so no earlier-recovery guarantee remains. Explicitly project the captured categorical examples and request a conditional goal route.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_leg": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "upper",
+  "updates": {
+    "integrate": true,
+    "project": [
+      {
+        "anchor": [
+          39,
+          3
+        ],
+        "pattern_id": "pattern-000",
+        "probability": 0.8571428571428571
+      },
+      {
+        "anchor": [
+          39,
+          9
+        ],
+        "pattern_id": "pattern-001",
+        "probability": 0.7142857142857143
+      }
+    ]
+  }
+}

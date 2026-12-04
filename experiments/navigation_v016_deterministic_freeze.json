@@ -1,0 +1,20 @@
+{
+  "study": "navigation-v0.16-deterministic",
+  "frozen_at_utc": "2026-12-03T12:50:17.334002+00:00",
+  "before_first_new_projector_ladder_or_fee_sweep_rollout": true,
+  "prediction_basis": "Source inspection, preserved v0.15 results, and hand resource reasoning; no new projector or sweep outcomes.",
+  "files": {
+    "studies/navigation_v016_baselines.py": "63e694e62eec471fe20e55da183829478d990fb8b3e989bc15b80bb83abfb537",
+    "scripts/run_navigation_v016_baselines.py": "0935afbe781aacc3bf5c76c64908275c473ec6c56eee28b45940317430d15861",
+    "tests/test_navigation_v016_baselines.py": "183579e04fb2111e07e1eb590acd3e8a8da355e2f55cd017d183a33d755e2c02",
+    "docs/V016_DETERMINISTIC_PREDICTIONS.md": "4559360834d1d79712c8b7f655c9bbb90d409bc26dd4a94addfc0d7d5d85964e",
+    "studies/navigation_v015_baselines.py": "b018fbf47168753c5ebdb2d0b2663a90f1a959c2837f63a1bb497bd5bb54db5d",
+    "anticipatory_agents/navigation_resource_agent.py": "bed2a5a3076c4cc84c57e15b06f26cc749cf2b872d9ec1d0b04c470a8a8de4e6",
+    "anticipatory_agents/navigation_resource_planner.py": "e36298452a2c801ab31510588661bebe95758e39b79260dbcdef412dc08c8e4e",
+    "anticipatory_agents/navigation_resource_cases.py": "05c2cae85e9da9b65f897a421ae97bd5d1961e97d12eed87290ae1adb0a317a5",
+    "anticipatory_agents/kernel.py": "b1ff31049c16c0a66d1ee7f1fd1b57ce58f6e622b46b0964cf0456d4c127b1e4",
+    "anticipatory_agents/runtime.py": "3abd18c7866018981e10d907d0688b17e1ea7cffc74e4e61ef9e25a8ed8f8cdc",
+    "anticipatory_agents/serialization.py": "5f2477c4627cc799df3cda8334ddde2145d932e0691ce2d016e25cc1152a97d6",
+    "experiments/navigation_v016_deterministic_predictions.json": "ed8c334bba759af24af40084d2d3eda5967541dfea516bfd682da570a4ae279e"
+  }
+}

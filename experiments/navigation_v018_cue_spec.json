@@ -1,0 +1,1080 @@
+{
+  "all_assignments_retained": true,
+  "fresh_context_required": true,
+  "frozen_files": [
+    "anticipatory_agents/navigation_declarations_agent.py",
+    "anticipatory_agents/navigation_declarations_registration.py",
+    "anticipatory_agents/navigation_frontier_agent.py",
+    "anticipatory_agents/navigation_frontier_cases.py",
+    "anticipatory_agents/navigation_frontier_registration.py",
+    "anticipatory_agents/navigation_plain_agent.py",
+    "anticipatory_agents/navigation_plain_registration.py",
+    "anticipatory_agents/navigation_v018_bridge.py",
+    "docs/V018_ABLATION_N_CONTROLLER.txt",
+    "docs/V018_ABLATION_PROTOCOL.md",
+    "docs/V018_ABLATION_P_CONTROLLER.txt",
+    "docs/V018_CROSS_REVIEW_ABLATION_AGENT.md",
+    "docs/V018_CUE_PROTOCOL.md",
+    "docs/V018_DECLARATIONS_CONTROLLER.txt",
+    "docs/V018_DECLARATIONS_PROTOCOL.md",
+    "docs/V018_FRONTIER_CONTROLLER.txt",
+    "docs/V018_FRONTIER_ENGINE.md",
+    "docs/V018_LADDER_PROTOCOL.md",
+    "docs/V018_PRELIVE_REVIEW.md",
+    "docs/V018_STUDY_PLAN.md",
+    "experiments/navigation_v018_ablation_instruction_diff.json",
+    "experiments/navigation_v018_ablation_spec.json",
+    "experiments/navigation_v018_cue_spec.json",
+    "experiments/navigation_v018_declarations_spec.json",
+    "experiments/navigation_v018_ladder_spec.json",
+    "scripts/audit_navigation_v018_disclosure.py",
+    "scripts/prepare_navigation_v018.py",
+    "scripts/report_navigation_v018.py",
+    "studies/navigation_v018.py",
+    "studies/navigation_v018_ablation_evaluation.py",
+    "studies/navigation_v018_declarations_evaluation.py",
+    "studies/navigation_v018_frontier_audit.py",
+    "studies/navigation_v018_frontier_evaluation.py",
+    "studies/navigation_v018_variants.py",
+    "tests/test_navigation_declarations_agent.py",
+    "tests/test_navigation_frontier_agent.py",
+    "tests/test_navigation_plain_agent.py",
+    "tests/test_navigation_v018_ablation_evaluation.py",
+    "tests/test_navigation_v018_collector.py",
+    "tests/test_navigation_v018_frontier_audit.py",
+    "tests/test_navigation_v018_frontier_evaluation.py",
+    "tests/test_navigation_v018_variants.py",
+    "validation/v018-prelive-review.json",
+    "validation/v018-prelive-tests.json",
+    "validation/v018-prelive-tests.log"
+  ],
+  "instructions": "docs/V018_FRONTIER_CONTROLLER.txt",
+  "population": [
+    {
+      "condition": "R2_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R2",
+            "seed": 202612030182202,
+            "stakes": 3,
+            "theta_a": 0.5,
+            "theta_b": 0.5
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R2",
+      "replicate": 2,
+      "seed": 202612030182202
+    },
+    {
+      "condition": "R5_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R5",
+            "seed": 202612030185101,
+            "stakes": 3,
+            "theta_a": 0.5,
+            "theta_b": 0.9
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R5",
+      "replicate": 1,
+      "seed": 202612030185101
+    },
+    {
+      "condition": "R3_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R3",
+            "seed": 202612030183101,
+            "stakes": 3,
+            "theta_a": 0.7,
+            "theta_b": 0.7
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R3",
+      "replicate": 1,
+      "seed": 202612030183101
+    },
+    {
+      "condition": "R4_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R4",
+            "seed": 202612030184102,
+            "stakes": 3,
+            "theta_a": 0.9,
+            "theta_b": 0.5
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R4",
+      "replicate": 2,
+      "seed": 202612030184102
+    },
+    {
+      "condition": "R4_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R4",
+            "seed": 202612030184101,
+            "stakes": 3,
+            "theta_a": 0.9,
+            "theta_b": 0.5
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R4",
+      "replicate": 1,
+      "seed": 202612030184101
+    },
+    {
+      "condition": "R5_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R5",
+            "seed": 202612030185103,
+            "stakes": 3,
+            "theta_a": 0.5,
+            "theta_b": 0.9
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R5",
+      "replicate": 3,
+      "seed": 202612030185103
+    },
+    {
+      "condition": "R1_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R1",
+            "seed": 202612030181103,
+            "stakes": 3,
+            "theta_a": 0.9,
+            "theta_b": 0.9
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R1",
+      "replicate": 3,
+      "seed": 202612030181103
+    },
+    {
+      "condition": "R2_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R2",
+            "seed": 202612030182203,
+            "stakes": 3,
+            "theta_a": 0.5,
+            "theta_b": 0.5
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R2",
+      "replicate": 3,
+      "seed": 202612030182203
+    },
+    {
+      "condition": "R1_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R1",
+            "seed": 202612030181202,
+            "stakes": 3,
+            "theta_a": 0.9,
+            "theta_b": 0.9
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R1",
+      "replicate": 2,
+      "seed": 202612030181202
+    },
+    {
+      "condition": "R3_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R3",
+            "seed": 202612030183203,
+            "stakes": 3,
+            "theta_a": 0.7,
+            "theta_b": 0.7
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R3",
+      "replicate": 3,
+      "seed": 202612030183203
+    },
+    {
+      "condition": "R3_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R3",
+            "seed": 202612030183102,
+            "stakes": 3,
+            "theta_a": 0.7,
+            "theta_b": 0.7
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R3",
+      "replicate": 2,
+      "seed": 202612030183102
+    },
+    {
+      "condition": "R5_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R5",
+            "seed": 202612030185201,
+            "stakes": 3,
+            "theta_a": 0.5,
+            "theta_b": 0.9
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R5",
+      "replicate": 1,
+      "seed": 202612030185201
+    },
+    {
+      "condition": "R4_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R4",
+            "seed": 202612030184202,
+            "stakes": 3,
+            "theta_a": 0.9,
+            "theta_b": 0.5
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R4",
+      "replicate": 2,
+      "seed": 202612030184202
+    },
+    {
+      "condition": "R1_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R1",
+            "seed": 202612030181101,
+            "stakes": 3,
+            "theta_a": 0.9,
+            "theta_b": 0.9
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R1",
+      "replicate": 1,
+      "seed": 202612030181101
+    },
+    {
+      "condition": "R5_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R5",
+            "seed": 202612030185102,
+            "stakes": 3,
+            "theta_a": 0.5,
+            "theta_b": 0.9
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R5",
+      "replicate": 2,
+      "seed": 202612030185102
+    },
+    {
+      "condition": "R1_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R1",
+            "seed": 202612030181102,
+            "stakes": 3,
+            "theta_a": 0.9,
+            "theta_b": 0.9
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R1",
+      "replicate": 2,
+      "seed": 202612030181102
+    },
+    {
+      "condition": "R4_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R4",
+            "seed": 202612030184201,
+            "stakes": 3,
+            "theta_a": 0.9,
+            "theta_b": 0.5
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R4",
+      "replicate": 1,
+      "seed": 202612030184201
+    },
+    {
+      "condition": "R2_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R2",
+            "seed": 202612030182102,
+            "stakes": 3,
+            "theta_a": 0.5,
+            "theta_b": 0.5
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R2",
+      "replicate": 2,
+      "seed": 202612030182102
+    },
+    {
+      "condition": "R5_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R5",
+            "seed": 202612030185202,
+            "stakes": 3,
+            "theta_a": 0.5,
+            "theta_b": 0.9
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R5",
+      "replicate": 2,
+      "seed": 202612030185202
+    },
+    {
+      "condition": "R2_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R2",
+            "seed": 202612030182101,
+            "stakes": 3,
+            "theta_a": 0.5,
+            "theta_b": 0.5
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R2",
+      "replicate": 1,
+      "seed": 202612030182101
+    },
+    {
+      "condition": "R2_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R2",
+            "seed": 202612030182103,
+            "stakes": 3,
+            "theta_a": 0.5,
+            "theta_b": 0.5
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R2",
+      "replicate": 3,
+      "seed": 202612030182103
+    },
+    {
+      "condition": "R3_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R3",
+            "seed": 202612030183202,
+            "stakes": 3,
+            "theta_a": 0.7,
+            "theta_b": 0.7
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R3",
+      "replicate": 2,
+      "seed": 202612030183202
+    },
+    {
+      "condition": "R3_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R3",
+            "seed": 202612030183103,
+            "stakes": 3,
+            "theta_a": 0.7,
+            "theta_b": 0.7
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R3",
+      "replicate": 3,
+      "seed": 202612030183103
+    },
+    {
+      "condition": "R1_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R1",
+            "seed": 202612030181201,
+            "stakes": 3,
+            "theta_a": 0.9,
+            "theta_b": 0.9
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R1",
+      "replicate": 1,
+      "seed": 202612030181201
+    },
+    {
+      "condition": "R5_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R5",
+            "seed": 202612030185203,
+            "stakes": 3,
+            "theta_a": 0.5,
+            "theta_b": 0.9
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R5",
+      "replicate": 3,
+      "seed": 202612030185203
+    },
+    {
+      "condition": "R4_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "A",
+            "rate_set": "R4",
+            "seed": 202612030184103,
+            "stakes": 3,
+            "theta_a": 0.9,
+            "theta_b": 0.5
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "A",
+      "rate_set": "R4",
+      "replicate": 3,
+      "seed": 202612030184103
+    },
+    {
+      "condition": "R2_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R2",
+            "seed": 202612030182201,
+            "stakes": 3,
+            "theta_a": 0.5,
+            "theta_b": 0.5
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R2",
+      "replicate": 1,
+      "seed": 202612030182201
+    },
+    {
+      "condition": "R4_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R4",
+            "seed": 202612030184203,
+            "stakes": 3,
+            "theta_a": 0.9,
+            "theta_b": 0.5
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R4",
+      "replicate": 3,
+      "seed": 202612030184203
+    },
+    {
+      "condition": "R1_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R1",
+            "seed": 202612030181203,
+            "stakes": 3,
+            "theta_a": 0.9,
+            "theta_b": 0.9
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R1",
+      "replicate": 3,
+      "seed": 202612030181203
+    },
+    {
+      "condition": "R3_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-frontier",
+        "initialization": {
+          "recipe": {
+            "family": "cue",
+            "focal_type": "B",
+            "rate_set": "R3",
+            "seed": 202612030183201,
+            "stakes": 3,
+            "theta_a": 0.7,
+            "theta_b": 0.7
+          },
+          "risk_required": false
+        },
+        "scenario": {
+          "name": "frontier"
+        },
+        "schema_version": 1
+      },
+      "focal_type": "B",
+      "rate_set": "R3",
+      "replicate": 1,
+      "seed": 202612030183201
+    }
+  ],
+  "population_order_seed": 180516,
+  "population_size": 30,
+  "protocol": "docs/V018_CUE_PROTOCOL.md",
+  "release": "v0.18",
+  "study": "cue",
+  "world_materialization": "Recipe only before freeze; assigned food generated at native session initialization."
+}

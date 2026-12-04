@@ -1,0 +1,57 @@
+{
+  "packet_id": "a757704c194e2161b1b0234f856e1a65957031907d378a681f0f929d8aad7719",
+  "action": "cycle",
+  "rationale": "The newly returned native receipts at [37,3], [38,3], and [39,3] confirm food at the upper station. Replace its uncertain forecast with probability 1 and integrate these observations. Continue the prepared EAT and three east moves. There is no new upper-station arrival to forecast because I am already there. The hypothetical lower route would require eating here, returning through the launch depot for another meal, and then betting on the unchanged B forecast.",
+  "anticipation": {
+    "expected": "After the 20 fee, EAT restores reserve from 140 to 1000, and three east moves end at [42,3] with 700. Four final commands in the following cycle should reach the goal with 280.",
+    "could_refute": "Any failed EAT or discrepancy in the exact movement receipts would contradict the confirmed-refill continuation."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 1
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "selected_route": "upper",
+  "p_leg": 1,
+  "p_goal_if_bet": 1,
+  "p_stranded_if_bet": 0,
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 1,
+      "p_goal_if_bet": 1,
+      "p_stranded_if_bet": 0,
+      "expected_reserve_at_station": null,
+      "expected_reserve_at_goal": 280
+    },
+    {
+      "route": "lower",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 260
+    }
+  ],
+  "leg_target": [
+    39,
+    3
+  ],
+  "return_affordable": true,
+  "depends_on_prediction": false,
+  "updates": {
+    "integrate": true
+  },
+  "execute": 4
+}

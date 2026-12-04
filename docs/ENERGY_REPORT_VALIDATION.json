@@ -1,0 +1,13 @@
+{
+  "report": "results-v0.4/energy-agent-report.html",
+  "html_structure_passed": true,
+  "live_episode_sections": 4,
+  "operating_day_tables": 28,
+  "script_count": 0,
+  "external_asset_dependencies": [],
+  "embedded_figure_matches_inspected_png": true,
+  "figure_visual_inspection": "Completed by viewing the generated PNG; labels and axes inspected",
+  "browser_rendering_checked": false,
+  "browser_rendering_limit": "No local Chromium binary was installed; static report structure and source were checked, and the figure was visually inspected.",
+  "report_sha256": "03111c44f20534052951ac3760d50236e5f36757fe437d5e3f607cd8bd5bb250"
+}

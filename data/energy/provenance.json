@@ -1,0 +1,80 @@
+{
+  "absolute_site_scale_is_assumed": true,
+  "archive_bytes": 11823931,
+  "archive_file": "electricity_hourly_dataset.zip",
+  "archive_md5": "18096614662b02640d265ad2a6a416bd",
+  "archive_sha256": "eff447075dde68dca0105ab7e2851c5637967ae3bb21556fd8b931f196d5968c",
+  "authors": [
+    "Rakshitha Godahewa",
+    "Christoph Bergmeir",
+    "Geoff Webb",
+    "Rob Hyndman",
+    "Pablo Montero-Manso"
+  ],
+  "calendar_caveat": "The original UCI dataset uses Portuguese local calendar conventions and special daylight-saving treatment. This January-to-February excerpt contains no DST transition. No one-second adjustment was made.",
+  "dataset": "Electricity Hourly Dataset, Monash Time Series Forecasting Repository",
+  "demand_is_synthetic": false,
+  "download_url": "https://zenodo.org/records/4656140/files/electricity_hourly_dataset.zip?download=1",
+  "earliest_validation_origin_index": 336,
+  "future_data_used_for_scaling": false,
+  "interval_hours": 1,
+  "license": "Creative Commons Attribution 4.0 International",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "methodology_corrections": [
+    {
+      "change": "Calibration shortened from the first 21 days to the first 7 days before freezing the live experiment.",
+      "reason": "The earliest retrospective validation origin is day 14. A 21-day scale would use observations not yet available at that origin. The 7-day scale precedes every validation origin.",
+      "selection_basis": "Temporal validity, not controller outcomes; source series, 42-day excerpt and all evaluation windows remain unchanged."
+    }
+  ],
+  "missing_value_handling": "None imputed. Source values must be finite and nonnegative; missing markers cause an error.",
+  "normalization_fit_rows": [
+    0,
+    168
+  ],
+  "normalization_mean_source_value": 47.80952380952381,
+  "normalization_precedes_earliest_validation_origin": true,
+  "normalization_target_mean_kwh": 1,
+  "normalization_target_window": "First 7 days only; the full 21-day warmup need not average 1 kWh.",
+  "pretraining_exposure": "Unknown. Public historical data cannot establish absence of LLM pretraining exposure; source identities and future rows should remain outside controller packets.",
+  "selection_rule": "First named series T1; first 42 chronological days. No choice based on forecast or control results.",
+  "series": "T1",
+  "source_doi": "10.5281/zenodo.4656140",
+  "source_excerpt": "source_t1.tsf",
+  "source_excerpt_description": "Exact original metadata lines and complete T1 line from the checksum-verified publisher archive; all other clients omitted.",
+  "source_excerpt_sha256": "66adf3c93023d724b212d80731567bd5c2c5453c2680319ae768efecf216a990",
+  "source_member": "electricity_hourly_dataset.tsf",
+  "source_record": "https://zenodo.org/records/4656140",
+  "source_series_points": 26304,
+  "source_units_note": "The publisher traces originate in quarter-hour kW measurements and an upstream hourly aggregation. Because upstream documentation describes units inconsistently, source_value preserves the published numerical values without asserting a physical energy unit. All simulated kWh values use the explicit normalization above.",
+  "timestamp_convention": "Naive source-calendar timestamps reconstructed at the declared hourly frequency, beginning 2012-01-01T00:00:01 exactly as the publisher specifies. These are not asserted to be UTC or exact physical interval boundaries.",
+  "trace_end": "2012-02-11T23:00:01",
+  "trace_file": "trace.csv",
+  "trace_points": 1008,
+  "trace_sha256": "1bd71459330ea5aa8fa662c548c5348de12c4c4f265d20dbaffc003aa04c3c0d",
+  "trace_start": "2012-01-01T00:00:01",
+  "transformation": "demand_kwh = source_value / mean(source_value[0:168]) * 1 kWh. This is a declared rescaling of observed demand to a virtual site with mean load 1 kWh per hour over its first 7 calibration days.",
+  "upstream_conversion_reference": "https://github.com/laiguokun/multivariate-time-series-data",
+  "upstream_creator": "Artur Trindade",
+  "upstream_doi": "10.24432/C58C86",
+  "upstream_source": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014",
+  "window_note": "The 7-day pilot is the first half of the 14-day baseline evaluation window, not a disjoint extra week.",
+  "windows_half_open_hour_indices": {
+    "baseline_evaluation": [
+      504,
+      840
+    ],
+    "pilot": [
+      504,
+      672
+    ],
+    "reserved": [
+      840,
+      1008
+    ],
+    "warmup": [
+      0,
+      504
+    ]
+  }
+}

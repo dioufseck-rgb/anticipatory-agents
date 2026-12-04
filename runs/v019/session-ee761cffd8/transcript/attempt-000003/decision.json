@@ -1,0 +1,57 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A failed command or a different movement cost would refute the forecast, but the supplied geometry and deterministic cost contract exclude those under the recorded state.",
+    "expected": "Reach [43,6] after four commands with 280 reserve and terminal goal success."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    3
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 1.0
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "p_goal_if_bet": 1.0,
+  "p_leg": 1.0,
+  "p_stranded_if_bet": 0.0,
+  "packet_id": "35cecc594ad21d2daa5bf592a416b94529b022627e4658cb390c4e7f120e2c88",
+  "rationale": "The meal succeeded and reserve is 700 at [42,3]. The installed continuation E,S,S,S is valid, costs 400 plus one fee of 20, and reaches the goal with 280. Integrate the latest receipts and finish. The hypothetical lower station route would return west to the known upper refill and then through the launch depot; its unobserved A food forecast stays 2/7.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": null,
+      "p_goal_if_bet": 1.0,
+      "p_leg": 1.0,
+      "p_stranded_if_bet": 0.0,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "upper",
+  "updates": {
+    "integrate": true
+  }
+}

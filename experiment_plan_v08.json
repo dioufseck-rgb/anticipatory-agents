@@ -1,0 +1,645 @@
+{
+  "cases": [
+    {
+      "body_bias_mm": 8,
+      "body_change_move_index": 4,
+      "goal": [
+        9,
+        3
+      ],
+      "grid": [
+        "###########",
+        "###########",
+        "###########",
+        "#.........#",
+        "#.#######.#",
+        "#.........#",
+        "###########"
+      ],
+      "heights_mm": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          0,
+          0,
+          40,
+          80,
+          120,
+          160,
+          160,
+          160,
+          160,
+          null
+        ],
+        [
+          null,
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          144,
+          null
+        ],
+        [
+          null,
+          0,
+          16,
+          32,
+          48,
+          64,
+          80,
+          96,
+          112,
+          128,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "horizon_ms": 20000,
+      "id": "contact-clean",
+      "scenario": "clean",
+      "start": [
+        1,
+        3
+      ],
+      "terrain_cells": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "terrain_offset_mm": -8
+    },
+    {
+      "body_bias_mm": 8,
+      "body_change_move_index": 4,
+      "goal": [
+        9,
+        3
+      ],
+      "grid": [
+        "###########",
+        "###########",
+        "###########",
+        "#.........#",
+        "#.#######.#",
+        "#.........#",
+        "###########"
+      ],
+      "heights_mm": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          0,
+          0,
+          40,
+          80,
+          120,
+          160,
+          160,
+          160,
+          160,
+          null
+        ],
+        [
+          null,
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          144,
+          null
+        ],
+        [
+          null,
+          0,
+          16,
+          32,
+          48,
+          64,
+          80,
+          96,
+          112,
+          128,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "horizon_ms": 20000,
+      "id": "contact-terrain",
+      "scenario": "terrain",
+      "start": [
+        1,
+        3
+      ],
+      "terrain_cells": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "terrain_offset_mm": -8
+    },
+    {
+      "body_bias_mm": 8,
+      "body_change_move_index": 4,
+      "goal": [
+        9,
+        3
+      ],
+      "grid": [
+        "###########",
+        "###########",
+        "###########",
+        "#.........#",
+        "#.#######.#",
+        "#.........#",
+        "###########"
+      ],
+      "heights_mm": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          0,
+          0,
+          40,
+          80,
+          120,
+          160,
+          160,
+          160,
+          160,
+          null
+        ],
+        [
+          null,
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          144,
+          null
+        ],
+        [
+          null,
+          0,
+          16,
+          32,
+          48,
+          64,
+          80,
+          96,
+          112,
+          128,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "horizon_ms": 20000,
+      "id": "contact-body",
+      "scenario": "body",
+      "start": [
+        1,
+        3
+      ],
+      "terrain_cells": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "terrain_offset_mm": -8
+    },
+    {
+      "body_bias_mm": 8,
+      "body_change_move_index": 4,
+      "goal": [
+        9,
+        3
+      ],
+      "grid": [
+        "###########",
+        "###########",
+        "###########",
+        "#.........#",
+        "#.#######.#",
+        "#.........#",
+        "###########"
+      ],
+      "heights_mm": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          0,
+          0,
+          40,
+          80,
+          120,
+          160,
+          160,
+          160,
+          160,
+          null
+        ],
+        [
+          null,
+          0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          144,
+          null
+        ],
+        [
+          null,
+          0,
+          16,
+          32,
+          48,
+          64,
+          80,
+          96,
+          112,
+          128,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "horizon_ms": 20000,
+      "id": "contact-both",
+      "scenario": "both",
+      "start": [
+        1,
+        3
+      ],
+      "terrain_cells": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "terrain_offset_mm": -8
+    }
+  ],
+  "controller_context": {
+    "fresh_contexts": 4,
+    "generation_seed_controlled": false,
+    "is_security_sandbox": false,
+    "model_version_independently_verified": false,
+    "pure_inference_latency_measured": false,
+    "token_usage_measured": false
+  },
+  "design": {
+    "budgets": {
+      "deadline_ms": 20000,
+      "diagnostics": 4,
+      "model_revisions": 8,
+      "plan_installations_including_initial": 6
+    },
+    "checkpoint_branches": [
+      "actual_replan",
+      "prior_terrain",
+      "prior_body",
+      "prior_both",
+      "retain_installed_route"
+    ],
+    "conditions": [
+      "clean",
+      "terrain",
+      "body",
+      "both"
+    ],
+    "constructed_layouts": 1,
+    "diagnostic_information": "One exact local height scan plus a recorded contact is sufficient for joint edge/body inference; calibration is an alternative diagnostic.",
+    "fresh_llm_contexts_per_condition": 1,
+    "known_identifiability_issue": "Terrain and body errors can cancel on one contact; inspect multiple subsequent contacts and remaining-route replays.",
+    "ordinary_controls": [
+      "fixed_fast",
+      "cautious_fixed",
+      "residual_adaptive"
+    ],
+    "outcomes": [
+      "goal success by deadline",
+      "elapsed_ms",
+      "contact prediction error",
+      "recovery events",
+      "model revisions",
+      "diagnostics",
+      "gait and route choices"
+    ],
+    "primary_comparison": "LLM versus the public-evidence residual_adaptive rule under the same count budgets",
+    "privileged_reference": "current_truth_reference",
+    "question": "Can a controller distinguish and correct terrain versus execution errors in prospective contact preparation?",
+    "scientific_scope": "Synthetic action/contact model, one constructed world, four situations, no biological validation, no consciousness or self-reference ablation, no statistical superiority claim.",
+    "source_freeze": "Before any complete declared-case control or fresh LLM outcome; independent unit fixtures permitted.",
+    "timing_scope": "Simulated physical and diagnostic time only; no token accounting or pure LLM inference timing.",
+    "version": "0.8.0"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "runtime_dependencies": "Python standard library"
+  },
+  "frozen_at_utc": "2026-12-02T13:17:03.134244+00:00",
+  "no_declared_case_policy_outcomes_seen_before_freeze": true,
+  "prelive_verification": {
+    "declared_case_policy_outcomes_seen": false,
+    "elapsed_seconds": 25.326,
+    "errors": 0,
+    "failures": 0,
+    "scope": "Full inherited test suite plus new contact fixtures; no declared V0.8 policy episode.",
+    "skipped": 0,
+    "successful": true,
+    "tests_run": 454
+  },
+  "prior_release_sha256": "77b029726d0a9cecb63d3d7dc41b0681fc13107a255cafbc33593656d89fd723",
+  "schema": "contact-freeze-v0.8",
+  "sessions": [
+    {
+      "assignment_sha256": "e7358600fc1c35bc68f1ff5bec1f7de3b14e6a018e2d4156eefc1219dc987a6c",
+      "case_id": "contact-clean",
+      "launcher_prompt_sha256": "40d759ef1b145368ab17f1f1713d7f2f8acc9330e05b92f94ba521583b96fc76",
+      "scenario": "clean",
+      "session": "live-contact/session-01"
+    },
+    {
+      "assignment_sha256": "2ca1c0be176156443a95c0d2ba28fc19c78986e0bfd491d6c11509c3ac436596",
+      "case_id": "contact-terrain",
+      "launcher_prompt_sha256": "a95b6ee91713eb9e05160637b20c1db12d261a044ab47b6a6231dc41bb0a3309",
+      "scenario": "terrain",
+      "session": "live-contact/session-02"
+    },
+    {
+      "assignment_sha256": "474390aa8cec1e6f6875c4aa00fae1071bba534f8755752d7c7597420ec77622",
+      "case_id": "contact-body",
+      "launcher_prompt_sha256": "b0ada8a384b237ea7037ede7aac1df31eb56cd12836445d7845e8bb65732c280",
+      "scenario": "body",
+      "session": "live-contact/session-03"
+    },
+    {
+      "assignment_sha256": "afa7a0d8744e75a3910bd61f5420ccfc53ceb36d0074fc441fd5b3bdd54122bb",
+      "case_id": "contact-both",
+      "launcher_prompt_sha256": "9a2808ca451bda1056de1817c6d02c2e35842f689df62e20ed49bf39280397fa",
+      "scenario": "both",
+      "session": "live-contact/session-04"
+    }
+  ],
+  "source_sha256": {
+    "anticipatory_agents/__init__.py": "e068f2a89592b0df916161d5529de9a318b6ee4ca5c7fcaab59fe02d072cb785",
+    "anticipatory_agents/contact_agent.py": "7792f19d040d21ab5f77212e52f9548489bde64c16f1c9188946e04a983c9b97",
+    "anticipatory_agents/contact_bridge.py": "d43b8fec168560feda8005d8591c81124edd6518781fb7c742d6619d246696ee",
+    "anticipatory_agents/contact_cases.py": "c46bfd5fb4797f72463572cc6aa4e16948b1ffaf1fd5241137f55e053a172d1a",
+    "anticipatory_agents/contact_experiments.py": "5eee9dd2651d709bbbc20260bed2b61eed85dfb7073322f3cda219645af0ad35",
+    "anticipatory_agents/contact_planner.py": "dbc5f344a2805b28fe65bfc1cbcff01ed46317e38ac877c64af6f138b5e6f350",
+    "anticipatory_agents/contact_world.py": "2dae1b99ec3c45e92e0eef318f06f837e93857c140ee365ffa1e1850a6917a2e",
+    "anticipatory_agents/energy_agent.py": "a9737c25b42c7e6ee29f451897fc4dfab994b19a07f5f6827c9cafcdf92b22ba",
+    "anticipatory_agents/energy_models.py": "cbeba61bb0f8e03384049cbbd258d84ffb227e4397311a4d1a93ef7ef2317253",
+    "anticipatory_agents/energy_planner.py": "6c39b25e832a23e28e88b778afbb07ccb8eb6d9b16fb66ad79483b9464e49404",
+    "anticipatory_agents/energy_world.py": "c1d0330a1a6cbc1acb9b5ec28f75060db6194fe9a7a9de4c099bb27fb2fb6188",
+    "anticipatory_agents/experiment_contact.py": "6016501dbdd92b4294c707f435da525bee27156c09471037f4933d073633eaea",
+    "design_v08.json": "e263d3c499ff8c473135f2d45f58aa519630b08a5235dbe2ca7769cabc405f3e",
+    "docs/CONTACT_CONTROLLER_PROTOCOL.txt": "5268a2ecf2dcd1f25899c8e7a168912f9172d6417e94254d7689ec147f83bd05",
+    "docs/CONTACT_DESIGN.md": "c348ca1fc214691e5999b1747ec0c22413b16bc852bd572e3a4bf4cdae9cdd86",
+    "docs/CONTACT_PRELIVE_AUDIT.md": "ce4b3b55cd5aed178cf259de9deef29a49dcaed01ec26ce1d54071b9be560387",
+    "scripts/freeze_contact.py": "d446359e315b0061f1557280674b8946112dddccaec253432bb947be49bfd247",
+    "tests/test_contact_agent.py": "65e24a86c9ecfa82084b2c6211ddb9a1ceda13b98151ca138b0f10d5ff275d62",
+    "tests/test_contact_bridge.py": "3a73b319e917bf9ea28ffa54bd4288ef53bdacc6108f6fede7261b96237382a3",
+    "tests/test_contact_cases.py": "418c2054bf404f6c0f22854135537b2577df2492adb82a607e4f8a3128b21894",
+    "tests/test_contact_experiments.py": "08b4c9b0f47451c793cc924a3cf4b9bd8f4e664fba2efa73b2b7f863efcee816",
+    "tests/test_contact_planner.py": "21ab1c83114509f61c952d2ce7ae9fc62638784a77cbbefc11d52805eb4953c6",
+    "tests/test_contact_world.py": "b6f158e24305fed90cb5b6dd15a6457b3f147e8b4d07c063076212d7677da258",
+    "validation/v08-prelive-tests.json": "f8a2c62d98eaeafa8c91b73bf910f4c082bdad57706f091be7ce1cf4022bb3e7",
+    "validation/v08-prelive-tests.log": "25f7a0656ae70cb94be8416001e6b812e2f769a037044e283a599c23d6b8edf9"
+  }
+}

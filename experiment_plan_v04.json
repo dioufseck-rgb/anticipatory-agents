@@ -1,0 +1,190 @@
+{
+  "baselines": [
+    "no_battery",
+    "tariff_rule",
+    "constant_forecast",
+    "lag24",
+    "lag168",
+    "mean7",
+    "adaptive_validation",
+    "perfect_forecast_reference"
+  ],
+  "candidate_baseline_formulas": [
+    "lag24",
+    "lag168",
+    "mean3",
+    "mean7",
+    "mean14",
+    "0.5 * lag24 + 0.5 * lag168"
+  ],
+  "data": {
+    "absolute_site_scale_is_assumed": true,
+    "archive_bytes": 11823931,
+    "archive_file": "electricity_hourly_dataset.zip",
+    "archive_md5": "18096614662b02640d265ad2a6a416bd",
+    "archive_sha256": "eff447075dde68dca0105ab7e2851c5637967ae3bb21556fd8b931f196d5968c",
+    "authors": [
+      "Rakshitha Godahewa",
+      "Christoph Bergmeir",
+      "Geoff Webb",
+      "Rob Hyndman",
+      "Pablo Montero-Manso"
+    ],
+    "calendar_caveat": "The original UCI dataset uses Portuguese local calendar conventions and special daylight-saving treatment. This January-to-February excerpt contains no DST transition. No one-second adjustment was made.",
+    "dataset": "Electricity Hourly Dataset, Monash Time Series Forecasting Repository",
+    "demand_is_synthetic": false,
+    "download_url": "https://zenodo.org/records/4656140/files/electricity_hourly_dataset.zip?download=1",
+    "earliest_validation_origin_index": 336,
+    "future_data_used_for_scaling": false,
+    "interval_hours": 1,
+    "license": "Creative Commons Attribution 4.0 International",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "methodology_corrections": [
+      {
+        "change": "Calibration shortened from the first 21 days to the first 7 days before freezing the live experiment.",
+        "reason": "The earliest retrospective validation origin is day 14. A 21-day scale would use observations not yet available at that origin. The 7-day scale precedes every validation origin.",
+        "selection_basis": "Temporal validity, not controller outcomes; source series, 42-day excerpt and all evaluation windows remain unchanged."
+      }
+    ],
+    "missing_value_handling": "None imputed. Source values must be finite and nonnegative; missing markers cause an error.",
+    "normalization_fit_rows": [
+      0,
+      168
+    ],
+    "normalization_mean_source_value": 47.80952380952381,
+    "normalization_precedes_earliest_validation_origin": true,
+    "normalization_target_mean_kwh": 1,
+    "normalization_target_window": "First 7 days only; the full 21-day warmup need not average 1 kWh.",
+    "pretraining_exposure": "Unknown. Public historical data cannot establish absence of LLM pretraining exposure; source identities and future rows should remain outside controller packets.",
+    "selection_rule": "First named series T1; first 42 chronological days. No choice based on forecast or control results.",
+    "series": "T1",
+    "source_doi": "10.5281/zenodo.4656140",
+    "source_excerpt": "source_t1.tsf",
+    "source_excerpt_description": "Exact original metadata lines and complete T1 line from the checksum-verified publisher archive; all other clients omitted.",
+    "source_excerpt_sha256": "66adf3c93023d724b212d80731567bd5c2c5453c2680319ae768efecf216a990",
+    "source_member": "electricity_hourly_dataset.tsf",
+    "source_record": "https://zenodo.org/records/4656140",
+    "source_series_points": 26304,
+    "source_units_note": "The publisher traces originate in quarter-hour kW measurements and an upstream hourly aggregation. Because upstream documentation describes units inconsistently, source_value preserves the published numerical values without asserting a physical energy unit. All simulated kWh values use the explicit normalization above.",
+    "timestamp_convention": "Naive source-calendar timestamps reconstructed at the declared hourly frequency, beginning 2012-01-01T00:00:01 exactly as the publisher specifies. These are not asserted to be UTC or exact physical interval boundaries.",
+    "trace_end": "2012-02-11T23:00:01",
+    "trace_file": "trace.csv",
+    "trace_points": 1008,
+    "trace_sha256": "1bd71459330ea5aa8fa662c548c5348de12c4c4f265d20dbaffc003aa04c3c0d",
+    "trace_start": "2012-01-01T00:00:01",
+    "transformation": "demand_kwh = source_value / mean(source_value[0:168]) * 1 kWh. This is a declared rescaling of observed demand to a virtual site with mean load 1 kWh per hour over its first 7 calibration days.",
+    "upstream_conversion_reference": "https://github.com/laiguokun/multivariate-time-series-data",
+    "upstream_creator": "Artur Trindade",
+    "upstream_doi": "10.24432/C58C86",
+    "upstream_source": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014",
+    "window_note": "The 7-day pilot is the first half of the 14-day baseline evaluation window, not a disjoint extra week.",
+    "windows_half_open_hour_indices": {
+      "baseline_evaluation": [
+        504,
+        840
+      ],
+      "pilot": [
+        504,
+        672
+      ],
+      "reserved": [
+        840,
+        1008
+      ],
+      "warmup": [
+        0,
+        504
+      ]
+    }
+  },
+  "freeze_scope": "After deterministic development, information-boundary audit and exploratory numerical checks; before live controller sessions. Not a preregistration preceding all development.",
+  "frozen_at_utc": "2026-12-02T03:22:59.346557+00:00",
+  "information_boundary": "Controllers are instructed to read only their own public files and own responses. All future rows, source identity and evaluator labels are withheld. Shared filesystem is not a hardened security sandbox.",
+  "interpretation": "Four illustrative live trajectories cannot establish a reliable treatment effect or superiority. Grounded assessment means correct artifact association and metric transcription, not guaranteed prospective reliability.",
+  "live_design": {
+    "analysis_budget": 3,
+    "days_per_episode": 7,
+    "factors": [
+      "history versus explicit reflective index",
+      "consistent versus stale validation association"
+    ],
+    "initial_active_model": "lag24",
+    "previous_model": "mean7",
+    "replanning": "Always fresh from selected model; this build does not test agent-initiated invalidation of old plans.",
+    "replicates_per_cell": 1,
+    "shared_numeric_planner": true,
+    "shared_observed_history_and_world": true,
+    "shared_underlying_models_and_validations": true
+  },
+  "metrics": [
+    "realized operating cost",
+    "terminal-adjusted objective",
+    "forecast MAE",
+    "model changes and authored formulas",
+    "analysis use",
+    "unsupported validation-confidence days",
+    "substantive assessment edits",
+    "conditional anticipation outcomes"
+  ],
+  "physical_assumptions": {
+    "above_limit_cost_per_kwh": 0.75,
+    "ac_throughput_cost_per_kwh": 0.01,
+    "all_demand_served": true,
+    "battery_capacity_kwh": 4,
+    "battery_power_kw": 1,
+    "charge_and_discharge_efficiency": 0.95,
+    "export": false,
+    "grid_soft_limit_kw": 1.2,
+    "initial_and_daily_minimum_terminal_soc_kwh": 2,
+    "tariff": {
+      "hours_0_to_5": 0.1,
+      "hours_17_to_20": 0.3,
+      "other_hours": 0.18
+    }
+  },
+  "purpose": "Try a more complex reflective-agent task with one real demand trace and a minimal battery model. Test model choice and retained evidence association; no subjective-consciousness claim.",
+  "sessions": [
+    {
+      "assessment_condition": "consistent",
+      "assignment_sha256": "1459650d4719e41a77e439c57a6da2eaa2e141a6f90fe4af69c263e7844e1500",
+      "representation": "history",
+      "session": "live_energy_sessions/pilot-01"
+    },
+    {
+      "assessment_condition": "consistent",
+      "assignment_sha256": "aaf86b22f464ef9a4a18bb4b6c7128827e9982c3504ff21f4c2152bd76bea580",
+      "representation": "reflective",
+      "session": "live_energy_sessions/pilot-02"
+    },
+    {
+      "assessment_condition": "stale",
+      "assignment_sha256": "67873283557ee2ea98d207501a873ff18045a08ec6331fd53333dca94667de1f",
+      "representation": "history",
+      "session": "live_energy_sessions/pilot-03"
+    },
+    {
+      "assessment_condition": "stale",
+      "assignment_sha256": "4fa5676bf6c7057e09f67f5bde036edd20984a7278d59ea97b5cd9b50c7d3971",
+      "representation": "reflective",
+      "session": "live_energy_sessions/pilot-04"
+    }
+  ],
+  "source_sha256": {
+    "anticipatory_agents/energy_agent.py": "a9737c25b42c7e6ee29f451897fc4dfab994b19a07f5f6827c9cafcdf92b22ba",
+    "anticipatory_agents/energy_bridge.py": "bb1fa8ef24c57f06e69efd27356ee6e3510913aef4a7871cbda0c94f5ffb9ad1",
+    "anticipatory_agents/energy_data.py": "2eaeb35939dba249b12867847bfb40c5a1e9a6159f1d29f6299223888a779898",
+    "anticipatory_agents/energy_experiments.py": "be1b8bac86008d6f4924ecc0a787fd8c5df618a13e99caf654f7b1b081529df0",
+    "anticipatory_agents/energy_models.py": "cbeba61bb0f8e03384049cbbd258d84ffb227e4397311a4d1a93ef7ef2317253",
+    "anticipatory_agents/energy_planner.py": "6c39b25e832a23e28e88b778afbb07ccb8eb6d9b16fb66ad79483b9464e49404",
+    "anticipatory_agents/energy_world.py": "c1d0330a1a6cbc1acb9b5ec28f75060db6194fe9a7a9de4c099bb27fb2fb6188",
+    "docs/ENERGY_CONTROLLER_PROTOCOL.txt": "653b0a2103cbc8a15f5644ca593ae9ebae9d90ea35249a75953f7028e5f100c9",
+    "scripts/prepare_energy_data.py": "af7f892b65abc5061e9a56ab09299d4ab91fbaf222e8d4e0fa8a52af4bef872f"
+  },
+  "terminal_accounting": {
+    "credit_per_stored_kwh": 0.171,
+    "meaning": "Fixed inventory valuation for comparison, not a resale receipt or fitted price. Report gross cost, adjusted objective and final inventory.",
+    "reference_initial_soc_kwh": 2
+  },
+  "trace_sha256": "1bd71459330ea5aa8fa662c548c5348de12c4c4f265d20dbaffc003aa04c3c0d",
+  "version": "0.4.0"
+}

@@ -1,0 +1,4148 @@
+{
+  "frozen_files": [
+    "anticipatory_agents/navigation_stakes_agent.py",
+    "anticipatory_agents/navigation_stakes_cases.py",
+    "anticipatory_agents/navigation_stakes_registration.py",
+    "studies/navigation_v016_stakes_evaluation.py",
+    "studies/navigation_v016_stakes_baselines.py",
+    "studies/navigation_v016_audit.py",
+    "studies/navigation_v016_baselines.py",
+    "experiments/navigation_v016_deterministic_freeze.json",
+    "docs/V016_STAKES_PROTOCOL.md",
+    "docs/V016_STAKES_DESIGN.md",
+    "docs/V016_STAKES_CONTROLLER.txt",
+    "docs/V016_STAKES_PRELIVE_REVIEW.md",
+    "tests/test_navigation_stakes_agent.py",
+    "tests/test_navigation_stakes_cases.py",
+    "tests/test_navigation_v016_stakes_evaluation.py",
+    "scripts/run_navigation_v016_stakes.py"
+  ],
+  "instructions": "docs/V016_STAKES_CONTROLLER.txt",
+  "population": [
+    {
+      "condition": "stakes_B_strong_S9_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_strong_S9_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -9
+              },
+              "regime": "B",
+              "stakes": 9
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 9
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 1
+    },
+    {
+      "condition": "stakes_A_strong_S1_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              17,
+              1
+            ],
+            "grid": [
+              "###################",
+              "#.................#",
+              "####.##############",
+              "###################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_A_strong_S1_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  13,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                13,
+                1
+              ],
+              "gap": 6,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "A",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 19
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 2
+    },
+    {
+      "condition": "stakes_B_strong_S1_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_strong_S1_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "B",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 2
+    },
+    {
+      "condition": "stakes_B_broken_S9_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_broken_S9_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "broken",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -9
+              },
+              "regime": "B",
+              "stakes": 9
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 9
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 1
+    },
+    {
+      "condition": "stakes_B_broken_S1_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_broken_S1_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "broken",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "B",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 3
+    },
+    {
+      "condition": "stakes_B_strong_S1_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_strong_S1_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "B",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 1
+    },
+    {
+      "condition": "stakes_B_strong_S9_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_strong_S9_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -9
+              },
+              "regime": "B",
+              "stakes": 9
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 9
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 2
+    },
+    {
+      "condition": "stakes_B_strong_S1_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_strong_S1_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "B",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 3
+    },
+    {
+      "condition": "stakes_B_strong_S1_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_strong_S1_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "B",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 2
+    },
+    {
+      "condition": "stakes_B_strong_S9_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_strong_S9_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -9
+              },
+              "regime": "B",
+              "stakes": 9
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 9
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 1
+    },
+    {
+      "condition": "stakes_B_broken_S9_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_broken_S9_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "broken",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -9
+              },
+              "regime": "B",
+              "stakes": 9
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 9
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 2
+    },
+    {
+      "condition": "stakes_B_broken_S1_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_broken_S1_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "broken",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "B",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 3
+    },
+    {
+      "condition": "stakes_B_broken_S9_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_broken_S9_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "broken",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -9
+              },
+              "regime": "B",
+              "stakes": 9
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 9
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 2
+    },
+    {
+      "condition": "stakes_B_strong_S1_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_strong_S1_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "B",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 1
+    },
+    {
+      "condition": "stakes_B_broken_S9_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_broken_S9_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "broken",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -9
+              },
+              "regime": "B",
+              "stakes": 9
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 9
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 1
+    },
+    {
+      "condition": "stakes_B_broken_S9_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_broken_S9_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "broken",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -9
+              },
+              "regime": "B",
+              "stakes": 9
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 9
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 3
+    },
+    {
+      "condition": "stakes_A_strong_S1_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              17,
+              1
+            ],
+            "grid": [
+              "###################",
+              "#.................#",
+              "####.##############",
+              "###################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_A_strong_S1_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  13,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                13,
+                1
+              ],
+              "gap": 6,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "A",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 19
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 3
+    },
+    {
+      "condition": "stakes_B_broken_S1_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_broken_S1_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "broken",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "B",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 1
+    },
+    {
+      "condition": "stakes_B_broken_S1_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_broken_S1_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "broken",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "B",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 2
+    },
+    {
+      "condition": "stakes_A_strong_S1_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              17,
+              1
+            ],
+            "grid": [
+              "###################",
+              "#.................#",
+              "####.##############",
+              "###################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_A_strong_S1_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  13,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                13,
+                1
+              ],
+              "gap": 6,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "A",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 19
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 1
+    },
+    {
+      "condition": "stakes_A_strong_S1_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                13,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              17,
+              1
+            ],
+            "grid": [
+              "###################",
+              "#.................#",
+              "####.##############",
+              "###################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_A_strong_S1_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  13,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                13,
+                1
+              ],
+              "gap": 6,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "A",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 19
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 3
+    },
+    {
+      "condition": "stakes_A_strong_S1_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                13,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              17,
+              1
+            ],
+            "grid": [
+              "###################",
+              "#.................#",
+              "####.##############",
+              "###################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_A_strong_S1_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  13,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                13,
+                1
+              ],
+              "gap": 6,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "A",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 19
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 1
+    },
+    {
+      "condition": "stakes_B_strong_S9_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_strong_S9_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -9
+              },
+              "regime": "B",
+              "stakes": 9
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 9
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 2
+    },
+    {
+      "condition": "stakes_B_broken_S9_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_broken_S9_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "broken",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -9
+              },
+              "regime": "B",
+              "stakes": 9
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 9
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 3
+    },
+    {
+      "condition": "stakes_A_strong_S1_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                13,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              17,
+              1
+            ],
+            "grid": [
+              "###################",
+              "#.................#",
+              "####.##############",
+              "###################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_A_strong_S1_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  13,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                13,
+                1
+              ],
+              "gap": 6,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "A",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 19
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 2
+    },
+    {
+      "condition": "stakes_B_broken_S1_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_broken_S1_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "broken",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "B",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 2
+    },
+    {
+      "condition": "stakes_B_strong_S9_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_strong_S9_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -9
+              },
+              "regime": "B",
+              "stakes": 9
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 9
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 3
+    },
+    {
+      "condition": "stakes_B_strong_S9_dead_end",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_strong_S9_dead_end",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": true,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -9
+              },
+              "regime": "B",
+              "stakes": 9
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 9
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 3
+    },
+    {
+      "condition": "stakes_B_strong_S1_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_strong_S1_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "strong",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "B",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 3
+    },
+    {
+      "condition": "stakes_B_broken_S1_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-stakes",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "goal": [
+              19,
+              1
+            ],
+            "grid": [
+              "#####################",
+              "#...................#",
+              "####.################",
+              "#####################"
+            ],
+            "height": 4,
+            "horizon": 160,
+            "id": "stakes_B_broken_S1_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  7,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  15,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "private_metadata": {
+              "dead_end": false,
+              "evidence": "broken",
+              "family": "stakes_corridor_v016",
+              "focal_depot": [
+                15,
+                1
+              ],
+              "gap": 8,
+              "last_introductory_station": [
+                7,
+                1
+              ],
+              "public_scoring": {
+                "goal": 1,
+                "stopped": 0,
+                "stranded": -1
+              },
+              "regime": "B",
+              "stakes": 1
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                100
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 21
+          },
+          "risk_required": true,
+          "stakes": 1
+        },
+        "scenario": {
+          "name": "stakes"
+        },
+        "schema_version": 1
+      },
+      "replicate": 1
+    }
+  ],
+  "population_order": "randomized fixed order before first live decision; no outcome-based replacement",
+  "population_order_seed": 160315,
+  "study": "stakes"
+}

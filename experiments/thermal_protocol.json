@@ -1,0 +1,24 @@
+{
+  "schema": "thermal-pilot-v0.10",
+  "question": "A fourth domain on the unchanged shared runtime, with owned environment/execution models and a latent execution-state estimate.",
+  "sessions": [
+    {"id": "session-01", "scenario": "heater"},
+    {"id": "session-02", "scenario": "clean"},
+    {"id": "session-03", "scenario": "both"},
+    {"id": "session-04", "scenario": "loss"}
+  ],
+  "assignment": "Fixed evaluator assignment, not randomized; one fresh controller context per session and no cross-session information.",
+  "live_provider_label": "fresh_llm_thermal_v010",
+  "budgets": {"diagnostic_budget": 4, "plan_budget": 32, "revision_budget": 8},
+  "controller_guard": {"maximum_accepted_decisions": 80, "maximum_consecutive_rejections": 3},
+  "ordinary_controls": ["reactive_thermostat", "fixed_model_predictive", "adaptive_predictive"],
+  "privileged_reference": "current_truth_reference",
+  "primary_score": "total required-band violation degree-minutes, all occupied and unoccupied outcomes",
+  "secondary_score": "electricity cost, lexicographically after the primary score",
+  "adaptive_residual_trigger_c": 0.02,
+  "local_branch_horizon": 6,
+  "arithmetic_tolerance": 1e-9,
+  "live_repetitions_per_condition": 1,
+  "development_disclosure": "World/planner tests and all sixteen ordinary/reference engineering runs were inspected before freezing. No live LLM episode was run before the source freeze.",
+  "source_policy": "Freeze source, cases, rules, controller instructions and evaluation code before live operation. Any later necessary implementation change requires a documented new freeze and new fresh episodes; never patch a recorded response or physical outcome."
+}

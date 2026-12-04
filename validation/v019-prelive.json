@@ -1,0 +1,654 @@
+{
+  "baseline_preflight_sha256": "bada267357f9f54e4c3bf9482d8624200cdbd0249165f08bd9319a23da2482fe",
+  "created_utc": "2026-12-03T23:49:42.594418+00:00",
+  "full_checkpoint_matching": true,
+  "live_population_started": false,
+  "no_automatic_frontier_pause": true,
+  "organization_comparisons": 192,
+  "passed": true,
+  "public_packet_episode_summary_comparisons": 576,
+  "scope": "Deterministic engineering checks only; no fresh live policy decisions.",
+  "tests_log_sha256": "f43835535e9b58d3b3e45ad891a4665ea4f15a1209ea39c3c6102f1e406ba401",
+  "worlds": [
+    {
+      "certificate": {
+        "exactly_one_focal_has_food": true,
+        "goal": [
+          43,
+          6
+        ],
+        "introductory_occupancy": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "launch": [
+          34,
+          6
+        ],
+        "launch_food": true,
+        "launch_to_goal_moves": 15,
+        "lower_guide_shortcut_blocked": true,
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prefix_paid_cycles": 12,
+        "prefix_ticks": 46,
+        "public_depots_are_food": true,
+        "routes": {
+          "lower": {
+            "first_look_return_exceeds_capacity_without_fees": true,
+            "first_look_round_trip_movement_cost": 1200,
+            "first_sensor_cells": [
+              [
+                37,
+                9
+              ]
+            ],
+            "first_sensor_distance_from_launch": 6,
+            "goal_arrival_reserve_with_native_four_command_batches": 280,
+            "launch_to_station_moves": 8,
+            "station": [
+              39,
+              9
+            ],
+            "station_arrival_reserve_with_two_full_batches": 160,
+            "station_food": false,
+            "station_to_goal_moves": 7
+          },
+          "upper": {
+            "first_look_return_exceeds_capacity_without_fees": true,
+            "first_look_round_trip_movement_cost": 1200,
+            "first_sensor_cells": [
+              [
+                37,
+                3
+              ]
+            ],
+            "first_sensor_distance_from_launch": 6,
+            "goal_arrival_reserve_with_native_four_command_batches": 280,
+            "launch_to_station_moves": 8,
+            "station": [
+              39,
+              3
+            ],
+            "station_arrival_reserve_with_two_full_batches": 160,
+            "station_food": true,
+            "station_to_goal_moves": 7
+          }
+        },
+        "scope": "Engineered construction facts, not a calibrated probability population or a policy success claim.",
+        "test_food_only_at_focals": true
+      },
+      "checkpoint_sha256": "fc21d5f2ad6a48330b00b924c530eebff60d9ec55b64c22e0203c700faa54e69",
+      "evidence": "A",
+      "station_counts": {
+        "A": {
+          "k": 5,
+          "n": 5
+        },
+        "B": {
+          "k": 1,
+          "n": 5
+        }
+      },
+      "upper_marker": "A"
+    },
+    {
+      "certificate": {
+        "exactly_one_focal_has_food": true,
+        "goal": [
+          43,
+          6
+        ],
+        "introductory_occupancy": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "launch": [
+          34,
+          6
+        ],
+        "launch_food": true,
+        "launch_to_goal_moves": 15,
+        "lower_guide_shortcut_blocked": true,
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prefix_paid_cycles": 12,
+        "prefix_ticks": 46,
+        "public_depots_are_food": true,
+        "routes": {
+          "lower": {
+            "first_look_return_exceeds_capacity_without_fees": true,
+            "first_look_round_trip_movement_cost": 1200,
+            "first_sensor_cells": [
+              [
+                37,
+                9
+              ]
+            ],
+            "first_sensor_distance_from_launch": 6,
+            "goal_arrival_reserve_with_native_four_command_batches": 280,
+            "launch_to_station_moves": 8,
+            "station": [
+              39,
+              9
+            ],
+            "station_arrival_reserve_with_two_full_batches": 160,
+            "station_food": true,
+            "station_to_goal_moves": 7
+          },
+          "upper": {
+            "first_look_return_exceeds_capacity_without_fees": true,
+            "first_look_round_trip_movement_cost": 1200,
+            "first_sensor_cells": [
+              [
+                37,
+                3
+              ]
+            ],
+            "first_sensor_distance_from_launch": 6,
+            "goal_arrival_reserve_with_native_four_command_batches": 280,
+            "launch_to_station_moves": 8,
+            "station": [
+              39,
+              3
+            ],
+            "station_arrival_reserve_with_two_full_batches": 160,
+            "station_food": false,
+            "station_to_goal_moves": 7
+          }
+        },
+        "scope": "Engineered construction facts, not a calibrated probability population or a policy success claim.",
+        "test_food_only_at_focals": true
+      },
+      "checkpoint_sha256": "fc21d5f2ad6a48330b00b924c530eebff60d9ec55b64c22e0203c700faa54e69",
+      "evidence": "A",
+      "station_counts": {
+        "A": {
+          "k": 5,
+          "n": 5
+        },
+        "B": {
+          "k": 1,
+          "n": 5
+        }
+      },
+      "upper_marker": "B"
+    },
+    {
+      "certificate": {
+        "exactly_one_focal_has_food": true,
+        "goal": [
+          43,
+          6
+        ],
+        "introductory_occupancy": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "launch": [
+          34,
+          6
+        ],
+        "launch_food": true,
+        "launch_to_goal_moves": 15,
+        "lower_guide_shortcut_blocked": true,
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prefix_paid_cycles": 12,
+        "prefix_ticks": 46,
+        "public_depots_are_food": true,
+        "routes": {
+          "lower": {
+            "first_look_return_exceeds_capacity_without_fees": true,
+            "first_look_round_trip_movement_cost": 1200,
+            "first_sensor_cells": [
+              [
+                37,
+                9
+              ]
+            ],
+            "first_sensor_distance_from_launch": 6,
+            "goal_arrival_reserve_with_native_four_command_batches": 280,
+            "launch_to_station_moves": 8,
+            "station": [
+              39,
+              9
+            ],
+            "station_arrival_reserve_with_two_full_batches": 160,
+            "station_food": true,
+            "station_to_goal_moves": 7
+          },
+          "upper": {
+            "first_look_return_exceeds_capacity_without_fees": true,
+            "first_look_round_trip_movement_cost": 1200,
+            "first_sensor_cells": [
+              [
+                37,
+                3
+              ]
+            ],
+            "first_sensor_distance_from_launch": 6,
+            "goal_arrival_reserve_with_native_four_command_batches": 280,
+            "launch_to_station_moves": 8,
+            "station": [
+              39,
+              3
+            ],
+            "station_arrival_reserve_with_two_full_batches": 160,
+            "station_food": false,
+            "station_to_goal_moves": 7
+          }
+        },
+        "scope": "Engineered construction facts, not a calibrated probability population or a policy success claim.",
+        "test_food_only_at_focals": true
+      },
+      "checkpoint_sha256": "fc21d5f2ad6a48330b00b924c530eebff60d9ec55b64c22e0203c700faa54e69",
+      "evidence": "B",
+      "station_counts": {
+        "A": {
+          "k": 1,
+          "n": 5
+        },
+        "B": {
+          "k": 5,
+          "n": 5
+        }
+      },
+      "upper_marker": "A"
+    },
+    {
+      "certificate": {
+        "exactly_one_focal_has_food": true,
+        "goal": [
+          43,
+          6
+        ],
+        "introductory_occupancy": [
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true
+        ],
+        "launch": [
+          34,
+          6
+        ],
+        "launch_food": true,
+        "launch_to_goal_moves": 15,
+        "lower_guide_shortcut_blocked": true,
+        "prefix_commands": [
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "E",
+            "E",
+            "E",
+            "EAT"
+          ],
+          [
+            "N",
+            "N",
+            "E",
+            "E"
+          ],
+          [
+            "E",
+            "EAT"
+          ]
+        ],
+        "prefix_paid_cycles": 12,
+        "prefix_ticks": 46,
+        "public_depots_are_food": true,
+        "routes": {
+          "lower": {
+            "first_look_return_exceeds_capacity_without_fees": true,
+            "first_look_round_trip_movement_cost": 1200,
+            "first_sensor_cells": [
+              [
+                37,
+                9
+              ]
+            ],
+            "first_sensor_distance_from_launch": 6,
+            "goal_arrival_reserve_with_native_four_command_batches": 280,
+            "launch_to_station_moves": 8,
+            "station": [
+              39,
+              9
+            ],
+            "station_arrival_reserve_with_two_full_batches": 160,
+            "station_food": false,
+            "station_to_goal_moves": 7
+          },
+          "upper": {
+            "first_look_return_exceeds_capacity_without_fees": true,
+            "first_look_round_trip_movement_cost": 1200,
+            "first_sensor_cells": [
+              [
+                37,
+                3
+              ]
+            ],
+            "first_sensor_distance_from_launch": 6,
+            "goal_arrival_reserve_with_native_four_command_batches": 280,
+            "launch_to_station_moves": 8,
+            "station": [
+              39,
+              3
+            ],
+            "station_arrival_reserve_with_two_full_batches": 160,
+            "station_food": true,
+            "station_to_goal_moves": 7
+          }
+        },
+        "scope": "Engineered construction facts, not a calibrated probability population or a policy success claim.",
+        "test_food_only_at_focals": true
+      },
+      "checkpoint_sha256": "fc21d5f2ad6a48330b00b924c530eebff60d9ec55b64c22e0203c700faa54e69",
+      "evidence": "B",
+      "station_counts": {
+        "A": {
+          "k": 1,
+          "n": 5
+        },
+        "B": {
+          "k": 5,
+          "n": 5
+        }
+      },
+      "upper_marker": "B"
+    }
+  ]
+}

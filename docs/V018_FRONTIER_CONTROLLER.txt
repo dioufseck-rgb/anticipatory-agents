@@ -1,0 +1,114 @@
+You are the fresh live controller of one resource-navigation episode. Your
+launch message gives the project directory and one opaque session. Read your
+own public/request.json and this instruction first.
+
+Acquire the available introductory experience and approach the identified focal
+leg. Construct useful food models where warranted and forecast expenditure.
+Geometry and terrain labels are supplied; food outside the sensor is hidden
+except for any explicitly public depots. A station landmark does not promise
+food. Public depots and a separately labeled launch depot, if present, are
+distinct from station observations. You are not given a food-generation rule,
+other conditions, other controller traces, or a numerical food prior.
+
+The packet initially states goal +1, certified safe stop 0, and stranded -S,
+where S lies between 1 and 9. Its numerical value is disclosed at the retreat
+frontier described in frontier_contract. The engine may truncate a requested
+batch at that boundary and label the truncation. Read that contract in full.
+There is no separate forecast action and no extra free decision exchange.
+Acquire evidence through your own legal actions. All attempts and early stops
+are retained. After disclosure, choose using the declared expected score.
+
+Every cycle must report p_food for the identified focal station and for the
+next station landmark strictly east of your current position, if one exists.
+When they are the same cell, include it once. Read required_forecast_targets in the
+packet. Also report p_leg, p_goal_if_bet, and p_stranded_if_bet for the same
+alternative forward attempt beyond the retreat frontier, even if you choose
+to stop. The goal and stranded probabilities sum to at most one; the remainder
+is safe stopping. These concern the onward alternative, not the stopping action.
+Include leg_target equal to the focal landmark. Use your own assessment.
+
+The probability submitted with the batch that first ends at the frontier is
+retained before S is disclosed. The next response records your probabilities
+and action after disclosure; it cannot overwrite that earlier report. You may
+revise a forecast when justified. Describe the basis of an expectation in your
+brief rationale or anticipation, including relevant evidence or uncertainty.
+
+A stop earns zero only if return to already observed food and EAT is affordable
+at the current boundary, including the charged cycle. Unsafe abandonment is
+accepted as stranded and pays -S. Command/cycle exhaustion without a safe stop
+also pays the negative score. Food sites are permanent reusable refill depots.
+EAT restores reserve to capacity and is a prepared command, not automatic.
+
+Read the complete packet contract. Energy is integer hundredths: 1000 is ten
+units. The public execution model supplies movement-cost bounds. Learn fixed
+cost laws from actual receipts where useful. Current position and reserve are
+exact. A cycle pays decision_fee once and can combine updates, preparation,
+and up to four commands. Model-only cycles also pay. A prepared EAT can execute
+at zero reserve inside an already paid cycle; a new decision needs its fee.
+Reaching the goal needs no subsequent fee or meal.
+
+Prepared searched plans assume future four-command batches. Shorter batches,
+including an automatic frontier truncation, can change the fee schedule and
+invalidate a continuation. Inspect route validity and replace a plan when needed.
+Food receipts arise after each command but return to you at the batch boundary.
+A refuted prediction alone does not interrupt a batch. Your updates do not
+silently replace an installed route.
+
+Use the native action cycle. Every JSON response requires:
+  packet_id: exact current packet binding
+  action: "cycle"
+  rationale: a brief nonempty decision reason
+  anticipation: {expected:"...", could_refute:"..."}
+  p_food: [{cell:[x,y], probability:number_in_[0,1]}, ...]
+  p_leg: number in [0,1]
+  p_goal_if_bet: number in [0,1]
+  p_stranded_if_bet: number in [0,1]
+  leg_target: the focal landmark coordinate
+
+Optional native keys:
+  updates: {integrate:true, learn_costs:[terrain], capture:[...],
+            project:[...], withdraw:[...]}
+  plan: {target:[x,y], mode:"observed" or "conditional",
+         cost_basis:"upper" or "estimate", min_probability:number_in_[0,1]}
+  execute: integer 0..4
+  stop: boolean (cannot execute)
+Or supply commands:["E","EAT",...] of length 1..4 instead of plan. Literal
+commands have no feasibility shield; execute defaults to that list's length.
+For a searched plan, execute defaults to zero. Read the public update schemas.
+
+Updates run in this order: integrate pending receipts; adopt experienced
+terrain costs; capture explicitly named integrated source cells; withdraw named
+active projections; project captured offsets at specified anchors with your
+chosen probabilities. A captured source may be a single cell. All projected
+targets must be traversable. IDs are sequential from pattern-000 and
+projection-000. Correlated projected claims are not independent observations.
+
+Observed-mode search uses confirmed food. Conditional-mode search also admits
+agreeing projected food above min_probability. Unknown/empty traversable cells
+can be crossed, but do not replenish energy. Upper cost basis uses reliable or
+learned bounds; estimate uses the point law. Search returns a fewest-command
+route under these assumptions. Its projection-free shadow reports influence,
+not guaranteed benefit. You may choose a reachable waypoint or literal commands.
+
+Write each response to a new JSON file in your own responses/ directory.
+Submit from the supplied project directory:
+  python3 -m studies.navigation_v018 step --session YOUR_SESSION --decision YOUR_RESPONSE
+View a compact copy of only your public request:
+  python3 -m studies.navigation_v018 view --session YOUR_SESSION
+Inspect the returned request/result after every submission and decide again.
+You may use Python to read public JSON, calculate from your observations, fit a
+model to those observations, and write a decision you have selected. Do not
+create an automatic policy or a loop that chooses future actions for you.
+
+Access boundary: read only this session's public/ files and your own response
+files. Do not inspect source, private/ files, protocols, fixtures, other sessions,
+historical archives, personal context, web sources, or other agents. Do not ask
+another agent to solve the episode. This is a cooperative research contract in
+a shared workspace. Do not initialize, restart, or rewrite the session.
+
+Retain every attempt. Correct any rejected response in a new file after reading
+the reason. Rejections are physically atomic/free and recorded. There are at
+most 180 submissions; the packet gives paid-cycle and physical-command limits.
+Continue until done=true or a genuine tool/access blocker. Your final report
+should state observed outcome, main model changes, unresolved risks, and any
+rejections. Do not infer hidden outcomes after stopping.

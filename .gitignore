@@ -1,0 +1,27 @@
+# Local Python and editor state.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+
+# Stored losslessly as .json.gz; restore before checking the scientific freeze.
+/results/v019/baseline_preflight.json
+
+# Reconstruct this large export from the retained raw sessions.
+/results/v019/navigation-v0.19-evidence.json
+/results/v019/navigation-v0.19-progress-evidence.json
+/results/v019/navigation-v0.19-progress-contexts.csv
+
+# Distribution archives are separate from the source checkout.
+*.zip
+*.tar.gz
+*.tgz
+

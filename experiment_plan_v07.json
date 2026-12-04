@@ -1,0 +1,453 @@
+{
+  "cases": [
+    {
+      "change_tick": 4,
+      "door_cell": [
+        6,
+        1
+      ],
+      "goal": [
+        11,
+        1
+      ],
+      "grid": [
+        "#############",
+        "#...........#",
+        "###.###.###.#",
+        "#...#...#...#",
+        "#.###.###.#.#",
+        "#.........#.#",
+        "#############"
+      ],
+      "horizon": 64,
+      "id": "A-clean",
+      "layout": "A",
+      "scenario": "clean",
+      "start": [
+        1,
+        1
+      ]
+    },
+    {
+      "change_tick": 4,
+      "door_cell": [
+        6,
+        1
+      ],
+      "goal": [
+        11,
+        1
+      ],
+      "grid": [
+        "#############",
+        "#...........#",
+        "###.###.###.#",
+        "#...#...#...#",
+        "#.###.###.#.#",
+        "#.........#.#",
+        "#############"
+      ],
+      "horizon": 64,
+      "id": "A-closure",
+      "layout": "A",
+      "scenario": "closure",
+      "start": [
+        1,
+        1
+      ]
+    },
+    {
+      "change_tick": 4,
+      "door_cell": [
+        6,
+        1
+      ],
+      "goal": [
+        11,
+        1
+      ],
+      "grid": [
+        "#############",
+        "#...........#",
+        "###.###.###.#",
+        "#...#...#...#",
+        "#.###.###.#.#",
+        "#.........#.#",
+        "#############"
+      ],
+      "horizon": 64,
+      "id": "A-rotation",
+      "layout": "A",
+      "scenario": "rotation",
+      "start": [
+        1,
+        1
+      ]
+    },
+    {
+      "change_tick": 4,
+      "door_cell": [
+        6,
+        1
+      ],
+      "goal": [
+        11,
+        1
+      ],
+      "grid": [
+        "#############",
+        "#...........#",
+        "###.###.###.#",
+        "#...#...#...#",
+        "#.###.###.#.#",
+        "#.........#.#",
+        "#############"
+      ],
+      "horizon": 64,
+      "id": "A-both",
+      "layout": "A",
+      "scenario": "both",
+      "start": [
+        1,
+        1
+      ]
+    },
+    {
+      "change_tick": 4,
+      "door_cell": [
+        6,
+        1
+      ],
+      "goal": [
+        13,
+        5
+      ],
+      "grid": [
+        "###############",
+        "#.............#",
+        "###.#####.###.#",
+        "#...#.....#...#",
+        "#.###.#####.#.#",
+        "#.....#.....#.#",
+        "###############"
+      ],
+      "horizon": 64,
+      "id": "B-clean",
+      "layout": "B",
+      "scenario": "clean",
+      "start": [
+        1,
+        1
+      ]
+    },
+    {
+      "change_tick": 4,
+      "door_cell": [
+        6,
+        1
+      ],
+      "goal": [
+        13,
+        5
+      ],
+      "grid": [
+        "###############",
+        "#.............#",
+        "###.#####.###.#",
+        "#...#.....#...#",
+        "#.###.#####.#.#",
+        "#.....#.....#.#",
+        "###############"
+      ],
+      "horizon": 64,
+      "id": "B-closure",
+      "layout": "B",
+      "scenario": "closure",
+      "start": [
+        1,
+        1
+      ]
+    },
+    {
+      "change_tick": 4,
+      "door_cell": [
+        6,
+        1
+      ],
+      "goal": [
+        13,
+        5
+      ],
+      "grid": [
+        "###############",
+        "#.............#",
+        "###.#####.###.#",
+        "#...#.....#...#",
+        "#.###.#####.#.#",
+        "#.....#.....#.#",
+        "###############"
+      ],
+      "horizon": 64,
+      "id": "B-rotation",
+      "layout": "B",
+      "scenario": "rotation",
+      "start": [
+        1,
+        1
+      ]
+    },
+    {
+      "change_tick": 4,
+      "door_cell": [
+        6,
+        1
+      ],
+      "goal": [
+        13,
+        5
+      ],
+      "grid": [
+        "###############",
+        "#.............#",
+        "###.#####.###.#",
+        "#...#.....#...#",
+        "#.###.#####.#.#",
+        "#.....#.....#.#",
+        "###############"
+      ],
+      "horizon": 64,
+      "id": "B-both",
+      "layout": "B",
+      "scenario": "both",
+      "start": [
+        1,
+        1
+      ]
+    }
+  ],
+  "design": {
+    "agent_boundary": "LLM controller, owned map and execution models, finite self-representation, memory, A* planner, installed route and command adapter.",
+    "budgets": {
+      "diagnostics": 4,
+      "max_advance_batch": 4,
+      "model_revision_operations": 8,
+      "plan_installations_including_initial": 6
+    },
+    "change_tick": 4,
+    "changed_execution": "One clockwise quarter turn; initial execution is unrotated. Changes persist.",
+    "closing_cell": [
+      6,
+      1
+    ],
+    "comparison_summary": "Show all ordinary policies individually. Best ordinary per case is a retrospective envelope over the three declared controls, not one prospectively deployable policy.",
+    "diagnostics": {
+      "probe_move": "One cardinal command through actual execution mapping at starting clock, one tick; can move position but consumes no route item.",
+      "scan_map": "One tick then sample current cell and four adjacent in-bounds cells at the returned clock; no automatic map revision."
+    },
+    "environment": "Two hand-authored, deterministic synthetic layouts, not a sample of real navigation environments.",
+    "figure_selection": "All eight registered LLM episodes, irrespective of performance.",
+    "freeze_rule": "Freeze maps, runtime, baselines, protocol, assignments, scoring and branch rules after independent pre-live review and tests, before complete A/B benchmark controller outcomes. Structural reachability and declared-map prefixes are allowed pre-freeze.",
+    "frozen_route_checks": {
+      "branches": [
+        "actual_replan",
+        "prior_map",
+        "prior_execution",
+        "prior_both",
+        "retain_installed_route"
+      ],
+      "common_state": "Identical observed position, clock, goal, physical case and future changes immediately before the factual replan.",
+      "interpretation": "Route executability under recorded future physics, not a full adaptive-policy counterfactual. Count dimension-specific comparisons only where that dimension changed; retain all branch records.",
+      "prior_model_reference": "The identities on the previous installed route, not necessarily the immediately previous registry records.",
+      "rollout": "Freeze each command route and run until actual goal or time limit; exhaustion idles. Retained branch preserves cursor. No subsequent LLM decisions or diagnostics regenerated.",
+      "selection": "Every recorded replan whose active map or execution model ID differs from the current installed route dependencies."
+    },
+    "horizon_ticks": 64,
+    "layouts": [
+      "A",
+      "B"
+    ],
+    "live_design": "Eight fresh contexts, one per layout/situation. No repeated stochastic controller samples within a case. No inherited experiment context. Identical protocol and budgets; choose each decision separately from current public evidence.",
+    "model_languages": {
+      "confidence": "provisional, uncertain, or supported with existing evidence citations; no truth certification.",
+      "environment": "Explicit Boolean traversability patches to the owned grid.",
+      "execution": "An integer 0..3 clockwise command-to-world quarter-turn mapping."
+    },
+    "observability": "Reliable world-coordinate position and goal; complete supplied initial map is a provisional model. Requested command and resulting displacement are observed. Blocked attempts do not reveal attempted direction or target. Intervention labels and time are private.",
+    "ordinary_control_resources": "The same 4 diagnostics, 6 plan installations and 8 model revisions as live controllers; each observes movement after one tick.",
+    "ordinary_controls": [
+      "fixed_models_replan",
+      "map_repair_only",
+      "joint_adaptive"
+    ],
+    "planner": "Deterministic A* over owned map, current observed position, goal and owned rotation only. Unit edge costs, Manhattan heuristic, N/E/S/W neighbor order, insertion-order heap ties. Inverse rotation compiles world-coordinate edges into commands.",
+    "primary_score": "Goal attainment first, then arrival tick. All failures reach tick64 and tie on the primary score. Do not substitute final Manhattan distance for task success.",
+    "privileged_references": {
+      "current_state_reference": "Free true current occupancy and rotation, same count budgets, explicit causal replanning; no future truth.",
+      "hindsight_optimal": "Time-expanded BFS over position/tick, full future occupancy and rotation, WAIT permitted, independently replayed. Noncausal shortest arrival for this bounded deterministic task; not an ordinary equal-information control."
+    },
+    "route_semantics": "Installed commands and cursor persist across diagnostics and model revisions. Attempted route commands consume an item even when blocked. Explicit replanning replaces the route from current position. A no-path or inconsistent-map plan replaces it with an empty recoverable route. Exhausted routes idle when advanced.",
+    "scenarios": [
+      "clean",
+      "closure",
+      "rotation",
+      "both"
+    ],
+    "secondary_reporting": [
+      "failed movement attempts",
+      "successful movement distance",
+      "idle ticks",
+      "scans",
+      "probes",
+      "model revisions",
+      "plan installations",
+      "A* expanded and generated nodes"
+    ],
+    "self_representation": "References the same agent, itself, its owned models, memory and route dependencies. No claim of consciousness; no self-reference ablation in this version.",
+    "task": "Reach a known goal on a discrete map while maintaining explicit models of terrain and command execution.",
+    "time_accounting": "Physical route attempts, waits and diagnostics each cost one tick. Revisions and replans consume counts but no simulated time. Stop on actual goal immediately, including final permitted tick. LLM latency and token use unmeasured.",
+    "version": "0.7.0"
+  },
+  "environment": {
+    "navigation_runtime_dependencies": "Python standard library only",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16"
+  },
+  "frozen_at_utc": "2026-12-02T06:20:54.165672+00:00",
+  "live_design": {
+    "api_token_usage_and_pure_inference_latency_measured": false,
+    "constructed_layouts": 2,
+    "fresh_contexts_per_case": 1,
+    "generation_seed_controlled": false,
+    "is_security_sandbox": false,
+    "provider": "ChatGPT fresh-context collaboration controller",
+    "situations_per_layout": 4,
+    "underlying_model_version_independently_verified": false
+  },
+  "no_complete_benchmark_control_outcomes_seen_before_freeze": true,
+  "prelive_verification": {
+    "complete_benchmark_control_outcomes_seen": false,
+    "elapsed_seconds": 24.756,
+    "errors": 0,
+    "failures": 0,
+    "prelive_scope": "Synthetic fixtures, declared-map structural reachability and short evidence prefixes; no complete A/B controllers or live contexts.",
+    "recorded_at_utc": "2026-12-02T06:19:56.983448+00:00",
+    "schema": "navigation-prelive-verification-v0.7",
+    "skipped": 0,
+    "successful": true,
+    "tests_run": 398
+  },
+  "prior_release_sha256": "d9494c6efcfb5ee8781a6e80476caf505af190839d0008a19f005f057ab9a1c6",
+  "schema": "navigation-experiment-freeze-v0.7",
+  "sessions": [
+    {
+      "assignment_sha256": "8ed445e0a133d6ef04804a7e8a28cb6395d9dca092fbe3de3ee6d64418540306",
+      "case_id": "A-clean",
+      "label": "LLM",
+      "launcher_prompt_sha256": "28caae0e8e3f57baf1c7b3cc307ca5fce09f28935f96252414811f02e2fb5bbd",
+      "layout": "A",
+      "replicate": 1,
+      "scenario": "clean",
+      "session": "live-navigation/session-01"
+    },
+    {
+      "assignment_sha256": "9dfe95733610f76a3faf375af0d61253166e76411623c0bc4825ff5baae4bce8",
+      "case_id": "A-closure",
+      "label": "LLM",
+      "launcher_prompt_sha256": "01fef25c59f875544e8e381269c6e300cdbc41d112e81cadfe7d3c9c3b287ec0",
+      "layout": "A",
+      "replicate": 1,
+      "scenario": "closure",
+      "session": "live-navigation/session-02"
+    },
+    {
+      "assignment_sha256": "ed4a85a4b07065d09348c76fdd87d060d1c04d9e869e027f9a02e15e595d6998",
+      "case_id": "A-rotation",
+      "label": "LLM",
+      "launcher_prompt_sha256": "d5af878dc9c064409cdc4f7f151b804e28cbd6e709e096a0f7a8a07c2a6fcec9",
+      "layout": "A",
+      "replicate": 1,
+      "scenario": "rotation",
+      "session": "live-navigation/session-03"
+    },
+    {
+      "assignment_sha256": "cc23b318509f6950aa793318164a698a4b8e36e5180a6f333ed2f266acefa5bd",
+      "case_id": "A-both",
+      "label": "LLM",
+      "launcher_prompt_sha256": "73d2cadd8e2cc61290a60f3065041f00257afa09b42795b1e980bc55bed7c40f",
+      "layout": "A",
+      "replicate": 1,
+      "scenario": "both",
+      "session": "live-navigation/session-04"
+    },
+    {
+      "assignment_sha256": "e09c4eb16ee38daf50a4e9ad02c66d9c818a901689700c6d94d97f4a871fe4b5",
+      "case_id": "B-clean",
+      "label": "LLM",
+      "launcher_prompt_sha256": "1c2f49312e158f5fd78fa17877f08bfd4ead30c5cf4c08fc6c978c76bcb9db79",
+      "layout": "B",
+      "replicate": 1,
+      "scenario": "clean",
+      "session": "live-navigation/session-05"
+    },
+    {
+      "assignment_sha256": "f0aa3e80305acd9c6252dc23edd726b9ca33586d71f097a3fb1fb1c63dfc7291",
+      "case_id": "B-closure",
+      "label": "LLM",
+      "launcher_prompt_sha256": "21c25984b3b9cf1994434004f54b1876d348a37312733f368dd614652635b83d",
+      "layout": "B",
+      "replicate": 1,
+      "scenario": "closure",
+      "session": "live-navigation/session-06"
+    },
+    {
+      "assignment_sha256": "dfa7891ec0b20a1bdbf521ece0f29bff49f943c16637c008913cf7a65ddbba6f",
+      "case_id": "B-rotation",
+      "label": "LLM",
+      "launcher_prompt_sha256": "10a6a3f5e58b2a86fbf5ac0e5348ee0e8d885b49fe883ea5ffc96f7eeb61796f",
+      "layout": "B",
+      "replicate": 1,
+      "scenario": "rotation",
+      "session": "live-navigation/session-07"
+    },
+    {
+      "assignment_sha256": "a254ba460e8667f03773a394594a97efc5a892830d43e7f7c895b5ecd6ad7e27",
+      "case_id": "B-both",
+      "label": "LLM",
+      "launcher_prompt_sha256": "a54ee0215b71b9834a2ae61add8055c6e890d58231abd198419b273c59178993",
+      "layout": "B",
+      "replicate": 1,
+      "scenario": "both",
+      "session": "live-navigation/session-08"
+    }
+  ],
+  "source_sha256": {
+    "anticipatory_agents/__init__.py": "eaa634558198d02f25363a6186603bf762ee0d7ddb6c2daa0031b8a4e04fae4c",
+    "anticipatory_agents/energy_agent.py": "a9737c25b42c7e6ee29f451897fc4dfab994b19a07f5f6827c9cafcdf92b22ba",
+    "anticipatory_agents/energy_models.py": "cbeba61bb0f8e03384049cbbd258d84ffb227e4397311a4d1a93ef7ef2317253",
+    "anticipatory_agents/energy_planner.py": "6c39b25e832a23e28e88b778afbb07ccb8eb6d9b16fb66ad79483b9464e49404",
+    "anticipatory_agents/energy_world.py": "c1d0330a1a6cbc1acb9b5ec28f75060db6194fe9a7a9de4c099bb27fb2fb6188",
+    "anticipatory_agents/experiment_navigation.py": "519318abfd2984f190c302563f3774feaa9414339ef14d6cfd875e97a5343788",
+    "anticipatory_agents/navigation_agent.py": "b08a257102f6714376b0b1712c8d32af99f2a944ab783780851b93b599ccfc80",
+    "anticipatory_agents/navigation_bridge.py": "23ab00e4ad92a258723339ba11f23ccf6442e1705d397bee5c4e1ffbc112855b",
+    "anticipatory_agents/navigation_cases.py": "88e196db5980dcb675994d058ad2d25923654597246e97ab6a2fb12fe6782855",
+    "anticipatory_agents/navigation_experiments.py": "cd407f7b70aaf795e7967e88affed8d5991daf2c199adaeca0506d23fe35a748",
+    "anticipatory_agents/navigation_planner.py": "ec2992e70f5f4a3aa0bb628ecf41db2e8ce8365f123b8873cf1803ef772aa864",
+    "anticipatory_agents/navigation_world.py": "9664eb401d6ddf26a6abe79c3819ce7b8ea6e0525fe13389c06d104f08c5c6e6",
+    "design_v07.json": "2502e9f98ba432622c4c3ea03bb52a8e12327bc53bff033aea6f78a1e908497b",
+    "docs/NAVIGATION_CONTROLLER_PROTOCOL.txt": "62f3e35f3365607e5128357e4a96bc7b18a70c9fb31c0052e00c712d8268c6e8",
+    "docs/V07_METHOD.md": "49b444cb8c6f97b71df76f3e3b3d2bb8d8e694d6ad2e4c688cb6199a2fa1ce17",
+    "docs/V07_PRELIVE_AUDIT.md": "5d6201a718f2abaab4de20f3e229f3106a7af5e544eb23854a562ae15e7af994",
+    "scripts/freeze_navigation.py": "859039b0682926133878ec88dcf5363f977255b52c2e1563735a7b2c105cc29a",
+    "tests/test_experiment_navigation.py": "53123a6f5ddd2b3b376abae90bdeccb89e36719d4e8cd78fe444d8515b22ae16",
+    "tests/test_navigation_agent.py": "0ef1548caa9c6e2fce34826b026b06ab7c88a14efb25c2d34da859fd6929873c",
+    "tests/test_navigation_boundaries.py": "1adc8b68bc6b8ba50dd283ed9d1cee75f90af0884a04492d9308742144f7ff13",
+    "tests/test_navigation_bridge.py": "b9a16cea34b3d26ed016443686a58351ae21ec90c642d2df7c3a6168ea73df3b",
+    "tests/test_navigation_cases.py": "bce9463d10b3f8b7b785ebe5812d8ed0c0572ca7e7689cd703b9760edf042e23",
+    "tests/test_navigation_experiments.py": "c5dc7b072b2ef48a82c78b8b158cdad2a612b97a9dada5492b8cadfaf5c19e14",
+    "tests/test_navigation_planner.py": "d61dd43c94b8701e3a4f13ef179f6a2f744ca5d7e622951fc49285c1f0a8159b",
+    "tests/test_navigation_world.py": "ebdf324ae8b35b70186a95e36a775cbb269bdfbd8f119481af387d0893b8b2d5",
+    "validation/v07-prelive-tests.json": "6c70aa4a71e993a391fa7469ab0a44a5f3d66d402f25c307fa37e570f7cada41",
+    "validation/v07-prelive-tests.log": "0927a4dcf34be421bd8724c5682fd2d2485944708d3c4f5133d59fd7f41d0f1a"
+  },
+  "version": "0.7.0"
+}

@@ -1,0 +1,70 @@
+{
+  "advance_hours_bounds": [
+    1,
+    4
+  ],
+  "agent_boundary": "The LLM controller, memory, models, planner and command adapter belong to the agent; the physical facility and arriving jobs form the environment.",
+  "diagnostic_simulated_hours": 1,
+  "episode_hours": 24,
+  "grid_hard_limit_kw": 1.8,
+  "initial_execution_delay_model": 0,
+  "initial_world_expression": "mean7",
+  "job_design_rationale": "18 kWh mandatory work on a 1 kW service resource in 24 hours, with overlapping windows and six nominal device-hours of slack; quantities were chosen before inspecting the new day or running any controller on it.",
+  "job_visibility": "Released jobs only",
+  "jobs": [
+    {
+      "deadline_hour": 8,
+      "energy_kwh": 5,
+      "id": "job-A",
+      "max_power_kw": 1,
+      "release_hour": 0
+    },
+    {
+      "deadline_hour": 14,
+      "energy_kwh": 6,
+      "id": "job-B",
+      "max_power_kw": 1,
+      "release_hour": 4
+    },
+    {
+      "deadline_hour": 22,
+      "energy_kwh": 7,
+      "id": "job-C",
+      "max_power_kw": 1,
+      "release_hour": 10
+    }
+  ],
+  "live_episodes": "two fresh LLM contexts for each of three scenarios; same new exogenous day, no independent environment replication",
+  "max_diagnostics": 3,
+  "max_model_revisions": 8,
+  "max_plan_installations_including_initial": 8,
+  "max_source_model_horizon": 24,
+  "no_holdout_outcomes_inspected_at_design_record": true,
+  "prospective_window": [
+    1008,
+    1032
+  ],
+  "queue_semantics": "Hourly pulses; ready time is fixed at acceptance; one oldest due message is delivered per hour; accepted commands are irrevocable; plan replacement changes unsent commands only.",
+  "recorded_at_utc": "2026-12-02T04:49:18.541564+00:00",
+  "scenario_changes": {
+    "clean": null,
+    "delay": {
+      "adapter_delay_after_hours": 1,
+      "adapter_delay_before_hours": 0,
+      "hour": 6
+    },
+    "demand": {
+      "add_background_kwh_per_hour": 0.6,
+      "hour": 6
+    }
+  },
+  "score_order": [
+    "background_unserved_kwh",
+    "deadline_shortfall_kwh",
+    "late_backlog_kwh_hours",
+    "end_backlog_kwh",
+    "terminal_adjusted_energy_cost"
+  ],
+  "service_power_kw": 1,
+  "status": "operating design before new-period outcomes; final runtime freeze follows implementation/audit"
+}

@@ -1,0 +1,91 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A returned food absence at the focal A station would refute the categorical forecast; any intervening unexpected food or expenditure would change the subsequent route model.",
+    "expected": "S,S,S,E reaches [35,9] with reserve 580. No focal station is yet in sensor range. Lower station food remains an uncertain forecast."
+  },
+  "commands": [
+    "S",
+    "S",
+    "S",
+    "E"
+  ],
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    9
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.8571428571428571
+    }
+  ],
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_leg": 0.8571428571428571,
+  "p_stranded_if_bet": 0.1428571428571429,
+  "packet_id": "9c949a3b2ed3650194756c1a87dfea3e34786b0a17cab815439a9247a8cca96a",
+  "rationale": "Five of five observed A stations have food, compared with one of five B stations. My own Laplace-smoothed forecasts are 6/7 for A and 2/7 for B, with no supplied recurrence rule assumed. Lower is the favorable forward bet: expected score 6/7-3/7=3/7. First travel four moves toward lower while an observed-depot return remains affordable. Capture representative positive A and negative B cells for explicit later projection.",
+  "return_affordable": true,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_leg": 0.8571428571428571,
+      "p_stranded_if_bet": 0.1428571428571429,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "lower",
+  "updates": {
+    "capture": [
+      {
+        "anchor": [
+          25,
+          6
+        ],
+        "label": "Observed A station with food; representative only, not independent extra evidence",
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "anchor": [
+          28,
+          6
+        ],
+        "label": "Observed B station without food; representative only, not independent extra evidence",
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "integrate": true
+  }
+}

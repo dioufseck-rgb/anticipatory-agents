@@ -1,0 +1,18 @@
+{
+  "version": "0.8.0",
+  "question": "Can a controller distinguish and correct terrain versus execution errors in prospective contact preparation?",
+  "constructed_layouts": 1,
+  "conditions": ["clean", "terrain", "body", "both"],
+  "fresh_llm_contexts_per_condition": 1,
+  "ordinary_controls": ["fixed_fast", "cautious_fixed", "residual_adaptive"],
+  "privileged_reference": "current_truth_reference",
+  "budgets": {"diagnostics": 4, "plan_installations_including_initial": 6, "model_revisions": 8, "deadline_ms": 20000},
+  "outcomes": ["goal success by deadline", "elapsed_ms", "contact prediction error", "recovery events", "model revisions", "diagnostics", "gait and route choices"],
+  "primary_comparison": "LLM versus the public-evidence residual_adaptive rule under the same count budgets",
+  "checkpoint_branches": ["actual_replan", "prior_terrain", "prior_body", "prior_both", "retain_installed_route"],
+  "source_freeze": "Before any complete declared-case control or fresh LLM outcome; independent unit fixtures permitted.",
+  "diagnostic_information": "One exact local height scan plus a recorded contact is sufficient for joint edge/body inference; calibration is an alternative diagnostic.",
+  "scientific_scope": "Synthetic action/contact model, one constructed world, four situations, no biological validation, no consciousness or self-reference ablation, no statistical superiority claim.",
+  "known_identifiability_issue": "Terrain and body errors can cancel on one contact; inspect multiple subsequent contacts and remaining-route replays.",
+  "timing_scope": "Simulated physical and diagnostic time only; no token accounting or pure LLM inference timing."
+}

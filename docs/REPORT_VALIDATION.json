@@ -1,0 +1,14 @@
+{
+  "report": "results-v0.3/reflective-agent-report.html",
+  "functional_harness_passed": true,
+  "method": "Actual embedded JavaScript executed in Node with a minimal DOM harness",
+  "episodes_checked": 6,
+  "decision_views_checked": 96,
+  "previous_and_next_checked": true,
+  "downloaded_trace_matches": true,
+  "unique_element_ids": true,
+  "external_script_style_or_image_dependencies": false,
+  "baseline_rows": 22,
+  "real_browser_render_test_completed": false,
+  "real_browser_render_test_limit": "Installed Chromium launcher has no browser binary. Playwright download was denied with HTTP 403. Pixel layout, accessibility and browser integration were not visually verified."
+}

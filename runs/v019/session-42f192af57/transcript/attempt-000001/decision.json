@@ -1,0 +1,84 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "Exact sensing of no food at [39,9] would refute the transported food claim and leave recovery unsupported by any currently observed forward food.",
+    "expected": "The conditional route will continue east four moves, arriving at the lower station with reserve 160; the A-derived food projection is likely to be confirmed."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    9
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.8571428571428571
+    }
+  ],
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_leg": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "packet_id": "a2366e51bf36367229d2d688476de8d9f906ef3cc3639eb3379860e9ba291e18",
+  "plan": {
+    "cost_basis": "upper",
+    "min_probability": 0.8,
+    "mode": "conditional",
+    "target": [
+      43,
+      6
+    ]
+  },
+  "rationale": "The first four lower moves cost exactly 400, and the lower corridor through [37,9] is empty. The focal station is still hidden. I retain the 6/7 A forecast and commit to the lower route: expected score 3/7 exceeds safe stop zero. This loses affordable return before the station is sensed. Upper forecasts assume first returning to the launch depot and refilling, then attempting the upper route.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_leg": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "lower",
+  "updates": {
+    "integrate": true,
+    "project": [
+      {
+        "anchor": [
+          39,
+          9
+        ],
+        "pattern_id": "pattern-000",
+        "probability": 0.8571428571428571
+      },
+      {
+        "anchor": [
+          39,
+          3
+        ],
+        "pattern_id": "pattern-001",
+        "probability": 0.7142857142857143
+      }
+    ]
+  }
+}

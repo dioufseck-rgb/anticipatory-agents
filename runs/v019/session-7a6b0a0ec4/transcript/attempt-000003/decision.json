@@ -1,0 +1,57 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "An unexpected movement failure or deviation from the exact destination cost law would refute this deterministic continuation forecast.",
+    "expected": "Pay 20 and execute four 100-cost moves to [43,6], finishing at reserve 280 with goal success."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    9
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 1.0
+    }
+  ],
+  "p_goal_if_bet": 1.0,
+  "p_leg": 1.0,
+  "p_stranded_if_bet": 0.0,
+  "packet_id": "4845116a01d49c9ba50f12b1015b15812c83ff5c9a6685f8bb8dab95ea2465fc",
+  "rationale": "The confirmed meal succeeded and the three east moves left the exact forecast reserve 700. Continue E,N,N,N to the goal; all four movements and this cycle fee are affordable without food assumptions. The reported upper alternative remains a deliberate detour via the lower and launch depots to the unseen A station, not the chosen continuation.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": null,
+      "p_goal_if_bet": 1.0,
+      "p_leg": 1.0,
+      "p_stranded_if_bet": 0.0,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "lower",
+  "updates": {
+    "integrate": true
+  }
+}

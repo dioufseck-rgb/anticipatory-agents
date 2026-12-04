@@ -1,0 +1,36 @@
+{
+  "created_at_utc": "2026-12-02T23:34:35.414981+00:00",
+  "files": {
+    "anticipatory_agents/__init__.py": "ec003915e4337fa87d6ebe5006192088f99ef61dd564be55e1e016c44fd8bda6",
+    "anticipatory_agents/__main__.py": "f30b7ab04fb0a531818176f481b54da88a724f76e8dfbbdcecec6c9a73fe3c91",
+    "anticipatory_agents/bridge.py": "1c71662d4dbcbd7085ae88fe836ed4f18e3b73380a604e259a72c1ac92643649",
+    "anticipatory_agents/commitments_agent.py": "2b289bd515d38e632317ae663230903f6c41ea12396e37642616d3c2a31fb549",
+    "anticipatory_agents/commitments_cases.py": "6ad23716c33bbc8d1e650a3987cd965295f70d2501dd101d40f71962aef6cd68",
+    "anticipatory_agents/commitments_projection.py": "4a621990c8ed1391bcb041722bd87812d788bc7a6f7a4c70633724153f5941e1",
+    "anticipatory_agents/domain_registry.py": "d1a1411681810a4f8ce6e9fb3acf9efebf76b29138a9bed87eeb1ec35b757681",
+    "anticipatory_agents/kernel.py": "b1ff31049c16c0a66d1ee7f1fd1b57ce58f6e622b46b0964cf0456d4c127b1e4",
+    "anticipatory_agents/runtime.py": "3abd18c7866018981e10d907d0688b17e1ea7cffc74e4e61ef9e25a8ed8f8cdc",
+    "anticipatory_agents/serialization.py": "5f2477c4627cc799df3cda8334ddde2145d932e0691ce2d016e25cc1152a97d6",
+    "configs/commitments.json": "76b4cb169b9074f87e271059054300ed131132b67abed1c206976a0814989116",
+    "docs/COMMITMENTS_CONTROLLER_INSTRUCTIONS.txt": "497d9285be8b815a359d03ffc5b4817e57dd50f836640d07de836c473cdeca3b",
+    "docs/V012_EXPRESSIVENESS_PROTOCOL.md": "8d3e4e8dc84a24fab452f449eabfa1695afb28ca585fc1b4b3d1e8a9728c2a75",
+    "scripts/freeze_commitments.py": "4cf979b89b7ad41cd483769bb0d32b0f21ab655bcc8f873170b65b688b4f44c4",
+    "scripts/project_commitments_examples.py": "e255dd8b8b209d5d2b872d4466978d933f10b0a29d7dd09e0a8d00da7dfa63b7",
+    "tests/test_commitments.py": "02991b2b37bf44a317dca677aa3dcaab3e5572b1bfa9990f7ca3c42300a55f28",
+    "tests/test_commitments_report.py": "12a051c3d9658de56f3d1123b88d1f11304cc3e8942fb660acc437a449a12348"
+  },
+  "fresh_llm_episodes_started": 0,
+  "schema": "commitments-prelive-freeze-v0.12",
+  "scope": "Three illustrative LLM walkthroughs. Domain semantics, cases, controller instructions and rubric frozen first; no performance comparison. Report and release assembly may be authored later.",
+  "source_set_sha256": "16c549711132dd8453de21552e15c011964850e33736592abc42f9fac9474681",
+  "unit_tests": {
+    "command": "python -m unittest discover -s tests",
+    "errors": [],
+    "failures": [],
+    "generated_at_utc": "2026-12-02T23:34:22.912114+00:00",
+    "log": "validation/v012-prelive-tests.log",
+    "skipped": [],
+    "testsRun": 609,
+    "wasSuccessful": true
+  }
+}

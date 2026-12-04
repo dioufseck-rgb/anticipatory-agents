@@ -1,0 +1,15 @@
+{
+  "accepted": true,
+  "configuration_sha256": "bc2818bfdf21371deb3c6a93be80e0b46c639e4da4e0f6f82fadb788700750ba",
+  "post_episode_sha256": "3eaeb968292c3f69a585d0cac73b0c93f247a687d49bd3680362c1252792dc07",
+  "post_organization_sha256": "abc0dfbda9096d7a30b6606ef33fcbcce28586f11115e28e9c5826a93f7949e9",
+  "post_state_sha256": "8b442bf06d68a9211551d1bfbfea7dd67e4401ac65664954b46bc226d8685882",
+  "pre_state_sha256": "bb6e21180036a21bb7768f3f14c1be6d75f58d8d3069dbd7143258bdd6d8b04f",
+  "protocol": "anticipatory-bridge-v0.9",
+  "provider": "fresh_live_llm_context",
+  "pure_inference_latency_seconds": null,
+  "recorded_at_unix": 1796342648.2968082,
+  "request_sha256": "bec86710c51502448a8d70c65aae26509a2911b489dd8653bea7d1a26602ce62",
+  "response_sha256": "ad0ac3e85acb7aa242c59566f447755b183dfc1f301f30fdb7d5491bce003cfc",
+  "tokens": null
+}

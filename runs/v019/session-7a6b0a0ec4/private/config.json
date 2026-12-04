@@ -1,0 +1,23 @@
+{
+  "agent": {
+    "budgets": {
+      "diagnostics": 0,
+      "model_revisions": 100,
+      "plan_installations": 100
+    },
+    "id": "navigator"
+  },
+  "domain": "navigation-fork",
+  "initialization": {
+    "recipe": {
+      "evidence": "B",
+      "upper_marker": "A"
+    },
+    "risk_required": false,
+    "run_prefix": true
+  },
+  "scenario": {
+    "name": "fork"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,99 @@
+{
+  "controlled_conditions": 48,
+  "controlled_episodes": 192,
+  "controlled_pairs": 24,
+  "distinct_controlled_physical_worlds": 30,
+  "episodes": 492,
+  "equal_evidence_rule_runs": 24,
+  "equal_evidence_sequences": 6,
+  "independent_saved_trace_audit": {
+    "episodes": 492,
+    "immediate_provisional_matched_action_outcome_instances": 123,
+    "metric_discrepancies": 0
+  },
+  "natural_episodes": 300,
+  "python_version": "3.12.16",
+  "source_digest": "f88a1321a8f9e6ce649ffe67830a9e2bf59d826a1f847fd5771b9bbcb2231942",
+  "unchanged_v02_modules_and_tests": [
+    "anticipatory_agents/adaptive.py",
+    "anticipatory_agents/cost_model.py",
+    "anticipatory_agents/experiment.py",
+    "anticipatory_agents/experiment_v2.py",
+    "anticipatory_agents/policies.py",
+    "anticipatory_agents/scenarios.py",
+    "anticipatory_agents/v2_cases.py",
+    "anticipatory_agents/world.py",
+    "tests/test_adaptive.py",
+    "tests/test_cost_model.py",
+    "tests/test_experiment_v2.py",
+    "tests/test_policies.py",
+    "tests/test_world.py"
+  ],
+  "unit_tests": {
+    "command": "python3 -m unittest discover -s tests -q",
+    "failed": 0,
+    "passed": 88
+  },
+  "v02_archive_sha256": "66a0657c36fe936e17dc734f3cdb85ff0a1f51dd562b0a4c69983859434672ff",
+  "v1_original_episodes_verified": 108,
+  "v1_outcome_files_byte_identical": [
+    "scenarios.json",
+    "episodes.json",
+    "aggregate.json",
+    "forecast_intervention.json",
+    "summary.csv"
+  ],
+  "v21_exact_replay_files": [
+    {
+      "path": "results-v0.2.1/aggregate.json",
+      "sha256": "dc26dec7079119ba5cf8935e3dd688d0817b98b0713aec8ab63b052b2f99c586"
+    },
+    {
+      "path": "results-v0.2.1/case_inventory.json",
+      "sha256": "2ebdea6ce136ae09e6492c4fecc60092cc452c956735d72bc2a045c04af9ea8e"
+    },
+    {
+      "path": "results-v0.2.1/comparisons.json",
+      "sha256": "5bbe30e4bd8f48753052bfd0713c11baaab37a79dde10ba193fa29754d2873c4"
+    },
+    {
+      "path": "results-v0.2.1/episodes.json",
+      "sha256": "5ebbd83050b60d0df714cef488c8e20e186edc764d93e2613cab196090970226"
+    },
+    {
+      "path": "results-v0.2.1/matched_evidence.json",
+      "sha256": "2c9db908db1dbd1c845ff2ee56502e6c44f7dc17f3e8dac7ba3f4eb58b8bcb42"
+    },
+    {
+      "path": "results-v0.2.1/paired_diagnostics.json",
+      "sha256": "530cab218f9a8b26351f50e811afb1d06bd2161445fedb37c0cdeefb4e765d59"
+    },
+    {
+      "path": "results-v0.2.1/provenance.json",
+      "sha256": "baf1a6bcf400e6b586fb3c872fa66f637e48e44425aee3d39c3b96a66cbb3554"
+    },
+    {
+      "path": "results-v0.2.1/report.md",
+      "sha256": "ee1ed7f2420c561770ffc13bb735a5a563afc7578218ecc2273f1628e143f607"
+    },
+    {
+      "path": "results-v0.2.1/scenarios.json",
+      "sha256": "23bc308b2f35e3733cb27a239551c1c633942d2279f88eff17983bb4d64f6888"
+    },
+    {
+      "path": "results-v0.2.1/summary.csv",
+      "sha256": "4b35989c37f6a684616250d720ede2b460a087f53d76e8b1b2a86c4d27587056"
+    }
+  ],
+  "v2_original_episodes_verified": 525,
+  "v2_outcome_files_byte_identical": [
+    "aggregate.json",
+    "episodes.json",
+    "matched_observations.json",
+    "model_intervention.json",
+    "paired_comparisons.json",
+    "scenarios.json",
+    "suite_overlap.json",
+    "summary.csv"
+  ]
+}

@@ -34,6 +34,9 @@ This is an **engineered fork diagnostic**. Geometry and marker types are supplie
 Run these commands from the repository root. Core verification, navigation tests, native replay and evidence reconstruction use Python's standard library; the release was checked with Python 3.12. No API key, model service or fresh LLM inference is needed.
 
 ```bash
+# Restore one losslessly compressed frozen fixture (offline, standard library).
+python scripts/restore_v019_fixture.py
+
 # Verify the retained prospective source freeze.
 python -m studies.navigation_v019 verify
 
@@ -49,6 +52,8 @@ python -m studies.navigation_v019 replay --session runs/v019/session-e667ad11ba
 # Reconstruct and evaluate all 12 contexts from the raw records.
 python scripts/report_navigation_v019.py --output results/v019
 ```
+
+One frozen fixture, `results/v019/baseline_preflight.json`, is stored as a 587,800-byte gzip file. The first command restores the exact 16,609,792 bytes, checking both length and SHA-256 before making the file available. A valid existing copy is left alone; a mismatched copy is never overwritten. After restoration, all 159 prospective frozen files verify unchanged. No network access is required.
 
 The collector regenerates `results/v019/navigation-v0.19-evidence.json`, an approximately 77 MB derived export omitted from Git. It checks the retained responses, public packets, initial states and native transitions. Replaying submitted decisions reproduces those records; it does not produce a new sample of controller behavior.
 
@@ -85,7 +90,7 @@ The renderer also needs `ffmpeg` on `PATH` and its Linux font files: Open Sans a
 
 ## Checkout and archive scope
 
-This repository is a selected checkout of the completed v0.19 release. It retains the source, protocols, exact frozen dependency files, every v0.19 raw session, compact outputs and final replay. Bulk historical run/output directories and the regenerable v0.19 evidence export are omitted. The [publication notes](docs/GITHUB_PUBLICATION.md) describe the selection and its verification.
+This repository is a selected checkout of the completed v0.19 release. It retains the source, protocols, exact frozen dependency files (with one losslessly compressed fixture restored by the first quickstart command), every v0.19 raw session, compact outputs and final replay. Bulk historical run/output directories and the regenerable v0.19 evidence export are omitted. The [publication notes](docs/GITHUB_PUBLICATION.md) describe the selection and its verification.
 
 The complete release ZIP is preserved separately and includes the full inherited v0.18 archive. Statements in the archived version READMEs and findings about preserving that complete history describe the full ZIP, not this selected Git checkout. The historical release-building helpers also expect external archive inputs; they are distinct from the self-contained v0.19 verification, replay and collector commands above.
 

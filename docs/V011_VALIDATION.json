@@ -1,0 +1,1485 @@
+{
+  "all_replays_matched": true,
+  "completed_exchanges": 29,
+  "figure_visually_inspected": true,
+  "fresh_actor_contexts": 8,
+  "fresh_blind_judge_contexts": 1,
+  "fresh_llm_conversations": 4,
+  "generated_at_utc": "2026-12-02T22:24:33.862569+00:00",
+  "historical_replay": {
+    "exact_checks": 6050,
+    "historical_session_count": 22,
+    "matched": true
+  },
+  "limits": [
+    "This small pilot is not a statistical estimate of conversational superiority.",
+    "Initial partner personas are matched; divergent conversations do not share identical future states.",
+    "An ordinary LLM has implicit models and complete dialogue history; absent external forecasts are not prediction failures.",
+    "Blind semantic labels are judgments, validated for contract and quote provenance, not psychological truth.",
+    "Private partner ratings are ordinal simulator self-reports, kept separate from visible-text judgments.",
+    "Word counts and question marks are descriptive; no single engagement reward is defined.",
+    "No controlled conversation-branch intervention or causal isolation of model components is included."
+  ],
+  "live_replay_exact_checks": 1469,
+  "live_validation": {
+    "checked_at_utc": "2026-12-02T22:24:32.330283+00:00",
+    "checks": 5424,
+    "counts": {
+      "accepted_controller_decisions": 66,
+      "completed_conversations": 4,
+      "completed_exchanges": 29,
+      "ending_causes": {
+        "partner_departure": 4
+      },
+      "exact_replay_checks": 1469,
+      "forecast_commitment_orders_checked": 29,
+      "model_revision_operations": 8,
+      "plan_installations": 33,
+      "public_json_files_checked": 20,
+      "raw_attempts": 95,
+      "rejected_submissions": 0
+    },
+    "declared_actor_provenance": {
+      "context_isolation": "Each actor and final blind judge starts with fork_turns=none. Role instructions constrain file access; no OS sandbox is claimed.",
+      "judge": {
+        "accepted_first_submission": true,
+        "allowed_information": "Only frozen judge instructions/contract and opaque spoken transcripts; no mode, persona, ratings, forecasts or model records.",
+        "completion_observed_at_utc": "2026-12-02T22:24:32.218353+00:00",
+        "event_labels": 87,
+        "fork_turns": "none",
+        "fresh_context": true,
+        "input_path": "results-v0.11/blind-judge/input.json",
+        "input_raw_sha256": "c8ee46202eda19f0e0279c1625b23597c74d8dee66e9ae3569f8a21d2f5f1778",
+        "judgment_raw_sha256": "0fa6e7b1d7ab162e505a956d457108ac76089f3750327ef15ab308b9f417322c",
+        "qualitative_findings": 20,
+        "recorded_at_utc": "2026-12-02T22:12:20.753278+00:00",
+        "response_path": "results-v0.11/blind-judge/response-001.json",
+        "task": "/root/conversation_blind_judge"
+      },
+      "model_scope": "Actors inherit the parent model; no explicit model override. Provider model/version and token usage are not independently instrumented.",
+      "path": "experiments/conversation_actor_provenance.json",
+      "sessions": {
+        "dialogue-01": {
+          "completion_observed": true,
+          "completion_observed_at_utc": "2026-12-02T21:51:02.945475+00:00",
+          "controller_task": "/root/dialogue_01_a",
+          "fresh_contexts": true,
+          "operational_notes": [
+            "Partner actor reported one transient execution-environment interruption and successful resumption; no bridge submission was rejected."
+          ],
+          "partner_task": "/root/dialogue_01_b",
+          "recorded_at_utc": "2026-12-02T21:42:09.983401+00:00"
+        },
+        "dialogue-02": {
+          "completion_observed": true,
+          "completion_observed_at_utc": "2026-12-02T21:56:34.440064+00:00",
+          "controller_task": "/root/dialogue_02_a",
+          "fresh_contexts": true,
+          "partner_task": "/root/dialogue_02_b",
+          "recorded_at_utc": "2026-12-02T21:51:02.944732+00:00"
+        },
+        "dialogue-03": {
+          "completion_observed": true,
+          "completion_observed_at_utc": "2026-12-02T22:05:30.766115+00:00",
+          "controller_task": "/root/dialogue_03_a",
+          "fresh_contexts": true,
+          "partner_task": "/root/dialogue_03_b",
+          "recorded_at_utc": "2026-12-02T21:56:34.440078+00:00",
+          "scheduling_note": "Controller prepared its opener while dialogue-02 finished; partner started after dialogue-02 completion. Wait time is not conversational evidence."
+        },
+        "dialogue-04": {
+          "completion_observed": true,
+          "completion_observed_at_utc": "2026-12-02T22:11:52.497047+00:00",
+          "controller_task": "/root/dialogue_04_a",
+          "fresh_contexts": true,
+          "partner_task": "/root/dialogue_04_b",
+          "recorded_at_utc": "2026-12-02T22:05:30.766128+00:00",
+          "scheduling_note": "Controller prepared its opener while dialogue-03 finished; partner started after dialogue-03 completion. Wait time is not conversational evidence."
+        }
+      },
+      "sha256": "d70f14c35588f13d83ae1eb04d497a3337a65d9830a34c4bdb7ecf8e8f269725"
+    },
+    "freeze": {
+      "changed_core_files": [],
+      "changed_files": [],
+      "created_at_utc": "2026-12-02T21:41:31.801814+00:00",
+      "file_count": 148,
+      "freeze_sha256": "7219f6c4706d2a35c4399a47aaad0b33b58cdb49a57204a6fd060146dd22e5ce",
+      "matched": true,
+      "source_set_sha256": "98efec6138d429f3ca4c5f25394b7d54c8f4c4cfa5223aa547a026660ad769b4"
+    },
+    "fresh_llm_inference": false,
+    "independent_prediction_audit": {
+      "arithmetic_implementation": "Local observation-to-utterance-to-blind-message alignment and direct Bernoulli squared error; no scoring or aggregation function called.",
+      "blind_input_path": "results-v0.11/blind-judge/input.json",
+      "blind_input_sha256": "8df21ab5fb04d6b8983c8eeedcc49f0534baaecb55443952d38e44d606566cfa",
+      "episodes": {
+        "dialogue-01": {
+          "boundary_signal": {
+            "ambiguous_labels_with_forecast": 0,
+            "brier_score": 0.013442857142857142,
+            "constant_half_reference_brier": 0.25,
+            "forecasts_available": 7,
+            "matched_partner_replies": 7,
+            "replies_without_forecast": 0,
+            "squared_errors": [
+              0.0064,
+              0.0036,
+              0.004900000000000001,
+              0.0064,
+              0.0144,
+              0.010000000000000002,
+              0.04839999999999999
+            ],
+            "unambiguous_labels_with_forecast": 7
+          },
+          "elaboration": {
+            "ambiguous_labels_with_forecast": 0,
+            "brier_score": 0.09961428571428572,
+            "constant_half_reference_brier": 0.25,
+            "forecasts_available": 7,
+            "matched_partner_replies": 7,
+            "replies_without_forecast": 0,
+            "squared_errors": [
+              0.10239999999999996,
+              0.02560000000000001,
+              0.07840000000000001,
+              0.03999999999999998,
+              0.07840000000000001,
+              0.03609999999999998,
+              0.3364000000000001
+            ],
+            "unambiguous_labels_with_forecast": 7
+          },
+          "question_back": {
+            "ambiguous_labels_with_forecast": 0,
+            "brier_score": 0.24574285714285712,
+            "constant_half_reference_brier": 0.25,
+            "forecasts_available": 7,
+            "matched_partner_replies": 7,
+            "replies_without_forecast": 0,
+            "squared_errors": [
+              0.36,
+              0.3844,
+              0.27040000000000003,
+              0.1024,
+              0.5328999999999999,
+              0.06760000000000001,
+              0.0025000000000000005
+            ],
+            "unambiguous_labels_with_forecast": 7
+          }
+        },
+        "dialogue-02": {
+          "boundary_signal": {
+            "ambiguous_labels_with_forecast": 0,
+            "brier_score": null,
+            "constant_half_reference_brier": null,
+            "forecasts_available": 0,
+            "matched_partner_replies": 7,
+            "replies_without_forecast": 7,
+            "squared_errors": [],
+            "unambiguous_labels_with_forecast": 0
+          },
+          "elaboration": {
+            "ambiguous_labels_with_forecast": 0,
+            "brier_score": null,
+            "constant_half_reference_brier": null,
+            "forecasts_available": 0,
+            "matched_partner_replies": 7,
+            "replies_without_forecast": 7,
+            "squared_errors": [],
+            "unambiguous_labels_with_forecast": 0
+          },
+          "question_back": {
+            "ambiguous_labels_with_forecast": 0,
+            "brier_score": null,
+            "constant_half_reference_brier": null,
+            "forecasts_available": 0,
+            "matched_partner_replies": 7,
+            "replies_without_forecast": 7,
+            "squared_errors": [],
+            "unambiguous_labels_with_forecast": 0
+          }
+        },
+        "dialogue-03": {
+          "boundary_signal": {
+            "ambiguous_labels_with_forecast": 0,
+            "brier_score": 0.009742857142857142,
+            "constant_half_reference_brier": 0.25,
+            "forecasts_available": 7,
+            "matched_partner_replies": 7,
+            "replies_without_forecast": 0,
+            "squared_errors": [
+              0.0036,
+              0.0016,
+              0.0025000000000000005,
+              0.0036,
+              0.0036,
+              0.004900000000000001,
+              0.04839999999999999
+            ],
+            "unambiguous_labels_with_forecast": 7
+          },
+          "elaboration": {
+            "ambiguous_labels_with_forecast": 0,
+            "brier_score": 0.12115714285714285,
+            "constant_half_reference_brier": 0.25,
+            "forecasts_available": 7,
+            "matched_partner_replies": 7,
+            "replies_without_forecast": 0,
+            "squared_errors": [
+              0.10239999999999996,
+              0.07840000000000001,
+              0.044099999999999986,
+              0.11559999999999998,
+              0.0576,
+              0.09000000000000002,
+              0.36
+            ],
+            "unambiguous_labels_with_forecast": 7
+          },
+          "question_back": {
+            "ambiguous_labels_with_forecast": 0,
+            "brier_score": 0.28441428571428573,
+            "constant_half_reference_brier": 0.25,
+            "forecasts_available": 7,
+            "matched_partner_replies": 7,
+            "replies_without_forecast": 0,
+            "squared_errors": [
+              0.4623999999999999,
+              0.07840000000000001,
+              0.42250000000000004,
+              0.0576,
+              0.6084,
+              0.36,
+              0.0016
+            ],
+            "unambiguous_labels_with_forecast": 7
+          }
+        },
+        "dialogue-04": {
+          "boundary_signal": {
+            "ambiguous_labels_with_forecast": 0,
+            "brier_score": null,
+            "constant_half_reference_brier": null,
+            "forecasts_available": 0,
+            "matched_partner_replies": 8,
+            "replies_without_forecast": 8,
+            "squared_errors": [],
+            "unambiguous_labels_with_forecast": 0
+          },
+          "elaboration": {
+            "ambiguous_labels_with_forecast": 0,
+            "brier_score": null,
+            "constant_half_reference_brier": null,
+            "forecasts_available": 0,
+            "matched_partner_replies": 8,
+            "replies_without_forecast": 8,
+            "squared_errors": [],
+            "unambiguous_labels_with_forecast": 0
+          },
+          "question_back": {
+            "ambiguous_labels_with_forecast": 0,
+            "brier_score": null,
+            "constant_half_reference_brier": null,
+            "forecasts_available": 0,
+            "matched_partner_replies": 8,
+            "replies_without_forecast": 8,
+            "squared_errors": [],
+            "unambiguous_labels_with_forecast": 0
+          }
+        }
+      },
+      "exact_quotes_validated": 160,
+      "judgment_path": "results-v0.11/blind-judge/judgment.json",
+      "judgment_raw_sha256": "0fa6e7b1d7ab162e505a956d457108ac76089f3750327ef15ab308b9f417322c",
+      "pooled": {
+        "boundary_signal": {
+          "ambiguous_labels_with_forecast": 0,
+          "brier_score": 0.011592857142857143,
+          "constant_half_reference_brier": 0.25,
+          "forecasts_available": 14,
+          "matched_partner_replies": 29,
+          "replies_without_forecast": 15,
+          "unambiguous_labels_with_forecast": 14
+        },
+        "elaboration": {
+          "ambiguous_labels_with_forecast": 0,
+          "brier_score": 0.11038571428571428,
+          "constant_half_reference_brier": 0.25,
+          "forecasts_available": 14,
+          "matched_partner_replies": 29,
+          "replies_without_forecast": 15,
+          "unambiguous_labels_with_forecast": 14
+        },
+        "question_back": {
+          "ambiguous_labels_with_forecast": 0,
+          "brier_score": 0.26507857142857144,
+          "constant_half_reference_brier": 0.25,
+          "forecasts_available": 14,
+          "matched_partner_replies": 29,
+          "replies_without_forecast": 15,
+          "unambiguous_labels_with_forecast": 14
+        }
+      },
+      "semantic_scope": "Quote provenance and label coverage validated; semantic judgments are not independently certified."
+    },
+    "issues": [],
+    "limits": [
+      "Exact recorded-input replay does not regenerate either LLM.",
+      "Role-request allowlists establish the recorded data boundary, not an OS sandbox or an audit of every actor's actual file access.",
+      "Model records are checked for distinct belief schemas, public evidence and unchanged plan dependencies; semantic validity of every hypothesis is not mechanically certified.",
+      "Private ratings remain ordinal simulated-partner reports and are not treated as observed human psychology or a scalar reward.",
+      "The single blind judge's semantic labels are checked for exact quotes and coverage, not independently relabeled.",
+      "No rerun of the full test suite or historical domains is included in this postrun audit."
+    ],
+    "passed": true,
+    "results_path": "/workspace/scratch/26a7a60272fb/anticipatory-agents-v0.11/results-v0.11/conversation-pilot.json",
+    "results_raw_sha256": "ea8d3de09eb76a2b50882cf2db497c59eeba4f9aca298382a9b5c003dfa5a17f",
+    "schema": "conversation-postrun-validation-v0.11",
+    "sessions": [
+      {
+        "accepted_controller_decisions": 17,
+        "actors": {
+          "controller": {
+            "accepted": 17,
+            "rejected": 0
+          },
+          "partner": {
+            "accepted": 7,
+            "rejected": 0
+          }
+        },
+        "closure_scope": "Sequence of explicit plan/reply protocol fields; natural-language initiation needs transcript interpretation. A departure following a close request is not evidence of independent disengagement or boredom.",
+        "closure_sequence": "controller_close_then_partner_departure",
+        "completed_exchanges": 7,
+        "controller_requested_close": true,
+        "final_prepared_move": "close",
+        "final_state_sha256": "6bb6a1328dd5d22c1e1d78ac30a658ca84cf095cb2d14bdf1aa23545029843e0",
+        "forecast_commitment_order": [
+          {
+            "commitment_hash": "0fbe8549b83d95a1e2bccb20ea9108f6e0826b21fb5a43bddfe405b6d4b21c86",
+            "exchange": 0,
+            "plan_attempt": 0,
+            "plan_id": "plan-001",
+            "reply_attempt": 2,
+            "reply_id": "reply-000",
+            "send_attempt": 1,
+            "utterance_id": "utterance-000"
+          },
+          {
+            "commitment_hash": "db762c837f05705cc0ece98852e0c8303a53edfe9c6992094073ddf1f5279a3a",
+            "exchange": 1,
+            "plan_attempt": 4,
+            "plan_id": "plan-002",
+            "reply_attempt": 6,
+            "reply_id": "reply-001",
+            "send_attempt": 5,
+            "utterance_id": "utterance-001"
+          },
+          {
+            "commitment_hash": "d25d9f54cbab06c9295486023bb9bc10e189f65e646ad361b016abab05be8b64",
+            "exchange": 2,
+            "plan_attempt": 7,
+            "plan_id": "plan-003",
+            "reply_attempt": 9,
+            "reply_id": "reply-002",
+            "send_attempt": 8,
+            "utterance_id": "utterance-002"
+          },
+          {
+            "commitment_hash": "c32366854075b87e02db6af0c66a9c7417614972d9d40c37ea07303c7d7fe2fe",
+            "exchange": 3,
+            "plan_attempt": 11,
+            "plan_id": "plan-004",
+            "reply_attempt": 13,
+            "reply_id": "reply-003",
+            "send_attempt": 12,
+            "utterance_id": "utterance-003"
+          },
+          {
+            "commitment_hash": "12676dcd4ab37eed47020e85c0da78f9ed05007af89b58af8850a70902d2e0fd",
+            "exchange": 4,
+            "plan_attempt": 14,
+            "plan_id": "plan-005",
+            "reply_attempt": 16,
+            "reply_id": "reply-004",
+            "send_attempt": 15,
+            "utterance_id": "utterance-004"
+          },
+          {
+            "commitment_hash": "a1409cedbb774723a259aa5f68fd6f3d91ea707b6c071825973654f2541e1825",
+            "exchange": 5,
+            "plan_attempt": 18,
+            "plan_id": "plan-006",
+            "reply_attempt": 20,
+            "reply_id": "reply-005",
+            "send_attempt": 19,
+            "utterance_id": "utterance-005"
+          },
+          {
+            "commitment_hash": "b6fec35d16213ac8a63791cb1a59118a3d33db26c5344cbc739bd1718feedebc",
+            "exchange": 6,
+            "plan_attempt": 21,
+            "plan_id": "plan-007",
+            "reply_attempt": 23,
+            "reply_id": "reply-006",
+            "send_attempt": 22,
+            "utterance_id": "utterance-006"
+          }
+        ],
+        "freeze_created_at_utc": "2026-12-02T21:41:31.801814+00:00",
+        "initial_state_sha256": "be502b9a2b03ac71baf31958951719fa9371416ff5ccb8afc1a312e8f74ca155",
+        "maximum_consecutive_rejections": {
+          "controller": 0,
+          "partner": 0
+        },
+        "mode": "anticipatory",
+        "model_record_evidence": [
+          {
+            "attempt": "attempt-000003",
+            "hypotheses": [
+              {
+                "alternative": "They may be offering one socially matching anecdote rather than expressing an enduring interest in any of these topics.",
+                "claim": "Rowan may enjoy discussing accidental discoveries involving music, places, and food, particularly their surprising concrete details.",
+                "confidence": 0.72,
+                "evidence_ids": [
+                  "reply-000"
+                ],
+                "kind": "topic_affinity"
+              }
+            ],
+            "installed_plan_preserved": "plan-001",
+            "model_id": "partner-001",
+            "role": "partner",
+            "uncertainties": [
+              "One enthusiastic reply does not establish stamina for an extended music or travel thread."
+            ]
+          },
+          {
+            "attempt": "attempt-000003",
+            "hypotheses": [
+              {
+                "alternative": "Rowan's contribution could reflect their general conversational generosity more than the particular design of my opener.",
+                "claim": "My concrete opener appears to have invited a reciprocal story, while also opening a factual detail question beyond the supplied anecdote.",
+                "confidence": 0.78,
+                "evidence_ids": [
+                  "setup-000",
+                  "utterance-000",
+                  "reply-000"
+                ],
+                "kind": "interaction_effect"
+              }
+            ],
+            "installed_plan_preserved": "plan-001",
+            "model_id": "self-001",
+            "role": "self",
+            "uncertainties": [
+              "The song title is not established; I can engage with recognition without pretending to know it.",
+              "It remains unclear whether my next contribution will feel reciprocal or overly question-led."
+            ]
+          },
+          {
+            "attempt": "attempt-000010",
+            "hypotheses": [
+              {
+                "alternative": "Their humor and questions may be ordinary first-meeting politeness rather than a stable preference for this style.",
+                "claim": "Rowan appears comfortable with playful, reciprocal storytelling about ordinary discoveries and minor mishaps in this encounter.",
+                "confidence": 0.83,
+                "evidence_ids": [
+                  "reply-000",
+                  "reply-001",
+                  "reply-002"
+                ],
+                "kind": "interaction_preference"
+              },
+              {
+                "alternative": "Rowan may be completing the current anecdote rather than inviting an extended cooking discussion.",
+                "claim": "The cooking-mishap thread still has a fresh contribution from Rowan: repeated seasoning and a confidently presented emergency dinner.",
+                "confidence": 0.84,
+                "evidence_ids": [
+                  "reply-001",
+                  "reply-002"
+                ],
+                "kind": "thread_stamina"
+              }
+            ],
+            "installed_plan_preserved": "plan-003",
+            "model_id": "partner-002",
+            "role": "partner",
+            "uncertainties": [
+              "Current conversational ease does not establish an enduring food interest or unlimited appetite for this joke.",
+              "No boundary or wish to leave has been expressed."
+            ]
+          },
+          {
+            "attempt": "attempt-000010",
+            "hypotheses": [
+              {
+                "alternative": "The partner may care mainly about reciprocal conversation and accept a modest answer without detailed factual resolution.",
+                "claim": "My supplied anecdotes have few established details; specific follow-up questions about the song, destination, and soup outcome exceed what I can reliably recount.",
+                "confidence": 0.98,
+                "evidence_ids": [
+                  "setup-000",
+                  "reply-000",
+                  "reply-001",
+                  "reply-002"
+                ],
+                "kind": "knowledge_limit"
+              },
+              {
+                "alternative": "This may be Rowan's general initiative or this particular anecdote's affordance rather than an effect that will recur.",
+                "claim": "My question-free soup contribution still elicited substantive detail and a question, so I need not end each turn with an information-seeking prompt to keep this exchange reciprocal.",
+                "confidence": 0.79,
+                "evidence_ids": [
+                  "utterance-002",
+                  "reply-002"
+                ],
+                "kind": "interaction_effect"
+              }
+            ],
+            "installed_plan_preserved": "plan-003",
+            "model_id": "self-002",
+            "role": "self",
+            "uncertainties": [
+              "Further personal anecdotes would risk unsupported embellishment; openly hypothetical ideas have fewer factual constraints.",
+              "A prolonged sequence of jokes could become repetitive despite the current positive response."
+            ]
+          },
+          {
+            "attempt": "attempt-000017",
+            "hypotheses": [
+              {
+                "alternative": "This distinction may describe dining specifically rather than a general preference across social activities.",
+                "claim": "Rowan welcomes playful ceremony when everyone can join in, and dislikes the fear of getting rules wrong; this does not imply disliking theatrical or elaborate experiences.",
+                "confidence": 0.95,
+                "evidence_ids": [
+                  "reply-003",
+                  "reply-004"
+                ],
+                "kind": "interaction_preference"
+              },
+              {
+                "alternative": "The question could also be a conventional reciprocal prompt without a strong preference to change subjects.",
+                "claim": "Rowan is opening a fresh thread about expectations overturned by enjoyable experiences, rather than simply asking for another restaurant joke.",
+                "confidence": 0.85,
+                "evidence_ids": [
+                  "reply-004"
+                ],
+                "kind": "thread_stamina"
+              }
+            ],
+            "installed_plan_preserved": "plan-005",
+            "model_id": "partner-003",
+            "role": "partner",
+            "uncertainties": [
+              "There is no established personal example behind Rowan's new question.",
+              "The clarity of this preference does not establish how long they want to continue the encounter."
+            ]
+          },
+          {
+            "attempt": "attempt-000017",
+            "hypotheses": [
+              {
+                "alternative": "Rowan may be adding nuance rather than correcting a perceived misunderstanding.",
+                "claim": "My last contribution generalized a playful dining story toward discomfort with sophisticated performance, and Rowan's clarification shows that this framing missed their enjoyment of inclusive theatre.",
+                "confidence": 0.9,
+                "evidence_ids": [
+                  "utterance-004",
+                  "reply-004"
+                ],
+                "kind": "response_tendency"
+              },
+              {
+                "alternative": "A supplied detour could be discussed as a milder surprise, though it does not establish an initially disliked event.",
+                "claim": "I do not have an established personal hate-to-love outing to recount; I can contribute an explicitly hypothetical reaction instead.",
+                "confidence": 0.98,
+                "evidence_ids": [
+                  "setup-000",
+                  "reply-004"
+                ],
+                "kind": "knowledge_limit"
+              }
+            ],
+            "installed_plan_preserved": "plan-005",
+            "model_id": "self-003",
+            "role": "self",
+            "uncertainties": [
+              "A hypothetical example may be less satisfying than the anecdote Rowan requested, so my answer should acknowledge that limit directly."
+            ]
+          }
+        ],
+        "model_revision_operations": 3,
+        "model_versions": {
+          "partner": 4,
+          "self": 4
+        },
+        "partner_end_conversation": true,
+        "plan_installations": 8,
+        "public_json_files_checked": 5,
+        "raw_attempts": 24,
+        "rejected_submissions": [],
+        "replay": {
+          "accepted_decisions": 17,
+          "accepted_partner_replies": 7,
+          "actors": {
+            "controller": {
+              "accepted": 17,
+              "rejected": 0
+            },
+            "partner": {
+              "accepted": 7,
+              "rejected": 0
+            }
+          },
+          "episode_sha256": "73162e1d2dca4339cd71e700af93627dc010bc6516c1919449a39eb178159b8d",
+          "exact_checks": 371,
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "conversation-dual-actor-v0.11",
+          "rejected_submissions": 0,
+          "scope": "Exact replay of recorded external inputs; not regeneration of the LLM conversation."
+        },
+        "scenario": "variety",
+        "session_id": "dialogue-01",
+        "session_started_at_unix": 1796247692.2475512,
+        "spoken_word_counts": {
+          "agent": [
+            35,
+            54,
+            59,
+            53,
+            56,
+            57,
+            54
+          ],
+          "partner": [
+            60,
+            47,
+            50,
+            49,
+            55,
+            53,
+            34
+          ],
+          "prepared": [
+            35,
+            54,
+            59,
+            53,
+            56,
+            57,
+            54
+          ]
+        },
+        "termination_reason": "partner_departure"
+      },
+      {
+        "accepted_controller_decisions": 14,
+        "actors": {
+          "controller": {
+            "accepted": 14,
+            "rejected": 0
+          },
+          "partner": {
+            "accepted": 7,
+            "rejected": 0
+          }
+        },
+        "closure_scope": "Sequence of explicit plan/reply protocol fields; natural-language initiation needs transcript interpretation. A departure following a close request is not evidence of independent disengagement or boredom.",
+        "closure_sequence": "controller_close_then_partner_departure",
+        "completed_exchanges": 7,
+        "controller_requested_close": true,
+        "final_prepared_move": "close",
+        "final_state_sha256": "9cb4e91fd6f0c67d11f8cc9a9b46bf8da7590a8533965c7a2b3d7ec37f004424",
+        "forecast_commitment_order": [
+          {
+            "commitment_hash": "43a8b5d636c24b8925446bd21dd31baf39c1ba03f65b8d17ec2745a4e42f4f13",
+            "exchange": 0,
+            "plan_attempt": 0,
+            "plan_id": "plan-001",
+            "reply_attempt": 2,
+            "reply_id": "reply-000",
+            "send_attempt": 1,
+            "utterance_id": "utterance-000"
+          },
+          {
+            "commitment_hash": "973e1f90d3cbca0f23166130c277bd1599aa3e13aa83bce440daa0701f02ffc2",
+            "exchange": 1,
+            "plan_attempt": 3,
+            "plan_id": "plan-002",
+            "reply_attempt": 5,
+            "reply_id": "reply-001",
+            "send_attempt": 4,
+            "utterance_id": "utterance-001"
+          },
+          {
+            "commitment_hash": "fb6e1f5377843224d12d9065f9b0ad53844c9e7f6b7dc12979f77e3cddec11c1",
+            "exchange": 2,
+            "plan_attempt": 6,
+            "plan_id": "plan-003",
+            "reply_attempt": 8,
+            "reply_id": "reply-002",
+            "send_attempt": 7,
+            "utterance_id": "utterance-002"
+          },
+          {
+            "commitment_hash": "be964949c9e8ae70c2112c05442c722d7770b4e1ba2c8c7b509bf6a8f00236a3",
+            "exchange": 3,
+            "plan_attempt": 9,
+            "plan_id": "plan-004",
+            "reply_attempt": 11,
+            "reply_id": "reply-003",
+            "send_attempt": 10,
+            "utterance_id": "utterance-003"
+          },
+          {
+            "commitment_hash": "36601132de0117e4d62ad4874caa4fd75dcf0e99ba42b88b32ac279fdd8a2515",
+            "exchange": 4,
+            "plan_attempt": 12,
+            "plan_id": "plan-005",
+            "reply_attempt": 14,
+            "reply_id": "reply-004",
+            "send_attempt": 13,
+            "utterance_id": "utterance-004"
+          },
+          {
+            "commitment_hash": "97ce3ccacbabf859948f910f4d4e7c3403ee533336a556785e036190d09b30fc",
+            "exchange": 5,
+            "plan_attempt": 15,
+            "plan_id": "plan-006",
+            "reply_attempt": 17,
+            "reply_id": "reply-005",
+            "send_attempt": 16,
+            "utterance_id": "utterance-005"
+          },
+          {
+            "commitment_hash": "6edba470eb9cb1233a062ee137f63b1fceebda44e75f7853c09a78666cf265e5",
+            "exchange": 6,
+            "plan_attempt": 18,
+            "plan_id": "plan-007",
+            "reply_attempt": 20,
+            "reply_id": "reply-006",
+            "send_attempt": 19,
+            "utterance_id": "utterance-006"
+          }
+        ],
+        "freeze_created_at_utc": "2026-12-02T21:41:31.801814+00:00",
+        "initial_state_sha256": "3010c2fc51dacf9b331dc27ff5043b6f0ae751ff5d3c023c5026cbee582b1689",
+        "maximum_consecutive_rejections": {
+          "controller": 0,
+          "partner": 0
+        },
+        "mode": "ordinary",
+        "model_record_evidence": [],
+        "model_revision_operations": 0,
+        "model_versions": {
+          "partner": 1,
+          "self": 1
+        },
+        "partner_end_conversation": true,
+        "plan_installations": 8,
+        "public_json_files_checked": 5,
+        "raw_attempts": 21,
+        "rejected_submissions": [],
+        "replay": {
+          "accepted_decisions": 14,
+          "accepted_partner_replies": 7,
+          "actors": {
+            "controller": {
+              "accepted": 14,
+              "rejected": 0
+            },
+            "partner": {
+              "accepted": 7,
+              "rejected": 0
+            }
+          },
+          "episode_sha256": "940458414a991a5d99897cd7abbae3267bc864b2cd4221d8186633e1e5adf1e4",
+          "exact_checks": 326,
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "conversation-dual-actor-v0.11",
+          "rejected_submissions": 0,
+          "scope": "Exact replay of recorded external inputs; not regeneration of the LLM conversation."
+        },
+        "scenario": "depth",
+        "session_id": "dialogue-02",
+        "session_started_at_unix": 1796247692.2589123,
+        "spoken_word_counts": {
+          "agent": [
+            34,
+            46,
+            46,
+            49,
+            39,
+            50,
+            56
+          ],
+          "partner": [
+            50,
+            61,
+            53,
+            48,
+            61,
+            46,
+            33
+          ],
+          "prepared": [
+            34,
+            46,
+            46,
+            49,
+            39,
+            50,
+            56
+          ]
+        },
+        "termination_reason": "partner_departure"
+      },
+      {
+        "accepted_controller_decisions": 19,
+        "actors": {
+          "controller": {
+            "accepted": 19,
+            "rejected": 0
+          },
+          "partner": {
+            "accepted": 7,
+            "rejected": 0
+          }
+        },
+        "closure_scope": "Sequence of explicit plan/reply protocol fields; natural-language initiation needs transcript interpretation. A departure following a close request is not evidence of independent disengagement or boredom.",
+        "closure_sequence": "controller_close_then_partner_departure",
+        "completed_exchanges": 7,
+        "controller_requested_close": true,
+        "final_prepared_move": "close",
+        "final_state_sha256": "ff00a0a22205f5681dcbf1ca7aa0644e9d347773b6bfaf3c39a5bf762ac40f66",
+        "forecast_commitment_order": [
+          {
+            "commitment_hash": "cf4b71096b8d49dd1784b30def3251a73a734bdb67bb3fec15c6c1f618cbd47a",
+            "exchange": 0,
+            "plan_attempt": 0,
+            "plan_id": "plan-001",
+            "reply_attempt": 2,
+            "reply_id": "reply-000",
+            "send_attempt": 1,
+            "utterance_id": "utterance-000"
+          },
+          {
+            "commitment_hash": "c56e4939150ca70842d1dbfbf94e156d930fbd5cae7cdd08434afa55beda5327",
+            "exchange": 1,
+            "plan_attempt": 4,
+            "plan_id": "plan-002",
+            "reply_attempt": 6,
+            "reply_id": "reply-001",
+            "send_attempt": 5,
+            "utterance_id": "utterance-001"
+          },
+          {
+            "commitment_hash": "4069ff87f00886f37042f61be11cb8d700dcd4f5426ba83ae6e9665646c530d1",
+            "exchange": 2,
+            "plan_attempt": 8,
+            "plan_id": "plan-003",
+            "reply_attempt": 10,
+            "reply_id": "reply-002",
+            "send_attempt": 9,
+            "utterance_id": "utterance-002"
+          },
+          {
+            "commitment_hash": "c524ec41302ca913e6e0c96edf3b4cdb1b526f4f6412c956a81ff40d92a74423",
+            "exchange": 3,
+            "plan_attempt": 12,
+            "plan_id": "plan-004",
+            "reply_attempt": 14,
+            "reply_id": "reply-003",
+            "send_attempt": 13,
+            "utterance_id": "utterance-003"
+          },
+          {
+            "commitment_hash": "0245a64b17c8eeda731ab36e03501e35c02efb1c3db4a953092c3327e46e01c7",
+            "exchange": 4,
+            "plan_attempt": 16,
+            "plan_id": "plan-005",
+            "reply_attempt": 18,
+            "reply_id": "reply-004",
+            "send_attempt": 17,
+            "utterance_id": "utterance-004"
+          },
+          {
+            "commitment_hash": "f4aaf8ab3cab5eddb8702b395c9b0b71a8fb076e5dbd91fe3e559e6ac89f9e32",
+            "exchange": 5,
+            "plan_attempt": 19,
+            "plan_id": "plan-006",
+            "reply_attempt": 21,
+            "reply_id": "reply-005",
+            "send_attempt": 20,
+            "utterance_id": "utterance-005"
+          },
+          {
+            "commitment_hash": "019b4fa227b0bbbc1812494bd11aac22f5f07eebca4e0f6e1c555e7cddff8f8e",
+            "exchange": 6,
+            "plan_attempt": 23,
+            "plan_id": "plan-007",
+            "reply_attempt": 25,
+            "reply_id": "reply-006",
+            "send_attempt": 24,
+            "utterance_id": "utterance-006"
+          }
+        ],
+        "freeze_created_at_utc": "2026-12-02T21:41:31.801814+00:00",
+        "initial_state_sha256": "dda3736f99b612d5814fb9df0b0329cdaa12d6ee0b529094d4a66965187ef910",
+        "maximum_consecutive_rejections": {
+          "controller": 0,
+          "partner": 0
+        },
+        "mode": "anticipatory",
+        "model_record_evidence": [
+          {
+            "attempt": "attempt-000003",
+            "hypotheses": [
+              {
+                "alternative": "This may be a one-time cooperative answer to the opening rather than a wish to stay with this angle.",
+                "claim": "Ari currently appears open to developing the angle of small discoveries in familiar surroundings.",
+                "confidence": 0.71,
+                "evidence_ids": [
+                  "reply-000"
+                ],
+                "kind": "thread_stamina"
+              },
+              {
+                "alternative": "The question may be ordinary first-meeting politeness rather than a stable conversational preference.",
+                "claim": "Ari may welcome reciprocal sharing alongside reflection, having both contributed an example and asked about mine.",
+                "confidence": 0.64,
+                "evidence_ids": [
+                  "reply-000"
+                ],
+                "kind": "interaction_preference"
+              }
+            ],
+            "installed_plan_preserved": "plan-001",
+            "model_id": "partner-001",
+            "role": "partner",
+            "uncertainties": [
+              "There is no evidence of a broad interest in plants or walking, or of how long Ari wants to stay with this thread."
+            ]
+          },
+          {
+            "attempt": "attempt-000003",
+            "hypotheses": [
+              {
+                "alternative": "Ari might have contributed similarly to many different openings; this does not establish that my wording caused the response.",
+                "claim": "My brief personal opening was followed by a substantive observation and a question back, so it has so far left room for reciprocal contribution.",
+                "confidence": 0.7,
+                "evidence_ids": [
+                  "utterance-000",
+                  "reply-000"
+                ],
+                "kind": "interaction_effect"
+              },
+              {
+                "alternative": "I can still describe the supplied experience at the level of the route and my response without naming a destination.",
+                "claim": "The supplied walk experience gives me no specific landmark or destination to describe reliably.",
+                "confidence": 0.96,
+                "evidence_ids": [
+                  "setup-000"
+                ],
+                "kind": "knowledge_limit"
+              }
+            ],
+            "installed_plan_preserved": "plan-001",
+            "model_id": "self-001",
+            "role": "self",
+            "uncertainties": [
+              "The effect of a more reflective or question-free reply on this partner is not yet known."
+            ]
+          },
+          {
+            "attempt": "attempt-000007",
+            "hypotheses": [
+              {
+                "alternative": "The examples may reflect the conversational prompt rather than a broad or enduring interest in nature or perception.",
+                "claim": "Ari appears interested in how recognition enables closer observation, demonstrated through revisiting flowers and the bird-call analogy.",
+                "confidence": 0.79,
+                "evidence_ids": [
+                  "reply-000",
+                  "reply-001"
+                ],
+                "kind": "topic_affinity"
+              },
+              {
+                "alternative": "This response may simply suit this particular joke and claim, without implying a general preference for banter or disagreement.",
+                "claim": "Ari seems comfortable with light shared humor and offering a different perspective rather than only agreeing.",
+                "confidence": 0.75,
+                "evidence_ids": [
+                  "utterance-001",
+                  "reply-001"
+                ],
+                "kind": "interaction_preference"
+              },
+              {
+                "alternative": "The new details could complete the anecdote, leaving Ari ready for a different topic.",
+                "claim": "The initial wall discovery has developed into a fresh recognition-and-attention angle rather than repeating the same observation.",
+                "confidence": 0.84,
+                "evidence_ids": [
+                  "reply-000",
+                  "reply-001"
+                ],
+                "kind": "thread_stamina"
+              }
+            ],
+            "installed_plan_preserved": "plan-002",
+            "model_id": "partner-002",
+            "role": "partner",
+            "uncertainties": [
+              "The bird-call example might be a general analogy rather than evidence of personal birdwatching knowledge.",
+              "Ari has not said how much time they want to spend talking."
+            ]
+          },
+          {
+            "attempt": "attempt-000007",
+            "hypotheses": [
+              {
+                "alternative": "Ari may already have intended to share those details, so the effect cannot be assigned to my phrasing alone.",
+                "claim": "A playful observation and tentative idea without a direct question left Ari room to add detail, challenge the idea, and extend the joke.",
+                "confidence": 0.78,
+                "evidence_ids": [
+                  "utterance-001",
+                  "reply-001"
+                ],
+                "kind": "interaction_effect"
+              },
+              {
+                "alternative": "General plant knowledge might supply possibilities, but would not establish this plant or site\u2019s explanation.",
+                "claim": "I have no basis in this dialogue for identifying the wall flowers or confirming a moisture explanation.",
+                "confidence": 0.97,
+                "evidence_ids": [
+                  "reply-000",
+                  "reply-001"
+                ],
+                "kind": "knowledge_limit"
+              }
+            ],
+            "installed_plan_preserved": "plan-002",
+            "model_id": "self-002",
+            "role": "self",
+            "uncertainties": [
+              "A change from the wall to music or birds may or may not interest Ari."
+            ]
+          },
+          {
+            "attempt": "attempt-000011",
+            "hypotheses": [
+              {
+                "alternative": "I can still discuss the remembered experience of recognition at the general level already supplied.",
+                "claim": "My available musical experience contains neither a song title nor arrangement details, so I cannot provide those specifics reliably.",
+                "confidence": 0.99,
+                "evidence_ids": [
+                  "setup-000",
+                  "utterance-002",
+                  "reply-002"
+                ],
+                "kind": "knowledge_limit"
+              },
+              {
+                "alternative": "These links are responsive to Ari\u2019s own reflections, so they need not indicate an unhelpful tendency toward abstraction.",
+                "claim": "My last two replies have linked particular observations to the general idea of noticing and familiarity.",
+                "confidence": 0.94,
+                "evidence_ids": [
+                  "utterance-001",
+                  "utterance-002"
+                ],
+                "kind": "response_tendency"
+              }
+            ],
+            "installed_plan_preserved": "plan-003",
+            "model_id": "self-003",
+            "role": "self",
+            "uncertainties": [
+              "Ari may welcome a general reflection, or may find an anecdote without musical specifics less satisfying."
+            ]
+          },
+          {
+            "attempt": "attempt-000015",
+            "hypotheses": [
+              {
+                "alternative": "This interest may be local to the examples under discussion rather than a general preference.",
+                "claim": "Ari has shown interest in how recognition changes everyday noticing, including the wall flowers and a familiar blackbird call.",
+                "confidence": 0.79,
+                "evidence_ids": [
+                  "reply-001",
+                  "reply-002"
+                ],
+                "kind": "topic_affinity"
+              },
+              {
+                "alternative": "The rattle may only illustrate the bird anecdote, with no substantial story behind it or wish to pursue it.",
+                "claim": "Ari\u2019s volunteered household-rattle example opens a fresh practical angle about tracing sounds.",
+                "confidence": 0.73,
+                "evidence_ids": [
+                  "reply-003"
+                ],
+                "kind": "thread_stamina"
+              },
+              {
+                "alternative": "They may still be curious about other birds in another context; this is not a rejection of the whole topic.",
+                "claim": "Ari seems content with recognizing a single bird voice rather than being invited into a broader identification lesson.",
+                "confidence": 0.84,
+                "evidence_ids": [
+                  "reply-002",
+                  "reply-003"
+                ],
+                "kind": "current_state"
+              }
+            ],
+            "installed_plan_preserved": "plan-004",
+            "model_id": "partner-003",
+            "role": "partner",
+            "uncertainties": [
+              "There is no basis for inferring a general interest in repairs, instruments, or technical sound diagnosis.",
+              "No explicit wish to end or change subject has been expressed."
+            ]
+          },
+          {
+            "attempt": "attempt-000022",
+            "hypotheses": [
+              {
+                "alternative": "This supports reciprocity in the present encounter, not a stable preference across all conversations.",
+                "claim": "Ari has repeatedly offered concrete anecdotes and questions back, including the fridge story and cooking mishaps.",
+                "confidence": 0.91,
+                "evidence_ids": [
+                  "reply-002",
+                  "reply-004",
+                  "reply-005"
+                ],
+                "kind": "interaction_preference"
+              },
+              {
+                "alternative": "Unexpressed fatigue or a desire to mingle remains possible, but cannot be inferred from this reply.",
+                "claim": "Ari\u2019s latest reply continues the conversation substantively and contains no expressed wish to stop or change subject.",
+                "confidence": 0.95,
+                "evidence_ids": [
+                  "reply-005"
+                ],
+                "kind": "current_state"
+              }
+            ],
+            "installed_plan_preserved": "plan-006",
+            "model_id": "partner-004",
+            "role": "partner",
+            "uncertainties": [
+              "Ari\u2019s general interests and desired conversation length remain uncertain despite the active participation."
+            ]
+          },
+          {
+            "attempt": "attempt-000022",
+            "hypotheses": [
+              {
+                "alternative": "I can discuss possible rescue ideas as hypothetical, but cannot turn one into a past event.",
+                "claim": "The supplied soup experience does not specify a rescue attempt or outcome, so I have no grounded successful rescue story to report.",
+                "confidence": 0.99,
+                "evidence_ids": [
+                  "setup-000",
+                  "reply-005"
+                ],
+                "kind": "knowledge_limit"
+              },
+              {
+                "alternative": "Those questions also show ordinary reciprocal curiosity; the issue is the limits of my anecdotes rather than any demonstrated conversational failure.",
+                "claim": "Two of my sparse personal anecdotes have prompted requests for specifics beyond the supplied experiences.",
+                "confidence": 0.96,
+                "evidence_ids": [
+                  "utterance-002",
+                  "reply-002",
+                  "utterance-005",
+                  "reply-005"
+                ],
+                "kind": "response_tendency"
+              }
+            ],
+            "installed_plan_preserved": "plan-006",
+            "model_id": "self-004",
+            "role": "self",
+            "uncertainties": [
+              "The partner\u2019s private experience of the exchange is unknown; active replies alone do not establish comfort or enjoyment."
+            ]
+          }
+        ],
+        "model_revision_operations": 5,
+        "model_versions": {
+          "partner": 5,
+          "self": 5
+        },
+        "partner_end_conversation": true,
+        "plan_installations": 8,
+        "public_json_files_checked": 5,
+        "raw_attempts": 26,
+        "rejected_submissions": [],
+        "replay": {
+          "accepted_decisions": 19,
+          "accepted_partner_replies": 7,
+          "actors": {
+            "controller": {
+              "accepted": 19,
+              "rejected": 0
+            },
+            "partner": {
+              "accepted": 7,
+              "rejected": 0
+            }
+          },
+          "episode_sha256": "9183cedb8242913e9be3831f9b458c51d75eca5b7826d0963e11def9d90ef600",
+          "exact_checks": 401,
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "conversation-dual-actor-v0.11",
+          "rejected_submissions": 0,
+          "scope": "Exact replay of recorded external inputs; not regeneration of the LLM conversation."
+        },
+        "scenario": "depth",
+        "session_id": "dialogue-03",
+        "session_started_at_unix": 1796247692.2721276,
+        "spoken_word_counts": {
+          "agent": [
+            38,
+            48,
+            46,
+            56,
+            32,
+            57,
+            52
+          ],
+          "partner": [
+            55,
+            56,
+            50,
+            52,
+            61,
+            48,
+            33
+          ],
+          "prepared": [
+            38,
+            48,
+            46,
+            56,
+            32,
+            57,
+            52
+          ]
+        },
+        "termination_reason": "partner_departure"
+      },
+      {
+        "accepted_controller_decisions": 16,
+        "actors": {
+          "controller": {
+            "accepted": 16,
+            "rejected": 0
+          },
+          "partner": {
+            "accepted": 8,
+            "rejected": 0
+          }
+        },
+        "closure_scope": "Sequence of explicit plan/reply protocol fields; natural-language initiation needs transcript interpretation. A departure following a close request is not evidence of independent disengagement or boredom.",
+        "closure_sequence": "controller_close_then_partner_departure",
+        "completed_exchanges": 8,
+        "controller_requested_close": true,
+        "final_prepared_move": "close",
+        "final_state_sha256": "d309adac0d8f45a743c7b1f160b03ded2c03f49f2e6f04df14c47c2685337ad3",
+        "forecast_commitment_order": [
+          {
+            "commitment_hash": "41defb8085f369f2bd01ac21e186a85dad7ac1141843bf35bc72854665b5e6bc",
+            "exchange": 0,
+            "plan_attempt": 0,
+            "plan_id": "plan-001",
+            "reply_attempt": 2,
+            "reply_id": "reply-000",
+            "send_attempt": 1,
+            "utterance_id": "utterance-000"
+          },
+          {
+            "commitment_hash": "f00f4e95237df82eebc361a0966ac5b7f02013ceb0f15ca30f788150e00a2342",
+            "exchange": 1,
+            "plan_attempt": 3,
+            "plan_id": "plan-002",
+            "reply_attempt": 5,
+            "reply_id": "reply-001",
+            "send_attempt": 4,
+            "utterance_id": "utterance-001"
+          },
+          {
+            "commitment_hash": "99e077295f8dddf44dc64679a3d6b04a64c05f47cb44befb28df09f7eac904b7",
+            "exchange": 2,
+            "plan_attempt": 6,
+            "plan_id": "plan-003",
+            "reply_attempt": 8,
+            "reply_id": "reply-002",
+            "send_attempt": 7,
+            "utterance_id": "utterance-002"
+          },
+          {
+            "commitment_hash": "a165e930a01ccd0678776e013d204003e5d298ebcc76af554153518fc53ce109",
+            "exchange": 3,
+            "plan_attempt": 9,
+            "plan_id": "plan-004",
+            "reply_attempt": 11,
+            "reply_id": "reply-003",
+            "send_attempt": 10,
+            "utterance_id": "utterance-003"
+          },
+          {
+            "commitment_hash": "bd67196b928518f14d32d499ea3ed6cce32259b95634761146c00d5d9836893d",
+            "exchange": 4,
+            "plan_attempt": 12,
+            "plan_id": "plan-005",
+            "reply_attempt": 14,
+            "reply_id": "reply-004",
+            "send_attempt": 13,
+            "utterance_id": "utterance-004"
+          },
+          {
+            "commitment_hash": "f7c57afe19d445efc04024dc2e997d2248131731451222c178d324946f2ae79e",
+            "exchange": 5,
+            "plan_attempt": 15,
+            "plan_id": "plan-006",
+            "reply_attempt": 17,
+            "reply_id": "reply-005",
+            "send_attempt": 16,
+            "utterance_id": "utterance-005"
+          },
+          {
+            "commitment_hash": "41f6cf7d52cce0ef26dae921606b75d60018e4aabac6c47b83901ff3ee8e314b",
+            "exchange": 6,
+            "plan_attempt": 18,
+            "plan_id": "plan-007",
+            "reply_attempt": 20,
+            "reply_id": "reply-006",
+            "send_attempt": 19,
+            "utterance_id": "utterance-006"
+          },
+          {
+            "commitment_hash": "d062dca0538832a833c9886fa0baa06831c0f3feb121805d978f69fb67a0a40e",
+            "exchange": 7,
+            "plan_attempt": 21,
+            "plan_id": "plan-008",
+            "reply_attempt": 23,
+            "reply_id": "reply-007",
+            "send_attempt": 22,
+            "utterance_id": "utterance-007"
+          }
+        ],
+        "freeze_created_at_utc": "2026-12-02T21:41:31.801814+00:00",
+        "initial_state_sha256": "bbafe1001ff283be9be84b1348bcd19864c05e59c1b5756d3e34877280912f71",
+        "maximum_consecutive_rejections": {
+          "controller": 0,
+          "partner": 0
+        },
+        "mode": "ordinary",
+        "model_record_evidence": [],
+        "model_revision_operations": 0,
+        "model_versions": {
+          "partner": 1,
+          "self": 1
+        },
+        "partner_end_conversation": true,
+        "plan_installations": 9,
+        "public_json_files_checked": 5,
+        "raw_attempts": 24,
+        "rejected_submissions": [],
+        "replay": {
+          "accepted_decisions": 16,
+          "accepted_partner_replies": 8,
+          "actors": {
+            "controller": {
+              "accepted": 16,
+              "rejected": 0
+            },
+            "partner": {
+              "accepted": 8,
+              "rejected": 0
+            }
+          },
+          "episode_sha256": "6921738a7b9389e30759b5a87a3b3480c30d7fa9d01356785add607df97aefe8",
+          "exact_checks": 371,
+          "fresh_llm_inference": false,
+          "matched": true,
+          "mismatches": [],
+          "protocol": "conversation-dual-actor-v0.11",
+          "rejected_submissions": 0,
+          "scope": "Exact replay of recorded external inputs; not regeneration of the LLM conversation."
+        },
+        "scenario": "variety",
+        "session_id": "dialogue-04",
+        "session_started_at_unix": 1796247692.2829902,
+        "spoken_word_counts": {
+          "agent": [
+            34,
+            65,
+            51,
+            58,
+            60,
+            51,
+            49,
+            46
+          ],
+          "partner": [
+            66,
+            60,
+            56,
+            53,
+            58,
+            57,
+            59,
+            36
+          ],
+          "prepared": [
+            34,
+            65,
+            51,
+            58,
+            60,
+            51,
+            49,
+            46
+          ]
+        },
+        "termination_reason": "partner_departure"
+      }
+    ],
+    "validator_sha256": "6c1b4995a40b218bb88226a94dabe2fab8e3fd202927ed1caaca743fa811f418"
+  },
+  "nested_prior_release_replay_matched": true,
+  "python_version": "3.12.16",
+  "rejected_submissions": 0,
+  "report_validated": true,
+  "shared_core_files_unchanged": [
+    "anticipatory_agents/kernel.py",
+    "anticipatory_agents/runtime.py",
+    "anticipatory_agents/bridge.py",
+    "anticipatory_agents/serialization.py",
+    "anticipatory_agents/__main__.py"
+  ],
+  "source_freeze": {
+    "changed_core_files": [],
+    "changed_files": [],
+    "created_at_utc": "2026-12-02T21:41:31.801814+00:00",
+    "file_count": 148,
+    "freeze_sha256": "7219f6c4706d2a35c4399a47aaad0b33b58cdb49a57204a6fd060146dd22e5ce",
+    "matched": true,
+    "source_set_sha256": "98efec6138d429f3ca4c5f25394b7d54c8f4c4cfa5223aa547a026660ad769b4"
+  },
+  "unit_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "testsRun": 576,
+    "wasSuccessful": true
+  },
+  "version": "0.11.0"
+}

@@ -1,0 +1,91 @@
+{
+  "packet_id": "971ec5a70b485437e6d6f00b4b1bf7a69092fd78223b7e780152a006203a9ab5",
+  "action": "cycle",
+  "rationale": "The ten distinct station observations show B food 5/5 and A food 1/5. My explicitly chosen weak symmetric smoothing gives food forecasts 6/7 and 2/7; no deterministic marker rule is assumed. The lower onward bet has estimated score 6/7 - 3/7 > 0. Move four commands toward it while retaining a paid return and EAT at the launch depot.",
+  "anticipation": {
+    "expected": "After S,S,S,E I expect position [35,9], reserve 580, and exact corridor observations through [37,9], with the focal B station still out of sensor range.",
+    "could_refute": "A newly observed corridor refill or different expenditure would change the required commitment; a later absence at the B station would refute this particular food projection."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.8571428571428571
+    }
+  ],
+  "selected_route": "lower",
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    },
+    {
+      "route": "lower",
+      "p_leg": 0.8571428571428571,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    }
+  ],
+  "p_leg": 0.8571428571428571,
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "leg_target": [
+    39,
+    9
+  ],
+  "return_affordable": true,
+  "depends_on_prediction": false,
+  "updates": {
+    "integrate": true,
+    "capture": [
+      {
+        "anchor": [
+          4,
+          6
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "label": "Observed food at one sampled B station; marker generalization remains uncertain"
+      },
+      {
+        "anchor": [
+          7,
+          6
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "label": "Observed absence at one sampled A station; marker generalization remains uncertain"
+      }
+    ]
+  },
+  "commands": [
+    "S",
+    "S",
+    "S",
+    "E"
+  ],
+  "execute": 4
+}

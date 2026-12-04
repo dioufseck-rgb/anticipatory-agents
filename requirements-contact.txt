@@ -1,0 +1,3 @@
+# Optional figure/report dependencies; runtime and tests use stdlib.
+matplotlib==3.10.8
+numpy==2.3.5

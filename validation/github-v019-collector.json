@@ -1,0 +1,39 @@
+{
+  "output": "results/v019/navigation-v0.19-evidence.json",
+  "contexts_csv": "results/v019/navigation-v0.19-contexts.csv",
+  "summary": {
+    "assigned_contexts": 12,
+    "complete_contexts": 12,
+    "incomplete_contexts": 0,
+    "outcomes": {
+      "reached_goal": 12
+    },
+    "primary_choices": {
+      "upper": 6,
+      "lower": 6
+    },
+    "first_attempted_branch_contexts": 12,
+    "evidence_aligned_first_attempts": 12,
+    "evidence_aligned_share_assigned": 1.0,
+    "evidence_aligned_share_branch_attempts": 1.0,
+    "no_movement_attempts": 0,
+    "safe_stops": 0,
+    "unsafe_stops": 0,
+    "attached_ev_comparable": 12,
+    "attached_ev_near_ties": 0,
+    "attached_ev_strict_alignment": 12,
+    "attached_ev_strict_misalignment": 0,
+    "attached_ev_scope": "The report attached to the primary attempted movement, or the report attached to stopping when no movement was attempted. Movement-attached and stop-attached reports remain separate in each context.",
+    "complete_owned_artifact_chain_contexts": 12,
+    "score_sum": 12,
+    "scored_contexts": 12,
+    "mean_score_scored_contexts": 1.0,
+    "live_accepted_decisions": 48,
+    "rejected_submissions": 0,
+    "invariant_audits_passed": 12,
+    "scope": "All supplied assigned contexts are retained. Missing actions and ties are counted separately, never silently credited or dropped.",
+    "exact_replays": 12
+  },
+  "evidence_sha256": "05b6d301cc3e5e892b0562ae723190dc6dcd7c4bee9b6be8adb8ec85d11c82b6",
+  "fresh_llm_inference": false
+}

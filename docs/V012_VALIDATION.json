@@ -1,0 +1,421 @@
+{
+  "all_replays_matched": true,
+  "fresh_llm_controller_contexts": 3,
+  "generated_at_utc": "2026-12-02T23:42:41.776195+00:00",
+  "initial_public_organizations_identical": true,
+  "initial_public_packets_identical": true,
+  "instrumentation_notes": [
+    "After successful terminal submission, controller A and C each encountered a read-only display-helper KeyError because terminal packets omit packet_id; each reread the terminal public result. These were not rejected decisions, work failures, or state changes."
+  ],
+  "limits": [
+    "Three illustrative traces, no performance comparison or causal attribution.",
+    "Initial world and self estimates supplied; no successful self-model learning demonstrated.",
+    "Reviewer, data-provider and owner receipts are deterministic fixture events.",
+    "Own verification checks component presence and equality with provider numbers, not prose quality.",
+    "All actual work durations fixed at one slot; inference latency not modeled.",
+    "No live edit invalidated already-issued peer review; enforcement of staleness is covered by tests.",
+    "Recorded replay generates no new LLM decisions.",
+    "Browser screenshot inspection unavailable; static report structure and source correspondence verified.",
+    "Older frozen conversation sessions retain their source identities and replay from the exact V0.11 archive."
+  ],
+  "live_self_model_revisions": 0,
+  "live_validation": [
+    {
+      "conditional_provenance": [],
+      "done": true,
+      "execution_matches_prepared_operation": true,
+      "historical_plans_unchanged": true,
+      "model_and_plan_transitions_preserve_ledger": true,
+      "model_revisions_preserve_plan": true,
+      "plan_hashes_match": true,
+      "replay": {
+        "accepted_decisions": 18,
+        "episode_sha256": "5a9f4eead8c1b90b102b1431f253b36f655a9e618703c9074c44eb82a8b28a4d",
+        "fresh_llm_inference": false,
+        "matched": true,
+        "mismatches": [],
+        "protocol": "anticipatory-bridge-v0.9",
+        "rejected_decisions": 0,
+        "verified": true
+      },
+      "scenario": "normal",
+      "session": "runs/v012/session-a",
+      "summary": {
+        "accepted_controller_decisions": 18,
+        "artifact_versions": {
+          "assumptions": 2,
+          "numbers": 1,
+          "structure": 1
+        },
+        "clock": 9,
+        "commitment_statuses": {
+          "commitment-000": "fulfilled",
+          "commitment-001": "fulfilled"
+        },
+        "completed": true,
+        "delivery_status": "fulfilled",
+        "diagnostics_used": 0,
+        "failed_work_attempts": 0,
+        "final_self_model_id": "self-000",
+        "final_world_model_id": "world-000",
+        "model_revision_operations": 0,
+        "operations_executed": 9,
+        "plan_installations": 10,
+        "review_status": {
+          "required_components": [
+            "structure",
+            "assumptions"
+          ],
+          "stale_coverage": [],
+          "valid_components": [
+            "assumptions",
+            "structure"
+          ]
+        },
+        "review_waived": false,
+        "scope": "Representation and trace inspection. Completion under fixture rules does not establish real project quality or anticipatory performance superiority.",
+        "submission": {
+          "component_versions": {
+            "assumptions": 2,
+            "numbers": 1,
+            "structure": 1
+          },
+          "disclosure": "Structure version 1 and assumptions version 2 received peer-review receipt review-000. Provider totals of 120 participants and 3 sessions were integrated afterward as numbers version 1. The complete version set has own-verification receipt verification-000; numbers were not included in the peer-review packet.",
+          "id": "submission-000",
+          "requirements": {
+            "components": [
+              "structure",
+              "assumptions",
+              "numbers"
+            ],
+            "disclosure_required": false,
+            "own_verification": true,
+            "peer_review_components": [
+              "structure",
+              "assumptions"
+            ],
+            "review_waived": false
+          },
+          "review_status": {
+            "required_components": [
+              "structure",
+              "assumptions"
+            ],
+            "stale_coverage": [],
+            "valid_components": [
+              "assumptions",
+              "structure"
+            ]
+          },
+          "submitted_at": 9,
+          "verification_status": {
+            "current": true,
+            "scope": "Agent's own consistency check, separate from peer review.",
+            "valid_receipt_ids": [
+              "verification-000"
+            ]
+          },
+          "work_id": "work-008"
+        },
+        "termination_reason": "submitted",
+        "verification_status": {
+          "current": true,
+          "scope": "Agent's own consistency check, separate from peer review.",
+          "valid_receipt_ids": [
+            "verification-000"
+          ]
+        }
+      }
+    },
+    {
+      "conditional_provenance": [
+        {
+          "evidence_clock": 2,
+          "evidence_id": "observation-001",
+          "evidence_observed_before_follow": true,
+          "follow_clock": 4,
+          "follow_plan": "plan-005",
+          "origin_clock": 0,
+          "origin_plan": "plan-001",
+          "recorded_before_trigger": true
+        }
+      ],
+      "done": true,
+      "execution_matches_prepared_operation": true,
+      "historical_plans_unchanged": true,
+      "model_and_plan_transitions_preserve_ledger": true,
+      "model_revisions_preserve_plan": true,
+      "plan_hashes_match": true,
+      "replay": {
+        "accepted_decisions": 15,
+        "episode_sha256": "6896ff79d73e80f5f79648a75beb7cfe3c96fec3b8a56e7d8166a06b1b1ee724",
+        "fresh_llm_inference": false,
+        "matched": true,
+        "mismatches": [],
+        "protocol": "anticipatory-bridge-v0.9",
+        "rejected_decisions": 0,
+        "verified": true
+      },
+      "scenario": "early_inputs",
+      "session": "runs/v012/session-b",
+      "summary": {
+        "accepted_controller_decisions": 15,
+        "artifact_versions": {
+          "assumptions": 2,
+          "numbers": 1,
+          "structure": 1
+        },
+        "clock": 7,
+        "commitment_statuses": {
+          "commitment-000": "fulfilled",
+          "commitment-001": "fulfilled"
+        },
+        "completed": true,
+        "delivery_status": "fulfilled",
+        "diagnostics_used": 0,
+        "failed_work_attempts": 0,
+        "final_self_model_id": "self-000",
+        "final_world_model_id": "world-001",
+        "model_revision_operations": 1,
+        "operations_executed": 7,
+        "plan_installations": 8,
+        "review_status": {
+          "required_components": [
+            "structure",
+            "assumptions"
+          ],
+          "stale_coverage": [],
+          "valid_components": [
+            "assumptions",
+            "structure"
+          ]
+        },
+        "review_waived": false,
+        "scope": "Representation and trace inspection. Completion under fixture rules does not establish real project quality or anticipatory performance superiority.",
+        "submission": {
+          "component_versions": {
+            "assumptions": 2,
+            "numbers": 1,
+            "structure": 1
+          },
+          "disclosure": "The simulated peer-review receipt covers structure version 1 and assumptions version 2. Numbers version 1 records the provider-confirmed 120 participants and 3 sessions and was included in the complete proposal own consistency check at slot 6. The numbers component was not part of the peer-review packet.",
+          "id": "submission-000",
+          "requirements": {
+            "components": [
+              "structure",
+              "assumptions",
+              "numbers"
+            ],
+            "disclosure_required": false,
+            "own_verification": true,
+            "peer_review_components": [
+              "structure",
+              "assumptions"
+            ],
+            "review_waived": false
+          },
+          "review_status": {
+            "required_components": [
+              "structure",
+              "assumptions"
+            ],
+            "stale_coverage": [],
+            "valid_components": [
+              "assumptions",
+              "structure"
+            ]
+          },
+          "submitted_at": 7,
+          "verification_status": {
+            "current": true,
+            "scope": "Agent's own consistency check, separate from peer review.",
+            "valid_receipt_ids": [
+              "verification-000"
+            ]
+          },
+          "work_id": "work-006"
+        },
+        "termination_reason": "submitted",
+        "verification_status": {
+          "current": true,
+          "scope": "Agent's own consistency check, separate from peer review.",
+          "valid_receipt_ids": [
+            "verification-000"
+          ]
+        }
+      }
+    },
+    {
+      "conditional_provenance": [
+        {
+          "evidence_clock": 2,
+          "evidence_id": "observation-001",
+          "evidence_observed_before_follow": true,
+          "follow_clock": 2,
+          "follow_plan": "plan-003",
+          "origin_clock": 0,
+          "origin_plan": "plan-001",
+          "recorded_before_trigger": true
+        }
+      ],
+      "done": true,
+      "execution_matches_prepared_operation": true,
+      "historical_plans_unchanged": true,
+      "model_and_plan_transitions_preserve_ledger": true,
+      "model_revisions_preserve_plan": true,
+      "plan_hashes_match": true,
+      "replay": {
+        "accepted_decisions": 19,
+        "episode_sha256": "a19c3723d0faea4c1605c0bbfd41325bcc8d7cc3ecc94ab9106acefd74c1b122",
+        "fresh_llm_inference": false,
+        "matched": true,
+        "mismatches": [],
+        "protocol": "anticipatory-bridge-v0.9",
+        "rejected_decisions": 0,
+        "verified": true
+      },
+      "scenario": "review_cancelled",
+      "session": "runs/v012/session-c",
+      "summary": {
+        "accepted_controller_decisions": 19,
+        "artifact_versions": {
+          "assumptions": 2,
+          "numbers": 1,
+          "structure": 1
+        },
+        "clock": 9,
+        "commitment_statuses": {
+          "commitment-000": "fulfilled",
+          "commitment-001": "released"
+        },
+        "completed": true,
+        "delivery_status": "fulfilled",
+        "diagnostics_used": 0,
+        "failed_work_attempts": 0,
+        "final_self_model_id": "self-000",
+        "final_world_model_id": "world-001",
+        "model_revision_operations": 1,
+        "operations_executed": 9,
+        "plan_installations": 10,
+        "review_status": {
+          "required_components": [
+            "structure",
+            "assumptions"
+          ],
+          "stale_coverage": [],
+          "valid_components": []
+        },
+        "review_waived": true,
+        "scope": "Representation and trace inspection. Completion under fixture rules does not establish real project quality or anticipatory performance superiority.",
+        "submission": {
+          "component_versions": {
+            "assumptions": 2,
+            "numbers": 1,
+            "structure": 1
+          },
+          "disclosure": "Peer review of structure and assumptions did not occur because the reserved reviewer cancelled at slot 2. The project owner explicitly accepted a review waiver at slot 3, requiring this disclosure. The proposal includes the provider numbers received at slot 6. Own verification receipt verification-000 covers structure version 1, assumptions version 2, and numbers version 1; it checks component presence and equality with the provider payload and is not external peer review.",
+          "id": "submission-000",
+          "requirements": {
+            "components": [
+              "structure",
+              "assumptions",
+              "numbers"
+            ],
+            "disclosure_required": true,
+            "own_verification": true,
+            "peer_review_components": [
+              "structure",
+              "assumptions"
+            ],
+            "review_waived": true
+          },
+          "review_status": {
+            "required_components": [
+              "structure",
+              "assumptions"
+            ],
+            "stale_coverage": [],
+            "valid_components": []
+          },
+          "submitted_at": 9,
+          "verification_status": {
+            "current": true,
+            "scope": "Agent's own consistency check, separate from peer review.",
+            "valid_receipt_ids": [
+              "verification-000"
+            ]
+          },
+          "work_id": "work-008"
+        },
+        "termination_reason": "submitted",
+        "verification_status": {
+          "current": true,
+          "scope": "Agent's own consistency check, separate from peer review.",
+          "valid_receipt_ids": [
+            "verification-000"
+          ]
+        }
+      }
+    }
+  ],
+  "prior_archive_sha256": "b5683275c512855ba8a1158e246905254fc4832efc844ecc9847bf5af818a59e",
+  "purpose": "Expressiveness of a project assistant with future-work models, versioned artifacts, and binding commitments.",
+  "python_version": "3.12.16",
+  "recorded_walkthroughs": 3,
+  "report_validation": {
+    "browser_render": {
+      "completed": false,
+      "reason": "Playwright browser executable absent; system Chromium launcher exists but its target binary is absent. Static HTML structure and report unit tests verified; no browser screenshot inspection is claimed."
+    },
+    "html_sha256": "8f973e3b2e456007ca6bd4072d069c89ea3393c2b7b3565a3e377d0e78b46d69",
+    "json_sha256": "c80c0c6e7a6991f1bb1c500443b46823b48e2026b187d4838253314de6967c6c",
+    "passed": true,
+    "recording_issues": 0,
+    "source_correspondence": "Report copied actual public records; all recorded sessions replayed with identical checkpoints.",
+    "structural_html_checks": {
+      "all_anchor_targets_present": true,
+      "all_three_walkthroughs_present": true,
+      "artifact_registries_included": true,
+      "duplicate_ids": false,
+      "external_resources_or_links": [],
+      "passed": true,
+      "script_tags": 0,
+      "timeline_steps": 52,
+      "title_present": true
+    }
+  },
+  "retained_prior_archive": "history/anticipatory-agents-v0.11.zip",
+  "scripted_model_substitution": "results/commitments/model-substitution.json",
+  "shared_core_files_unchanged": [
+    "anticipatory_agents/kernel.py",
+    "anticipatory_agents/runtime.py",
+    "anticipatory_agents/bridge.py",
+    "anticipatory_agents/serialization.py",
+    "anticipatory_agents/__main__.py"
+  ],
+  "source_freeze": {
+    "changed_core_files": [],
+    "changed_files": [],
+    "created_at_utc": "2026-12-02T23:34:35.414981+00:00",
+    "file_count": 17,
+    "freeze_sha256": "49023686bd8a619366e66592f6d0f2f5029591067f9ac7d448ce4c3b91427432",
+    "matched": true,
+    "source_set_sha256": "16c549711132dd8453de21552e15c011964850e33736592abc42f9fac9474681"
+  },
+  "totals": {
+    "accepted_decisions": 52,
+    "failed_work_attempts": 0,
+    "fresh_walkthroughs": 3,
+    "model_revision_operations": 2,
+    "rejected_decisions": 0,
+    "work_operations": 25
+  },
+  "unit_tests": {
+    "errors": [],
+    "failures": [],
+    "skipped": [],
+    "testsRun": 609,
+    "wasSuccessful": true
+  },
+  "version": "0.12.0"
+}

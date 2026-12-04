@@ -1,0 +1,70 @@
+{
+  "fresh_llm_inference_repeated_by_validation": false,
+  "frozen_causal_runtime_source_matches": {
+    "anticipatory_agents/reflective_agent.py": true,
+    "anticipatory_agents/reflective_bridge.py": true,
+    "anticipatory_agents/reflective_experiments.py": true,
+    "anticipatory_agents/reflective_models.py": true,
+    "anticipatory_agents/reflective_world.py": true
+  },
+  "interface_is_hardened_security_sandbox": false,
+  "legacy_source_and_test_files_unchanged": {
+    "anticipatory_agents/adaptive.py": true,
+    "anticipatory_agents/cost_model.py": true,
+    "anticipatory_agents/experiment.py": true,
+    "anticipatory_agents/experiment_v2.py": true,
+    "anticipatory_agents/experiment_v21.py": true,
+    "anticipatory_agents/policies.py": true,
+    "anticipatory_agents/provisional.py": true,
+    "anticipatory_agents/scenarios.py": true,
+    "anticipatory_agents/v21_cases.py": true,
+    "anticipatory_agents/v2_cases.py": true,
+    "anticipatory_agents/world.py": true,
+    "tests/test_adaptive.py": true,
+    "tests/test_cost_model.py": true,
+    "tests/test_experiment_v2.py": true,
+    "tests/test_experiment_v21.py": true,
+    "tests/test_policies.py": true,
+    "tests/test_provisional.py": true,
+    "tests/test_v21_cases.py": true,
+    "tests/test_world.py": true
+  },
+  "live_pilot": {
+    "accepted_decisions": 96,
+    "all_recorded_replays_match": true,
+    "anticipations": {
+      "condition_not_activated": 4,
+      "fulfilled": 5
+    },
+    "diagnostic_actions": 4,
+    "episodes": 6,
+    "expression_revisions": 1,
+    "fulfilled_model_revision_predictions": 3,
+    "fulfilled_next_action_only_predictions": 2,
+    "invalid_decisions": 0,
+    "reflection_actions": 0,
+    "revisions": 5,
+    "survived": 6,
+    "tokens_and_pure_inference_latency": "not measured by the file bridge",
+    "useful_work": 50
+  },
+  "live_provider": "Six fresh-context ChatGPT controller sessions through a public file bridge",
+  "optional_responses_api_adapter_tested": "offline mocked HTTP only",
+  "output_files_reproduce_byte_for_byte": {
+    "FINDINGS.md": true,
+    "baselines.json": true,
+    "interaction_check.json": true,
+    "live_pilot.json": true,
+    "reflective-agent-report.html": true,
+    "summary.json": true
+  },
+  "passed": true,
+  "release": "0.3.0",
+  "subjective_consciousness_assessed": false,
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 161,
+    "skipped": 0
+  }
+}

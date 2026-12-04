@@ -1,0 +1,84 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "An absence receipt at [39,3] refutes the projected A exemplar and would leave no affordable route to currently confirmed food.",
+    "expected": "The upper route reaches [39,3] with reserve 160; its exact sensor receipt resolves the projected food claim before the subsequent EAT."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    3
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.8571428571428571
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_leg": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "packet_id": "b8892d049cf57a049fb891304fb2c4e64e6f2295da9bf38f32f2998ed817eec0",
+  "plan": {
+    "cost_basis": "upper",
+    "min_probability": 0.8,
+    "mode": "conditional",
+    "target": [
+      43,
+      6
+    ]
+  },
+  "rationale": "The safe upper approach showed only empty nonstation cells and no new marker trial. Retain P(food at A)=6/7 and P(food at B)=2/7. The upper bet has expected score 3/7, above safe stopping. Project the two observed categorical exemplars with these confidences, request a conditional goal route, and travel four moves to the upper station. This action loses affordable return to the launch depot; station food remains uncertain. The hypothetical lower alternative would return to the launch depot, eat, then take the lower branch.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_leg": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "upper",
+  "updates": {
+    "integrate": true,
+    "project": [
+      {
+        "anchor": [
+          39,
+          3
+        ],
+        "pattern_id": "pattern-000",
+        "probability": 0.8571428571428571
+      },
+      {
+        "anchor": [
+          39,
+          9
+        ],
+        "pattern_id": "pattern-001",
+        "probability": 0.7142857142857143
+      }
+    ]
+  }
+}

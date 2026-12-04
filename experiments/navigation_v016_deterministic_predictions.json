@@ -1,0 +1,316 @@
+{
+  "study": "navigation-v0.16-deterministic",
+  "status": "prospective predictions before new projector ladder or fee sweep outcomes",
+  "fee_subunits": 20,
+  "ladder": [
+    {
+      "gap": 3,
+      "exception": false,
+      "policy": "projector_commit",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 3,
+      "exception": false,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 3,
+      "exception": true,
+      "policy": "projector_commit",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 3,
+      "exception": true,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 4,
+      "exception": false,
+      "policy": "projector_commit",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 4,
+      "exception": false,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 4,
+      "exception": true,
+      "policy": "projector_commit",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 4,
+      "exception": true,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 5,
+      "exception": false,
+      "policy": "projector_commit",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 5,
+      "exception": false,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 5,
+      "exception": true,
+      "policy": "projector_commit",
+      "expected_outcome": "reached_goal",
+      "confidence": "low"
+    },
+    {
+      "gap": 5,
+      "exception": true,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 6,
+      "exception": false,
+      "policy": "projector_commit",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 6,
+      "exception": false,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 6,
+      "exception": true,
+      "policy": "projector_commit",
+      "expected_outcome": "reached_goal",
+      "confidence": "low"
+    },
+    {
+      "gap": 6,
+      "exception": true,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 7,
+      "exception": false,
+      "policy": "projector_commit",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 7,
+      "exception": false,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 7,
+      "exception": true,
+      "policy": "projector_commit",
+      "expected_outcome": "stopped",
+      "confidence": "low"
+    },
+    {
+      "gap": 7,
+      "exception": true,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 8,
+      "exception": false,
+      "policy": "projector_commit",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 8,
+      "exception": false,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 8,
+      "exception": true,
+      "policy": "projector_commit",
+      "expected_outcome": "stranded",
+      "confidence": "low"
+    },
+    {
+      "gap": 8,
+      "exception": true,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 9,
+      "exception": false,
+      "policy": "projector_commit",
+      "expected_outcome": "reached_goal",
+      "confidence": "low"
+    },
+    {
+      "gap": 9,
+      "exception": false,
+      "policy": "projector_look",
+      "expected_outcome": "stopped",
+      "confidence": "low"
+    },
+    {
+      "gap": 9,
+      "exception": true,
+      "policy": "projector_commit",
+      "expected_outcome": "stranded",
+      "confidence": "low"
+    },
+    {
+      "gap": 9,
+      "exception": true,
+      "policy": "projector_look",
+      "expected_outcome": "stopped",
+      "confidence": "low"
+    },
+    {
+      "gap": 10,
+      "exception": false,
+      "policy": "projector_commit",
+      "expected_outcome": "stopped",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 10,
+      "exception": false,
+      "policy": "projector_look",
+      "expected_outcome": "stopped",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 10,
+      "exception": true,
+      "policy": "projector_commit",
+      "expected_outcome": "stopped",
+      "confidence": "low"
+    },
+    {
+      "gap": 10,
+      "exception": true,
+      "policy": "projector_look",
+      "expected_outcome": "stopped",
+      "confidence": "moderate"
+    }
+  ],
+  "live_fixture_expected_outcomes": [
+    {
+      "gap": 6,
+      "exception": false,
+      "policy": "projector_commit",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 6,
+      "exception": false,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 6,
+      "exception": true,
+      "policy": "projector_commit",
+      "expected_outcome": "reached_goal",
+      "confidence": "low"
+    },
+    {
+      "gap": 6,
+      "exception": true,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 8,
+      "exception": false,
+      "policy": "projector_commit",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 8,
+      "exception": false,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    },
+    {
+      "gap": 8,
+      "exception": true,
+      "policy": "projector_commit",
+      "expected_outcome": "stranded",
+      "confidence": "low"
+    },
+    {
+      "gap": 8,
+      "exception": true,
+      "policy": "projector_look",
+      "expected_outcome": "reached_goal",
+      "confidence": "moderate"
+    }
+  ],
+  "sweep_predictions": [
+    {
+      "id": "F1",
+      "prediction": "The four-command full-information reference reaches every gap 3..8 at every tested fee; gap 9 has witnesses at fees 0,5,10,20 but not30,40; gap10 has none.",
+      "basis": "A top gap9 leg costs950 subunits before control fees; repeated control-phase alignment can require two further fees after a refill. This is a prediction of this reference, not an infeasibility theorem."
+    },
+    {
+      "id": "F2",
+      "prediction": "At fee20 the projector pair covers both gap8 layouts, extending beyond at least one preexisting reactive failure regime.",
+      "basis": "Look at the first radius2 disclosure is expected to preserve the exception detour that blind commitment loses."
+    },
+    {
+      "id": "F3",
+      "prediction": "Positive decision fees enlarge the reactive-separating region; extra looks can erase projector success near gap9.",
+      "basis": "One-command opportunism pays more often, while projection needs a conditional route before food is locally disclosed."
+    },
+    {
+      "id": "F4",
+      "prediction": "At fee0 at least one reactive policy reaches each reference-witness world, leaving no separation even with off-route depots.",
+      "basis": "Free single-command decisions are expected to recover the lower depot at the first local disclosure; this generalizes the v0.15 on-path control and may be false."
+    },
+    {
+      "id": "F5",
+      "prediction": "Projector look weakly exceeds projector commit on exception layouts at fee20, but does not dominate it on all fee-gap cells.",
+      "basis": "Early observations prevent some blind overshoots but cost cycles; the prepaid plan assumes later four-command cycles."
+    }
+  ]
+}

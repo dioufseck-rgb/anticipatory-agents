@@ -1,0 +1,2 @@
+# The commitments domain, common bridge, replay, and HTML report use only Python's standard library.
+# Run with Python 3.10 or later. The full historical test suite has separate numerical dependencies.

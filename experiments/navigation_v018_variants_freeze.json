@@ -1,0 +1,22 @@
+{
+  "study": "navigation-v0.18-post-hoc-variants",
+  "frozen_at_utc": "2026-12-03T16:12:28.215799+00:00",
+  "before_first_variant_population_rollout": true,
+  "prediction_basis": "v0.16/v0.17 recordings, preserved baseline results, source inspection, and synthetic helper tests; no new variant population outcomes",
+  "status": "post-hoc hypotheses, prospectively fixed implementation and grid",
+  "files": {
+    "studies/navigation_v018_variants.py": "0659ff307ebeaf20c391f8963d49ec80c9229e4927e245cc51265f71fbfd4ea0",
+    "scripts/run_navigation_v018_variants.py": "2819d5c42118e303f6c1658cd5b48ac542d9e1d18d30776248d39e24b7e968d9",
+    "tests/test_navigation_v018_variants.py": "0294c71874ff6f8362f4e36315548dd616a965f91b5d5c3cd64a69b9129bc545",
+    "docs/V018_VARIANTS_PROTOCOL.md": "9c47dcd595985c4edd7849a1a943ba9cf1b4277bdb715f4d2c391784e585d47a",
+    "experiments/navigation_v018_variants_predictions.json": "3b0b6d17cc417a9b2ee86f26c77fecbea676f2a6ccb0fa6f43e8afba06458cdf",
+    "studies/navigation_v016_baselines.py": "63e694e62eec471fe20e55da183829478d990fb8b3e989bc15b80bb83abfb537",
+    "studies/navigation_v015_baselines.py": "b018fbf47168753c5ebdb2d0b2663a90f1a959c2837f63a1bb497bd5bb54db5d",
+    "anticipatory_agents/navigation_resource_agent.py": "bed2a5a3076c4cc84c57e15b06f26cc749cf2b872d9ec1d0b04c470a8a8de4e6",
+    "anticipatory_agents/navigation_resource_planner.py": "e36298452a2c801ab31510588661bebe95758e39b79260dbcdef412dc08c8e4e",
+    "anticipatory_agents/navigation_resource_cases.py": "05c2cae85e9da9b65f897a421ae97bd5d1961e97d12eed87290ae1adb0a317a5",
+    "anticipatory_agents/kernel.py": "b1ff31049c16c0a66d1ee7f1fd1b57ce58f6e622b46b0964cf0456d4c127b1e4",
+    "anticipatory_agents/runtime.py": "3abd18c7866018981e10d907d0688b17e1ea7cffc74e4e61ef9e25a8ed8f8cdc",
+    "anticipatory_agents/serialization.py": "5f2477c4627cc799df3cda8334ddde2145d932e0691ce2d016e25cc1152a97d6"
+  }
+}

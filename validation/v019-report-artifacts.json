@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "scope": "Static HTML structure, complete embedded-media identity, and root visual inspection of the actual poster and decoded first-turn frame. No browser-layout test claimed.",
+  "report_bytes": 1878675,
+  "report_sha256": "41f3992598f69eb48e6b540741831b3876528c7f9c8710fb521596f57d58549f",
+  "findings_sha256": "0bd2ac67833e763146d87fd69fb6385ee13573ab54db0e915ac592860dc978a2",
+  "embedded_video_bytes": 1304392,
+  "embedded_video_sha256": "f0160232a3aa0b00a053f761994a5282939bc5422d36cf0fe52a6b78ed2bd9be",
+  "embedded_poster_sha256": "762cf78cf2ac9b3bed33cf8e0c18daa8181b84f654ed7445d4cfff1e84c31aa4",
+  "table_rows_including_headers": [
+    5,
+    3,
+    13,
+    6
+  ],
+  "video_controls": true,
+  "autoplay": false,
+  "builder_sha256": "5d216b5dbf9bebc1127b6a31a88e6a7a223ca70bda47c1e66b0c1de69f0486ba"
+}

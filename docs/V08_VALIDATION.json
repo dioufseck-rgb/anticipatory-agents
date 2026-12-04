@@ -1,0 +1,89 @@
+{
+  "audit_document_race_disclosed": true,
+  "checked_at_utc": "2026-12-02T13:34:08.388638+00:00",
+  "control_episodes": 16,
+  "exact_transcript_replays": 4,
+  "figures": {
+    "browser_css_layout_inspected": false,
+    "inspected": [
+      "assets/contact-results-v0.8.png",
+      "assets/contact-predictions-v0.8.png"
+    ],
+    "method": "Direct image inspection of the saved PNG files.",
+    "result": "Readable axes, legends, labels, route annotations and captions; comparison legend spacing corrected before final inspection."
+  },
+  "fresh_llm_contexts_distinct": true,
+  "frozen_checkpoints": 3,
+  "frozen_continuations": 15,
+  "frozen_runtime_and_protocol_match": true,
+  "independent_physical_and_provenance_audit": {
+    "counts": {
+      "branch_observations": 105,
+      "branch_physical_attempts": 105,
+      "branches": 15,
+      "checkpoints": 3,
+      "controls_episodes": 16,
+      "controls_successes": 16,
+      "diagnostics": 10,
+      "live_episodes": 4,
+      "live_successes": 4,
+      "observations": 224,
+      "physical_attempts": 224
+    },
+    "failures": [],
+    "preservation": {
+      "frozen_source_files": 25,
+      "preserved_prior_python_files": 90,
+      "prior_archive_sha256": "77b029726d0a9cecb63d3d7dc41b0681fc13107a255cafbc33593656d89fd723",
+      "prior_restored_tree_also_checked": true
+    },
+    "schema": "contact-independent-validation-v0.8",
+    "scope": "Independent algebra/record/hash audit; no runtime, planner or policy execution.",
+    "successful": true
+  },
+  "live_episodes": 4,
+  "no_consciousness_or_general_superiority_claim": true,
+  "prefreeze_tests": {
+    "declared_case_policy_outcomes_seen": false,
+    "elapsed_seconds": 25.326,
+    "errors": 0,
+    "failures": 0,
+    "scope": "Full inherited test suite plus new contact fixtures; no declared V0.8 policy episode.",
+    "skipped": 0,
+    "successful": true,
+    "tests_run": 454
+  },
+  "report_javascript": {
+    "browser_layout_css_or_visual_rendering_checked": false,
+    "checkpoint_branch_rows_checked": 15,
+    "checkpoints_checked": 3,
+    "controls_checked": [
+      "both selectors",
+      "every frame slider value",
+      "previous/start clamp",
+      "next/end clamp",
+      "play/end restart",
+      "manual pause",
+      "slider pauses playback",
+      "record change pauses playback",
+      "out-of-range frame clamp",
+      "truth overlay",
+      "five lab example buttons",
+      "lab sliders",
+      "gait support windows"
+    ],
+    "embedded_png_figures": 2,
+    "external_asset_dependencies": 0,
+    "frames_checked": 274,
+    "half_even_rounding_cases_checked": 9,
+    "independent_contact_equation_checks": 1746,
+    "lab_examples_checked": 5,
+    "method": "Actual embedded JavaScript compiled and executed in Node vm against a minimal DOM test double; exact data and equation checks.",
+    "records_checked": 20,
+    "successful": true,
+    "truth_overlays_checked": 274,
+    "unique_html_ids": 42
+  },
+  "schema": "contact-release-validation-v0.8",
+  "successful": true
+}

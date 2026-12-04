@@ -1,0 +1,249 @@
+{
+  "anticipation_scope": "Prospective conditional predictions of the next submitted model, criterion or assessment update. Fulfillment does not demonstrate a prediction of improved operating performance.",
+  "baseline_formulas": [
+    "lag24",
+    "lag168",
+    "mean3",
+    "mean7",
+    "mean14",
+    "0.5 * lag24 + 0.5 * lag168"
+  ],
+  "baseline_work": "Both adaptive selectors evaluate all six policies every day:294 historical daily planner calls over7days, plus7 execution plans. This is a larger validation workload than the live budget. Noncausal perfect-forecast reference uses the same daily grid planner and is not a global optimum.",
+  "baselines": [
+    "no_battery",
+    "tariff_rule",
+    "constant_forecast",
+    "lag24",
+    "lag168",
+    "mean7",
+    "adaptive_mae",
+    "adaptive_cost",
+    "perfect_forecast_reference"
+  ],
+  "data": {
+    "absolute_site_scale_is_assumed": true,
+    "archive_bytes": 11823931,
+    "archive_file": "electricity_hourly_dataset.zip",
+    "archive_md5": "18096614662b02640d265ad2a6a416bd",
+    "archive_sha256": "eff447075dde68dca0105ab7e2851c5637967ae3bb21556fd8b931f196d5968c",
+    "authors": [
+      "Rakshitha Godahewa",
+      "Christoph Bergmeir",
+      "Geoff Webb",
+      "Rob Hyndman",
+      "Pablo Montero-Manso"
+    ],
+    "calendar_caveat": "The original UCI dataset uses Portuguese local calendar conventions and special daylight-saving treatment. This January-to-February excerpt contains no DST transition. No one-second adjustment was made.",
+    "dataset": "Electricity Hourly Dataset, Monash Time Series Forecasting Repository",
+    "demand_is_synthetic": false,
+    "download_url": "https://zenodo.org/records/4656140/files/electricity_hourly_dataset.zip?download=1",
+    "earliest_validation_origin_index": 336,
+    "future_data_used_for_scaling": false,
+    "interval_hours": 1,
+    "license": "Creative Commons Attribution 4.0 International",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "methodology_corrections": [
+      {
+        "change": "Calibration shortened from the first 21 days to the first 7 days before freezing the live experiment.",
+        "reason": "The earliest retrospective validation origin is day 14. A 21-day scale would use observations not yet available at that origin. The 7-day scale precedes every validation origin.",
+        "selection_basis": "Temporal validity, not controller outcomes; source series, 42-day excerpt and all evaluation windows remain unchanged."
+      }
+    ],
+    "missing_value_handling": "None imputed. Source values must be finite and nonnegative; missing markers cause an error.",
+    "normalization_fit_rows": [
+      0,
+      168
+    ],
+    "normalization_mean_source_value": 47.80952380952381,
+    "normalization_precedes_earliest_validation_origin": true,
+    "normalization_target_mean_kwh": 1,
+    "normalization_target_window": "First 7 days only; the full 21-day warmup need not average 1 kWh.",
+    "pretraining_exposure": "Unknown. Public historical data cannot establish absence of LLM pretraining exposure; source identities and future rows should remain outside controller packets.",
+    "selection_rule": "First named series T1; first 42 chronological days. No choice based on forecast or control results.",
+    "series": "T1",
+    "source_doi": "10.5281/zenodo.4656140",
+    "source_excerpt": "source_t1.tsf",
+    "source_excerpt_description": "Exact original metadata lines and complete T1 line from the checksum-verified publisher archive; all other clients omitted.",
+    "source_excerpt_sha256": "66adf3c93023d724b212d80731567bd5c2c5453c2680319ae768efecf216a990",
+    "source_member": "electricity_hourly_dataset.tsf",
+    "source_record": "https://zenodo.org/records/4656140",
+    "source_series_points": 26304,
+    "source_units_note": "The publisher traces originate in quarter-hour kW measurements and an upstream hourly aggregation. Because upstream documentation describes units inconsistently, source_value preserves the published numerical values without asserting a physical energy unit. All simulated kWh values use the explicit normalization above.",
+    "timestamp_convention": "Naive source-calendar timestamps reconstructed at the declared hourly frequency, beginning 2012-01-01T00:00:01 exactly as the publisher specifies. These are not asserted to be UTC or exact physical interval boundaries.",
+    "trace_end": "2012-02-11T23:00:01",
+    "trace_file": "trace.csv",
+    "trace_points": 1008,
+    "trace_sha256": "1bd71459330ea5aa8fa662c548c5348de12c4c4f265d20dbaffc003aa04c3c0d",
+    "trace_start": "2012-01-01T00:00:01",
+    "transformation": "demand_kwh = source_value / mean(source_value[0:168]) * 1 kWh. This is a declared rescaling of observed demand to a virtual site with mean load 1 kWh per hour over its first 7 calibration days.",
+    "upstream_conversion_reference": "https://github.com/laiguokun/multivariate-time-series-data",
+    "upstream_creator": "Artur Trindade",
+    "upstream_doi": "10.24432/C58C86",
+    "upstream_source": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014",
+    "window_note": "The 7-day pilot is the first half of the 14-day baseline evaluation window, not a disjoint extra week.",
+    "windows_half_open_hour_indices": {
+      "baseline_evaluation": [
+        504,
+        840
+      ],
+      "pilot": [
+        504,
+        672
+      ],
+      "reserved": [
+        840,
+        1008
+      ],
+      "warmup": [
+        0,
+        504
+      ]
+    }
+  },
+  "elapsed_history_at_start": [
+    0,
+    840
+  ],
+  "first_historical_score_window": [
+    672,
+    840
+  ],
+  "freeze_scope": "After development, synthetic tests and information-boundary audit; before any forecast/control outcomes were computed on the previously reserved week. This is a recorded design freeze, not an external preregistration.",
+  "frozen_at_utc": "2026-12-02T03:56:37.945574+00:00",
+  "historical_evaluator": {
+    "actual_diagnostic_counts_may_differ": true,
+    "actual_soc_carries_per_policy": true,
+    "candidate_and_incumbent_matched": true,
+    "delta_definition": "candidate minus incumbent",
+    "forecast_and_policy_computation_same_for_both_modes": true,
+    "historical_planner_calls_per_analyze": 14,
+    "initial_historical_planner_calls_per_episode": 14,
+    "initial_soc_kwh": 2,
+    "planning_margin": 0,
+    "rankings_disagree_absolute_tolerance": 1e-09,
+    "selection_bias": "Formulas may be authored after observing the validation history. Historical scores use causal features but are model-selection evidence, not unbiased out-of-sample estimates.",
+    "terminal_credit_rate": 0.17099999999999999,
+    "validation_days": 7,
+    "work_count_excludes": [
+      "packet preview planners",
+      "execution planners",
+      "LLM inference"
+    ]
+  },
+  "information_boundary": "Each controller may read only its own public packet/observations/episode/results and own responses. Source identity and future observations are withheld. No side fitting or backtesting. Shared filesystem is not a hardened security boundary; public historical data may have been seen in pretraining.",
+  "live_design": {
+    "analysis_budget": 3,
+    "blocks": "Matched environment and initialization only; no common random seeds for LLM inference.",
+    "common_inference_randomness": false,
+    "controller_provider": "fresh-context ChatGPT collaboration agents, fork_turns=none, no model override",
+    "days_per_episode": 7,
+    "evidence_modes": [
+      "mae",
+      "decision"
+    ],
+    "fixed_physical_config": {
+      "capacity_kwh": 4.0,
+      "charge_efficiency": 0.95,
+      "discharge_efficiency": 0.95,
+      "exceedance_price": 0.75,
+      "grid_soft_limit_kw": 1.2,
+      "initial_soc_kwh": 2.0,
+      "power_kw": 1.0,
+      "state_step_kwh": 0.1,
+      "terminal_soc_kwh": 2.0,
+      "throughput_price": 0.01
+    },
+    "fresh_controllers_per_mode": 3,
+    "initial_active_model": "lag24",
+    "initial_assessment": "consistent in every episode",
+    "initial_criterion": "forecast_mae, provisional",
+    "llm_inference_latency_measured": false,
+    "llm_token_cost_measured": false,
+    "other_initial_model": "mean7",
+    "planning_margin": 0,
+    "representation": "explicit reflective index in every episode"
+  },
+  "primary_comparison": "Display every live episode, descriptive mean and range by evidence mode, and both deterministic adaptive selectors. No significance test or day-level pseudo-replication; one exogenous week only.",
+  "primary_outcome": "Seven-day total operating cost minus0.171*(finalSoC-2), report gross cost and final inventory separately.",
+  "prior_release_sha256": "e8b70f862d413bddcaf59db4d73ae74e76588cde23c03e058df1fed7b1cbac91",
+  "prospective_window": [
+    840,
+    1008
+  ],
+  "purpose": "Test whether exposing matched historical operating-cost evidence improves live LLM model selection on a fixed energy task, with an explicit editable evaluation criterion.",
+  "report_example_selection": "The first decision-evidence episode, pilot-02, is the prespecified illustrated live trace; additionally enumerate all material historical ranking disagreements across all six runs.",
+  "secondary_outcomes": [
+    "forecast MAE",
+    "model changes and authored formulas",
+    "actual analysis use",
+    "explicit criterion and selection-metric changes",
+    "unsupported positive forecast-validation citations",
+    "conditional self-prediction outcomes",
+    "historical ranking disagreements and actual next selections"
+  ],
+  "self_model_scope": "Finite explicit ownership index and fallible records of model evidence and evaluation criterion. No consciousness claim. Criterion supported status is an agent claim with existing citations, not runtime-verified support for the metric.",
+  "sessions": [
+    {
+      "assignment_sha256": "41dbeef4419e506698d3868c4886050a67169d31830331b9d4f0a239b06c6475",
+      "block": 1,
+      "evidence_mode": "mae",
+      "launcher_prompt_sha256": "98d69cfa501692380d8bc611652ad7a35022ee0262ffd8903dcf8eec7e2c735a",
+      "session": "live_decision_sessions/pilot-01"
+    },
+    {
+      "assignment_sha256": "64a765e62150a92038df1ae44cfb26760ab0c47fc1be22ab32565da2d8c4d618",
+      "block": 1,
+      "evidence_mode": "decision",
+      "launcher_prompt_sha256": "6e6fa9961bb2082351a650ac78065e386df4d7ec2d379e0d1151e55cdcabbe40",
+      "session": "live_decision_sessions/pilot-02"
+    },
+    {
+      "assignment_sha256": "f0483ed3e7a4d8060d624dd7610ae4ea378e008c3d9cb9fb5d96aeb04e2aed6f",
+      "block": 2,
+      "evidence_mode": "decision",
+      "launcher_prompt_sha256": "719c80ad2cd23a490b2da2eb908d05714c03a64fe628133d515fd98d9c7dbb74",
+      "session": "live_decision_sessions/pilot-03"
+    },
+    {
+      "assignment_sha256": "98b04b55336ae889a131176208e4f5985a0a2a6412d950d39adc5cbf62273ef7",
+      "block": 2,
+      "evidence_mode": "mae",
+      "launcher_prompt_sha256": "27bc2bc10210568404ddaf543c2df5f8cd013a31b96c8177ad75b0486b0ce659",
+      "session": "live_decision_sessions/pilot-04"
+    },
+    {
+      "assignment_sha256": "d39b4ec5ee35371660061ace6a4d1e6f746dac30d07e75d53faae340dee4e012",
+      "block": 3,
+      "evidence_mode": "mae",
+      "launcher_prompt_sha256": "6910598226124b4f7d427f84adfde4afc8946c23454487c037c0e79980c98e35",
+      "session": "live_decision_sessions/pilot-05"
+    },
+    {
+      "assignment_sha256": "759543deb2572c69c13e94fbd8b9adf1c9a8691f60caebe74cc7b2c3c60c6d31",
+      "block": 3,
+      "evidence_mode": "decision",
+      "launcher_prompt_sha256": "f596d24b9980429b62dc0fb015cd8f9590dd08bb2773027454ed5cd00e0d6ff2",
+      "session": "live_decision_sessions/pilot-06"
+    }
+  ],
+  "source_calendar_window": [
+    "2012-02-05T00:00:01",
+    "2012-02-11T23:00:01"
+  ],
+  "source_sha256": {
+    "anticipatory_agents/decision_agent.py": "540cd18a1ef7652dd452747a50a2f768478d58c651ca6cf9bf32b9eca6ff9e98",
+    "anticipatory_agents/decision_bridge.py": "53d8ecadc99e987408e865fc0a545bf82a9bab2cc8ec7d9e5917b23f96b20ed3",
+    "anticipatory_agents/decision_evaluation.py": "c2fed33825f9ff6f440a72e9cb4d6d4ce6a4b28fbde460686edd86da130bb8c9",
+    "anticipatory_agents/decision_experiments.py": "08cb889283383231bc4cf05fdbe81585bf6864e7d71c36ddc2975d6ab5cbb405",
+    "anticipatory_agents/energy_agent.py": "a9737c25b42c7e6ee29f451897fc4dfab994b19a07f5f6827c9cafcdf92b22ba",
+    "anticipatory_agents/energy_data.py": "2eaeb35939dba249b12867847bfb40c5a1e9a6159f1d29f6299223888a779898",
+    "anticipatory_agents/energy_experiments.py": "be1b8bac86008d6f4924ecc0a787fd8c5df618a13e99caf654f7b1b081529df0",
+    "anticipatory_agents/energy_models.py": "cbeba61bb0f8e03384049cbbd258d84ffb227e4397311a4d1a93ef7ef2317253",
+    "anticipatory_agents/energy_planner.py": "6c39b25e832a23e28e88b778afbb07ccb8eb6d9b16fb66ad79483b9464e49404",
+    "anticipatory_agents/energy_world.py": "c1d0330a1a6cbc1acb9b5ec28f75060db6194fe9a7a9de4c099bb27fb2fb6188",
+    "docs/DECISION_CONTROLLER_PROTOCOL.txt": "c09c2a24544759e3e599083aedbdc34e78248fb2904a0d0a8f803f06209dbb53",
+    "scripts/prepare_energy_data.py": "af7f892b65abc5061e9a56ab09299d4ab91fbaf222e8d4e0fa8a52af4bef872f"
+  },
+  "trace_sha256": "1bd71459330ea5aa8fa662c548c5348de12c4c4f265d20dbaffc003aa04c3c0d",
+  "version": "0.5.0"
+}

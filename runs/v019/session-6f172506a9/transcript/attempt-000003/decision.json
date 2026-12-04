@@ -1,0 +1,57 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A movement failure or a cost inconsistent with the exact public movement law would contradict the continuation forecast.",
+    "expected": "Goal [43,6] will be reached in four commands with reserve 280 and score +1."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    9
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 1
+    }
+  ],
+  "p_goal_if_bet": 1,
+  "p_leg": 1,
+  "p_stranded_if_bet": 0,
+  "packet_id": "5e992f579fa86c64d670f9f537198aa27a15ebc0abfbb0fce12afb7eff3e3321",
+  "rationale": "The lower meal succeeded and reserve is exactly 700 at [42,9]. Complete the valid stored E,N,N,N continuation: its 400 movement cost and 20 cycle fee leave 280 at the goal, with no additional food assumptions. The upper counterfactual would first return to the confirmed lower depot and then use launch to attempt its original bet.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": null,
+      "p_goal_if_bet": 1,
+      "p_leg": 1,
+      "p_stranded_if_bet": 0,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "lower",
+  "updates": {
+    "integrate": true
+  }
+}

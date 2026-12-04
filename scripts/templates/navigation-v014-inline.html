@@ -1,0 +1,153 @@
+<div id="navigation-construction">
+  <style>
+    #navigation-construction { display: grid; gap: calc(var(--font-size-base) * 0.75); }
+    #navigation-construction .nc-heading { padding-inline-end: 90px; }
+    #navigation-construction .nc-map { width: 100%; min-width: 0; }
+    #navigation-construction .nc-map svg { display: block; width: 100%; }
+    #navigation-construction .nc-legend { display: flex; flex-wrap: wrap; gap: calc(var(--font-size-base) * 0.35) calc(var(--font-size-base) * 1); }
+    #navigation-construction .nc-legend[hidden] { display: none; }
+    #navigation-construction .nc-key { display: inline-flex; align-items: center; gap: calc(var(--font-size-base) * 0.3); }
+    #navigation-construction .nc-swatch { width: 13px; height: 13px; display: inline-block; }
+    #navigation-construction .nc-wall { background: var(--foreground); opacity: 0.65; }
+    #navigation-construction .nc-free { background: var(--muted); border: 1px solid var(--border); }
+    #navigation-construction .nc-prediction { background: repeating-linear-gradient(135deg, transparent, transparent 3px, var(--viz-series-1) 3px, var(--viz-series-1) 4px); }
+    #navigation-construction .nc-pending { background: var(--viz-series-2); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+    #navigation-construction .nc-route { height: 3px; background: var(--viz-series-3); }
+    #navigation-construction .nc-labels { display: flex; flex-wrap: wrap; gap: calc(var(--font-size-base) * 0.3) calc(var(--font-size-base) * 1); }
+    #navigation-construction .nc-map text { fill: var(--foreground); font-weight: 400; }
+  </style>
+  <h3 class="nc-heading">A map constructed through experience</h3>
+  <div class="viz-controls">
+    <label class="form-label">Territory
+      <select class="form-select" id="nc-case"></select>
+    </label>
+    <label class="form-label">View
+      <select class="form-select" id="nc-view">
+        <option value="model">Agent's working map</option>
+        <option value="truth">Actual territory · retrospective</option>
+      </select>
+    </label>
+  </div>
+  <div class="nc-labels text-small tabular-nums" aria-live="polite">
+    <span id="nc-stage"></span><span id="nc-tick"></span>
+  </div>
+  <div class="viz-row">
+    <button class="btn" type="button" id="nc-previous">Previous</button>
+    <button class="btn" type="button" id="nc-next">Next</button>
+    <label class="form-label" for="nc-step" id="nc-step-label">Recorded decision</label>
+  </div>
+  <input class="form-range" type="range" id="nc-step" min="0" value="0" aria-labelledby="nc-step-label">
+  <div class="nc-map" id="nc-map"></div>
+  <div class="nc-legend text-small" id="nc-legend" aria-label="Map legend">
+    <span class="nc-key"><i class="nc-swatch nc-wall" aria-hidden="true"></i>Observed wall</span>
+    <span class="nc-key"><i class="nc-swatch nc-free" aria-hidden="true"></i>Observed free</span>
+    <span class="nc-key"><i class="nc-swatch nc-prediction" aria-hidden="true"></i>Prediction · × if blocked</span>
+    <span class="nc-key">· Unknown</span>
+    <span class="nc-key"><i class="nc-swatch nc-pending" aria-hidden="true"></i>Sensed, pending integration</span>
+    <span class="nc-key"><i class="nc-swatch nc-route" aria-hidden="true"></i>Prepared route</span>
+    <span class="nc-key">● Agent · ◇ Goal</span>
+  </div>
+  <div class="nc-labels text-small tabular-nums" id="nc-state" aria-live="polite"></div>
+  <script>
+  (() => {
+    const root = document.getElementById('navigation-construction');
+    const get = id => root.querySelector('#' + id);
+    const runs = __NAVIGATION_DATA__;
+    const ns = 'http://www.w3.org/2000/svg';
+    const nodes = {run:get('nc-case'),view:get('nc-view'),step:get('nc-step'),
+      previous:get('nc-previous'),next:get('nc-next'),stage:get('nc-stage'),
+      tick:get('nc-tick'),label:get('nc-step-label'),map:get('nc-map'),state:get('nc-state'),legend:get('nc-legend')};
+    let selected = runs.findIndex(r => r.condition === 'exception_upper');
+    if (selected < 0) selected = 0;
+    let index = 0;
+    function el(tag, attributes = {}, text) {
+      const item = document.createElementNS(ns, tag);
+      for (const [key,value] of Object.entries(attributes)) item.setAttribute(key, value);
+      if (text !== undefined) item.textContent = text;
+      return item;
+    }
+    function draw(run, f, actual) {
+      const rows = actual ? run.truth : f.g;
+      const width = Math.max(240, nodes.map.clientWidth || root.clientWidth || 736);
+      const left = 22, top = 24, pad = 5;
+      const cell = (width - left - pad) / rows[0].length;
+      const height = top + cell * rows.length + pad;
+      const svg = el('svg', {viewBox:`0 0 ${width} ${height}`,role:'img',
+        'aria-label':`${actual ? 'Retrospective actual territory' : 'Agent working map'}, after ${index} accepted decisions, tick ${f.tick}; ${f.counts[0]} observed, ${f.counts[1]} predicted and ${f.counts[3]} unknown cells.`});
+      svg.appendChild(el('title', {}, actual ? 'Actual territory: unavailable to the live controller' : 'Recorded native spatial model'));
+      const defs = el('defs');
+      const pattern = el('pattern',{id:'nc-hatch',width:6,height:6,patternUnits:'userSpaceOnUse'});
+      pattern.appendChild(el('path',{d:'M-1 1 L1 -1 M0 6 L6 0 M5 7 L7 5',fill:'none',stroke:'var(--viz-series-1)','stroke-width':1,opacity:0.65}));
+      defs.appendChild(pattern);svg.appendChild(defs);
+      const pending = new Set(actual ? [] : f.pending.map(p => p.join(',')));
+      const point = p => [left + (p[0]+0.5)*cell,top + (p[1]+0.5)*cell];
+      const axisStep = width < 500 ? 12 : width < 800 ? 6 : 4;
+      for (let x=0; x<rows[0].length; x++) {
+        if (x%axisStep===0 || x===rows[0].length-1) {
+          if (x!==rows[0].length-1 || x%axisStep===0 || x%axisStep>=2) {
+            svg.appendChild(el('text',{x:left+(x+0.5)*cell,y:14,'text-anchor':'middle','font-size':12},x));
+          }
+        }
+      }
+      for (let y=0; y<rows.length; y++) {
+        if (cell>=13 || y%2===0) svg.appendChild(el('text',{x:10,y:top+(y+0.5)*cell+4,'text-anchor':'middle','font-size':12},y));
+        for (let x=0; x<rows[y].length; x++) {
+          const status = actual ? 'O' : f.s[y][x];
+          const blocked = rows[y][x]==='#';
+          const px = left+x*cell, py = top+y*cell, gap = cell>12 ? 1 : 0.5;
+          const rect = {x:px+gap/2,y:py+gap/2,width:cell-gap,height:cell-gap};
+          svg.appendChild(el('rect',{...rect,fill:status==='O' ? (blocked ? 'var(--foreground)' : 'var(--muted)') : 'var(--background)',opacity:status==='O'&&blocked ? 0.65 : 1,stroke:'var(--border)','stroke-width':0.45}));
+          if (status==='P') {
+            svg.appendChild(el('rect',{...rect,fill:'var(--viz-series-1)',opacity:0.12}));
+            svg.appendChild(el('rect',{...rect,fill:'url(#nc-hatch)'}));
+            if(blocked) {
+              const d = cell*0.25;
+              svg.appendChild(el('path',{d:`M${px+d} ${py+d} L${px+cell-d} ${py+cell-d} M${px+cell-d} ${py+d} L${px+d} ${py+cell-d}`,stroke:'var(--foreground)','stroke-width':1,fill:'none'}));
+            }
+          }
+          if (status==='?' || status==='C') svg.appendChild(el('circle',{cx:px+cell/2,cy:py+cell/2,r:status==='C'?2:0.8,fill:status==='C'?'var(--viz-series-4)':'var(--muted-foreground)',opacity:status==='C'?0.8:0.5}));
+          if (pending.has(x+','+y)) {
+            const d = Math.min(6,cell*0.45);
+            svg.appendChild(el('path',{d:`M${px+cell-gap} ${py+gap} h${-d} l${d} ${d} Z`,fill:'var(--viz-series-2)'}));
+          }
+        }
+      }
+      if (f.trail.length>1) svg.appendChild(el('polyline',{points:f.trail.map(p=>point(p).join(',')).join(' '),fill:'none',stroke:'var(--muted-foreground)','stroke-width':1.3,'stroke-dasharray':'2 4',opacity:0.5}));
+      if (!actual && f.r.length>1) svg.appendChild(el('polyline',{points:f.r.map(p=>point(p).join(',')).join(' '),fill:'none',stroke:'var(--viz-series-3)','stroke-width':2,'stroke-dasharray':f.valid==='invalid'?'5 4':'none'}));
+      if (!actual) for (const p of f.bad) {
+        const [cx,cy]=point(p), radius=Math.max(3,cell*0.37);
+        svg.appendChild(el('circle',{cx,cy,r:radius,fill:'none',stroke:'var(--destructive)','stroke-width':2}));
+      }
+      const [gx,gy] = point(run.goal), gr=Math.min(8,Math.max(5,cell*0.39));
+      svg.appendChild(el('path',{d:`M${gx} ${gy-gr} L${gx+gr} ${gy} L${gx} ${gy+gr} L${gx-gr} ${gy} Z`,fill:'var(--background)',stroke:'var(--foreground)','stroke-width':1.5}));
+      const [ax,ay]=point(f.p), ar=Math.min(8,Math.max(4,cell*0.37));
+      svg.appendChild(el('circle',{cx:ax,cy:ay,r:ar,fill:'var(--foreground)',stroke:'var(--background)','stroke-width':1.2}));
+      nodes.map.replaceChildren(svg);
+    }
+    function render() {
+      const run=runs[selected];index=Math.max(0,Math.min(index,run.frames.length-1));
+      const f=run.frames[index];nodes.run.value=String(selected);
+      nodes.step.max=run.frames.length-1;nodes.step.value=index;
+      nodes.previous.disabled=index===0;nodes.next.disabled=index===run.frames.length-1;
+      nodes.stage.textContent=f.stage;nodes.tick.textContent=`Tick ${f.tick}`;
+      nodes.label.textContent=`After ${index} / ${run.frames.length-1} decisions`;
+      const actual=nodes.view.value==='truth';
+      nodes.legend.hidden=actual;
+      const values=actual ? ['Retrospective truth · never shown during navigation'] : [
+        `${f.counts[0]} observed`,`${f.counts[1]} predicted`,
+        ...(f.counts[2]?[`${f.counts[2]} conflicts`]:[]),`${f.counts[3]} unknown`,
+        `Route: ${f.valid}`,...(f.bad.length?[`${f.bad.length} newly contradicted cells (ringed)`]:[])];
+      nodes.state.replaceChildren(...values.map(value=>{const span=document.createElement('span');span.textContent=value;return span;}));
+      draw(run,f,actual);
+    }
+    runs.forEach((run,i)=>{const option=document.createElement('option');option.value=i;option.textContent=run.name;nodes.run.appendChild(option);});
+    nodes.run.addEventListener('change',()=>{selected=Number(nodes.run.value);index=0;render();});
+    nodes.view.addEventListener('change',render);
+    nodes.step.addEventListener('input',()=>{index=Number(nodes.step.value);render();});
+    nodes.previous.addEventListener('click',()=>{index--;render();});
+    nodes.next.addEventListener('click',()=>{index++;render();});
+    if (typeof ResizeObserver!=='undefined') new ResizeObserver(()=>render()).observe(nodes.map);
+    render();
+  })();
+  </script>
+</div>

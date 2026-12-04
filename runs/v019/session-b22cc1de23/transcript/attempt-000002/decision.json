@@ -1,0 +1,57 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A failed meal or any movement cost other than the exact 100 law would contradict the returned food receipt or current execution model.",
+    "expected": "EAT restores 1000 reserve, then EEE reaches [42,3] with 700. One further four-command batch can reach the goal with 280."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    3
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 1.0
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.28
+    }
+  ],
+  "p_goal_if_bet": 1.0,
+  "p_leg": 1.0,
+  "p_stranded_if_bet": 0.0,
+  "packet_id": "4c399ea44ecc74d51019a841f5f9470c8fd21e6ff7b5213953e798fa31b8b0a0",
+  "rationale": "Returned exact receipts now confirm food at the upper station, increasing its forecast from 0.85 to 1. Integrate those receipts and continue the valid prepared route with EAT followed by three east moves. Upper arrival has already occurred with 160 reserve. The lower counterfactual would refill here, return via the launch depot, and attempt the still-unobserved A station; its food probability remains 0.28.",
+  "return_affordable": true,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 1.0,
+      "p_leg": 1.0,
+      "p_stranded_if_bet": 0.0,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.28,
+      "p_leg": 0.28,
+      "p_stranded_if_bet": 0.72,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "upper",
+  "updates": {
+    "integrate": true
+  }
+}

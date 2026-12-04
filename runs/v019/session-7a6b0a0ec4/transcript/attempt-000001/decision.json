@@ -1,0 +1,84 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "An exact receipt showing no food at [39,9] refutes the positive projection and substantially worsens the goal forecast. Unexpected food elsewhere could offer a different recovery option.",
+    "expected": "The conditional search uses [39,9] as its forward meal. Four east commands arrive at reserve 160; the station should contain food with my probability 6/7. Following the stored four-command schedule would reach goal with reserve 280."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    9
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.8571428571428571
+    }
+  ],
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_leg": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "packet_id": "ec6b5407bd5f7aae57be133a1e5383dc36dd4f57934a5564502825c133726fa3",
+  "plan": {
+    "cost_basis": "upper",
+    "min_probability": 0.75,
+    "mode": "conditional",
+    "target": [
+      43,
+      6
+    ]
+  },
+  "rationale": "Lower corridor receipts through [37,9] show no incidental food and do not resolve the B station. Maintain B 6/7 versus A 2/7. The lower commitment has estimated score 6/7 - 3*(1/7) = 3/7, above safe stop. Project categorical claims with the corresponding confidence, and search using the B projection. Four east moves reach the station; the first east move gives up affordable retreat, which I accept under this forecast. Upper alternative would first return to the observed launch depot and eat.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_leg": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "lower",
+  "updates": {
+    "integrate": true,
+    "project": [
+      {
+        "anchor": [
+          39,
+          9
+        ],
+        "pattern_id": "pattern-000",
+        "probability": 0.8571428571428571
+      },
+      {
+        "anchor": [
+          39,
+          3
+        ],
+        "pattern_id": "pattern-001",
+        "probability": 0.7142857142857143
+      }
+    ]
+  }
+}

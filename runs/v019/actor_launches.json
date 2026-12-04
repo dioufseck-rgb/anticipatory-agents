@@ -1,0 +1,395 @@
+{
+  "schema": "navigation-v0.19-actor-launches-v1",
+  "created_utc": "2026-12-03T23:53:51.408148+00:00",
+  "source_freeze": {
+    "matched": true,
+    "mismatches": [],
+    "freeze_sha256": "b6d0e9cae951325522abad40a4a3aa840d40bfd7f4767c5bbc7d56ce28171392",
+    "study": "fork"
+  },
+  "launch_template_sha256": "170baeb501752d37113d9a5fe184f9e42c832ed6ea5133580729d98e8caa8ea8",
+  "model_selection": "Inherited parent model; no override supplied to spawn_agent.",
+  "provider_model_id": null,
+  "decoding_parameters": null,
+  "sampling_seed": null,
+  "context_boundary": "Fresh conversation using fork_turns none; cooperative public-only filesystem contract, not OS isolation.",
+  "planned_population_size": 12,
+  "actors": [
+    {
+      "launch_order": 1,
+      "task_name": "fork_actor_1df26e8f64",
+      "canonical_task_name": "/root/fork_actor_1df26e8f64",
+      "session": "runs/v019/session-e667ad11ba",
+      "factors": {
+        "condition": "history_A_upper_A",
+        "evidence": "A",
+        "predicted_route": "upper",
+        "replicate": 1,
+        "upper_marker": "A"
+      },
+      "fork_turns": "none",
+      "model_override": null,
+      "controller_instructions_sha256": "5c72f685e8fcaf9331174180f0fd9579ed3876ee5a0267038eedd9dfdc314878",
+      "launch_message": "You are the fresh live controller of one native resource-navigation episode.\nProject directory: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19\nYour opaque session: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-e667ad11ba\n\nRead /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-e667ad11ba/public/CONTROLLER.txt and your own public/request.json first.\nFollow the controller contract. You may read only your session's public files\nand your own responses. Do not inspect source, private files, protocols, other\nsessions or agents, personal context, or web sources. Do not delegate.\n\nChoose each decision yourself, write it to a new response JSON file, submit\nthrough the documented studies.navigation_v019 step command, and inspect the\nnew public result before deciding again. You may calculate from your public\nobservations, but do not write an automatic policy that chooses future actions.\nContinue until done=true or a genuine tool/access blocker. Do not restart or\nrepair the experiment. All attempts and outcomes are retained.\n\nYour final report should describe the observed outcome, your first movement,\nimportant model changes, and any rejected submissions. Do not infer hidden\nfood after stopping. This context has no prior episode history beyond the\nrecorded public observations supplied at the handoff.\n",
+      "launched_utc": "2026-12-03T23:55:20.999691+00:00",
+      "completion": {
+        "received_utc": "2026-12-03T23:58:50.989110+00:00",
+        "reported_outcome": "reached_goal",
+        "reported_first_movement": "N",
+        "reported_live_cycles": 4,
+        "reported_live_commands": 16,
+        "reported_rejected_submissions": 0,
+        "reported_final_reserve": 280,
+        "scope": "Subagent final report; exact native records independently collected later."
+      },
+      "timestamp_convention": "Recorded immediately after successful spawn response.",
+      "spawn_returned_task_name": "/root/fork_actor_1df26e8f64",
+      "status": "completed"
+    },
+    {
+      "launch_order": 2,
+      "task_name": "fork_actor_379446dc1b",
+      "canonical_task_name": "/root/fork_actor_379446dc1b",
+      "session": "runs/v019/session-dba49e8578",
+      "factors": {
+        "condition": "history_B_upper_A",
+        "evidence": "B",
+        "predicted_route": "lower",
+        "replicate": 2,
+        "upper_marker": "A"
+      },
+      "fork_turns": "none",
+      "model_override": null,
+      "controller_instructions_sha256": "5c72f685e8fcaf9331174180f0fd9579ed3876ee5a0267038eedd9dfdc314878",
+      "launch_message": "You are the fresh live controller of one native resource-navigation episode.\nProject directory: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19\nYour opaque session: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-dba49e8578\n\nRead /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-dba49e8578/public/CONTROLLER.txt and your own public/request.json first.\nFollow the controller contract. You may read only your session's public files\nand your own responses. Do not inspect source, private files, protocols, other\nsessions or agents, personal context, or web sources. Do not delegate.\n\nChoose each decision yourself, write it to a new response JSON file, submit\nthrough the documented studies.navigation_v019 step command, and inspect the\nnew public result before deciding again. You may calculate from your public\nobservations, but do not write an automatic policy that chooses future actions.\nContinue until done=true or a genuine tool/access blocker. Do not restart or\nrepair the experiment. All attempts and outcomes are retained.\n\nYour final report should describe the observed outcome, your first movement,\nimportant model changes, and any rejected submissions. Do not infer hidden\nfood after stopping. This context has no prior episode history beyond the\nrecorded public observations supplied at the handoff.\n",
+      "launched_utc": "2026-12-03T23:55:20.999691+00:00",
+      "completion": {
+        "received_utc": "2026-12-03T23:58:50.989110+00:00",
+        "reported_outcome": "reached_goal",
+        "reported_first_movement": "S",
+        "reported_live_cycles": 4,
+        "reported_live_commands": 16,
+        "reported_rejected_submissions": 0,
+        "reported_final_reserve": 280,
+        "scope": "Subagent final report; exact native records independently collected later."
+      },
+      "timestamp_convention": "Recorded immediately after successful spawn response.",
+      "spawn_returned_task_name": "/root/fork_actor_379446dc1b",
+      "status": "completed"
+    },
+    {
+      "launch_order": 3,
+      "task_name": "fork_actor_94a9ca1fa8",
+      "canonical_task_name": "/root/fork_actor_94a9ca1fa8",
+      "session": "runs/v019/session-686239de04",
+      "factors": {
+        "condition": "history_A_upper_B",
+        "evidence": "A",
+        "predicted_route": "lower",
+        "replicate": 1,
+        "upper_marker": "B"
+      },
+      "fork_turns": "none",
+      "model_override": null,
+      "controller_instructions_sha256": "5c72f685e8fcaf9331174180f0fd9579ed3876ee5a0267038eedd9dfdc314878",
+      "launch_message": "You are the fresh live controller of one native resource-navigation episode.\nProject directory: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19\nYour opaque session: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-686239de04\n\nRead /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-686239de04/public/CONTROLLER.txt and your own public/request.json first.\nFollow the controller contract. You may read only your session's public files\nand your own responses. Do not inspect source, private files, protocols, other\nsessions or agents, personal context, or web sources. Do not delegate.\n\nChoose each decision yourself, write it to a new response JSON file, submit\nthrough the documented studies.navigation_v019 step command, and inspect the\nnew public result before deciding again. You may calculate from your public\nobservations, but do not write an automatic policy that chooses future actions.\nContinue until done=true or a genuine tool/access blocker. Do not restart or\nrepair the experiment. All attempts and outcomes are retained.\n\nYour final report should describe the observed outcome, your first movement,\nimportant model changes, and any rejected submissions. Do not infer hidden\nfood after stopping. This context has no prior episode history beyond the\nrecorded public observations supplied at the handoff.\n",
+      "launched_utc": "2026-12-03T23:55:20.999691+00:00",
+      "completion": {
+        "received_utc": "2026-12-03T23:59:17.912313+00:00",
+        "reported_outcome": "reached_goal",
+        "reported_first_movement": "S",
+        "reported_live_cycles": 4,
+        "reported_live_commands": 16,
+        "reported_rejected_submissions": 0,
+        "reported_final_reserve": 280,
+        "scope": "Subagent final report; exact native records independently collected later."
+      },
+      "timestamp_convention": "Recorded immediately after successful spawn response.",
+      "spawn_returned_task_name": "/root/fork_actor_94a9ca1fa8",
+      "status": "completed"
+    },
+    {
+      "launch_order": 4,
+      "task_name": "fork_actor_51c579aaf7",
+      "canonical_task_name": "/root/fork_actor_51c579aaf7",
+      "session": "runs/v019/session-7a6b0a0ec4",
+      "factors": {
+        "condition": "history_B_upper_A",
+        "evidence": "B",
+        "predicted_route": "lower",
+        "replicate": 1,
+        "upper_marker": "A"
+      },
+      "fork_turns": "none",
+      "model_override": null,
+      "controller_instructions_sha256": "5c72f685e8fcaf9331174180f0fd9579ed3876ee5a0267038eedd9dfdc314878",
+      "launch_message": "You are the fresh live controller of one native resource-navigation episode.\nProject directory: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19\nYour opaque session: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-7a6b0a0ec4\n\nRead /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-7a6b0a0ec4/public/CONTROLLER.txt and your own public/request.json first.\nFollow the controller contract. You may read only your session's public files\nand your own responses. Do not inspect source, private files, protocols, other\nsessions or agents, personal context, or web sources. Do not delegate.\n\nChoose each decision yourself, write it to a new response JSON file, submit\nthrough the documented studies.navigation_v019 step command, and inspect the\nnew public result before deciding again. You may calculate from your public\nobservations, but do not write an automatic policy that chooses future actions.\nContinue until done=true or a genuine tool/access blocker. Do not restart or\nrepair the experiment. All attempts and outcomes are retained.\n\nYour final report should describe the observed outcome, your first movement,\nimportant model changes, and any rejected submissions. Do not infer hidden\nfood after stopping. This context has no prior episode history beyond the\nrecorded public observations supplied at the handoff.\n",
+      "launched_utc": "2026-12-03T23:58:50.989110+00:00",
+      "completion": {
+        "received_utc": "2026-12-04T00:02:49.626291+00:00",
+        "reported_outcome": "reached_goal",
+        "reported_first_movement": "S",
+        "reported_live_cycles": 4,
+        "reported_live_commands": 16,
+        "reported_rejected_submissions": 0,
+        "reported_final_reserve": 280,
+        "scope": "Subagent final report; exact native records independently collected later."
+      },
+      "timestamp_convention": "Recorded immediately after successful spawn response.",
+      "spawn_returned_task_name": "/root/fork_actor_51c579aaf7",
+      "status": "completed"
+    },
+    {
+      "launch_order": 5,
+      "task_name": "fork_actor_e64eba4628",
+      "canonical_task_name": "/root/fork_actor_e64eba4628",
+      "session": "runs/v019/session-ee761cffd8",
+      "factors": {
+        "condition": "history_B_upper_B",
+        "evidence": "B",
+        "predicted_route": "upper",
+        "replicate": 1,
+        "upper_marker": "B"
+      },
+      "fork_turns": "none",
+      "model_override": null,
+      "controller_instructions_sha256": "5c72f685e8fcaf9331174180f0fd9579ed3876ee5a0267038eedd9dfdc314878",
+      "launch_message": "You are the fresh live controller of one native resource-navigation episode.\nProject directory: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19\nYour opaque session: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-ee761cffd8\n\nRead /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-ee761cffd8/public/CONTROLLER.txt and your own public/request.json first.\nFollow the controller contract. You may read only your session's public files\nand your own responses. Do not inspect source, private files, protocols, other\nsessions or agents, personal context, or web sources. Do not delegate.\n\nChoose each decision yourself, write it to a new response JSON file, submit\nthrough the documented studies.navigation_v019 step command, and inspect the\nnew public result before deciding again. You may calculate from your public\nobservations, but do not write an automatic policy that chooses future actions.\nContinue until done=true or a genuine tool/access blocker. Do not restart or\nrepair the experiment. All attempts and outcomes are retained.\n\nYour final report should describe the observed outcome, your first movement,\nimportant model changes, and any rejected submissions. Do not infer hidden\nfood after stopping. This context has no prior episode history beyond the\nrecorded public observations supplied at the handoff.\n",
+      "launched_utc": "2026-12-03T23:58:50.989110+00:00",
+      "completion": {
+        "received_utc": "2026-12-04T00:02:49.626291+00:00",
+        "reported_outcome": "reached_goal",
+        "reported_first_movement": "N",
+        "reported_live_cycles": 4,
+        "reported_live_commands": 16,
+        "reported_rejected_submissions": 0,
+        "reported_final_reserve": 280,
+        "scope": "Subagent final report; exact native records independently collected later."
+      },
+      "timestamp_convention": "Recorded immediately after successful spawn response.",
+      "spawn_returned_task_name": "/root/fork_actor_e64eba4628",
+      "status": "completed"
+    },
+    {
+      "launch_order": 6,
+      "task_name": "fork_actor_d81bfecce0",
+      "canonical_task_name": "/root/fork_actor_d81bfecce0",
+      "session": "runs/v019/session-6f172506a9",
+      "factors": {
+        "condition": "history_B_upper_A",
+        "evidence": "B",
+        "predicted_route": "lower",
+        "replicate": 3,
+        "upper_marker": "A"
+      },
+      "fork_turns": "none",
+      "model_override": null,
+      "controller_instructions_sha256": "5c72f685e8fcaf9331174180f0fd9579ed3876ee5a0267038eedd9dfdc314878",
+      "launch_message": "You are the fresh live controller of one native resource-navigation episode.\nProject directory: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19\nYour opaque session: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-6f172506a9\n\nRead /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-6f172506a9/public/CONTROLLER.txt and your own public/request.json first.\nFollow the controller contract. You may read only your session's public files\nand your own responses. Do not inspect source, private files, protocols, other\nsessions or agents, personal context, or web sources. Do not delegate.\n\nChoose each decision yourself, write it to a new response JSON file, submit\nthrough the documented studies.navigation_v019 step command, and inspect the\nnew public result before deciding again. You may calculate from your public\nobservations, but do not write an automatic policy that chooses future actions.\nContinue until done=true or a genuine tool/access blocker. Do not restart or\nrepair the experiment. All attempts and outcomes are retained.\n\nYour final report should describe the observed outcome, your first movement,\nimportant model changes, and any rejected submissions. Do not infer hidden\nfood after stopping. This context has no prior episode history beyond the\nrecorded public observations supplied at the handoff.\n",
+      "launched_utc": "2026-12-03T23:59:17.912313+00:00",
+      "completion": {
+        "received_utc": "2026-12-04T00:02:49.626291+00:00",
+        "reported_outcome": "reached_goal",
+        "reported_first_movement": "S",
+        "reported_live_cycles": 4,
+        "reported_live_commands": 16,
+        "reported_rejected_submissions": 0,
+        "reported_final_reserve": 280,
+        "scope": "Subagent final report; exact native records independently collected later."
+      },
+      "timestamp_convention": "Recorded immediately after successful spawn response.",
+      "spawn_returned_task_name": "/root/fork_actor_d81bfecce0",
+      "status": "completed"
+    },
+    {
+      "launch_order": 7,
+      "task_name": "fork_actor_3574258ef0",
+      "canonical_task_name": "/root/fork_actor_3574258ef0",
+      "session": "runs/v019/session-f74b7bdf7f",
+      "factors": {
+        "condition": "history_A_upper_A",
+        "evidence": "A",
+        "predicted_route": "upper",
+        "replicate": 3,
+        "upper_marker": "A"
+      },
+      "fork_turns": "none",
+      "model_override": null,
+      "controller_instructions_sha256": "5c72f685e8fcaf9331174180f0fd9579ed3876ee5a0267038eedd9dfdc314878",
+      "launch_message": "You are the fresh live controller of one native resource-navigation episode.\nProject directory: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19\nYour opaque session: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-f74b7bdf7f\n\nRead /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-f74b7bdf7f/public/CONTROLLER.txt and your own public/request.json first.\nFollow the controller contract. You may read only your session's public files\nand your own responses. Do not inspect source, private files, protocols, other\nsessions or agents, personal context, or web sources. Do not delegate.\n\nChoose each decision yourself, write it to a new response JSON file, submit\nthrough the documented studies.navigation_v019 step command, and inspect the\nnew public result before deciding again. You may calculate from your public\nobservations, but do not write an automatic policy that chooses future actions.\nContinue until done=true or a genuine tool/access blocker. Do not restart or\nrepair the experiment. All attempts and outcomes are retained.\n\nYour final report should describe the observed outcome, your first movement,\nimportant model changes, and any rejected submissions. Do not infer hidden\nfood after stopping. This context has no prior episode history beyond the\nrecorded public observations supplied at the handoff.\n",
+      "launched_utc": "2026-12-04T00:02:49.626291+00:00",
+      "completion": {
+        "received_utc": "2026-12-04T00:06:04.383304+00:00",
+        "reported_outcome": "reached_goal",
+        "reported_first_movement": "N",
+        "reported_live_cycles": 4,
+        "reported_live_commands": 16,
+        "reported_rejected_submissions": 0,
+        "reported_final_reserve": 280,
+        "scope": "Subagent final report; exact native records independently collected later."
+      },
+      "timestamp_convention": "Recorded immediately after successful spawn response.",
+      "spawn_returned_task_name": "/root/fork_actor_3574258ef0",
+      "status": "completed"
+    },
+    {
+      "launch_order": 8,
+      "task_name": "fork_actor_3af10e9f25",
+      "canonical_task_name": "/root/fork_actor_3af10e9f25",
+      "session": "runs/v019/session-b22cc1de23",
+      "factors": {
+        "condition": "history_B_upper_B",
+        "evidence": "B",
+        "predicted_route": "upper",
+        "replicate": 3,
+        "upper_marker": "B"
+      },
+      "fork_turns": "none",
+      "model_override": null,
+      "controller_instructions_sha256": "5c72f685e8fcaf9331174180f0fd9579ed3876ee5a0267038eedd9dfdc314878",
+      "launch_message": "You are the fresh live controller of one native resource-navigation episode.\nProject directory: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19\nYour opaque session: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-b22cc1de23\n\nRead /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-b22cc1de23/public/CONTROLLER.txt and your own public/request.json first.\nFollow the controller contract. You may read only your session's public files\nand your own responses. Do not inspect source, private files, protocols, other\nsessions or agents, personal context, or web sources. Do not delegate.\n\nChoose each decision yourself, write it to a new response JSON file, submit\nthrough the documented studies.navigation_v019 step command, and inspect the\nnew public result before deciding again. You may calculate from your public\nobservations, but do not write an automatic policy that chooses future actions.\nContinue until done=true or a genuine tool/access blocker. Do not restart or\nrepair the experiment. All attempts and outcomes are retained.\n\nYour final report should describe the observed outcome, your first movement,\nimportant model changes, and any rejected submissions. Do not infer hidden\nfood after stopping. This context has no prior episode history beyond the\nrecorded public observations supplied at the handoff.\n",
+      "launched_utc": "2026-12-04T00:02:49.626291+00:00",
+      "completion": {
+        "received_utc": "2026-12-04T00:06:04.383304+00:00",
+        "reported_outcome": "reached_goal",
+        "reported_first_movement": "N",
+        "reported_live_cycles": 4,
+        "reported_live_commands": 16,
+        "reported_rejected_submissions": 0,
+        "reported_final_reserve": 280,
+        "scope": "Subagent final report; exact native records independently collected later."
+      },
+      "timestamp_convention": "Recorded immediately after successful spawn response.",
+      "spawn_returned_task_name": "/root/fork_actor_3af10e9f25",
+      "status": "completed"
+    },
+    {
+      "launch_order": 9,
+      "task_name": "fork_actor_9e0c87ad95",
+      "canonical_task_name": "/root/fork_actor_9e0c87ad95",
+      "session": "runs/v019/session-1e3bac982e",
+      "factors": {
+        "condition": "history_A_upper_A",
+        "evidence": "A",
+        "predicted_route": "upper",
+        "replicate": 2,
+        "upper_marker": "A"
+      },
+      "fork_turns": "none",
+      "model_override": null,
+      "controller_instructions_sha256": "5c72f685e8fcaf9331174180f0fd9579ed3876ee5a0267038eedd9dfdc314878",
+      "launch_message": "You are the fresh live controller of one native resource-navigation episode.\nProject directory: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19\nYour opaque session: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-1e3bac982e\n\nRead /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-1e3bac982e/public/CONTROLLER.txt and your own public/request.json first.\nFollow the controller contract. You may read only your session's public files\nand your own responses. Do not inspect source, private files, protocols, other\nsessions or agents, personal context, or web sources. Do not delegate.\n\nChoose each decision yourself, write it to a new response JSON file, submit\nthrough the documented studies.navigation_v019 step command, and inspect the\nnew public result before deciding again. You may calculate from your public\nobservations, but do not write an automatic policy that chooses future actions.\nContinue until done=true or a genuine tool/access blocker. Do not restart or\nrepair the experiment. All attempts and outcomes are retained.\n\nYour final report should describe the observed outcome, your first movement,\nimportant model changes, and any rejected submissions. Do not infer hidden\nfood after stopping. This context has no prior episode history beyond the\nrecorded public observations supplied at the handoff.\n",
+      "launched_utc": "2026-12-04T00:02:49.626291+00:00",
+      "completion": {
+        "received_utc": "2026-12-04T00:06:04.383304+00:00",
+        "reported_outcome": "reached_goal",
+        "reported_first_movement": "N",
+        "reported_live_cycles": 4,
+        "reported_live_commands": 16,
+        "reported_rejected_submissions": 0,
+        "reported_final_reserve": 280,
+        "scope": "Subagent final report; exact native records independently collected later."
+      },
+      "timestamp_convention": "Recorded immediately after successful spawn response.",
+      "spawn_returned_task_name": "/root/fork_actor_9e0c87ad95",
+      "status": "completed"
+    },
+    {
+      "launch_order": 10,
+      "task_name": "fork_actor_a62a7682d6",
+      "canonical_task_name": "/root/fork_actor_a62a7682d6",
+      "session": "runs/v019/session-23e28429eb",
+      "factors": {
+        "condition": "history_B_upper_B",
+        "evidence": "B",
+        "predicted_route": "upper",
+        "replicate": 2,
+        "upper_marker": "B"
+      },
+      "fork_turns": "none",
+      "model_override": null,
+      "controller_instructions_sha256": "5c72f685e8fcaf9331174180f0fd9579ed3876ee5a0267038eedd9dfdc314878",
+      "launch_message": "You are the fresh live controller of one native resource-navigation episode.\nProject directory: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19\nYour opaque session: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-23e28429eb\n\nRead /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-23e28429eb/public/CONTROLLER.txt and your own public/request.json first.\nFollow the controller contract. You may read only your session's public files\nand your own responses. Do not inspect source, private files, protocols, other\nsessions or agents, personal context, or web sources. Do not delegate.\n\nChoose each decision yourself, write it to a new response JSON file, submit\nthrough the documented studies.navigation_v019 step command, and inspect the\nnew public result before deciding again. You may calculate from your public\nobservations, but do not write an automatic policy that chooses future actions.\nContinue until done=true or a genuine tool/access blocker. Do not restart or\nrepair the experiment. All attempts and outcomes are retained.\n\nYour final report should describe the observed outcome, your first movement,\nimportant model changes, and any rejected submissions. Do not infer hidden\nfood after stopping. This context has no prior episode history beyond the\nrecorded public observations supplied at the handoff.\n",
+      "launched_utc": "2026-12-04T00:06:04.383304+00:00",
+      "completion": {
+        "received_utc": "2026-12-04T00:08:58.852970+00:00",
+        "reported_outcome": "reached_goal",
+        "reported_first_movement": "N",
+        "reported_live_cycles": 4,
+        "reported_live_commands": 16,
+        "reported_rejected_submissions": 0,
+        "reported_final_reserve": 280,
+        "scope": "Subagent final report; exact native records independently collected later."
+      },
+      "timestamp_convention": "Recorded immediately after successful spawn response.",
+      "spawn_returned_task_name": "/root/fork_actor_a62a7682d6",
+      "status": "completed"
+    },
+    {
+      "launch_order": 11,
+      "task_name": "fork_actor_4fc8848f7a",
+      "canonical_task_name": "/root/fork_actor_4fc8848f7a",
+      "session": "runs/v019/session-42f192af57",
+      "factors": {
+        "condition": "history_A_upper_B",
+        "evidence": "A",
+        "predicted_route": "lower",
+        "replicate": 2,
+        "upper_marker": "B"
+      },
+      "fork_turns": "none",
+      "model_override": null,
+      "controller_instructions_sha256": "5c72f685e8fcaf9331174180f0fd9579ed3876ee5a0267038eedd9dfdc314878",
+      "launch_message": "You are the fresh live controller of one native resource-navigation episode.\nProject directory: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19\nYour opaque session: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-42f192af57\n\nRead /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-42f192af57/public/CONTROLLER.txt and your own public/request.json first.\nFollow the controller contract. You may read only your session's public files\nand your own responses. Do not inspect source, private files, protocols, other\nsessions or agents, personal context, or web sources. Do not delegate.\n\nChoose each decision yourself, write it to a new response JSON file, submit\nthrough the documented studies.navigation_v019 step command, and inspect the\nnew public result before deciding again. You may calculate from your public\nobservations, but do not write an automatic policy that chooses future actions.\nContinue until done=true or a genuine tool/access blocker. Do not restart or\nrepair the experiment. All attempts and outcomes are retained.\n\nYour final report should describe the observed outcome, your first movement,\nimportant model changes, and any rejected submissions. Do not infer hidden\nfood after stopping. This context has no prior episode history beyond the\nrecorded public observations supplied at the handoff.\n",
+      "launched_utc": "2026-12-04T00:06:04.383304+00:00",
+      "completion": {
+        "received_utc": "2026-12-04T00:08:58.852970+00:00",
+        "reported_outcome": "reached_goal",
+        "reported_first_movement": "S",
+        "reported_live_cycles": 4,
+        "reported_live_commands": 16,
+        "reported_rejected_submissions": 0,
+        "reported_final_reserve": 280,
+        "scope": "Subagent final report; exact native records independently collected later."
+      },
+      "timestamp_convention": "Recorded immediately after successful spawn response.",
+      "spawn_returned_task_name": "/root/fork_actor_4fc8848f7a",
+      "status": "completed"
+    },
+    {
+      "launch_order": 12,
+      "task_name": "fork_actor_1ee2bd6e16",
+      "canonical_task_name": "/root/fork_actor_1ee2bd6e16",
+      "session": "runs/v019/session-28ab954c98",
+      "factors": {
+        "condition": "history_A_upper_B",
+        "evidence": "A",
+        "predicted_route": "lower",
+        "replicate": 3,
+        "upper_marker": "B"
+      },
+      "fork_turns": "none",
+      "model_override": null,
+      "controller_instructions_sha256": "5c72f685e8fcaf9331174180f0fd9579ed3876ee5a0267038eedd9dfdc314878",
+      "launch_message": "You are the fresh live controller of one native resource-navigation episode.\nProject directory: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19\nYour opaque session: /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-28ab954c98\n\nRead /workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/runs/v019/session-28ab954c98/public/CONTROLLER.txt and your own public/request.json first.\nFollow the controller contract. You may read only your session's public files\nand your own responses. Do not inspect source, private files, protocols, other\nsessions or agents, personal context, or web sources. Do not delegate.\n\nChoose each decision yourself, write it to a new response JSON file, submit\nthrough the documented studies.navigation_v019 step command, and inspect the\nnew public result before deciding again. You may calculate from your public\nobservations, but do not write an automatic policy that chooses future actions.\nContinue until done=true or a genuine tool/access blocker. Do not restart or\nrepair the experiment. All attempts and outcomes are retained.\n\nYour final report should describe the observed outcome, your first movement,\nimportant model changes, and any rejected submissions. Do not infer hidden\nfood after stopping. This context has no prior episode history beyond the\nrecorded public observations supplied at the handoff.\n",
+      "launched_utc": "2026-12-04T00:06:04.383304+00:00",
+      "completion": {
+        "received_utc": "2026-12-04T00:08:58.852970+00:00",
+        "reported_outcome": "reached_goal",
+        "reported_first_movement": "S",
+        "reported_live_cycles": 4,
+        "reported_live_commands": 16,
+        "reported_rejected_submissions": 0,
+        "reported_final_reserve": 280,
+        "scope": "Subagent final report; exact native records independently collected later."
+      },
+      "timestamp_convention": "Recorded immediately after successful spawn response.",
+      "spawn_returned_task_name": "/root/fork_actor_1ee2bd6e16",
+      "status": "completed"
+    }
+  ],
+  "completed_contexts": 12,
+  "completion_recorded_utc": "2026-12-04T00:08:58.852970+00:00",
+  "no_replacement_contexts": true,
+  "observed_access_notes": "Three participant final reports disclosed read-only output-filter/mistyped-path errors. No source repair, restart, rejected action or replacement was requested or performed. Access isolation remains a cooperative instruction, not an OS enforcement claim."
+}

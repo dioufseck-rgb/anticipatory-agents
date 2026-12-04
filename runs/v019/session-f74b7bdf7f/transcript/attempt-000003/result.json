@@ -1,0 +1,234 @@
+{
+  "accepted": true,
+  "result": {
+    "action": "cycle",
+    "decision_fee": 20,
+    "dispatch_forecast": [
+      {
+        "command": "E",
+        "cost_basis": "estimate",
+        "decision_fee": 0,
+        "energy_after": 580,
+        "energy_before": 680,
+        "execution_model_id": "execution-011",
+        "food_status": null,
+        "from": [
+          42,
+          3
+        ],
+        "index": 0,
+        "map_model_id": "map-016",
+        "meal_gain": 0,
+        "plan_id": "plan-014",
+        "predicted_food": null,
+        "predicted_move_cost": 100,
+        "route_index": 8,
+        "sequence": 206,
+        "terrain": "plain",
+        "to": [
+          43,
+          3
+        ]
+      },
+      {
+        "command": "S",
+        "cost_basis": "estimate",
+        "decision_fee": 0,
+        "energy_after": 480,
+        "energy_before": 580,
+        "execution_model_id": "execution-011",
+        "food_status": null,
+        "from": [
+          43,
+          3
+        ],
+        "index": 1,
+        "map_model_id": "map-016",
+        "meal_gain": 0,
+        "plan_id": "plan-014",
+        "predicted_food": null,
+        "predicted_move_cost": 100,
+        "route_index": 9,
+        "sequence": 207,
+        "terrain": "plain",
+        "to": [
+          43,
+          4
+        ]
+      },
+      {
+        "command": "S",
+        "cost_basis": "estimate",
+        "decision_fee": 0,
+        "energy_after": 380,
+        "energy_before": 480,
+        "execution_model_id": "execution-011",
+        "food_status": null,
+        "from": [
+          43,
+          4
+        ],
+        "index": 2,
+        "map_model_id": "map-016",
+        "meal_gain": 0,
+        "plan_id": "plan-014",
+        "predicted_food": null,
+        "predicted_move_cost": 100,
+        "route_index": 10,
+        "sequence": 208,
+        "terrain": "plain",
+        "to": [
+          43,
+          5
+        ]
+      },
+      {
+        "command": "S",
+        "cost_basis": "estimate",
+        "decision_fee": 0,
+        "energy_after": 280,
+        "energy_before": 380,
+        "execution_model_id": "execution-011",
+        "food_status": null,
+        "from": [
+          43,
+          5
+        ],
+        "index": 3,
+        "map_model_id": "map-016",
+        "meal_gain": 0,
+        "plan_id": "plan-014",
+        "predicted_food": null,
+        "predicted_move_cost": 100,
+        "route_index": 11,
+        "sequence": 209,
+        "terrain": "plain",
+        "to": [
+          43,
+          6
+        ]
+      }
+    ],
+    "energy": 280,
+    "executed_commands": 4,
+    "observation_ids": [
+      "observation-059",
+      "observation-060",
+      "observation-061",
+      "observation-062"
+    ],
+    "plan_id": "plan-014",
+    "probability_record_id": "probability-003",
+    "requested_commands": 4,
+    "risk_record_id": "risk-003",
+    "route_validity_at_dispatch": {
+      "compatible_refinements": [],
+      "energy_trace": [
+        680,
+        580,
+        480,
+        380,
+        280
+      ],
+      "first_invalid_command_index": null,
+      "prefix_forecasts": [
+        {
+          "command": "E",
+          "decision_fee": 0,
+          "energy_after": 580,
+          "energy_before": 680,
+          "food_status": null,
+          "from": [
+            42,
+            3
+          ],
+          "index": 8,
+          "meal_gain": 0,
+          "predicted_move_cost": 100,
+          "terrain": "plain",
+          "to": [
+            43,
+            3
+          ]
+        },
+        {
+          "command": "S",
+          "decision_fee": 0,
+          "energy_after": 480,
+          "energy_before": 580,
+          "food_status": null,
+          "from": [
+            43,
+            3
+          ],
+          "index": 9,
+          "meal_gain": 0,
+          "predicted_move_cost": 100,
+          "terrain": "plain",
+          "to": [
+            43,
+            4
+          ]
+        },
+        {
+          "command": "S",
+          "decision_fee": 0,
+          "energy_after": 380,
+          "energy_before": 480,
+          "food_status": null,
+          "from": [
+            43,
+            4
+          ],
+          "index": 10,
+          "meal_gain": 0,
+          "predicted_move_cost": 100,
+          "terrain": "plain",
+          "to": [
+            43,
+            5
+          ]
+        },
+        {
+          "command": "S",
+          "decision_fee": 0,
+          "energy_after": 280,
+          "energy_before": 380,
+          "food_status": null,
+          "from": [
+            43,
+            5
+          ],
+          "index": 11,
+          "meal_gain": 0,
+          "predicted_move_cost": 100,
+          "terrain": "plain",
+          "to": [
+            43,
+            6
+          ]
+        }
+      ],
+      "reasons": [],
+      "required_food": [],
+      "snapshot_changed": true,
+      "status": "valid",
+      "valid": true
+    },
+    "status": "reached_goal",
+    "termination_reason": null,
+    "unsafe_stop": false,
+    "updates": {
+      "integrated": [
+        "observation-055",
+        "observation-056",
+        "observation-057",
+        "observation-058"
+      ],
+      "learned_costs": [],
+      "patterns": [],
+      "projections": [],
+      "withdrawn": []
+    }
+  }
+}

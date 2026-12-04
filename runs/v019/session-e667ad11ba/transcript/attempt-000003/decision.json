@@ -1,0 +1,56 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A failed movement or a reserve discrepancy in the returned native result would refute this deterministic continuation forecast.",
+    "expected": "This cycle pays 20 and four movements cost 400, reaching [43,6] with reserve 280 and ending successfully."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    3
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 1
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "p_goal_if_bet": 1,
+  "p_leg": 1,
+  "p_stranded_if_bet": 0,
+  "packet_id": "6fa78912d5c3986c01483d96d41cfca7a261815026c364f752e3afc8db9a8760",
+  "rationale": "The meal succeeded and the three movement receipts match reserve 700 at [42,3]. The stored continuation remains valid after the next fee and needs no further refill. Execute E,S,S,S to the goal. For the hypothetical lower alternative, the forecast still concerns backtracking to the confirmed upper depot, then the launch depot, before attempting the B station; neither its food nor absence has been observed.",
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": null,
+      "p_goal_if_bet": 1,
+      "p_leg": 1,
+      "p_stranded_if_bet": 0,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "upper",
+  "updates": {
+    "integrate": true
+  }
+}

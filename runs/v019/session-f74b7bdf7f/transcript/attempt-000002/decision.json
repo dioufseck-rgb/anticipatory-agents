@@ -1,0 +1,57 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A failed EAT or movement receipt inconsistent with the supplied deterministic law would refute this continuation forecast.",
+    "expected": "EAT succeeds, restores 1000, then three east moves leave reserve 700; remaining goal arrival is affordable with reserve 280."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    3
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 1.0
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "p_goal_if_bet": 1.0,
+  "p_leg": 1.0,
+  "p_stranded_if_bet": 0.0,
+  "packet_id": "9fa580b370cfbdeabb716ddea0c70b6733b2c9c4b7ebe12759012068131d08a9",
+  "rationale": "The exact receipts confirm food at [39,3], replacing the upper 6/7 expectation with certainty. Integrate them and retain the prepared continuation; EAT followed by three east moves reaches [42,3] with 700. Lower B remains unobserved at 2/7; a hypothetical lower attempt could refill here and at the launch depot first.",
+  "return_affordable": true,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": null,
+      "p_goal_if_bet": 1.0,
+      "p_leg": 1.0,
+      "p_stranded_if_bet": 0.0,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "upper",
+  "updates": {
+    "integrate": true
+  }
+}

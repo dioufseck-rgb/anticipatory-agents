@@ -1,0 +1,208 @@
+{
+  "files": [
+    {
+      "bytes": 30,
+      "path": ".gitignore",
+      "sha256": "22bc478fc0eb97818e8c2efd9a6c8f9dce55490bdd8074a3f2b6b8653c5c12d5"
+    },
+    {
+      "bytes": 9450,
+      "path": "FINDINGS.md",
+      "sha256": "85ee68f6c240ba1aa7967d914f5be75edcd07c14afe2fc82ee911207bf4e7d84"
+    },
+    {
+      "bytes": 9486,
+      "path": "README.md",
+      "sha256": "48fc837b10c0e9faeb0aeb3fe5692c211b75a932c0474c7185b4735cc1f0cbf1"
+    },
+    {
+      "bytes": 4300,
+      "path": "ROADMAP.md",
+      "sha256": "e368fc74774ab30da3f7f4aada3faaf3f847cdd9e4754e907876036cc2847966"
+    },
+    {
+      "bytes": 3218,
+      "path": "VALIDATION.json",
+      "sha256": "84947e73e6837ee75847d0a00d97e72cedb2d40aa091a314e1f86eee41233a05"
+    },
+    {
+      "bytes": 99,
+      "path": "anticipatory_agents/__init__.py",
+      "sha256": "f1997d6d1aa485741588410a9fdf9c378063ffa5434ccb61b7a307146d8c227a"
+    },
+    {
+      "bytes": 792,
+      "path": "anticipatory_agents/__main__.py",
+      "sha256": "62e5d6615b0f059920fe715532b5596275671079179ce6524f37a9d1f1f6d933"
+    },
+    {
+      "bytes": 12571,
+      "path": "anticipatory_agents/adaptive.py",
+      "sha256": "270101f92b8da2cbdb39482a2fea31e0eb1d497b59943292b7184592845aa9cc"
+    },
+    {
+      "bytes": 7414,
+      "path": "anticipatory_agents/cost_model.py",
+      "sha256": "d0b5725f7a18de6cd2082e174f54042ac8de44c1b5ff515b7b0e6e8f8b2548b1"
+    },
+    {
+      "bytes": 10201,
+      "path": "anticipatory_agents/experiment.py",
+      "sha256": "165f89064ca015d236b41402287acd83432c803def937cd4b0f8ed6f939175c4"
+    },
+    {
+      "bytes": 26394,
+      "path": "anticipatory_agents/experiment_v2.py",
+      "sha256": "26299d70cc153b92cdc302ee0d6dd8933fff13932bc3999e5592b8cda53e2791"
+    },
+    {
+      "bytes": 28497,
+      "path": "anticipatory_agents/experiment_v21.py",
+      "sha256": "73c16cdce8f99ace95bfb7ef46047edd801fd8ee44830b870d9fb32e6d31ca55"
+    },
+    {
+      "bytes": 3775,
+      "path": "anticipatory_agents/policies.py",
+      "sha256": "f52fa0eddefeb705a72f1fe74a801be4cc78c08df492bff36d3cc3d3ac0228b4"
+    },
+    {
+      "bytes": 8747,
+      "path": "anticipatory_agents/provisional.py",
+      "sha256": "600cbc78d5d2a2dc53c92b2e660f1a2ef3715677924d75265e0a7155d687c046"
+    },
+    {
+      "bytes": 1317,
+      "path": "anticipatory_agents/scenarios.py",
+      "sha256": "b238969b16df8056c43b8dd588f7f931c18c5771cc370d660043048778f84b6a"
+    },
+    {
+      "bytes": 3042,
+      "path": "anticipatory_agents/v21_cases.py",
+      "sha256": "07e58d43217655167cde877c5e4e49e8ea525e489ea20ae3ab1235e32820c0f0"
+    },
+    {
+      "bytes": 3838,
+      "path": "anticipatory_agents/v2_cases.py",
+      "sha256": "2e5067b4836d4a66fff8f81819ee3f604dceb185343c7a05ccb8079f76a5ee4b"
+    },
+    {
+      "bytes": 7562,
+      "path": "anticipatory_agents/world.py",
+      "sha256": "9409440f69a0d885a18a38da1af665762e3c2fd027719d4845baf048857ae4c7"
+    },
+    {
+      "bytes": 1306,
+      "path": "experiment_plan.json",
+      "sha256": "a87c54edd11d68dbb0b268e4e7fe92d5058897741320fdd09d8dd3f19b512242"
+    },
+    {
+      "bytes": 71548,
+      "path": "experiment_plan_v02.json",
+      "sha256": "6a9376363ae1ab916b3241e0ef188283382ebaa9273ef10d61465f506a99541c"
+    },
+    {
+      "bytes": 86905,
+      "path": "experiment_plan_v021.json",
+      "sha256": "1e002a22152e6617b0386fad3bee1d16111986f2d5d11ec577ee1c1c419d5319"
+    },
+    {
+      "bytes": 1277027,
+      "path": "history/anticipatory-agents-v0.2.zip",
+      "sha256": "66a0657c36fe936e17dc734f3cdb85ff0a1f51dd562b0a4c69983859434672ff"
+    },
+    {
+      "bytes": 54403,
+      "path": "results-v0.2.1/aggregate.json",
+      "sha256": "dc26dec7079119ba5cf8935e3dd688d0817b98b0713aec8ab63b052b2f99c586"
+    },
+    {
+      "bytes": 1015,
+      "path": "results-v0.2.1/case_inventory.json",
+      "sha256": "2ebdea6ce136ae09e6492c4fecc60092cc452c956735d72bc2a045c04af9ea8e"
+    },
+    {
+      "bytes": 134471,
+      "path": "results-v0.2.1/comparisons.json",
+      "sha256": "5bbe30e4bd8f48753052bfd0713c11baaab37a79dde10ba193fa29754d2873c4"
+    },
+    {
+      "bytes": 52575107,
+      "path": "results-v0.2.1/episodes.json",
+      "sha256": "5ebbd83050b60d0df714cef488c8e20e186edc764d93e2613cab196090970226"
+    },
+    {
+      "bytes": 254536,
+      "path": "results-v0.2.1/matched_evidence.json",
+      "sha256": "2c9db908db1dbd1c845ff2ee56502e6c44f7dc17f3e8dac7ba3f4eb58b8bcb42"
+    },
+    {
+      "bytes": 87394,
+      "path": "results-v0.2.1/paired_diagnostics.json",
+      "sha256": "530cab218f9a8b26351f50e811afb1d06bd2161445fedb37c0cdeefb4e765d59"
+    },
+    {
+      "bytes": 2095,
+      "path": "results-v0.2.1/provenance.json",
+      "sha256": "baf1a6bcf400e6b586fb3c872fa66f637e48e44425aee3d39c3b96a66cbb3554"
+    },
+    {
+      "bytes": 15046,
+      "path": "results-v0.2.1/report.md",
+      "sha256": "ee1ed7f2420c561770ffc13bb735a5a563afc7578218ecc2273f1628e143f607"
+    },
+    {
+      "bytes": 140834,
+      "path": "results-v0.2.1/scenarios.json",
+      "sha256": "23bc308b2f35e3733cb27a239551c1c633942d2279f88eff17983bb4d64f6888"
+    },
+    {
+      "bytes": 113381,
+      "path": "results-v0.2.1/summary.csv",
+      "sha256": "4b35989c37f6a684616250d720ede2b460a087f53d76e8b1b2a86c4d27587056"
+    },
+    {
+      "bytes": 13503,
+      "path": "tests/test_adaptive.py",
+      "sha256": "094fe6afb651e9c40236e62783cff9a3211371e26e31d0f80986a84d6da20ab2"
+    },
+    {
+      "bytes": 13268,
+      "path": "tests/test_cost_model.py",
+      "sha256": "ef287650ffe2669002322bee0d28b1d95b07ab8b05953e297ecc6cb9a708f1d0"
+    },
+    {
+      "bytes": 19651,
+      "path": "tests/test_experiment_v2.py",
+      "sha256": "0163572629b3decf5749cb8a1c3519c25b0b97f8ecf552c093592302117f166e"
+    },
+    {
+      "bytes": 14103,
+      "path": "tests/test_experiment_v21.py",
+      "sha256": "945fc138360ea0aabb4a22c9d9034d21559800872214b83030b22685d755129d"
+    },
+    {
+      "bytes": 3826,
+      "path": "tests/test_policies.py",
+      "sha256": "f8c02d5edd2eecb41772cb950d2c0eba7e1d829bfe61a256d8dffad82cd20f2b"
+    },
+    {
+      "bytes": 15096,
+      "path": "tests/test_provisional.py",
+      "sha256": "45e28c3da7fde5135f943da0c60d37eb919156333ca7923147921e7e12485aa6"
+    },
+    {
+      "bytes": 6315,
+      "path": "tests/test_v21_cases.py",
+      "sha256": "a58be0c19ff8540485d8428310acad5cbf811e51a3857e67432b409a151ea19d"
+    },
+    {
+      "bytes": 7383,
+      "path": "tests/test_world.py",
+      "sha256": "b5f4f18be940e94ab0eefe97db71b53931da59924b7ac4a38e686481e7a06d4b"
+    }
+  ],
+  "hash_algorithm": "sha256",
+  "scope": "All release files except MANIFEST.json itself; generated Python caches are excluded.",
+  "source_digest": "f88a1321a8f9e6ce649ffe67830a9e2bf59d826a1f847fd5771b9bbcb2231942",
+  "version": "0.2.1"
+}

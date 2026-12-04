@@ -1,0 +1,84 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "An upper-station absence directly refutes the projected food claim; the batch will not retain affordable return and would then face stranding risk.",
+    "expected": "Conditional search uses upper food to make the goal feasible; four east moves reach [39,3] with reserve 160, returning a direct focal-station receipt."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    3
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.8571428571428571
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_leg": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "packet_id": "d7cc8f1b6446952112905d91098ae05da931afc791a6269d1275dfc2fc9787b7",
+  "plan": {
+    "cost_basis": "upper",
+    "min_probability": 0.75,
+    "mode": "conditional",
+    "target": [
+      43,
+      6
+    ]
+  },
+  "rationale": "The first probe matches the fixed cost model and reveals no intervening food. Retain P(upper food)=6/7 and P(lower food)=2/7 from distinct marker trials. Project one observed A food claim to upper and one B absence claim to lower with corresponding categorical confidence. Commit to the upper bet: its expected score is 3/7, and reaching the upper station now costs four moves plus one fee.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_leg": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "upper",
+  "updates": {
+    "integrate": true,
+    "project": [
+      {
+        "anchor": [
+          39,
+          3
+        ],
+        "pattern_id": "pattern-000",
+        "probability": 0.8571428571428571
+      },
+      {
+        "anchor": [
+          39,
+          9
+        ],
+        "pattern_id": "pattern-001",
+        "probability": 0.7142857142857143
+      }
+    ]
+  }
+}

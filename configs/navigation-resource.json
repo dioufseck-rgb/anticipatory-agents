@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "domain": "navigation-resource",
+  "agent": {"id": "navigator", "budgets": {"diagnostics": 0, "model_revisions": 100, "plan_installations": 100}},
+  "scenario": {"name": "gap6_regular"},
+  "initialization": {}
+}

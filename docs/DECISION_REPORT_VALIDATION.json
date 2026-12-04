@@ -1,0 +1,22 @@
+{
+  "browser_render_note": "A working headless browser binary was unavailable in this environment; HTML structure, content, anchors and embedded asset were checked directly.",
+  "browser_render_performed": false,
+  "checks": {
+    "all_60_decisions_rendered": true,
+    "all_fragment_links_resolve": true,
+    "all_six_episode_sections": true,
+    "figure_input_hash_verified_by_renderer": true,
+    "fixed_mean7_comparison_present": true,
+    "median_and_inventory_qualifications_present": true,
+    "no_javascript": true,
+    "one_inline_image": true,
+    "unique_html_ids": true
+  },
+  "data_and_runtime_validation": "Separate VALIDATION.json covers tests, exact replay and byte-for-byte numerical/HTML reproduction.",
+  "figure_layout_corrections": "Moved bottom legend below axis labels and constant-forecast annotation above scatter baseline. Final PNG inspected.",
+  "figure_visually_inspected": true,
+  "passed": true,
+  "rendered_decisions": 60,
+  "report": "results-v0.5/decision-evidence-report.html",
+  "tables": 11
+}

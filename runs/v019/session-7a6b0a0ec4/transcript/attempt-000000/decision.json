@@ -1,0 +1,91 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "New exact food receipts on the lower corridor may refute the no-incidental-food assumption; later absence at the B target would refute the transferred positive food expectation.",
+    "expected": "S,S,S,E reaches [35,9] with reserve 580. The lower station remains unseen; absent incidental food, a full four-command onward schedule would arrive there at reserve 160 and at goal after a meal with reserve 280."
+  },
+  "commands": [
+    "S",
+    "S",
+    "S",
+    "E"
+  ],
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    9
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.8571428571428571
+    }
+  ],
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_leg": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "packet_id": "971ec5a70b485437e6d6f00b4b1bf7a69092fd78223b7e780152a006203a9ab5",
+  "rationale": "Choose lower: the integrated station evidence is B food 5/5 versus A food 1/5. My own uniform-Beta smoothing gives food forecasts 6/7 and 2/7; this assumes transfer across stations and is not a supplied rule. Four moves toward lower retain affordable return to observed launch food. Capture one present B source and one absent A source for an explicit model.",
+  "return_affordable": true,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_leg": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "lower",
+  "updates": {
+    "capture": [
+      {
+        "anchor": [
+          4,
+          6
+        ],
+        "label": "Observed B source: food present",
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "anchor": [
+          7,
+          6
+        ],
+        "label": "Observed A source: food absent",
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "integrate": true
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "candidate_sha256": "da290052357b38fb5aaf9dd62b8a26497f72a78863887137978ddec24c22b8ee",
+  "evaluator_invariants": {
+    "gap6_exception": {
+      "issue_count": 0,
+      "issues": [],
+      "limits": "A final snapshot cannot prove that discarded history never existed. Immutability, same-input shadows and input isolation also require native transition tests and deterministic replay.",
+      "passed": true
+    },
+    "gap6_regular": {
+      "issue_count": 0,
+      "issues": [],
+      "limits": "A final snapshot cannot prove that discarded history never existed. Immutability, same-input shadows and input isolation also require native transition tests and deterministic replay.",
+      "passed": true
+    },
+    "gap8_exception": {
+      "issue_count": 0,
+      "issues": [],
+      "limits": "A final snapshot cannot prove that discarded history never existed. Immutability, same-input shadows and input isolation also require native transition tests and deterministic replay.",
+      "passed": true
+    },
+    "gap8_regular": {
+      "issue_count": 0,
+      "issues": [],
+      "limits": "A final snapshot cannot prove that discarded history never existed. Immutability, same-input shadows and input isolation also require native transition tests and deterministic replay.",
+      "passed": true
+    }
+  },
+  "extracted_exact_replays": 4,
+  "extracted_package_checks": {
+    "navigation_tests": {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "*navigation*.py"
+      ],
+      "cwd": "/workspace/scratch/9f1ec80c347c/preview/v015-portability-b922uhrt/extracted/anticipatory-agents-v0.15",
+      "elapsed_seconds": 4.791,
+      "exit_code": 0,
+      "name": "navigation_tests",
+      "stderr": "..........................................................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 218 tests in 4.530s\n\nOK\n",
+      "stdout": ""
+    },
+    "replay_gap6_exception": {
+      "command": [
+        "python3",
+        "-m",
+        "studies.navigation_v015",
+        "replay",
+        "--session",
+        "runs/v015/session-06180f70a1"
+      ],
+      "cwd": "/workspace/scratch/9f1ec80c347c/preview/v015-portability-b922uhrt/extracted/anticipatory-agents-v0.15",
+      "elapsed_seconds": 0.277,
+      "exit_code": 0,
+      "name": "replay_gap6_exception",
+      "result": {
+        "accepted_decisions": 8,
+        "controller_instructions_match": true,
+        "episode_sha256": "78e49251c0b3c1f1288f321f0b18e0222df50febbae9e7beec24604b37edcb7b",
+        "fresh_llm_inference": false,
+        "matched": true,
+        "mismatches": [],
+        "protocol": "anticipatory-bridge-v0.9",
+        "rejected_decisions": 0,
+        "source_freeze": {
+          "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+          "matched": true,
+          "mismatches": []
+        },
+        "study_identity_matches": true
+      },
+      "stderr": "",
+      "stdout": "{\n  \"matched\": true,\n  \"accepted_decisions\": 8,\n  \"rejected_decisions\": 0,\n  \"mismatches\": [],\n  \"fresh_llm_inference\": false,\n  \"episode_sha256\": \"78e49251c0b3c1f1288f321f0b18e0222df50febbae9e7beec24604b37edcb7b\",\n  \"protocol\": \"anticipatory-bridge-v0.9\",\n  \"source_freeze\": {\n    \"matched\": true,\n    \"mismatches\": [],\n    \"freeze_sha256\": \"5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4\"\n  },\n  \"controller_instructions_match\": true,\n  \"study_identity_matches\": true\n}\n"
+    },
+    "replay_gap6_regular": {
+      "command": [
+        "python3",
+        "-m",
+        "studies.navigation_v015",
+        "replay",
+        "--session",
+        "runs/v015/session-786a6f380f"
+      ],
+      "cwd": "/workspace/scratch/9f1ec80c347c/preview/v015-portability-b922uhrt/extracted/anticipatory-agents-v0.15",
+      "elapsed_seconds": 0.257,
+      "exit_code": 0,
+      "name": "replay_gap6_regular",
+      "result": {
+        "accepted_decisions": 8,
+        "controller_instructions_match": true,
+        "episode_sha256": "d099ba603f588ffc9a997021bd7811b6792ef6cb544de2bf253c97bd12c423f5",
+        "fresh_llm_inference": false,
+        "matched": true,
+        "mismatches": [],
+        "protocol": "anticipatory-bridge-v0.9",
+        "rejected_decisions": 0,
+        "source_freeze": {
+          "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+          "matched": true,
+          "mismatches": []
+        },
+        "study_identity_matches": true
+      },
+      "stderr": "",
+      "stdout": "{\n  \"matched\": true,\n  \"accepted_decisions\": 8,\n  \"rejected_decisions\": 0,\n  \"mismatches\": [],\n  \"fresh_llm_inference\": false,\n  \"episode_sha256\": \"d099ba603f588ffc9a997021bd7811b6792ef6cb544de2bf253c97bd12c423f5\",\n  \"protocol\": \"anticipatory-bridge-v0.9\",\n  \"source_freeze\": {\n    \"matched\": true,\n    \"mismatches\": [],\n    \"freeze_sha256\": \"5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4\"\n  },\n  \"controller_instructions_match\": true,\n  \"study_identity_matches\": true\n}\n"
+    },
+    "replay_gap8_exception": {
+      "command": [
+        "python3",
+        "-m",
+        "studies.navigation_v015",
+        "replay",
+        "--session",
+        "runs/v015/session-e09a149ba3"
+      ],
+      "cwd": "/workspace/scratch/9f1ec80c347c/preview/v015-portability-b922uhrt/extracted/anticipatory-agents-v0.15",
+      "elapsed_seconds": 0.304,
+      "exit_code": 0,
+      "name": "replay_gap8_exception",
+      "result": {
+        "accepted_decisions": 10,
+        "controller_instructions_match": true,
+        "episode_sha256": "13b26f6a682518b875c1af44473b30329b08f4936bd2aca3e67b2d84684746f7",
+        "fresh_llm_inference": false,
+        "matched": true,
+        "mismatches": [],
+        "protocol": "anticipatory-bridge-v0.9",
+        "rejected_decisions": 0,
+        "source_freeze": {
+          "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+          "matched": true,
+          "mismatches": []
+        },
+        "study_identity_matches": true
+      },
+      "stderr": "",
+      "stdout": "{\n  \"matched\": true,\n  \"accepted_decisions\": 10,\n  \"rejected_decisions\": 0,\n  \"mismatches\": [],\n  \"fresh_llm_inference\": false,\n  \"episode_sha256\": \"13b26f6a682518b875c1af44473b30329b08f4936bd2aca3e67b2d84684746f7\",\n  \"protocol\": \"anticipatory-bridge-v0.9\",\n  \"source_freeze\": {\n    \"matched\": true,\n    \"mismatches\": [],\n    \"freeze_sha256\": \"5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4\"\n  },\n  \"controller_instructions_match\": true,\n  \"study_identity_matches\": true\n}\n"
+    },
+    "replay_gap8_regular": {
+      "command": [
+        "python3",
+        "-m",
+        "studies.navigation_v015",
+        "replay",
+        "--session",
+        "runs/v015/session-a4459808ab"
+      ],
+      "cwd": "/workspace/scratch/9f1ec80c347c/preview/v015-portability-b922uhrt/extracted/anticipatory-agents-v0.15",
+      "elapsed_seconds": 0.42,
+      "exit_code": 0,
+      "name": "replay_gap8_regular",
+      "result": {
+        "accepted_decisions": 11,
+        "controller_instructions_match": true,
+        "episode_sha256": "16627f7e032b07d3beee9f6ee6870a4dcd97ed92c1ed683ea53cf21105802a69",
+        "fresh_llm_inference": false,
+        "matched": true,
+        "mismatches": [],
+        "protocol": "anticipatory-bridge-v0.9",
+        "rejected_decisions": 0,
+        "source_freeze": {
+          "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+          "matched": true,
+          "mismatches": []
+        },
+        "study_identity_matches": true
+      },
+      "stderr": "",
+      "stdout": "{\n  \"matched\": true,\n  \"accepted_decisions\": 11,\n  \"rejected_decisions\": 0,\n  \"mismatches\": [],\n  \"fresh_llm_inference\": false,\n  \"episode_sha256\": \"16627f7e032b07d3beee9f6ee6870a4dcd97ed92c1ed683ea53cf21105802a69\",\n  \"protocol\": \"anticipatory-bridge-v0.9\",\n  \"source_freeze\": {\n    \"matched\": true,\n    \"mismatches\": [],\n    \"freeze_sha256\": \"5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4\"\n  },\n  \"controller_instructions_match\": true,\n  \"study_identity_matches\": true\n}\n"
+    },
+    "source_freeze": {
+      "command": [
+        "python3",
+        "-m",
+        "studies.navigation_v015",
+        "verify"
+      ],
+      "cwd": "/workspace/scratch/9f1ec80c347c/preview/v015-portability-b922uhrt/extracted/anticipatory-agents-v0.15",
+      "elapsed_seconds": 0.093,
+      "exit_code": 0,
+      "name": "source_freeze",
+      "result": {
+        "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+        "matched": true,
+        "mismatches": []
+      },
+      "stderr": "",
+      "stdout": "{\n  \"matched\": true,\n  \"mismatches\": [],\n  \"freeze_sha256\": \"5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4\"\n}\n"
+    }
+  },
+  "figures": {
+    "baselines_png": "visually inspected",
+    "energy_png": "visually inspected",
+    "map_evolution_png": "visually inspected"
+  },
+  "final_delta_from_tested_candidate": [
+    "VALIDATION.json gate record",
+    "MANIFEST.json inventory"
+  ],
+  "inline_presentation": {
+    "cell_inspections": 246,
+    "checked_states": 246,
+    "scope": "JavaScript execution, recorded-state bindings and minimal-DOM geometry checks. No browser layout screenshot or font-rendering test.",
+    "status": "passed",
+    "terminals": [
+      {
+        "frames": 9,
+        "run": 0
+      },
+      {
+        "frames": 9,
+        "run": 1
+      },
+      {
+        "frames": 12,
+        "run": 2
+      },
+      {
+        "frames": 11,
+        "run": 3
+      }
+    ],
+    "truth_layers": 2,
+    "widths": [
+      320,
+      736,
+      1024
+    ]
+  },
+  "limits": [
+    "Four descriptive fresh-context trajectories; no population reliability estimate.",
+    "Same-policy shadow influence is not a causal episode-level benefit.",
+    "Controllers use a cooperative public-file access boundary.",
+    "Replay introduces no new LLM decisions."
+  ],
+  "navigation_test_count": 218,
+  "posthoc_batch_probe": {
+    "file": "results/v015/navigation-v0.15-batch-counterfactual.json",
+    "retained_sessions_unchanged": true,
+    "separate_from_live_population": true
+  },
+  "prelive": {
+    "baseline_validation": {
+      "all_four_live_fixtures_have_native_oracle_witness": true,
+      "ladder_rollouts": 144,
+      "nonzero_ledger_residuals": 0,
+      "on_path_control_rollouts": 36,
+      "rejected_submissions": 0
+    },
+    "navigation_tests": 218,
+    "preserved_v014_differences": [],
+    "preserved_v014_files_compared": 4628,
+    "review": "docs/V015_PRELIVE_REVIEW.md",
+    "source_freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+    "status": "passed_before_live_initialization",
+    "test_command": "python3 -m unittest discover -s tests -p '*navigation*.py' -q",
+    "version": "0.15"
+  },
+  "recorded_replays": {
+    "gap6_exception": {
+      "accepted_decisions": 8,
+      "controller_instructions_match": true,
+      "episode_sha256": "78e49251c0b3c1f1288f321f0b18e0222df50febbae9e7beec24604b37edcb7b",
+      "fresh_llm_inference": false,
+      "matched": true,
+      "mismatches": [],
+      "protocol": "anticipatory-bridge-v0.9",
+      "rejected_decisions": 0,
+      "source_freeze": {
+        "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+        "matched": true,
+        "mismatches": []
+      },
+      "study_identity_matches": true
+    },
+    "gap6_regular": {
+      "accepted_decisions": 8,
+      "controller_instructions_match": true,
+      "episode_sha256": "d099ba603f588ffc9a997021bd7811b6792ef6cb544de2bf253c97bd12c423f5",
+      "fresh_llm_inference": false,
+      "matched": true,
+      "mismatches": [],
+      "protocol": "anticipatory-bridge-v0.9",
+      "rejected_decisions": 0,
+      "source_freeze": {
+        "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+        "matched": true,
+        "mismatches": []
+      },
+      "study_identity_matches": true
+    },
+    "gap8_exception": {
+      "accepted_decisions": 10,
+      "controller_instructions_match": true,
+      "episode_sha256": "13b26f6a682518b875c1af44473b30329b08f4936bd2aca3e67b2d84684746f7",
+      "fresh_llm_inference": false,
+      "matched": true,
+      "mismatches": [],
+      "protocol": "anticipatory-bridge-v0.9",
+      "rejected_decisions": 0,
+      "source_freeze": {
+        "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+        "matched": true,
+        "mismatches": []
+      },
+      "study_identity_matches": true
+    },
+    "gap8_regular": {
+      "accepted_decisions": 11,
+      "controller_instructions_match": true,
+      "episode_sha256": "16627f7e032b07d3beee9f6ee6870a4dcd97ed92c1ed683ea53cf21105802a69",
+      "fresh_llm_inference": false,
+      "matched": true,
+      "mismatches": [],
+      "protocol": "anticipatory-bridge-v0.9",
+      "rejected_decisions": 0,
+      "source_freeze": {
+        "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+        "matched": true,
+        "mismatches": []
+      },
+      "study_identity_matches": true
+    }
+  },
+  "recorded_study_summary": {
+    "accepted_decisions": 37,
+    "captured_patterns": 5,
+    "completed_runs": 4,
+    "exact_replays": 4,
+    "forecast_instances": 13,
+    "goals_reached": 4,
+    "invariant_audits_passed": 4,
+    "ledger_residuals": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "live_runs": 4,
+    "projected_instances": 13,
+    "rejected_submissions": 0
+  },
+  "research_date": "2026-12-03 America/New_York",
+  "source_freeze": {
+    "freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+    "matched": true,
+    "mismatches": []
+  },
+  "standalone_presentation": {
+    "embedded_figures": 3,
+    "interactive_script_matches_validated_fragment": true,
+    "scope": "Document structure and same-script verification; not a browser screenshot.",
+    "scripts": 1,
+    "status": "passed",
+    "table_rows": 165,
+    "tables": 4
+  },
+  "status": "passed",
+  "tested_payload_unchanged": true,
+  "version": "0.15"
+}

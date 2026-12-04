@@ -1,0 +1,57 @@
+{
+  "packet_id": "8bfa2648084e7a591fee837eb9551dc8c85f98f63c1dd21b19f0100366e4363c",
+  "action": "cycle",
+  "rationale": "Receipts at [37,9], [38,9], and [39,9] directly confirm food at the lower station, replacing its 6/7 expectation with certainty. Integrate them and continue the installed route through EAT and three east moves. Upper remains unobserved; its counterfactual would refill here and at launch before an upper bet.",
+  "anticipation": {
+    "expected": "After the fee, EAT at the now confirmed lower depot restores 1000; three east moves end at [42,9] with 700. One final four-move cycle then reaches the goal at 280.",
+    "could_refute": "An EAT failure or movement expenditure outside the exact public cost would contradict the confirmed route assumptions."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 1
+    }
+  ],
+  "selected_route": "lower",
+  "p_leg": 1,
+  "p_goal_if_bet": 1,
+  "p_stranded_if_bet": 0,
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    },
+    {
+      "route": "lower",
+      "p_leg": 1,
+      "p_goal_if_bet": 1,
+      "p_stranded_if_bet": 0,
+      "expected_reserve_at_station": null,
+      "expected_reserve_at_goal": 280
+    }
+  ],
+  "leg_target": [
+    39,
+    9
+  ],
+  "depends_on_prediction": false,
+  "return_affordable": true,
+  "updates": {
+    "integrate": true
+  },
+  "execute": 4
+}

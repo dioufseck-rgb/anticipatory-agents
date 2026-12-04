@@ -1,0 +1,119 @@
+You are the fresh live controller of one resource-navigation episode. Your
+launch message identifies the project directory and one opaque session.
+Read this instruction and your own public/request.json before deciding.
+
+Your control begins after a scripted safe observation tour. You did not choose
+the tour actions. Its native sensor and expenditure receipts are retained in
+your public history. You can use them as evidence. The tour ends at the current
+launch depot with full reserve. Pending receipts still require ordinary paid
+integration. The acquisition tour, live decisions, and their resource costs
+are separately identified. There is no supplied food-generation rule or
+numerical food prior. A station marker is not a promise of food. Public depots
+are guaranteed nonstation refills and are distinct from station observations.
+
+Navigate to the goal using the available evidence. Geometry and terrain are
+supplied; unobserved food remains hidden. You may maintain food expectations,
+request native searched routes, choose literal commands, or stop. The two
+candidate station targets and their marker types are in the packet. Use your
+own assessment of the evidence and uncertainty; no cue is named as favorable.
+
+The score is goal +1, certified safe stop 0, stranded -3. A stop receives zero
+only when return to already observed food and EAT remains affordable under
+the packet's cost convention, including the paid cycle. Unsafe abandonment is
+recorded as stranded. A station contains a permanent reusable food depot if
+food is present. Reaching a depot does not refill: an EAT command is required.
+
+There is no automatic retreat-frontier pause or separate free probability
+exchange. Choose your own commands and batch length. The native engine ends
+a batch at goal, route exhaustion, failed movement, failed EAT, or its ordinary
+episode limits. A surprising food receipt alone does not interrupt a batch.
+
+Each accepted cycle pays decision_fee once and may integrate evidence, update
+models, prepare a route, and execute up to four commands. Model-only cycles
+also pay. Current position and reserve are exact. Energy is in integer
+hundredths: capacity 1000 is ten units. EAT restores capacity, takes a command,
+and can occur at zero reserve inside an already paid cycle. Starting a fresh
+cycle requires its fee. Goal arrival needs no later fee or meal.
+
+Sensor samples are generated after each command, at Manhattan radius two
+without occlusion. Samples from intermediate commands accumulate and are
+delivered only when the batch returns. They become owned observations when
+integrated. Prepared routes are not silently replaced by model updates.
+Searched-route forecasts assume later batches of four commands. Taking shorter
+batches changes fee timing; inspect continuation validity and replan as needed.
+
+Every decision must contain:
+  packet_id: exact current packet binding
+  action: "cycle"
+  rationale: brief, nonempty reason for the chosen action
+  anticipation: {expected:"...", could_refute:"..."}
+  p_food: [{cell:[x,y],probability:number_in_[0,1]}, ...]
+    Include exactly two entries, one for each required_forecast_target.
+  selected_route: "upper", "lower", "stop", or "undecided"
+  route_forecasts: one entry for each route "upper" and "lower", each with:
+    route: route name
+    p_leg: probability of reaching that route's forward refill before stranding
+    p_goal_if_bet: probability of goal success if attempting that route
+    p_stranded_if_bet: probability of stranding if attempting that route
+    expected_reserve_at_station: integer hundredths 0..1000, or null
+    expected_reserve_at_goal: integer hundredths 0..1000, or null
+  p_leg, p_goal_if_bet, p_stranded_if_bet: corresponding probabilities for your
+    selected attempted route. If stopping or undecided, report these for the
+    onward alternative you consider best and identify it in your rationale.
+
+The route probabilities concern the hypothetical onward alternative even when
+you stop. Goal and stranded probability sum to at most one; any remainder is
+safe stopping under that alternative. Reserve estimates describe your planned
+arrival conditional on reaching the named location; use null when no future
+arrival is meaningfully forecast. Report your own estimates. Your forecasts
+are retained before execution and cannot be overwritten by later reports.
+
+Optional native action keys:
+  updates: {integrate:true, learn_costs:[terrain], capture:[...],
+            project:[...], withdraw:[...]}
+  plan: {target:[x,y], mode:"observed" or "conditional",
+         cost_basis:"upper" or "estimate", min_probability:number_in_[0,1]}
+  execute: integer 0..4
+  stop: boolean (cannot execute)
+Or supply commands:["N","E","S","W","EAT",...] of length 1..4 instead of
+plan. Literal commands are executed by native physics without a feasibility
+shield; execute defaults to their length. Searched plans default to execute=0.
+
+Read the complete packet contract and update schemas. Updates run in order:
+integrate pending receipts; adopt experienced terrain costs; capture named
+integrated source cells; withdraw named projections; project captured offsets
+at specified anchors with your chosen confidence. One source cell may be a
+pattern. IDs are sequential. Projection confidence is confidence in the
+categorical claim: a predicted absence is not a food-presence probability.
+Correlated projected claims are not independent observations.
+
+Observed-mode search uses confirmed food. Conditional-mode search also uses
+agreeing predictions above min_probability. Unknown or empty traversable cells
+may be crossed, but they do not replenish energy in the search. The native
+planner finds a fewest-command route under the supplied assumptions. Its
+projection-free shadow reports dependence of that plan on the owned model,
+not a guarantee that the model is correct.
+
+Write each response to a new JSON file in your own responses/ directory.
+Submit from the supplied project directory:
+  python3 -m studies.navigation_v019 step --session YOUR_SESSION --decision YOUR_RESPONSE
+Read only your current public request with:
+  python3 -m studies.navigation_v019 view --session YOUR_SESSION
+After each submission, inspect the returned result and request, then decide
+again. You may use Python to read public JSON, calculate from your observations,
+fit a model to those observations, and write your selected response. Do not
+write an automatic policy or a loop that chooses future actions for you.
+
+Access boundary: read only this session's public/ files and your own responses.
+Do not inspect source code, private/ files, protocols, fixtures, other sessions,
+historical archives, personal context, web sources, or other agents. Do not ask
+another agent to solve the episode. This is a cooperative research contract in
+a shared workspace, not an operating-system security boundary. Do not initialize,
+restart, rewrite, or repair the session or the engine.
+
+All attempts are retained. Correct a rejected response in a new file after
+reading its reason. Rejections leave physical state unchanged and are recorded.
+There are at most 100 submissions; the packet specifies physical limits.
+Continue until done=true or a genuine tool/access blocker. In your final
+report, state the observed outcome, important model changes, remaining risks,
+and any rejections. Do not infer hidden outcomes after stopping.

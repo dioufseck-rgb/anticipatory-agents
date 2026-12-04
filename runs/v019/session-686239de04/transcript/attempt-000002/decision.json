@@ -1,0 +1,66 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A failed meal or a movement receipt inconsistent with the guaranteed deterministic costs would contradict this forecast. The upper food claim remains untested.",
+    "expected": "The lower meal restores capacity and [42,9] is reached with reserve 700. The observed route to goal no longer depends on projected food."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    9
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 1
+    }
+  ],
+  "p_goal_if_bet": 1,
+  "p_leg": 1,
+  "p_stranded_if_bet": 0,
+  "packet_id": "4aa5c7bb286a51b87c83a0b20011c07cb151f2048db117673457344a23013e6e",
+  "plan": {
+    "cost_basis": "upper",
+    "min_probability": 0.75,
+    "mode": "observed",
+    "target": [
+      43,
+      6
+    ]
+  },
+  "rationale": "Receipts 052-054 confirm food at the lower station. Update its probability to one, integrate the exact evidence, and use an observed-food plan. EAT plus three east moves should leave 700, and the final four moves should reach the goal with 280. Upper remains an unobserved B station; its hypothetical attempt would require refilling here and backtracking via the launch depot before a fresh upper departure.",
+  "return_affordable": true,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": null,
+      "p_goal_if_bet": 1,
+      "p_leg": 1,
+      "p_stranded_if_bet": 0,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "lower",
+  "updates": {
+    "integrate": true
+  }
+}

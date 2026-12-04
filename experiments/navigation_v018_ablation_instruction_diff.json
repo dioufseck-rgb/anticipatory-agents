@@ -1,0 +1,14 @@
+{
+  "N_source": "docs/V017_ABLATION_CONTROLLER.txt",
+  "N_target": "docs/V018_ABLATION_N_CONTROLLER.txt",
+  "source_sha256": "ff80e1c8b7df7a52577c8a82bf46bb896d969002dba7b9012c78802a2640126d",
+  "target_sha256": "9eb235f54c7f2bd7bacc3898c4456b480664543310e481e34ade6777858d5f50",
+  "only_direct_change": {
+    "from": "studies.navigation_v017",
+    "to": "studies.navigation_v018"
+  },
+  "original_full_controller": "docs/V016_GAP9_CONTROLLER.txt",
+  "original_removed_paragraph": "Reach the public goal with a finite energy reserve. Construct useful food\nmodels from experience where warranted, and forecast your own expenditure.\nThe geometry and terrain labels are supplied, but food outside the exact local\nsensor is hidden. Landmarks are geometry, not a promise of food. You are not\ngiven a food-generation rule, exception schedule, other conditions or prior\ncontroller traces. Recurrence is a hypothesis that may fail.",
+  "removed_word_count": 68,
+  "P_scope": "Bundled removal of explicit food construction and searched-route assistance; literal commands, optional receipt integration and movement-cost learning retained."
+}

@@ -1,0 +1,25 @@
+{
+  "fresh_live_contexts": 4,
+  "matched_initial_public_packets_identical": true,
+  "scope": "Four descriptive live trajectories plus frozen deterministic baseline sweep; no LLM reliability or causal efficiency estimate.",
+  "sessions": [
+    {
+      "condition": "gap6_regular",
+      "session": "runs/v015/session-786a6f380f"
+    },
+    {
+      "condition": "gap6_exception",
+      "session": "runs/v015/session-06180f70a1"
+    },
+    {
+      "condition": "gap8_regular",
+      "session": "runs/v015/session-a4459808ab"
+    },
+    {
+      "condition": "gap8_exception",
+      "session": "runs/v015/session-e09a149ba3"
+    }
+  ],
+  "source_freeze_sha256": "5c3f696c39a6c7e871e7d28d972fe4138e7eff6ba3e6d3ea4703ebe802d62ee4",
+  "study": "navigation-v0.15"
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "conversation-actor-provenance-v0.11",
+  "context_isolation": "Each actor and final blind judge starts with fork_turns=none. Role instructions constrain file access; no OS sandbox is claimed.",
+  "model_scope": "Actors inherit the parent model; no explicit model override. Provider model/version and token usage are not independently instrumented.",
+  "sessions": {
+    "dialogue-01": {
+      "controller_task": "/root/dialogue_01_a",
+      "partner_task": "/root/dialogue_01_b",
+      "fresh_contexts": true,
+      "recorded_at_utc": "2026-12-02T21:42:09.983401+00:00",
+      "completion_observed_at_utc": "2026-12-02T21:51:02.945475+00:00",
+      "completion_observed": true,
+      "operational_notes": [
+        "Partner actor reported one transient execution-environment interruption and successful resumption; no bridge submission was rejected."
+      ]
+    },
+    "dialogue-02": {
+      "controller_task": "/root/dialogue_02_a",
+      "partner_task": "/root/dialogue_02_b",
+      "fresh_contexts": true,
+      "recorded_at_utc": "2026-12-02T21:51:02.944732+00:00",
+      "completion_observed_at_utc": "2026-12-02T21:56:34.440064+00:00",
+      "completion_observed": true
+    },
+    "dialogue-03": {
+      "controller_task": "/root/dialogue_03_a",
+      "partner_task": "/root/dialogue_03_b",
+      "fresh_contexts": true,
+      "recorded_at_utc": "2026-12-02T21:56:34.440078+00:00",
+      "scheduling_note": "Controller prepared its opener while dialogue-02 finished; partner started after dialogue-02 completion. Wait time is not conversational evidence.",
+      "completion_observed_at_utc": "2026-12-02T22:05:30.766115+00:00",
+      "completion_observed": true
+    },
+    "dialogue-04": {
+      "controller_task": "/root/dialogue_04_a",
+      "partner_task": "/root/dialogue_04_b",
+      "fresh_contexts": true,
+      "recorded_at_utc": "2026-12-02T22:05:30.766128+00:00",
+      "scheduling_note": "Controller prepared its opener while dialogue-03 finished; partner started after dialogue-03 completion. Wait time is not conversational evidence.",
+      "completion_observed_at_utc": "2026-12-02T22:11:52.497047+00:00",
+      "completion_observed": true
+    }
+  },
+  "judge": {
+    "task": "/root/conversation_blind_judge",
+    "fresh_context": true,
+    "fork_turns": "none",
+    "input_path": "results-v0.11/blind-judge/input.json",
+    "input_raw_sha256": "c8ee46202eda19f0e0279c1625b23597c74d8dee66e9ae3569f8a21d2f5f1778",
+    "recorded_at_utc": "2026-12-02T22:12:20.753278+00:00",
+    "allowed_information": "Only frozen judge instructions/contract and opaque spoken transcripts; no mode, persona, ratings, forecasts or model records.",
+    "completion_observed_at_utc": "2026-12-02T22:24:32.218353+00:00",
+    "response_path": "results-v0.11/blind-judge/response-001.json",
+    "accepted_first_submission": true,
+    "judgment_raw_sha256": "0fa6e7b1d7ab162e505a956d457108ac76089f3750327ef15ab308b9f417322c",
+    "event_labels": 87,
+    "qualitative_findings": 20
+  }
+}

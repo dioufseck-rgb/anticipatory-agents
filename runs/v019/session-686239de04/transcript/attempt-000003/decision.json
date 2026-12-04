@@ -1,0 +1,57 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A native command failure or an expenditure inconsistent with the supplied deterministic model would refute the forecast; no unknown food is needed.",
+    "expected": "After the 20 fee and four 100-cost moves, reach [43,6] with 280 and terminate successfully."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    9
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 1
+    }
+  ],
+  "p_goal_if_bet": 1,
+  "p_leg": 1,
+  "p_stranded_if_bet": 0,
+  "packet_id": "c4d516ff1339a049200279ebd521a5a9adcd1e221149f03c5ae5bd3817d50e2f",
+  "rationale": "The confirmed meal and three east moves matched the forecast exactly. Execute the four remaining valid commands E,N,N,N to reach the goal with reserve 280. Lower success is now certain under the public geometry and exact costs. The hypothetical upper attempt still means retreating through the known lower and launch depots before betting on the unobserved B station.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": null,
+      "p_goal_if_bet": 1,
+      "p_leg": 1,
+      "p_stranded_if_bet": 0,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "lower",
+  "updates": {
+    "integrate": true
+  }
+}

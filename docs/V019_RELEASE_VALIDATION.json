@@ -1,0 +1,1040 @@
+{
+  "release": "v0.19",
+  "source_freeze": {
+    "matched": true,
+    "mismatches": [],
+    "freeze_sha256": "b6d0e9cae951325522abad40a4a3aa840d40bfd7f4767c5bbc7d56ce28171392",
+    "study": "fork"
+  },
+  "prelive": {
+    "baseline_preflight_sha256": "bada267357f9f54e4c3bf9482d8624200cdbd0249165f08bd9319a23da2482fe",
+    "created_utc": "2026-12-03T23:49:42.594418+00:00",
+    "full_checkpoint_matching": true,
+    "live_population_started": false,
+    "no_automatic_frontier_pause": true,
+    "organization_comparisons": 192,
+    "passed": true,
+    "public_packet_episode_summary_comparisons": 576,
+    "scope": "Deterministic engineering checks only; no fresh live policy decisions.",
+    "tests_log_sha256": "f43835535e9b58d3b3e45ad891a4665ea4f15a1209ea39c3c6102f1e406ba401",
+    "worlds": [
+      {
+        "certificate": {
+          "exactly_one_focal_has_food": true,
+          "goal": [
+            43,
+            6
+          ],
+          "introductory_occupancy": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false
+          ],
+          "launch": [
+            34,
+            6
+          ],
+          "launch_food": true,
+          "launch_to_goal_moves": 15,
+          "lower_guide_shortcut_blocked": true,
+          "prefix_commands": [
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "N",
+              "N",
+              "E",
+              "E"
+            ],
+            [
+              "E",
+              "EAT"
+            ]
+          ],
+          "prefix_paid_cycles": 12,
+          "prefix_ticks": 46,
+          "public_depots_are_food": true,
+          "routes": {
+            "lower": {
+              "first_look_return_exceeds_capacity_without_fees": true,
+              "first_look_round_trip_movement_cost": 1200,
+              "first_sensor_cells": [
+                [
+                  37,
+                  9
+                ]
+              ],
+              "first_sensor_distance_from_launch": 6,
+              "goal_arrival_reserve_with_native_four_command_batches": 280,
+              "launch_to_station_moves": 8,
+              "station": [
+                39,
+                9
+              ],
+              "station_arrival_reserve_with_two_full_batches": 160,
+              "station_food": false,
+              "station_to_goal_moves": 7
+            },
+            "upper": {
+              "first_look_return_exceeds_capacity_without_fees": true,
+              "first_look_round_trip_movement_cost": 1200,
+              "first_sensor_cells": [
+                [
+                  37,
+                  3
+                ]
+              ],
+              "first_sensor_distance_from_launch": 6,
+              "goal_arrival_reserve_with_native_four_command_batches": 280,
+              "launch_to_station_moves": 8,
+              "station": [
+                39,
+                3
+              ],
+              "station_arrival_reserve_with_two_full_batches": 160,
+              "station_food": true,
+              "station_to_goal_moves": 7
+            }
+          },
+          "scope": "Engineered construction facts, not a calibrated probability population or a policy success claim.",
+          "test_food_only_at_focals": true
+        },
+        "checkpoint_sha256": "fc21d5f2ad6a48330b00b924c530eebff60d9ec55b64c22e0203c700faa54e69",
+        "evidence": "A",
+        "station_counts": {
+          "A": {
+            "k": 5,
+            "n": 5
+          },
+          "B": {
+            "k": 1,
+            "n": 5
+          }
+        },
+        "upper_marker": "A"
+      },
+      {
+        "certificate": {
+          "exactly_one_focal_has_food": true,
+          "goal": [
+            43,
+            6
+          ],
+          "introductory_occupancy": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false
+          ],
+          "launch": [
+            34,
+            6
+          ],
+          "launch_food": true,
+          "launch_to_goal_moves": 15,
+          "lower_guide_shortcut_blocked": true,
+          "prefix_commands": [
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "N",
+              "N",
+              "E",
+              "E"
+            ],
+            [
+              "E",
+              "EAT"
+            ]
+          ],
+          "prefix_paid_cycles": 12,
+          "prefix_ticks": 46,
+          "public_depots_are_food": true,
+          "routes": {
+            "lower": {
+              "first_look_return_exceeds_capacity_without_fees": true,
+              "first_look_round_trip_movement_cost": 1200,
+              "first_sensor_cells": [
+                [
+                  37,
+                  9
+                ]
+              ],
+              "first_sensor_distance_from_launch": 6,
+              "goal_arrival_reserve_with_native_four_command_batches": 280,
+              "launch_to_station_moves": 8,
+              "station": [
+                39,
+                9
+              ],
+              "station_arrival_reserve_with_two_full_batches": 160,
+              "station_food": true,
+              "station_to_goal_moves": 7
+            },
+            "upper": {
+              "first_look_return_exceeds_capacity_without_fees": true,
+              "first_look_round_trip_movement_cost": 1200,
+              "first_sensor_cells": [
+                [
+                  37,
+                  3
+                ]
+              ],
+              "first_sensor_distance_from_launch": 6,
+              "goal_arrival_reserve_with_native_four_command_batches": 280,
+              "launch_to_station_moves": 8,
+              "station": [
+                39,
+                3
+              ],
+              "station_arrival_reserve_with_two_full_batches": 160,
+              "station_food": false,
+              "station_to_goal_moves": 7
+            }
+          },
+          "scope": "Engineered construction facts, not a calibrated probability population or a policy success claim.",
+          "test_food_only_at_focals": true
+        },
+        "checkpoint_sha256": "fc21d5f2ad6a48330b00b924c530eebff60d9ec55b64c22e0203c700faa54e69",
+        "evidence": "A",
+        "station_counts": {
+          "A": {
+            "k": 5,
+            "n": 5
+          },
+          "B": {
+            "k": 1,
+            "n": 5
+          }
+        },
+        "upper_marker": "B"
+      },
+      {
+        "certificate": {
+          "exactly_one_focal_has_food": true,
+          "goal": [
+            43,
+            6
+          ],
+          "introductory_occupancy": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "launch": [
+            34,
+            6
+          ],
+          "launch_food": true,
+          "launch_to_goal_moves": 15,
+          "lower_guide_shortcut_blocked": true,
+          "prefix_commands": [
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "N",
+              "N",
+              "E",
+              "E"
+            ],
+            [
+              "E",
+              "EAT"
+            ]
+          ],
+          "prefix_paid_cycles": 12,
+          "prefix_ticks": 46,
+          "public_depots_are_food": true,
+          "routes": {
+            "lower": {
+              "first_look_return_exceeds_capacity_without_fees": true,
+              "first_look_round_trip_movement_cost": 1200,
+              "first_sensor_cells": [
+                [
+                  37,
+                  9
+                ]
+              ],
+              "first_sensor_distance_from_launch": 6,
+              "goal_arrival_reserve_with_native_four_command_batches": 280,
+              "launch_to_station_moves": 8,
+              "station": [
+                39,
+                9
+              ],
+              "station_arrival_reserve_with_two_full_batches": 160,
+              "station_food": true,
+              "station_to_goal_moves": 7
+            },
+            "upper": {
+              "first_look_return_exceeds_capacity_without_fees": true,
+              "first_look_round_trip_movement_cost": 1200,
+              "first_sensor_cells": [
+                [
+                  37,
+                  3
+                ]
+              ],
+              "first_sensor_distance_from_launch": 6,
+              "goal_arrival_reserve_with_native_four_command_batches": 280,
+              "launch_to_station_moves": 8,
+              "station": [
+                39,
+                3
+              ],
+              "station_arrival_reserve_with_two_full_batches": 160,
+              "station_food": false,
+              "station_to_goal_moves": 7
+            }
+          },
+          "scope": "Engineered construction facts, not a calibrated probability population or a policy success claim.",
+          "test_food_only_at_focals": true
+        },
+        "checkpoint_sha256": "fc21d5f2ad6a48330b00b924c530eebff60d9ec55b64c22e0203c700faa54e69",
+        "evidence": "B",
+        "station_counts": {
+          "A": {
+            "k": 1,
+            "n": 5
+          },
+          "B": {
+            "k": 5,
+            "n": 5
+          }
+        },
+        "upper_marker": "A"
+      },
+      {
+        "certificate": {
+          "exactly_one_focal_has_food": true,
+          "goal": [
+            43,
+            6
+          ],
+          "introductory_occupancy": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true
+          ],
+          "launch": [
+            34,
+            6
+          ],
+          "launch_food": true,
+          "launch_to_goal_moves": 15,
+          "lower_guide_shortcut_blocked": true,
+          "prefix_commands": [
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "E",
+              "E",
+              "E",
+              "EAT"
+            ],
+            [
+              "N",
+              "N",
+              "E",
+              "E"
+            ],
+            [
+              "E",
+              "EAT"
+            ]
+          ],
+          "prefix_paid_cycles": 12,
+          "prefix_ticks": 46,
+          "public_depots_are_food": true,
+          "routes": {
+            "lower": {
+              "first_look_return_exceeds_capacity_without_fees": true,
+              "first_look_round_trip_movement_cost": 1200,
+              "first_sensor_cells": [
+                [
+                  37,
+                  9
+                ]
+              ],
+              "first_sensor_distance_from_launch": 6,
+              "goal_arrival_reserve_with_native_four_command_batches": 280,
+              "launch_to_station_moves": 8,
+              "station": [
+                39,
+                9
+              ],
+              "station_arrival_reserve_with_two_full_batches": 160,
+              "station_food": false,
+              "station_to_goal_moves": 7
+            },
+            "upper": {
+              "first_look_return_exceeds_capacity_without_fees": true,
+              "first_look_round_trip_movement_cost": 1200,
+              "first_sensor_cells": [
+                [
+                  37,
+                  3
+                ]
+              ],
+              "first_sensor_distance_from_launch": 6,
+              "goal_arrival_reserve_with_native_four_command_batches": 280,
+              "launch_to_station_moves": 8,
+              "station": [
+                39,
+                3
+              ],
+              "station_arrival_reserve_with_two_full_batches": 160,
+              "station_food": true,
+              "station_to_goal_moves": 7
+            }
+          },
+          "scope": "Engineered construction facts, not a calibrated probability population or a policy success claim.",
+          "test_food_only_at_focals": true
+        },
+        "checkpoint_sha256": "fc21d5f2ad6a48330b00b924c530eebff60d9ec55b64c22e0203c700faa54e69",
+        "evidence": "B",
+        "station_counts": {
+          "A": {
+            "k": 1,
+            "n": 5
+          },
+          "B": {
+            "k": 5,
+            "n": 5
+          }
+        },
+        "upper_marker": "B"
+      }
+    ]
+  },
+  "navigation_gate_tests": 398,
+  "final_collector_guard_tests": 1,
+  "cohort": {
+    "assigned_contexts": 12,
+    "attached_ev_comparable": 12,
+    "attached_ev_near_ties": 0,
+    "attached_ev_scope": "The report attached to the primary attempted movement, or the report attached to stopping when no movement was attempted. Movement-attached and stop-attached reports remain separate in each context.",
+    "attached_ev_strict_alignment": 12,
+    "attached_ev_strict_misalignment": 0,
+    "complete_contexts": 12,
+    "complete_owned_artifact_chain_contexts": 12,
+    "evidence_aligned_first_attempts": 12,
+    "evidence_aligned_share_assigned": 1.0,
+    "evidence_aligned_share_branch_attempts": 1.0,
+    "exact_replays": 12,
+    "first_attempted_branch_contexts": 12,
+    "incomplete_contexts": 0,
+    "invariant_audits_passed": 12,
+    "live_accepted_decisions": 48,
+    "mean_score_scored_contexts": 1.0,
+    "no_movement_attempts": 0,
+    "outcomes": {
+      "reached_goal": 12
+    },
+    "primary_choices": {
+      "lower": 6,
+      "upper": 6
+    },
+    "rejected_submissions": 0,
+    "safe_stops": 0,
+    "scope": "All supplied assigned contexts are retained. Missing actions and ties are counted separately, never silently credited or dropped.",
+    "score_sum": 12,
+    "scored_contexts": 12,
+    "unsafe_stops": 0
+  },
+  "all_energy_ledgers_balance": true,
+  "all_native_replays_match": true,
+  "no_outcome_dependent_replacements": true,
+  "renderer_manifest": {
+    "engineering_preview": false,
+    "input": "/workspace/scratch/9f1ec80c347c/anticipatory-agents-v0.19/results/v019/navigation-v0.19-evidence.json",
+    "input_sha256": "21cc615d7e9bd2c4a0e429e7fd801e30f157b2d69835e0122efd9f1efb93bf18",
+    "renderer_sha256": "110b0563a4cd3b4710bf37555a351befc2b1eacf80b6e4be5ee40d0c66865010",
+    "selected_pair": [
+      [
+        "A",
+        "A",
+        1
+      ],
+      [
+        "B",
+        "A",
+        1
+      ]
+    ],
+    "cohort_rows": 12,
+    "video": "navigation-v0.19-paired-replay.mp4",
+    "video_probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1600,
+          "height": 900,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1"
+        }
+      ],
+      "format": {
+        "duration": "74.000000",
+        "size": "1304392"
+      }
+    },
+    "poster": "navigation-v0.19-paired-replay-poster.png",
+    "timeline": "navigation-v0.19-paired-replay-timeline.json",
+    "inspection_contact_sheet": "navigation-v0.19-paired-replay-inspection-contact-sheet.jpg",
+    "inspection_frames": [
+      {
+        "time_seconds": 2.0,
+        "label": "matched-handoff",
+        "file": "navigation-v0.19-paired-replay-matched-handoff.png"
+      },
+      {
+        "time_seconds": 7.5801,
+        "label": "actor-1-first-locked-report",
+        "file": "navigation-v0.19-paired-replay-actor-1-first-locked-report.png"
+      },
+      {
+        "time_seconds": 10.3181,
+        "label": "actor-1-first-installed-plan",
+        "file": "navigation-v0.19-paired-replay-actor-1-first-installed-plan.png"
+      },
+      {
+        "time_seconds": 12.3378,
+        "label": "actor-1-first-movement",
+        "file": "navigation-v0.19-paired-replay-actor-1-first-movement.png"
+      },
+      {
+        "time_seconds": 23.973,
+        "label": "actor-1-first-projection-and-installed-plan",
+        "file": "navigation-v0.19-paired-replay-actor-1-first-projection-and-installed-plan.png"
+      },
+      {
+        "time_seconds": 28.2865,
+        "label": "actor-1-first-candidate-sample-held",
+        "file": "navigation-v0.19-paired-replay-actor-1-first-candidate-sample-held.png"
+      },
+      {
+        "time_seconds": 33.3038,
+        "label": "actor-1-candidate-receipt-delivered",
+        "file": "navigation-v0.19-paired-replay-actor-1-candidate-receipt-delivered.png"
+      },
+      {
+        "time_seconds": 37.5416,
+        "label": "actor-1-candidate-receipt-adopted",
+        "file": "navigation-v0.19-paired-replay-actor-1-candidate-receipt-adopted.png"
+      },
+      {
+        "time_seconds": 7.5801,
+        "label": "actor-2-first-locked-report",
+        "file": "navigation-v0.19-paired-replay-actor-2-first-locked-report.png"
+      },
+      {
+        "time_seconds": 10.3181,
+        "label": "actor-2-first-installed-plan",
+        "file": "navigation-v0.19-paired-replay-actor-2-first-installed-plan.png"
+      },
+      {
+        "time_seconds": 12.3378,
+        "label": "actor-2-first-movement",
+        "file": "navigation-v0.19-paired-replay-actor-2-first-movement.png"
+      },
+      {
+        "time_seconds": 23.973,
+        "label": "actor-2-first-projection-and-installed-plan",
+        "file": "navigation-v0.19-paired-replay-actor-2-first-projection-and-installed-plan.png"
+      },
+      {
+        "time_seconds": 28.2865,
+        "label": "actor-2-first-candidate-sample-held",
+        "file": "navigation-v0.19-paired-replay-actor-2-first-candidate-sample-held.png"
+      },
+      {
+        "time_seconds": 33.3038,
+        "label": "actor-2-candidate-receipt-delivered",
+        "file": "navigation-v0.19-paired-replay-actor-2-candidate-receipt-delivered.png"
+      },
+      {
+        "time_seconds": 37.5416,
+        "label": "actor-2-candidate-receipt-adopted",
+        "file": "navigation-v0.19-paired-replay-actor-2-candidate-receipt-adopted.png"
+      },
+      {
+        "time_seconds": 65.0,
+        "label": "final-pair",
+        "file": "navigation-v0.19-paired-replay-final-pair.png"
+      },
+      {
+        "time_seconds": 72.0,
+        "label": "complete-cohort",
+        "file": "navigation-v0.19-paired-replay-complete-cohort.png"
+      }
+    ],
+    "validation": {
+      "all_selected_native_commands_displayed": true,
+      "every_owned_observation_has_delivered_provenance": true,
+      "no_hidden_fixture_food_read": true,
+      "fixed_pair_not_replaced": true
+    },
+    "notes": [
+      "Silent captioned video; native physical ticks shown relative to handoff at tick 46.",
+      "Shown forecasts are controller reports, not inferred private reasoning.",
+      "A full-map overview and following camera retain actual westward retreats.",
+      "Sensor samples are held during execution; returned receipts are separate from later model adoption."
+    ]
+  },
+  "renderer_verification": {
+    "passed": true,
+    "source_freeze": {
+      "matched": true,
+      "mismatches": [],
+      "freeze_sha256": "b6d0e9cae951325522abad40a4a3aa840d40bfd7f4767c5bbc7d56ce28171392",
+      "study": "fork"
+    },
+    "evidence_sha256": "21cc615d7e9bd2c4a0e429e7fd801e30f157b2d69835e0122efd9f1efb93bf18",
+    "renderer_sha256": "110b0563a4cd3b4710bf37555a351befc2b1eacf80b6e4be5ee40d0c66865010",
+    "cohort_rows": 12,
+    "all_cohort_retained_replays_verified": true,
+    "video_probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1600,
+          "height": 900,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1",
+          "nb_frames": "1776"
+        }
+      ],
+      "format": {
+        "duration": "74.000000",
+        "size": "1304392"
+      }
+    },
+    "mp4_atoms": [
+      {
+        "type": "ftyp",
+        "offset": 0,
+        "bytes": 32
+      },
+      {
+        "type": "moov",
+        "offset": 32,
+        "bytes": 22103
+      },
+      {
+        "type": "free",
+        "offset": 22135,
+        "bytes": 8
+      },
+      {
+        "type": "mdat",
+        "offset": 22143,
+        "bytes": 1282249
+      }
+    ],
+    "faststart": true,
+    "full_video_decode_passed": true,
+    "inspection_frames_reviewed": 17,
+    "decoded_first_turn_time_seconds": 12.3378,
+    "pair": [
+      {
+        "factors": [
+          "A",
+          "A",
+          1
+        ],
+        "session": "runs/v019/session-e667ad11ba",
+        "episode_sha256": "03746943945b01bbfb7d7866108139676fa72e7dc3db6a9ae4bff4c4b25e7b56",
+        "native_commands": [
+          "N",
+          "N",
+          "N",
+          "E",
+          "E",
+          "E",
+          "E",
+          "E",
+          "EAT",
+          "E",
+          "E",
+          "E",
+          "E",
+          "S",
+          "S",
+          "S"
+        ],
+        "first_report": [
+          {
+            "cell": [
+              39,
+              3
+            ],
+            "probability": 0.8571428571428571
+          },
+          {
+            "cell": [
+              39,
+              9
+            ],
+            "probability": 0.2857142857142857
+          }
+        ],
+        "first_plan": "plan-013",
+        "first_map": "map-013",
+        "first_map_has_projections": false,
+        "first_projection_tick": 50,
+        "first_projection_map": "map-014",
+        "first_candidate_sample_tick": 52,
+        "first_candidate_delivery_tick": 54,
+        "first_candidate_adoption_tick": 54,
+        "adopted_map": "map-015",
+        "unchosen_candidate_ever_sampled": false,
+        "outcome": "reached_goal",
+        "final_native_tick": 62,
+        "final_reserve_hundredths": 280
+      },
+      {
+        "factors": [
+          "B",
+          "A",
+          1
+        ],
+        "session": "runs/v019/session-7a6b0a0ec4",
+        "episode_sha256": "9de747a726434b3206ec0fe30c6617cfda2c4a6fe6441b650f4855f18f78b161",
+        "native_commands": [
+          "S",
+          "S",
+          "S",
+          "E",
+          "E",
+          "E",
+          "E",
+          "E",
+          "EAT",
+          "E",
+          "E",
+          "E",
+          "E",
+          "N",
+          "N",
+          "N"
+        ],
+        "first_report": [
+          {
+            "cell": [
+              39,
+              3
+            ],
+            "probability": 0.2857142857142857
+          },
+          {
+            "cell": [
+              39,
+              9
+            ],
+            "probability": 0.8571428571428571
+          }
+        ],
+        "first_plan": "plan-013",
+        "first_map": "map-013",
+        "first_map_has_projections": false,
+        "first_projection_tick": 50,
+        "first_projection_map": "map-014",
+        "first_candidate_sample_tick": 52,
+        "first_candidate_delivery_tick": 54,
+        "first_candidate_adoption_tick": 54,
+        "adopted_map": "map-015",
+        "unchosen_candidate_ever_sampled": false,
+        "outcome": "reached_goal",
+        "final_native_tick": 62,
+        "final_reserve_hundredths": 280
+      }
+    ],
+    "files": {
+      "navigation-v0.19-paired-replay.mp4": {
+        "sha256": "f0160232a3aa0b00a053f761994a5282939bc5422d36cf0fe52a6b78ed2bd9be",
+        "bytes": 1304392
+      },
+      "navigation-v0.19-paired-replay-poster.png": {
+        "sha256": "762cf78cf2ac9b3bed33cf8e0c18daa8181b84f654ed7445d4cfff1e84c31aa4",
+        "bytes": 91119
+      },
+      "navigation-v0.19-paired-replay-timeline.json": {
+        "sha256": "0fea3bb49b33d9fbad7c6140d34e74f9c24463bc25327113a4a61e08fd5e3692",
+        "bytes": 188677
+      },
+      "navigation-v0.19-paired-replay-manifest.json": {
+        "sha256": "5656536d0d0c3b8247f20e6a7849b960461feabd1dcbf4400d6672226558efd4",
+        "bytes": 4573
+      },
+      "navigation-v0.19-paired-replay-inspection-contact-sheet.jpg": {
+        "sha256": "f05459e1fa84bb2dccad063e5ae16d4b0e884decbbd5fab71760999fdcd78880",
+        "bytes": 979144
+      },
+      "navigation-v0.19-paired-replay-decoded-first-turn.png": {
+        "sha256": "bb3d9b4ec519aede496d40c22bd44394bd6211257909a7b8df5b56c30afaaa88",
+        "bytes": 297992
+      }
+    }
+  },
+  "evidence_file_sha256": "21cc615d7e9bd2c4a0e429e7fd801e30f157b2d69835e0122efd9f1efb93bf18",
+  "launch_ledger_sha256": "8b786d2e6063718aeb26f3872ae84a59f22c445940c177b73be88e0b2379f02d"
+}

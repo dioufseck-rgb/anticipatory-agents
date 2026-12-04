@@ -1,0 +1,59 @@
+{
+  "figures_visually_inspected": true,
+  "fresh_llm_episodes": 4,
+  "generated_at_utc": "2026-12-02T21:06:12.267615+00:00",
+  "historical_replay": {
+    "accepted_decisions": 376,
+    "exact_checks": 4650,
+    "historical_session_counts": {
+      "contact": 4,
+      "energy": 6,
+      "navigation": 8
+    },
+    "matched": true,
+    "rejected_decisions": 1
+  },
+  "limits": [
+    "One LLM episode per condition; no superiority or population inference.",
+    "Synthetic known family, noiseless sensors, exact weather forecast, fixed planner.",
+    "Information boundaries are instruction-enforced in a shared filesystem.",
+    "The true-parameter reference has privileged free information and is not an optimum.",
+    "Local branches freeze at most six intervals, not whole adaptive policies."
+  ],
+  "new_thermal_validation": {
+    "all_arithmetic_matched": true,
+    "all_replays_matched": true,
+    "arithmetic_comparisons": 17461,
+    "live_accepted_decisions": 124,
+    "live_rejected_decisions": 0,
+    "local_replan_checkpoints": 3,
+    "physical_intervals": 480
+  },
+  "ordinary_and_privileged_episodes": 16,
+  "python_version": "3.12.16",
+  "report_validated": true,
+  "shared_core_files_unchanged": [
+    "anticipatory_agents/kernel.py",
+    "anticipatory_agents/runtime.py",
+    "anticipatory_agents/bridge.py",
+    "anticipatory_agents/serialization.py",
+    "anticipatory_agents/__main__.py"
+  ],
+  "source_freeze": {
+    "changed_frozen_files": [],
+    "changed_shared_core_files": [],
+    "created_at_utc": "2026-12-02T20:48:21.466148+00:00",
+    "freeze_sha256": "8d35af80796e28bea90e76aefaefbb8a908432dc820280d8813d26681a34c922",
+    "frozen_file_count": 140,
+    "matched": true,
+    "source_set_sha256": "6d6ab31d59b89922c91d5ddfd5d73ebf8a2873a2d3d476a1796efcdff9ab35b2"
+  },
+  "unit_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "testsRun": 530,
+    "wasSuccessful": true
+  },
+  "version": "0.10.0"
+}

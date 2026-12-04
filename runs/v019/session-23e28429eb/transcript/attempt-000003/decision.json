@@ -1,0 +1,57 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A native movement failure or expenditure inconsistent with the supplied deterministic costs would refute the completion forecast.",
+    "expected": "Four remaining commands reach [43,6] with reserve 280 and terminate successfully."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    3
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 1
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "p_goal_if_bet": 1,
+  "p_leg": 1,
+  "p_stranded_if_bet": 0,
+  "packet_id": "0bf5a59c979ba50a9fb1694b8679b50a4b08db9f08effe272d6e176b4bdc541f",
+  "rationale": "The meal succeeded and the preceding three moves left exactly 700 at [42,3]. The unchanged prepared continuation E,S,S,S is valid after its 20 fee and reaches the goal with 280. Complete it now. A hypothetical lower commitment would require returning to the confirmed upper depot, refilling, returning to launch and refilling, then attempting the still-unobserved A station; that station belief remains 2/7.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": null,
+      "p_goal_if_bet": 1,
+      "p_leg": 1,
+      "p_stranded_if_bet": 0,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "upper",
+  "updates": {
+    "integrate": true
+  }
+}

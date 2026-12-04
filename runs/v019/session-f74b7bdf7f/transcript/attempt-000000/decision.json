@@ -1,0 +1,91 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "Exact new receipts can reveal an unexpected food layout; the later focal-station receipt can directly refute the A-based prediction.",
+    "expected": "N,N,N,E reaches [35,3] with reserve 580; upper station food remains out of sensor range, and retreat plus EAT remains affordable."
+  },
+  "commands": [
+    "N",
+    "N",
+    "N",
+    "E"
+  ],
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    3
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.8571428571428571
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_leg": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "packet_id": "a9da547e24ef91dec1b49cdce2f58edf2c3a65673e5369c00d7f743afce9c4d8",
+  "rationale": "Five observed A stations all contain food; only one of five B stations does. Using modest subjective smoothing yields P(food)=6/7 for upper A and 2/7 for lower B. The upper commitment has positive expected score; this initial four-move probe still preserves an affordable return. Capture examples without treating public guaranteed depots as marker trials.",
+  "return_affordable": true,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_leg": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "upper",
+  "updates": {
+    "capture": [
+      {
+        "anchor": [
+          25,
+          6
+        ],
+        "label": "Observed A station with food; A evidence is 5 of 5",
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "anchor": [
+          28,
+          6
+        ],
+        "label": "Observed B station without food; B evidence is 1 of 5 food",
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "integrate": true
+  }
+}

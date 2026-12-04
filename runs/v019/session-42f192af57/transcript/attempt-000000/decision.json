@@ -1,0 +1,90 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A food-free focal A station would refute the projected marker relationship; unexpected intermediate food could change recovery options.",
+    "expected": "Move south three times and east once to [35,9], with reserve 580. New local receipts should reveal the early lower corridor."
+  },
+  "commands": [
+    "S",
+    "S",
+    "S",
+    "E"
+  ],
+  "depends_on_prediction": false,
+  "leg_target": [
+    39,
+    9
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.8571428571428571
+    }
+  ],
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_leg": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "packet_id": "9c949a3b2ed3650194756c1a87dfea3e34786b0a17cab815439a9247a8cca96a",
+  "rationale": "The tour found food at all five A stations and one of five B stations. My provisional add-one smoothing gives 6/7 for A and 2/7 for B; this is my inference, not a supplied rule. The lower A route has positive expected score under that assessment. Four initial moves retain affordable return to the observed launch depot.",
+  "return_affordable": true,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_leg": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "lower",
+  "updates": {
+    "capture": [
+      {
+        "anchor": [
+          25,
+          6
+        ],
+        "label": "Observed A station with food; provisional transferable exemplar",
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "anchor": [
+          28,
+          6
+        ],
+        "label": "Observed B station without food; provisional transferable exemplar",
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "integrate": true
+  }
+}

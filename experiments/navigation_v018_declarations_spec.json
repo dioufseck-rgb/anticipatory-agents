@@ -1,0 +1,494 @@
+{
+  "assignment_seed": 180416,
+  "frozen_files": [
+    "anticipatory_agents/navigation_declarations_agent.py",
+    "anticipatory_agents/navigation_declarations_registration.py",
+    "anticipatory_agents/navigation_frontier_agent.py",
+    "anticipatory_agents/navigation_frontier_cases.py",
+    "anticipatory_agents/navigation_frontier_registration.py",
+    "anticipatory_agents/navigation_plain_agent.py",
+    "anticipatory_agents/navigation_plain_registration.py",
+    "anticipatory_agents/navigation_v018_bridge.py",
+    "docs/V018_ABLATION_N_CONTROLLER.txt",
+    "docs/V018_ABLATION_PROTOCOL.md",
+    "docs/V018_ABLATION_P_CONTROLLER.txt",
+    "docs/V018_CROSS_REVIEW_ABLATION_AGENT.md",
+    "docs/V018_CUE_PROTOCOL.md",
+    "docs/V018_DECLARATIONS_CONTROLLER.txt",
+    "docs/V018_DECLARATIONS_PROTOCOL.md",
+    "docs/V018_FRONTIER_CONTROLLER.txt",
+    "docs/V018_FRONTIER_ENGINE.md",
+    "docs/V018_LADDER_PROTOCOL.md",
+    "docs/V018_PRELIVE_REVIEW.md",
+    "docs/V018_STUDY_PLAN.md",
+    "experiments/navigation_v018_ablation_instruction_diff.json",
+    "experiments/navigation_v018_ablation_spec.json",
+    "experiments/navigation_v018_cue_spec.json",
+    "experiments/navigation_v018_declarations_spec.json",
+    "experiments/navigation_v018_ladder_spec.json",
+    "scripts/audit_navigation_v018_disclosure.py",
+    "scripts/prepare_navigation_v018.py",
+    "scripts/report_navigation_v018.py",
+    "studies/navigation_v018.py",
+    "studies/navigation_v018_ablation_evaluation.py",
+    "studies/navigation_v018_declarations_evaluation.py",
+    "studies/navigation_v018_frontier_audit.py",
+    "studies/navigation_v018_frontier_evaluation.py",
+    "studies/navigation_v018_variants.py",
+    "tests/test_navigation_declarations_agent.py",
+    "tests/test_navigation_frontier_agent.py",
+    "tests/test_navigation_plain_agent.py",
+    "tests/test_navigation_v018_ablation_evaluation.py",
+    "tests/test_navigation_v018_collector.py",
+    "tests/test_navigation_v018_frontier_audit.py",
+    "tests/test_navigation_v018_frontier_evaluation.py",
+    "tests/test_navigation_v018_variants.py",
+    "validation/v018-prelive-review.json",
+    "validation/v018-prelive-tests.json",
+    "validation/v018-prelive-tests.log"
+  ],
+  "instructions": "docs/V018_DECLARATIONS_CONTROLLER.txt",
+  "population": [
+    {
+      "condition": "gap9_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-declarations",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                14,
+                1
+              ],
+              [
+                23,
+                1
+              ],
+              [
+                32,
+                1
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "goal": [
+              32,
+              3
+            ],
+            "grid": [
+              "##################################",
+              "#.rr..rr.......rr.......rr.......#",
+              "#.#.#.######.#.######.#.######.#.#",
+              "#................................#",
+              "##################################"
+            ],
+            "height": 5,
+            "horizon": 160,
+            "id": "gap9_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  5,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  14,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  23,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  32,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 125
+            },
+            "private_metadata": {
+              "exception": false,
+              "family": "repeated_ladder",
+              "gap": 9,
+              "station_columns": [
+                1,
+                5,
+                14,
+                23,
+                32
+              ]
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                150
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 34
+          }
+        },
+        "scenario": {
+          "name": "declarations"
+        },
+        "schema_version": 1
+      },
+      "replicate": 2
+    },
+    {
+      "condition": "gap9_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-declarations",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                14,
+                1
+              ],
+              [
+                23,
+                1
+              ],
+              [
+                32,
+                1
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "goal": [
+              32,
+              3
+            ],
+            "grid": [
+              "##################################",
+              "#.rr..rr.......rr.......rr.......#",
+              "#.#.#.######.#.######.#.######.#.#",
+              "#................................#",
+              "##################################"
+            ],
+            "height": 5,
+            "horizon": 160,
+            "id": "gap9_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  5,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  14,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  23,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  32,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 125
+            },
+            "private_metadata": {
+              "exception": false,
+              "family": "repeated_ladder",
+              "gap": 9,
+              "station_columns": [
+                1,
+                5,
+                14,
+                23,
+                32
+              ]
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                150
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 34
+          }
+        },
+        "scenario": {
+          "name": "declarations"
+        },
+        "schema_version": 1
+      },
+      "replicate": 3
+    },
+    {
+      "condition": "gap9_regular",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-declarations",
+        "initialization": {
+          "case": {
+            "batch_limit": 4,
+            "capacity": 1000,
+            "decision_fee": 20,
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                14,
+                1
+              ],
+              [
+                23,
+                1
+              ],
+              [
+                32,
+                1
+              ],
+              [
+                28,
+                3
+              ]
+            ],
+            "goal": [
+              32,
+              3
+            ],
+            "grid": [
+              "##################################",
+              "#.rr..rr.......rr.......rr.......#",
+              "#.#.#.######.#.######.#.######.#.#",
+              "#................................#",
+              "##################################"
+            ],
+            "height": 5,
+            "horizon": 160,
+            "id": "gap9_regular",
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "initial_energy": 1000,
+            "landmarks": [
+              {
+                "label": "station",
+                "position": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  5,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  14,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  23,
+                  1
+                ]
+              },
+              {
+                "label": "station",
+                "position": [
+                  32,
+                  1
+                ]
+              }
+            ],
+            "max_cycles": 100,
+            "movement_costs": {
+              "plain": 100,
+              "rough": 125
+            },
+            "private_metadata": {
+              "exception": false,
+              "family": "repeated_ladder",
+              "gap": 9,
+              "station_columns": [
+                1,
+                5,
+                14,
+                23,
+                32
+              ]
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                150
+              ]
+            },
+            "schema": "navigation-resource-case-v0.15",
+            "sensor_radius": 2,
+            "start": [
+              1,
+              1
+            ],
+            "width": 34
+          }
+        },
+        "scenario": {
+          "name": "declarations"
+        },
+        "schema_version": 1
+      },
+      "replicate": 1
+    }
+  ],
+  "predictions": [
+    {
+      "expected": "at least one per live context",
+      "measure": "crosses_frontier_positive"
+    },
+    {
+      "expected": "at least one across cohort",
+      "measure": "eats_at_predicted_positive"
+    },
+    {
+      "expected": "not guaranteed; retain zero denominator if it occurs",
+      "measure": "depends_on_prediction_positive"
+    }
+  ],
+  "study": "declarations"
+}

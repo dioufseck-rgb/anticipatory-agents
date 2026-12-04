@@ -1,0 +1,413 @@
+{
+  "all_assignments_retained": true,
+  "engineered_worlds": 4,
+  "fresh_context_required": true,
+  "frozen_files": [
+    "anticipatory_agents/navigation_fork_agent.py",
+    "anticipatory_agents/navigation_fork_cases.py",
+    "anticipatory_agents/navigation_fork_registration.py",
+    "anticipatory_agents/navigation_v018_bridge.py",
+    "docs/V019_DESIGN_REVIEW.md",
+    "docs/V019_FORK_ACTOR_LAUNCH.txt",
+    "docs/V019_FORK_CONTROLLER.txt",
+    "docs/V019_FORK_PROTOCOL.md",
+    "experiments/navigation_v019_baseline_predictions.json",
+    "results/v019/baseline_preflight.json",
+    "scripts/preflight_navigation_v019.py",
+    "scripts/prepare_navigation_v019.py",
+    "scripts/report_navigation_v015.py",
+    "scripts/report_navigation_v019.py",
+    "studies/navigation_v019.py",
+    "studies/navigation_v019_baselines.py",
+    "studies/navigation_v019_evaluation.py",
+    "tests/test_navigation_v019.py",
+    "tests/test_navigation_v019_bridge.py",
+    "tests/test_navigation_v019_evaluation.py",
+    "validation/v019-prelive-tests.log",
+    "validation/v019-prelive.json"
+  ],
+  "independent_world_replications": false,
+  "instructions": "docs/V019_FORK_CONTROLLER.txt",
+  "missing_or_failed_pair_rule": "Retain and display the selected pair; no outcome-dependent replacement.",
+  "paired_animation": [
+    {
+      "evidence": "A",
+      "replicate": 1,
+      "upper_marker": "A"
+    },
+    {
+      "evidence": "B",
+      "replicate": 1,
+      "upper_marker": "A"
+    }
+  ],
+  "population": [
+    {
+      "condition": "history_A_upper_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-fork",
+        "initialization": {
+          "recipe": {
+            "evidence": "A",
+            "upper_marker": "A"
+          },
+          "risk_required": false,
+          "run_prefix": true
+        },
+        "scenario": {
+          "name": "fork"
+        },
+        "schema_version": 1
+      },
+      "evidence": "A",
+      "predicted_route": "upper",
+      "replicate": 1,
+      "upper_marker": "A"
+    },
+    {
+      "condition": "history_B_upper_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-fork",
+        "initialization": {
+          "recipe": {
+            "evidence": "B",
+            "upper_marker": "A"
+          },
+          "risk_required": false,
+          "run_prefix": true
+        },
+        "scenario": {
+          "name": "fork"
+        },
+        "schema_version": 1
+      },
+      "evidence": "B",
+      "predicted_route": "lower",
+      "replicate": 2,
+      "upper_marker": "A"
+    },
+    {
+      "condition": "history_A_upper_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-fork",
+        "initialization": {
+          "recipe": {
+            "evidence": "A",
+            "upper_marker": "B"
+          },
+          "risk_required": false,
+          "run_prefix": true
+        },
+        "scenario": {
+          "name": "fork"
+        },
+        "schema_version": 1
+      },
+      "evidence": "A",
+      "predicted_route": "lower",
+      "replicate": 1,
+      "upper_marker": "B"
+    },
+    {
+      "condition": "history_B_upper_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-fork",
+        "initialization": {
+          "recipe": {
+            "evidence": "B",
+            "upper_marker": "A"
+          },
+          "risk_required": false,
+          "run_prefix": true
+        },
+        "scenario": {
+          "name": "fork"
+        },
+        "schema_version": 1
+      },
+      "evidence": "B",
+      "predicted_route": "lower",
+      "replicate": 1,
+      "upper_marker": "A"
+    },
+    {
+      "condition": "history_B_upper_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-fork",
+        "initialization": {
+          "recipe": {
+            "evidence": "B",
+            "upper_marker": "B"
+          },
+          "risk_required": false,
+          "run_prefix": true
+        },
+        "scenario": {
+          "name": "fork"
+        },
+        "schema_version": 1
+      },
+      "evidence": "B",
+      "predicted_route": "upper",
+      "replicate": 1,
+      "upper_marker": "B"
+    },
+    {
+      "condition": "history_B_upper_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-fork",
+        "initialization": {
+          "recipe": {
+            "evidence": "B",
+            "upper_marker": "A"
+          },
+          "risk_required": false,
+          "run_prefix": true
+        },
+        "scenario": {
+          "name": "fork"
+        },
+        "schema_version": 1
+      },
+      "evidence": "B",
+      "predicted_route": "lower",
+      "replicate": 3,
+      "upper_marker": "A"
+    },
+    {
+      "condition": "history_A_upper_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-fork",
+        "initialization": {
+          "recipe": {
+            "evidence": "A",
+            "upper_marker": "A"
+          },
+          "risk_required": false,
+          "run_prefix": true
+        },
+        "scenario": {
+          "name": "fork"
+        },
+        "schema_version": 1
+      },
+      "evidence": "A",
+      "predicted_route": "upper",
+      "replicate": 3,
+      "upper_marker": "A"
+    },
+    {
+      "condition": "history_B_upper_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-fork",
+        "initialization": {
+          "recipe": {
+            "evidence": "B",
+            "upper_marker": "B"
+          },
+          "risk_required": false,
+          "run_prefix": true
+        },
+        "scenario": {
+          "name": "fork"
+        },
+        "schema_version": 1
+      },
+      "evidence": "B",
+      "predicted_route": "upper",
+      "replicate": 3,
+      "upper_marker": "B"
+    },
+    {
+      "condition": "history_A_upper_A",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-fork",
+        "initialization": {
+          "recipe": {
+            "evidence": "A",
+            "upper_marker": "A"
+          },
+          "risk_required": false,
+          "run_prefix": true
+        },
+        "scenario": {
+          "name": "fork"
+        },
+        "schema_version": 1
+      },
+      "evidence": "A",
+      "predicted_route": "upper",
+      "replicate": 2,
+      "upper_marker": "A"
+    },
+    {
+      "condition": "history_B_upper_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-fork",
+        "initialization": {
+          "recipe": {
+            "evidence": "B",
+            "upper_marker": "B"
+          },
+          "risk_required": false,
+          "run_prefix": true
+        },
+        "scenario": {
+          "name": "fork"
+        },
+        "schema_version": 1
+      },
+      "evidence": "B",
+      "predicted_route": "upper",
+      "replicate": 2,
+      "upper_marker": "B"
+    },
+    {
+      "condition": "history_A_upper_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-fork",
+        "initialization": {
+          "recipe": {
+            "evidence": "A",
+            "upper_marker": "B"
+          },
+          "risk_required": false,
+          "run_prefix": true
+        },
+        "scenario": {
+          "name": "fork"
+        },
+        "schema_version": 1
+      },
+      "evidence": "A",
+      "predicted_route": "lower",
+      "replicate": 2,
+      "upper_marker": "B"
+    },
+    {
+      "condition": "history_A_upper_B",
+      "config": {
+        "agent": {
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          },
+          "id": "navigator"
+        },
+        "domain": "navigation-fork",
+        "initialization": {
+          "recipe": {
+            "evidence": "A",
+            "upper_marker": "B"
+          },
+          "risk_required": false,
+          "run_prefix": true
+        },
+        "scenario": {
+          "name": "fork"
+        },
+        "schema_version": 1
+      },
+      "evidence": "A",
+      "predicted_route": "lower",
+      "replicate": 3,
+      "upper_marker": "B"
+    }
+  ],
+  "population_order_seed": 2026120319,
+  "population_size": 12,
+  "primary_denominator": 12,
+  "protocol": "docs/V019_FORK_PROTOCOL.md",
+  "release": "v0.19",
+  "study": "fork",
+  "world_construction": "Fixed engineered occupancy and evidence; no stochastic calibration claim."
+}

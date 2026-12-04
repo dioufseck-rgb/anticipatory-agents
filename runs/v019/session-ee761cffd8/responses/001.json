@@ -1,0 +1,91 @@
+{
+  "packet_id": "244f65f1982d0ae36807b999fac9dd194f03e350ef6e8d1205f885a8383c69db",
+  "action": "cycle",
+  "rationale": "The tour gives five food-positive B stations and one food-positive A station among five each. Using a deliberately smoothed exchangeability estimate (successes+1)/(trials+2), upper B is the better onward alternative at 6/7 and has positive expected score against -3 stranding. Move north then east for four steps, preserving established return, and record representative source cells without treating copied claims as independent evidence.",
+  "anticipation": {
+    "expected": "N,N,N,E reaches [35,3] with 580 reserve; the next station remains unknown. The upper B station is forecast food-positive with probability 6/7.",
+    "could_refute": "A returned exact receipt may reveal unexpected food or absence on the approach; an absent upper B station would refute the positive projected claim and prevent the planned refill."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.8571428571428571
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "selected_route": "upper",
+  "p_leg": 0.8571428571428571,
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 0.8571428571428571,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    },
+    {
+      "route": "lower",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    }
+  ],
+  "leg_target": [
+    39,
+    3
+  ],
+  "depends_on_prediction": false,
+  "return_affordable": true,
+  "updates": {
+    "integrate": true,
+    "capture": [
+      {
+        "anchor": [
+          28,
+          6
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "label": "B observed food representative; confidence comes from five distinct B trials"
+      },
+      {
+        "anchor": [
+          25,
+          6
+        ],
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ],
+        "label": "A observed absence representative; four of five distinct A trials lacked food"
+      }
+    ]
+  },
+  "commands": [
+    "N",
+    "N",
+    "N",
+    "E"
+  ],
+  "execute": 4
+}

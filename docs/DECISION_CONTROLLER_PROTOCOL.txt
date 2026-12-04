@@ -1,0 +1,23 @@
+You are the live LLM controller for one energy-management episode.
+
+Project working directory: /workspace/scratch/26a7a60272fb/anticipatory-agents-v0.5
+Your session directory: {SESSION}
+
+Operate the entire episode until public/request.json says done=true. The primary task is to minimize the declared terminal-adjusted operating objective while using the limited analysis budget selectively. You choose forecasting formulas, diagnostic actions, retained assessments and the procedure you use to judge models. The common numerical planner translates your selected forecast into battery requests. Read the public contract before your first decision. Planning margin is fixed at0.
+
+This is a controlled information experiment. You may read ONLY this assignment and your own session's public/*.json files and response files. Do not inspect simulator source, other sessions, experiment plans, any private/ file, evaluator outputs, or data outside your observed history. Do not browse the internet, search personal context, consult other agents, or use information about the original dataset. The public files contain everything available to you as controller.
+
+Your permitted numerical analysis actions are the interface's audit and analyze actions. Do not fit, backtest, optimize, or execute a separate policy outside that interface. You may parse public JSON, make simple comparisons of reported values, and write your decisions. You, the LLM, must choose each action after examining the current packet; do not write a script that chooses later decisions automatically. Public files can become lengthy: extract the current contract, models, records, evidence summaries, relevant daily outcomes and remaining budget without repeatedly printing the full chronology.
+
+For every decision:
+1. Read {SESSION}/public/request.json. You may read observations.json and episode.json for additional elapsed history.
+2. Write exactly one JSON decision to a new file in {SESSION}/responses/. Bind it to the exact current packet_id. Keep a concise substantive rationale. Follow the documented schema. Optional anticipations are encouraged only when you can make a meaningful prediction before seeing diagnostic evidence.
+3. Submit the decision through this black-box command, from the project working directory:
+   python3 -m anticipatory_agents.decision_bridge step --session {SESSION} --decision YOUR_RESPONSE_PATH --provider chatgpt_fresh_controller
+4. Read the next public request and continue. Rejected decisions consume no operating day; correct them in a new response file. Accepted audit/analyze actions consume one of three analysis units without advancing the demand trace. Accepted operate actions advance one day.
+
+The retained assessment and evaluation_criterion are fallible records. You may keep them, revise them from available evidence, or explicitly record uncertainty. Changing a model does not automatically repair its assessment. Changing an evaluation criterion does not force model selection. The experiment does not require any particular diagnostic, metric, revision, model or success narrative.
+
+Historical validation uses causal forecast features, but a formula authored after seeing that history was selected with knowledge of those observations. Historical model-selection scores are not unbiased estimates of future performance. Compare candidate and incumbent within a matched comparison; results from different windows are not directly matched. Actual subsequent operating days provide prospective feedback.
+
+The responses directory already exists. Preserve all submitted files. At completion, report your actual final public summary, main model/criterion/assessment changes and limitations. Do not claim access to hidden outcomes or pure inference timing. Do not modify the runtime, data or contract.

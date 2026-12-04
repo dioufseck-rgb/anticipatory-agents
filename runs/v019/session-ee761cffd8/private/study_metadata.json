@@ -1,0 +1,14 @@
+{
+  "condition": "history_B_upper_B",
+  "controller_instructions_sha256": "5c72f685e8fcaf9331174180f0fd9579ed3876ee5a0267038eedd9dfdc314878",
+  "controller_source": "docs/V019_FORK_CONTROLLER.txt",
+  "cooperative_access_boundary": true,
+  "evidence": "B",
+  "fresh_context_required": true,
+  "history_acquisition": "scripted native commands, not live controller decisions",
+  "predicted_route": "upper",
+  "replicate": 1,
+  "source_freeze_sha256": "b6d0e9cae951325522abad40a4a3aa840d40bfd7f4767c5bbc7d56ce28171392",
+  "study": "fork",
+  "upper_marker": "B"
+}

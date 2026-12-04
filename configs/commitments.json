@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "domain": "commitments",
+  "agent": {
+    "id": "commitments-agent",
+    "budgets": {"diagnostics": 0, "model_revisions": 12, "plan_installations": 24}
+  },
+  "scenario": {"name": "normal"},
+  "initialization": {}
+}

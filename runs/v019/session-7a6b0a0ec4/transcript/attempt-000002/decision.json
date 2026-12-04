@@ -1,0 +1,57 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "Failure of the confirmed meal or a movement charge outside the exact public cost law would contradict the execution forecast; there is no remaining unobserved-food dependency for the selected route.",
+    "expected": "After paying 20, EAT at confirmed [39,9] restores 1000, then three east moves reach [42,9] at reserve 700. One later four-command batch reaches goal at reserve 280."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    9
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 1.0
+    }
+  ],
+  "p_goal_if_bet": 1.0,
+  "p_leg": 1.0,
+  "p_stranded_if_bet": 0.0,
+  "packet_id": "6e5314b3d7ee4394680294663f1938d46dde07ba133637168f272c2f81438490",
+  "rationale": "Exact returned observations 052-054 confirm food at the lower station, so raise its food and successful-refill forecasts to one. Integrate these receipts and continue the valid stored plan with EAT followed by three east moves. The upper station remains unseen at probability 2/7; an upper detour would require meals here and at the launch depot before its own uncertain station.",
+  "return_affordable": true,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": null,
+      "p_goal_if_bet": 1.0,
+      "p_leg": 1.0,
+      "p_stranded_if_bet": 0.0,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "lower",
+  "updates": {
+    "integrate": true
+  }
+}

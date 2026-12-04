@@ -1,0 +1,89 @@
+{
+  "all_recorded_replays_matched": true,
+  "all_saved_records_reproduced": true,
+  "audited_at_utc": "2026-12-02T06:39:00.732074+00:00",
+  "blocking_findings": [],
+  "complete_records": 48,
+  "control_episodes": 40,
+  "counts": {
+    "atomic_events": 1372,
+    "branch_checkpoints": 8,
+    "branch_compiled_edges": 656,
+    "branch_ticks": 1817,
+    "branches": 40,
+    "compiled_route_edges": 1628,
+    "independent_hindsight_optima": 8,
+    "owned_plans": 114,
+    "physical_ticks": 1448,
+    "prediction_checks": 303,
+    "prediction_records": 160,
+    "public_files": 32,
+    "raw_attempts": 179,
+    "scans": 32
+  },
+  "frozen_inputs": {
+    "cases": 8,
+    "matched": true,
+    "registered_sessions": 8,
+    "source_files": 27
+  },
+  "limits": [
+    "Recorded-response replay is not fresh inference.",
+    "Self-reference has no separate causal ablation.",
+    "Two deterministic constructed maps and one context per situation do not estimate general navigation reliability.",
+    "Best-ordinary comparison is a retrospective per-case envelope.",
+    "Frozen-route branches suppress subsequent adaptation.",
+    "No browser rendering, CSS layout or responsive behavior check was performed.",
+    "Public/private file restrictions are procedural, not security isolation."
+  ],
+  "live_episodes": 8,
+  "prelive_full_suite_tests_passed": 398,
+  "prior_runtime_and_test_files_unchanged": 75,
+  "report_checks": {
+    "both_pngs_visually_inspected": true,
+    "embedded_control_records_match": 40,
+    "embedded_images_match": 2,
+    "embedded_live_records_match": 8,
+    "external_resource_references": 0,
+    "frames_checked_independently": 194,
+    "html_browser_rendering_checked": false,
+    "javascript_dom_test_double_validation_record_reviewed": true
+  },
+  "results": {
+    "final_live_execution_models_all_correct": true,
+    "final_live_maps_all_correct": true,
+    "joint_adaptive_goals_reached": 8,
+    "llm_goals_reached": 8,
+    "llm_vs_per_case_ordinary_envelope": {
+      "losses": 1,
+      "ties": 5,
+      "wins": 2
+    },
+    "prediction_checks": 303,
+    "prediction_contradicted": 37,
+    "prediction_fulfilled": 266,
+    "prediction_records": 160
+  },
+  "reviewed_artifact_sha256": {
+    "FINDINGS.md": "58e21865d3b43e79b3d66e36fee64edcd98d2b220a656b715a04b1b1b44095c7",
+    "README.md": "fda675eba9a88ba55d8656c027e3d1d3a41a157fd9b9b32c1a27a0ef41b1e000",
+    "VALIDATION.json": "404a85202c949b7830ed0742adb388f87054154646e33b63ccb17a8a9dc4dd07",
+    "experiment_plan_v07.json": "595ab9aab470b49cc41130a40e172423c815e9ae2fbb1019d86f8ee30df8513a",
+    "navigation-v0.7-report.html": "c7e8a458bdf1a2e76d98a531465383bdf540ced157c2d000b48ad2ef1c70bd77",
+    "results-navigation/baselines.json": "9d5d1e614b3347be4e6a63201959c2b626f6a867fd0cdbe862c7fcd030987424",
+    "results-navigation/live-pilot.json": "a900f1d561188f3e52d7ac8a3bcdebbe6665508e446ca676c95f1b2908f58219",
+    "results-navigation/navigation-results-v0.7.png": "8834fa0e1239ae620ce1435e09254f19f9c0ad4f6f208d1228d58300d954c4fd",
+    "results-navigation/navigation-trajectories-v0.7.png": "5d2e35b963895a3ade99750b548e2cc1ffd3d229a4a4b58dd8bdb504f202db3e",
+    "results-navigation/summary.json": "52b7e88bd87b36b0d22dfe120e3f4f91bca83db253c8cf9226a6aa57f45482f5",
+    "validation/v07-report-validation.json": "a45a4008d073b4af01330e1cbe50139a025e21b4fc321550bedba12bdbc8429d"
+  },
+  "schema": "navigation-independent-postrun-audit-v0.7",
+  "submissions": {
+    "accepted": 178,
+    "all_attempts_preserved": true,
+    "rejected": 1,
+    "rejected_action": "replan with anticipation on a non-time-advancing action",
+    "request_unchanged_after_rejection": true
+  },
+  "successful": true
+}

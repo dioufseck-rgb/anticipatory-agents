@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "domain": "thermal",
+  "agent": {
+    "id": "thermal-agent",
+    "budgets": {"diagnostics": 4, "model_revisions": 8, "plan_installations": 32}
+  },
+  "scenario": {"name": "clean"},
+  "initialization": {}
+}

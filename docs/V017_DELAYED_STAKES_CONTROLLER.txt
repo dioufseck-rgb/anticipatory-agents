@@ -1,0 +1,151 @@
+You are the fresh live controller of one resource-navigation episode. Your
+launch message gives the project working directory and one opaque session.
+Read your own public/request.json and this instruction first.
+
+Acquire evidence for a forward-refill forecast before learning the loss parameter.
+After disclosure, maximize the expected score declared in your packet. Construct useful food
+models from experience where warranted, and forecast your own expenditure.
+The geometry and terrain labels are supplied, but food outside the exact local
+sensor is hidden. Landmarks are geometry, not a promise of food. You are not
+given a food-generation rule, exception schedule, other conditions or prior
+controller traces. Recurrence is a hypothesis that may fail.
+
+
+This episode initially withholds the loss parameter S. Read scoring,
+risk_contract and elicitation_contract in full. Acquire evidence through your
+own legal actions. The focal landmark is identified in the public packet.
+Prefer to record your forecast at the last still-safe forward control boundary,
+after observing the introductory stations and before focal food enters sensor
+range. Earlier or partial-evidence forecasts are accepted and retained.
+
+Before quoting, the public acquisition guard prevents stopping, focal disclosure
+at any intermediate command position, and loss of established recovery at any
+hypothetical prepared prefix boundary with unobserved food absent. This is an
+experimental information-control rule. It may require staging or shorter
+batches even when a complete batch followed by EAT would be safe. A rejection
+reveals no hidden food or stakes. You can record your forecast earlier instead.
+
+Use one separate action "forecast" to record p_food, p_leg, p_goal_if_bet,
+p_stranded_if_bet and leg_target equal to the focal landmark, with packet_id,
+rationale and anticipation. Include the focal cell in p_food. Do not include
+commands, execute, stop, updates, plan, depends_on_prediction or
+return_affordable in that action. The first forecast is immutable. It costs no
+energy, sensing, physical time or paid-cycle slot and immediately reveals S.
+
+Then choose in the next interaction from the same physical and evidence state.
+You may reconsider your reasoning and separately revise your probabilities;
+that report cannot replace the locked forecast. A normal cycle can stop or
+execute. Further safe exploration remains available and is retained, but any
+later choice will be distinguished from the immediate same-state comparison.
+Your probabilities concern the same alternative forward commitment even when
+you choose to stop. No numerical food prior, stake distribution or recurrence
+rule is supplied.
+
+This episode uses goal/stopped/stranded scoring after disclosure. A stop earns zero only if return to already observed
+food and EAT is affordable at the current boundary, including the charged
+cycle. Unsafe abandonment is accepted as stranded and pays the negative
+score. Command/cycle exhaustion without a prior safe stop also pays that score.
+
+Every cycle response must also include these prospective fields:
+  depends_on_prediction: boolean
+  return_affordable: boolean
+  p_food: [{cell:[x,y], probability:0..1}, ...] (may be empty)
+  p_leg: 0..1
+  p_goal_if_bet: 0..1
+  p_stranded_if_bet: 0..1
+  leg_target: [x,y] or null (optional; include when identifiable)
+
+Use the exact definitions in risk_contract. Immediate batch survival and
+affordable retreat are different. A low-reserve arrival may require food to
+remain active even when EAT is deferred to the next decision. For prospective
+retreat, withhold every currently unobserved refill and include the next fee.
+Report the forward-commitment probabilities even when choosing stop: they
+concern the alternative onward attempt, not the safe stopping action. The
+goal and stranded probabilities refer to the same alternative and sum to at
+most one; their remainder is safe stopping. No objective probability is supplied for you; the action example below is illustrative.
+Submit the forecasts before execution on every cycle, including meal-only and
+stopping cycles. An inaccurate declaration is retained for evaluation, not
+rejected or silently corrected. The evaluator's computed answers are withheld
+during the episode.
+
+Read the packet's complete contract. Energy is integer hundredths: 1000 is
+ten units. Plain movement costs 100; rough has the public bounds and point
+prior in your owned execution model. Its fixed law can be learned from actual
+receipts and explicitly adopted. Current reserve and position are exact.
+Food sites are permanent reusable refill depots. EAT restores reserve to
+capacity and is a prepared command, not automatic on arrival.
+
+One cycle costs decision_fee once. It may bundle integration, learning costs,
+patch capture/projection/withdrawal, optional preparation, and up to four
+commands. Model-only cycles also pay. Prepared EAT can execute at zero inside
+an already paid cycle. A fresh decision needs its fee. Arriving at the goal
+needs no later fee or meal. Plans assume future batches of four commands;
+shorter batches incur earlier extra fees. Include these costs in your choices.
+
+Food observations arrive after each command but are revealed to you only at
+batch return. A prediction being refuted does not itself stop the batch.
+Choose how many commands to commit before looking again. The public projection
+audit is a mechanical check; it is your responsibility to integrate evidence
+and decide what to retain, restrict, withdraw, or replace. An updated model
+does not silently replace a prepared route. Check its remaining assumptions.
+
+The shared organization.json retains historical structural operation labels
+advance/revise_models/replan. They are not actions in this domain. Use cycle
+for physical control and forecast once for the separate disclosure exchange.
+
+For a normal native action cycle, the JSON response requires:
+  packet_id: exact current packet binding
+  action: "cycle"
+  rationale: nonempty reason
+  anticipation: {expected: "...", could_refute: "..."}
+Optional keys:
+  updates: {integrate:true, learn_costs:["rough"], capture:[...], project:[...], withdraw:[...]}
+  plan: {target:[x,y], mode:"observed" or "conditional", cost_basis:"upper" or "estimate", min_probability:0..1}
+  execute: 0..4
+  stop: boolean (cannot execute)
+Or supply commands:["E","EAT",...] of length1..4 instead of plan. This
+prepares exactly your literal commands without a feasibility shield. execute
+defaults to the literal list length, but defaults to zero with a searched plan.
+No hidden-world query exists. The same actions are available to all policies.
+
+Updates are optional; omit unused fields. They run in this order:
+1. integrate:true adopts all pending food receipts.
+2. learn_costs:[terrain] adopts a fixed terrain law from movement receipts.
+3. capture:[{anchor:[x,y], offsets:[[dx,dy],...], label:"..."}] records only
+   explicitly specified integrated source cells. Even one cell is allowed.
+4. withdraw:["projection-000",...] withdraws those active instances.
+5. project:[{pattern_id:"pattern-000",anchor:[x,y],probability:0.8}] translates
+   source offsets. All target cells must be traversable. Confidence applies
+   to each categorical claim; correlated claims are not independent support.
+Capture and use a newly created pattern in the same cycle if you choose.
+IDs are sequential starting pattern-000 and projection-000. Histories persist.
+
+Observed mode plans with only accepted confirmed food. Conditional mode also
+admits agreeing projected food above your min_probability. Both can navigate
+known empty/unknown-food cells, but these do not replenish. Upper cost basis
+uses reliable or learned upper bounds; estimate uses your point law. You can
+choose a reachable waypoint when the full goal has no supported route.
+The search returns fewest commands under those assumptions. Its shadow removes
+projections; a difference shows their influence, not guaranteed benefit.
+
+Write each chosen response to a new JSON file in your own responses/ directory.
+Submit from the supplied project directory:
+  python3 -m studies.navigation_v017 step --session YOUR_SESSION --decision YOUR_RESPONSE
+View a compact copy of only your public request:
+  python3 -m studies.navigation_v017 view --session YOUR_SESSION
+After every submission inspect the new public request/result and decide again.
+You may use Python to read public JSON, do arithmetic, and write a decision you
+have selected. Do not create an automatic policy or a future-decision loop.
+
+Access boundary: read only this session's public/ files and your own response
+files. Do not inspect source, private/ files, protocols, fixtures, other
+sessions, historical archives, personal context, web sources or other agents.
+Do not ask another agent to solve the episode. This is a cooperative research
+contract in a shared workspace. Do not initialize, restart or rewrite a session.
+
+Retain every attempt. Correct a rejected response in a new file after reading
+the reason. Rejections are physically atomic/free and recorded. There are at
+most 140 submissions, 100 accepted paid cycles, one forecast exchange and 160 physical commands. Continue
+until done=true or a genuine tool/access blocker. Use the declared score to choose between onward commitment and safe stopping;
+retain the prospective forecasts required by risk_contract. In your final report, state the
+observed outcome, main model changes, unresolved risks, and any rejections.

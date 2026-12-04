@@ -1,0 +1,79 @@
+{
+  "scope": "Validation of selected Git checkout; no new live controller decisions.",
+  "user_facing_date": "2026-12-03",
+  "python_version": "3.12.16",
+  "source_freeze_sha256": "b6d0e9cae951325522abad40a4a3aa840d40bfd7f4767c5bbc7d56ce28171392",
+  "frozen_files": 159,
+  "frozen_source_matches": true,
+  "exact_copy_records_verified": 1054,
+  "copy_mismatches": [],
+  "navigation_tests": {
+    "command": "python -m unittest discover -s tests -p '*navigation*.py' -q",
+    "tests": 399,
+    "passed": true,
+    "log": "validation/github-navigation-tests.log"
+  },
+  "cohort_reconstruction": {
+    "summary": {
+      "assigned_contexts": 12,
+      "complete_contexts": 12,
+      "incomplete_contexts": 0,
+      "outcomes": {
+        "reached_goal": 12
+      },
+      "primary_choices": {
+        "upper": 6,
+        "lower": 6
+      },
+      "first_attempted_branch_contexts": 12,
+      "evidence_aligned_first_attempts": 12,
+      "evidence_aligned_share_assigned": 1.0,
+      "evidence_aligned_share_branch_attempts": 1.0,
+      "no_movement_attempts": 0,
+      "safe_stops": 0,
+      "unsafe_stops": 0,
+      "attached_ev_comparable": 12,
+      "attached_ev_near_ties": 0,
+      "attached_ev_strict_alignment": 12,
+      "attached_ev_strict_misalignment": 0,
+      "attached_ev_scope": "The report attached to the primary attempted movement, or the report attached to stopping when no movement was attempted. Movement-attached and stop-attached reports remain separate in each context.",
+      "complete_owned_artifact_chain_contexts": 12,
+      "score_sum": 12,
+      "scored_contexts": 12,
+      "mean_score_scored_contexts": 1.0,
+      "live_accepted_decisions": 48,
+      "rejected_submissions": 0,
+      "invariant_audits_passed": 12,
+      "scope": "All supplied assigned contexts are retained. Missing actions and ties are counted separately, never silently credited or dropped.",
+      "exact_replays": 12
+    },
+    "fresh_llm_inference": false,
+    "log": "validation/github-v019-collector.json"
+  },
+  "full_release_zip_sha256": "bcfd7f4322a190e0a9f3564a47b36076c3124d8f12dc75711fafb23dca8ab3b9",
+  "full_release_zip_in_git": false,
+  "derived_cohort_export_in_git": false,
+  "original_release_modified": false,
+  "compressed_fixture_packaging": {
+    "raw_path": "results/v019/baseline_preflight.json",
+    "storage_path": "results/v019/baseline_preflight.json.gz",
+    "storage_encoding": "gzip",
+    "storage_bytes": 587800,
+    "storage_sha256": "c172feb1c9731fd8c3ae214f89f2fe7c657ee45c0f49b66b7c7caaab4c4e683a",
+    "restored_bytes": 16609792,
+    "restored_sha256": "bada267357f9f54e4c3bf9482d8624200cdbd0249165f08bd9319a23da2482fe",
+    "gzip_mtime": 0,
+    "gzip_filename": "",
+    "gzip_generation_repeatable": true,
+    "restore_command": "python scripts/restore_v019_fixture.py",
+    "cold_restore_byte_identical": true,
+    "all_159_frozen_hashes_match_after_cold_restore": true,
+    "valid_target_no_op": true,
+    "mismatched_target_refused_and_preserved": true,
+    "corrupted_compressed_source_refused": true,
+    "temporary_files_cleaned": true,
+    "raw_source_fixture_unchanged": true,
+    "offline": true,
+    "validation_scope": "Cold restore and refusal checks only; existing 399-test and 12-replay results were not rerun."
+  }
+}

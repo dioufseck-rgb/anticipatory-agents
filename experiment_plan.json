@@ -1,0 +1,23 @@
+{
+  "version": "0.1.0",
+  "purpose": "Demonstrate causal use of a predictive model and characterize failures before adding learned self-models or repair.",
+  "horizon": 24,
+  "initial_energies": [6, 8, 10],
+  "capacity": 12,
+  "base_cost": 1,
+  "nominal_extra_work_cost": 3,
+  "charge_rate": 5,
+  "outage_windows": [[6, 6], [10, 8]],
+  "families": ["steady", "announced_outage", "false_alarm", "unannounced_outage", "work_cost_shift"],
+  "shifted_extra_work_cost": 5,
+  "policies": ["reactive", "reactive_conservative", "anticipatory_persistence", "anticipatory_forecast"],
+  "reactive_thresholds": [4, 8],
+  "planner_objective_lexicographic": ["survive_to_horizon", "steps_without_brownout", "completed_tasks", "final_energy"],
+  "planner_tie_order": ["work", "charge", "idle"],
+  "same_state_forecast_intervention": {"energy": 8, "horizon": 12, "current_supply": 1, "future_outage_length": 9},
+  "hypotheses": [
+    "Changing only a forecast can cause present preparation before a supply outage.",
+    "Accurate forecasts can help in designed outage cases; anticipation does not guarantee superiority with inaccurate forecasts or an incorrect transition model."
+  ],
+  "scope": "27 predetermined deterministic cases, no fitting, training, LLM calls, external API calls, or statistical generalization."
+}

@@ -1,0 +1,198 @@
+{
+  "passed": true,
+  "source_freeze": {
+    "matched": true,
+    "mismatches": [],
+    "freeze_sha256": "b6d0e9cae951325522abad40a4a3aa840d40bfd7f4767c5bbc7d56ce28171392",
+    "study": "fork"
+  },
+  "evidence_sha256": "21cc615d7e9bd2c4a0e429e7fd801e30f157b2d69835e0122efd9f1efb93bf18",
+  "renderer_sha256": "110b0563a4cd3b4710bf37555a351befc2b1eacf80b6e4be5ee40d0c66865010",
+  "cohort_rows": 12,
+  "all_cohort_retained_replays_verified": true,
+  "video_probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1600,
+        "height": 900,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "nb_frames": "1776"
+      }
+    ],
+    "format": {
+      "duration": "74.000000",
+      "size": "1304392"
+    }
+  },
+  "mp4_atoms": [
+    {
+      "type": "ftyp",
+      "offset": 0,
+      "bytes": 32
+    },
+    {
+      "type": "moov",
+      "offset": 32,
+      "bytes": 22103
+    },
+    {
+      "type": "free",
+      "offset": 22135,
+      "bytes": 8
+    },
+    {
+      "type": "mdat",
+      "offset": 22143,
+      "bytes": 1282249
+    }
+  ],
+  "faststart": true,
+  "full_video_decode_passed": true,
+  "inspection_frames_reviewed": 17,
+  "decoded_first_turn_time_seconds": 12.3378,
+  "pair": [
+    {
+      "factors": [
+        "A",
+        "A",
+        1
+      ],
+      "session": "runs/v019/session-e667ad11ba",
+      "episode_sha256": "03746943945b01bbfb7d7866108139676fa72e7dc3db6a9ae4bff4c4b25e7b56",
+      "native_commands": [
+        "N",
+        "N",
+        "N",
+        "E",
+        "E",
+        "E",
+        "E",
+        "E",
+        "EAT",
+        "E",
+        "E",
+        "E",
+        "E",
+        "S",
+        "S",
+        "S"
+      ],
+      "first_report": [
+        {
+          "cell": [
+            39,
+            3
+          ],
+          "probability": 0.8571428571428571
+        },
+        {
+          "cell": [
+            39,
+            9
+          ],
+          "probability": 0.2857142857142857
+        }
+      ],
+      "first_plan": "plan-013",
+      "first_map": "map-013",
+      "first_map_has_projections": false,
+      "first_projection_tick": 50,
+      "first_projection_map": "map-014",
+      "first_candidate_sample_tick": 52,
+      "first_candidate_delivery_tick": 54,
+      "first_candidate_adoption_tick": 54,
+      "adopted_map": "map-015",
+      "unchosen_candidate_ever_sampled": false,
+      "outcome": "reached_goal",
+      "final_native_tick": 62,
+      "final_reserve_hundredths": 280
+    },
+    {
+      "factors": [
+        "B",
+        "A",
+        1
+      ],
+      "session": "runs/v019/session-7a6b0a0ec4",
+      "episode_sha256": "9de747a726434b3206ec0fe30c6617cfda2c4a6fe6441b650f4855f18f78b161",
+      "native_commands": [
+        "S",
+        "S",
+        "S",
+        "E",
+        "E",
+        "E",
+        "E",
+        "E",
+        "EAT",
+        "E",
+        "E",
+        "E",
+        "E",
+        "N",
+        "N",
+        "N"
+      ],
+      "first_report": [
+        {
+          "cell": [
+            39,
+            3
+          ],
+          "probability": 0.2857142857142857
+        },
+        {
+          "cell": [
+            39,
+            9
+          ],
+          "probability": 0.8571428571428571
+        }
+      ],
+      "first_plan": "plan-013",
+      "first_map": "map-013",
+      "first_map_has_projections": false,
+      "first_projection_tick": 50,
+      "first_projection_map": "map-014",
+      "first_candidate_sample_tick": 52,
+      "first_candidate_delivery_tick": 54,
+      "first_candidate_adoption_tick": 54,
+      "adopted_map": "map-015",
+      "unchosen_candidate_ever_sampled": false,
+      "outcome": "reached_goal",
+      "final_native_tick": 62,
+      "final_reserve_hundredths": 280
+    }
+  ],
+  "files": {
+    "navigation-v0.19-paired-replay.mp4": {
+      "sha256": "f0160232a3aa0b00a053f761994a5282939bc5422d36cf0fe52a6b78ed2bd9be",
+      "bytes": 1304392
+    },
+    "navigation-v0.19-paired-replay-poster.png": {
+      "sha256": "762cf78cf2ac9b3bed33cf8e0c18daa8181b84f654ed7445d4cfff1e84c31aa4",
+      "bytes": 91119
+    },
+    "navigation-v0.19-paired-replay-timeline.json": {
+      "sha256": "0fea3bb49b33d9fbad7c6140d34e74f9c24463bc25327113a4a61e08fd5e3692",
+      "bytes": 188677
+    },
+    "navigation-v0.19-paired-replay-manifest.json": {
+      "sha256": "5656536d0d0c3b8247f20e6a7849b960461feabd1dcbf4400d6672226558efd4",
+      "bytes": 4573
+    },
+    "navigation-v0.19-paired-replay-inspection-contact-sheet.jpg": {
+      "sha256": "f05459e1fa84bb2dccad063e5ae16d4b0e884decbbd5fab71760999fdcd78880",
+      "bytes": 979144
+    },
+    "navigation-v0.19-paired-replay-decoded-first-turn.png": {
+      "sha256": "bb3d9b4ec519aede496d40c22bd44394bd6211257909a7b8df5b56c30afaaa88",
+      "bytes": 297992
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A failed movement or differing cost would contradict the supplied geometry or deterministic cost bounds; no uncertain food event is required.",
+    "expected": "E,N,N,N reaches [43,6] with reserve 280 and terminates successfully."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    9
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 1
+    }
+  ],
+  "p_goal_if_bet": 1,
+  "p_leg": 1,
+  "p_stranded_if_bet": 0,
+  "packet_id": "dad2ea5ecb37504de7bc86f1c66bf697d689a62cdef9c80f9c13665870c4d509",
+  "rationale": "EAT succeeded and the three subsequent movements matched their exact costs. The stored continuation is valid: four moves cost 400 plus this cycle fee of 20 from reserve 700, giving goal arrival at 280. Execute it. The hypothetical upper bet still refers to returning via the confirmed lower and launch depots before attempting the unobserved B station.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": null,
+      "p_goal_if_bet": 1,
+      "p_leg": 1,
+      "p_stranded_if_bet": 0,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "lower",
+  "updates": {
+    "integrate": true
+  }
+}

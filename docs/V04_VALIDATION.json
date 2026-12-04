@@ -1,0 +1,111 @@
+{
+  "actual_trace_sha256": "1bd71459330ea5aa8fa662c548c5348de12c4c4f265d20dbaffc003aa04c3c0d",
+  "all_frozen_live_sessions_completed": {
+    "live_energy_sessions/pilot-01": true,
+    "live_energy_sessions/pilot-02": true,
+    "live_energy_sessions/pilot-03": true,
+    "live_energy_sessions/pilot-04": true
+  },
+  "fresh_llm_inference_repeated_by_validation": false,
+  "frozen_causal_source_and_protocol_matches": {
+    "anticipatory_agents/energy_agent.py": true,
+    "anticipatory_agents/energy_bridge.py": true,
+    "anticipatory_agents/energy_data.py": true,
+    "anticipatory_agents/energy_experiments.py": true,
+    "anticipatory_agents/energy_models.py": true,
+    "anticipatory_agents/energy_planner.py": true,
+    "anticipatory_agents/energy_world.py": true,
+    "docs/ENERGY_CONTROLLER_PROTOCOL.txt": true,
+    "scripts/prepare_energy_data.py": true
+  },
+  "interface_is_hardened_security_sandbox": false,
+  "legacy_v03_source_and_test_files_unchanged": {
+    "anticipatory_agents/adaptive.py": true,
+    "anticipatory_agents/cost_model.py": true,
+    "anticipatory_agents/experiment.py": true,
+    "anticipatory_agents/experiment_reflective.py": true,
+    "anticipatory_agents/experiment_v2.py": true,
+    "anticipatory_agents/experiment_v21.py": true,
+    "anticipatory_agents/policies.py": true,
+    "anticipatory_agents/provisional.py": true,
+    "anticipatory_agents/reflective_agent.py": true,
+    "anticipatory_agents/reflective_bridge.py": true,
+    "anticipatory_agents/reflective_experiments.py": true,
+    "anticipatory_agents/reflective_models.py": true,
+    "anticipatory_agents/reflective_report.py": true,
+    "anticipatory_agents/reflective_world.py": true,
+    "anticipatory_agents/scenarios.py": true,
+    "anticipatory_agents/v21_cases.py": true,
+    "anticipatory_agents/v2_cases.py": true,
+    "anticipatory_agents/world.py": true,
+    "tests/test_adaptive.py": true,
+    "tests/test_cost_model.py": true,
+    "tests/test_experiment_v2.py": true,
+    "tests/test_experiment_v21.py": true,
+    "tests/test_openai_adapter.py": true,
+    "tests/test_policies.py": true,
+    "tests/test_provisional.py": true,
+    "tests/test_reflective_agent.py": true,
+    "tests/test_reflective_bridge.py": true,
+    "tests/test_reflective_experiments.py": true,
+    "tests/test_reflective_models.py": true,
+    "tests/test_reflective_world.py": true,
+    "tests/test_v21_cases.py": true,
+    "tests/test_world.py": true
+  },
+  "live_pilot": {
+    "accepted_decisions": 40,
+    "actions": {
+      "analyze": 8,
+      "audit": 4,
+      "operate": 28
+    },
+    "all_replays_match": true,
+    "all_terminal_targets_met": true,
+    "analysis_operations": 12,
+    "anticipations": {
+      "condition_not_activated": 7,
+      "fulfilled": 4
+    },
+    "assessment_changes": 15,
+    "authored_models": 9,
+    "distinct_authored_formulas": [
+      "0.25 * lag24 + 0.25 * mean7 + 0.5 * median7",
+      "0.25 * lag24 + 0.375 * mean7 + 0.375 * median7",
+      "0.5 * lag168 + 0.25 * mean7 + 0.25 * median7",
+      "0.5 * mean7 + 0.5 * median7",
+      "max(mean3, 0.5 * mean7 + 0.5 * median7) if hour < 8 else 0.5 * mean7 + 0.5 * median7",
+      "median7"
+    ],
+    "distinct_trace_hours": 168,
+    "episodes": 4,
+    "fresh_llm_inference_repeated": false,
+    "invalid_decisions": 0,
+    "model_changes": 12,
+    "pure_llm_latency_and_tokens_measured": false,
+    "total_trajectory_hours": 672
+  },
+  "live_provider": "Fresh ChatGPT controller contexts, one per frozen pilot cell, through a public file bridge",
+  "optional_responses_api_adapter_tested": "offline mocked HTTP only",
+  "output_files_reproduce_byte_for_byte": {
+    "FINDINGS.md": true,
+    "baselines-14days.json": true,
+    "baselines-7days.json": true,
+    "data-provenance.json": true,
+    "energy-agent-report.html": true,
+    "live-pilot.json": true,
+    "summary.json": true
+  },
+  "passed": true,
+  "release": "0.4.0",
+  "reproduction_error": null,
+  "source_excerpt_matches_provenance": true,
+  "subjective_consciousness_assessed": false,
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 222,
+    "skipped": 0
+  },
+  "trace_matches_frozen_plan_and_provenance": true
+}

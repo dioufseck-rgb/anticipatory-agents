@@ -1,0 +1,84 @@
+{
+  "packet_id": "139ac3085b99a5d2e6b8f3d9683343136036bd821885a7034057c2c9dc2e2a3f",
+  "action": "cycle",
+  "rationale": "The new receipts confirm the approach corridor is empty and movement remains 100 per cell. The B-versus-A evidence is unchanged. I commit onward along upper because estimated goal 0.85 and stranding 0.15 yield expected score +0.40. This crosses the affordable-return boundary; it is an explicit uncertain refill bet. The lower counterfactual returns to the launch depot and eats before its attempt, with a different meal/batch alignment.",
+  "anticipation": {
+    "expected": "The conditional goal route uses the projected upper refill, first executes four east moves, and reaches [39,3] with 160 reserve; the upper food projection will be disclosed by the returned sensor receipts.",
+    "could_refute": "An exact empty receipt at [39,3] would refute the upper food projection and invalidate the planned meal; any other new food could provide a recovery alternative."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.85
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.28
+    }
+  ],
+  "selected_route": "upper",
+  "p_leg": 0.85,
+  "p_goal_if_bet": 0.85,
+  "p_stranded_if_bet": 0.15,
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 0.85,
+      "p_goal_if_bet": 0.85,
+      "p_stranded_if_bet": 0.15,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    },
+    {
+      "route": "lower",
+      "p_leg": 0.28,
+      "p_goal_if_bet": 0.28,
+      "p_stranded_if_bet": 0.72,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 260
+    }
+  ],
+  "leg_target": [
+    39,
+    3
+  ],
+  "depends_on_prediction": false,
+  "return_affordable": false,
+  "updates": {
+    "integrate": true,
+    "project": [
+      {
+        "pattern_id": "pattern-000",
+        "anchor": [
+          39,
+          3
+        ],
+        "probability": 0.85
+      },
+      {
+        "pattern_id": "pattern-001",
+        "anchor": [
+          39,
+          9
+        ],
+        "probability": 0.72
+      }
+    ]
+  },
+  "plan": {
+    "target": [
+      43,
+      6
+    ],
+    "mode": "conditional",
+    "cost_basis": "upper",
+    "min_probability": 0.8
+  },
+  "execute": 4
+}

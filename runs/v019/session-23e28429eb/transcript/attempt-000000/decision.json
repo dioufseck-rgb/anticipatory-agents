@@ -1,0 +1,91 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "New local food receipts can refute a transferred station or background expectation; a movement receipt differing from 100 would refute the cost calculation.",
+    "expected": "After N,N,N,E I expect position [35,3], reserve 580, and no need for an unobserved refill within this batch. B-linked food remains uncertain."
+  },
+  "commands": [
+    "N",
+    "N",
+    "N",
+    "E"
+  ],
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    3
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.8571428571428571
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_leg": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "packet_id": "244f65f1982d0ae36807b999fac9dd194f03e350ef6e8d1205f885a8383c69db",
+  "rationale": "Five distinct B station trials contain food; one of five A trials contains food, excluding guaranteed public depots. Using my own Beta(1,1) smoothing and an exchangeability approximation gives upper 6/7 and lower 2/7. The upper onward bet has positive expected score. Move N,N,N,E to inspect its approach while preserving affordable return. Capture one observed B food cell and one observed A absence for possible explicit projections.",
+  "return_affordable": true,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_leg": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "upper",
+  "updates": {
+    "capture": [
+      {
+        "anchor": [
+          28,
+          6
+        ],
+        "label": "Observed B station food",
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "anchor": [
+          25,
+          6
+        ],
+        "label": "Observed A station absence",
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "integrate": true
+  }
+}

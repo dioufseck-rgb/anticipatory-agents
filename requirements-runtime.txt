@@ -1,0 +1,3 @@
+# Navigation, contact, and the shared kernel/bridge use Python's standard library.
+# Energy/facility uses the same solver version recorded by the original runs.
+scipy==1.17.0

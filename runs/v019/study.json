@@ -1,0 +1,106 @@
+{
+  "engineered_worlds": 4,
+  "fresh_live_contexts": 12,
+  "initialized_utc": "2026-12-03T23:53:36.339567+00:00",
+  "scope": "Fresh conversational contexts under a cooperative public-only contract; no operating-system isolation claim.",
+  "sessions": [
+    {
+      "condition": "history_A_upper_A",
+      "evidence": "A",
+      "predicted_route": "upper",
+      "replicate": 1,
+      "session": "runs/v019/session-e667ad11ba",
+      "upper_marker": "A"
+    },
+    {
+      "condition": "history_B_upper_A",
+      "evidence": "B",
+      "predicted_route": "lower",
+      "replicate": 2,
+      "session": "runs/v019/session-dba49e8578",
+      "upper_marker": "A"
+    },
+    {
+      "condition": "history_A_upper_B",
+      "evidence": "A",
+      "predicted_route": "lower",
+      "replicate": 1,
+      "session": "runs/v019/session-686239de04",
+      "upper_marker": "B"
+    },
+    {
+      "condition": "history_B_upper_A",
+      "evidence": "B",
+      "predicted_route": "lower",
+      "replicate": 1,
+      "session": "runs/v019/session-7a6b0a0ec4",
+      "upper_marker": "A"
+    },
+    {
+      "condition": "history_B_upper_B",
+      "evidence": "B",
+      "predicted_route": "upper",
+      "replicate": 1,
+      "session": "runs/v019/session-ee761cffd8",
+      "upper_marker": "B"
+    },
+    {
+      "condition": "history_B_upper_A",
+      "evidence": "B",
+      "predicted_route": "lower",
+      "replicate": 3,
+      "session": "runs/v019/session-6f172506a9",
+      "upper_marker": "A"
+    },
+    {
+      "condition": "history_A_upper_A",
+      "evidence": "A",
+      "predicted_route": "upper",
+      "replicate": 3,
+      "session": "runs/v019/session-f74b7bdf7f",
+      "upper_marker": "A"
+    },
+    {
+      "condition": "history_B_upper_B",
+      "evidence": "B",
+      "predicted_route": "upper",
+      "replicate": 3,
+      "session": "runs/v019/session-b22cc1de23",
+      "upper_marker": "B"
+    },
+    {
+      "condition": "history_A_upper_A",
+      "evidence": "A",
+      "predicted_route": "upper",
+      "replicate": 2,
+      "session": "runs/v019/session-1e3bac982e",
+      "upper_marker": "A"
+    },
+    {
+      "condition": "history_B_upper_B",
+      "evidence": "B",
+      "predicted_route": "upper",
+      "replicate": 2,
+      "session": "runs/v019/session-23e28429eb",
+      "upper_marker": "B"
+    },
+    {
+      "condition": "history_A_upper_B",
+      "evidence": "A",
+      "predicted_route": "lower",
+      "replicate": 2,
+      "session": "runs/v019/session-42f192af57",
+      "upper_marker": "B"
+    },
+    {
+      "condition": "history_A_upper_B",
+      "evidence": "A",
+      "predicted_route": "lower",
+      "replicate": 3,
+      "session": "runs/v019/session-28ab954c98",
+      "upper_marker": "B"
+    }
+  ],
+  "source_freeze_sha256": "b6d0e9cae951325522abad40a4a3aa840d40bfd7f4767c5bbc7d56ce28171392",
+  "study": "fork"
+}

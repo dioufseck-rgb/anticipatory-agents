@@ -1,0 +1,49 @@
+{
+  "arms": [
+    "ownership",
+    "without_ownership"
+  ],
+  "conditions": [
+    "clean",
+    "map_change",
+    "execution_change",
+    "combined_change",
+    "stale_plan",
+    "trapped"
+  ],
+  "created_at_unix": 1796265155.6776242,
+  "files": {
+    "anticipatory_agents/__main__.py": "f30b7ab04fb0a531818176f481b54da88a724f76e8dfbbdcecec6c9a73fe3c91",
+    "anticipatory_agents/bridge.py": "1c71662d4dbcbd7085ae88fe836ed4f18e3b73380a604e259a72c1ac92643649",
+    "anticipatory_agents/kernel.py": "b1ff31049c16c0a66d1ee7f1fd1b57ce58f6e622b46b0964cf0456d4c127b1e4",
+    "anticipatory_agents/navigation_agent.py": "e287bf8472214a779c6194212b27f6d87e20fb3c203ed650bbc645a3bc9b769d",
+    "anticipatory_agents/navigation_bridge.py": "23ab00e4ad92a258723339ba11f23ccf6442e1705d397bee5c4e1ffbc112855b",
+    "anticipatory_agents/navigation_cases.py": "88e196db5980dcb675994d058ad2d25923654597246e97ab6a2fb12fe6782855",
+    "anticipatory_agents/navigation_planner.py": "ec2992e70f5f4a3aa0bb628ecf41db2e8ce8365f123b8873cf1803ef772aa864",
+    "anticipatory_agents/navigation_world.py": "9664eb401d6ddf26a6abe79c3819ce7b8ea6e0525fe13389c06d104f08c5c6e6",
+    "anticipatory_agents/runtime.py": "3abd18c7866018981e10d907d0688b17e1ea7cffc74e4e61ef9e25a8ed8f8cdc",
+    "anticipatory_agents/serialization.py": "5f2477c4627cc799df3cda8334ddde2145d932e0691ce2d016e25cc1152a97d6",
+    "docs/V013_CONTROLLER.txt": "2af6869961efb368ccf050b53451525a31e479d79eb28f43ce538a177e40487c",
+    "docs/V013_PROTOCOL.md": "7da9c9dd07f4a2830d394c862633a1a1840546b8451f305fdb18d06ed9788392",
+    "studies/__init__.py": "c0c35462538ce57a063771b8b97570f5f5273da83d1368edf1edee714819a1a8",
+    "studies/navigation_v013.py": "1fb0a53c425a787933afaa3a73d4754ad6d13aaa3399abb67f94dba384dfc791",
+    "studies/navigation_v013_evaluation.py": "4162438cfcfc8e4e5c396d919f3f8e55211cecf7d05ebf2c6500f775a0d12334",
+    "tests/test_navigation_v013.py": "3ca7d517f26000f29909a64b3cb0fab08956e33dca29ffc6b03393abb70765aa",
+    "tests/test_navigation_v013_evidence.py": "f9439dada35b9a69bafe4fd1699150ab1cc4bcd7b98389992f8d0740a2085250"
+  },
+  "live_controller_policy": "Fresh context, one LLM choice per submitted decision",
+  "preserved_files": [
+    "anticipatory_agents/kernel.py",
+    "anticipatory_agents/runtime.py",
+    "anticipatory_agents/bridge.py",
+    "anticipatory_agents/serialization.py",
+    "anticipatory_agents/__main__.py",
+    "anticipatory_agents/navigation_agent.py",
+    "anticipatory_agents/navigation_world.py",
+    "anticipatory_agents/navigation_planner.py",
+    "anticipatory_agents/navigation_cases.py",
+    "anticipatory_agents/navigation_bridge.py"
+  ],
+  "replay_is_new_inference": false,
+  "study": "navigation-v0.13"
+}

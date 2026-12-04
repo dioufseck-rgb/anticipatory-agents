@@ -1,0 +1,13 @@
+{
+  "source": "docs/V015_CONTROLLER.txt",
+  "target": "docs/V017_ABLATION_CONTROLLER.txt",
+  "source_sha256": "b3148f8020704f4ee3e9787b2faa8e372aebe019d2bc7c640c2785fd00f0946a",
+  "target_sha256": "ff80e1c8b7df7a52577c8a82bf46bb896d969002dba7b9012c78802a2640126d",
+  "removed_paragraph_index": 1,
+  "removed_paragraph": "Reach the public goal with a finite energy reserve. Construct useful food\nmodels from experience where warranted, and forecast your own expenditure.\nThe geometry and terrain labels are supplied, but food outside the exact local\nsensor is hidden. Landmarks are geometry, not a promise of food. You are not\ngiven a food-generation rule, exception schedule, other conditions or prior\ncontroller traces. Recurrence is a hypothesis that may fail.",
+  "other_change": {
+    "from": "studies.navigation_v015",
+    "to": "studies.navigation_v017"
+  },
+  "scope": "Exact paragraph deletion; action-contract pattern instructions remain."
+}

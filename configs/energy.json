@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "domain": "energy",
+  "agent": {
+    "id": "facility-agent",
+    "budgets": {"diagnostics": 3, "model_revisions": 8, "plan_installations": 8}
+  },
+  "scenario": {"name": "clean"},
+  "initialization": {"hours": 24, "start_origin": 1008}
+}

@@ -1,0 +1,84 @@
+{
+  "packet_id": "d7cc8f1b6446952112905d91098ae05da931afc791a6269d1275dfc2fc9787b7",
+  "action": "cycle",
+  "rationale": "The first probe matches the fixed cost model and reveals no intervening food. Retain P(upper food)=6/7 and P(lower food)=2/7 from distinct marker trials. Project one observed A food claim to upper and one B absence claim to lower with corresponding categorical confidence. Commit to the upper bet: its expected score is 3/7, and reaching the upper station now costs four moves plus one fee.",
+  "anticipation": {
+    "expected": "Conditional search uses upper food to make the goal feasible; four east moves reach [39,3] with reserve 160, returning a direct focal-station receipt.",
+    "could_refute": "An upper-station absence directly refutes the projected food claim; the batch will not retain affordable return and would then face stranding risk."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.8571428571428571
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.2857142857142857
+    }
+  ],
+  "selected_route": "upper",
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 0.8571428571428571,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_stranded_if_bet": 0.14285714285714285,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 280
+    },
+    {
+      "route": "lower",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 260
+    }
+  ],
+  "p_leg": 0.8571428571428571,
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_stranded_if_bet": 0.14285714285714285,
+  "leg_target": [
+    39,
+    3
+  ],
+  "depends_on_prediction": false,
+  "return_affordable": false,
+  "updates": {
+    "integrate": true,
+    "project": [
+      {
+        "pattern_id": "pattern-000",
+        "anchor": [
+          39,
+          3
+        ],
+        "probability": 0.8571428571428571
+      },
+      {
+        "pattern_id": "pattern-001",
+        "anchor": [
+          39,
+          9
+        ],
+        "probability": 0.7142857142857143
+      }
+    ]
+  },
+  "plan": {
+    "target": [
+      43,
+      6
+    ],
+    "mode": "conditional",
+    "cost_basis": "upper",
+    "min_probability": 0.75
+  },
+  "execute": 4
+}

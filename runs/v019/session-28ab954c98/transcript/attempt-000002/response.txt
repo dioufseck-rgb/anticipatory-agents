@@ -1,0 +1,57 @@
+{
+  "packet_id": "a7514a46bc407e48cd10826d6696d50ad319303bdec1a53515f43a4a0f95e8e4",
+  "action": "cycle",
+  "rationale": "The returned native receipts directly confirm reusable food at lower [39,9], so its food probability and the selected route success probability become 1. Integrate those receipts and continue the still-feasible installed route, beginning with EAT. Upper remains unobserved with the original B estimate; attempting it would require retreat and refills via the launch depot.",
+  "anticipation": {
+    "expected": "After the fee, EAT at the confirmed lower depot restores reserve to 1000; three east moves reach [42,9] with reserve 700. The remaining E,N,N,N batch should reach the goal with 280.",
+    "could_refute": "A failed EAT or non-100 movement cost would contradict the exact public receipts or cost bounds. No unobserved refill is needed on the selected continuation."
+  },
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 1
+    }
+  ],
+  "selected_route": "lower",
+  "p_leg": 1,
+  "p_goal_if_bet": 1,
+  "p_stranded_if_bet": 0,
+  "route_forecasts": [
+    {
+      "route": "upper",
+      "p_leg": 0.2857142857142857,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "expected_reserve_at_station": 160,
+      "expected_reserve_at_goal": 260
+    },
+    {
+      "route": "lower",
+      "p_leg": 1,
+      "p_goal_if_bet": 1,
+      "p_stranded_if_bet": 0,
+      "expected_reserve_at_station": null,
+      "expected_reserve_at_goal": 280
+    }
+  ],
+  "leg_target": [
+    39,
+    9
+  ],
+  "return_affordable": true,
+  "depends_on_prediction": false,
+  "updates": {
+    "integrate": true
+  },
+  "execute": 4
+}

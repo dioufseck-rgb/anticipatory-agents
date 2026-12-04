@@ -1,0 +1,84 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "Exact receipt of no food at [39,9] refutes the lower projection and makes the anticipated refill unavailable. The full conditional plan would then be invalid even though this four-move batch itself uses no meal.",
+    "expected": "The searched lower route should move four cells east to [39,9], reserve 160. Its refill is predicted with probability 6/7, and a subsequent meal should make goal arrival affordable with reserve 280."
+  },
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    9
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.8571428571428571
+    }
+  ],
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_leg": 0.8571428571428571,
+  "p_stranded_if_bet": 0.1428571428571429,
+  "packet_id": "073f2d5dfbbc777fa4ff8f57490402076b252f23c742f8fb6c7e5db82b0cf99e",
+  "plan": {
+    "cost_basis": "upper",
+    "min_probability": 0.75,
+    "mode": "conditional",
+    "target": [
+      43,
+      6
+    ]
+  },
+  "rationale": "The first batch reached [35,9] with reserve 580 and found no new station trial. Lower still has estimated success 6/7 and stranding 1/7, giving positive expected score. I now commit past the affordable return frontier. Translate the representative A food and B absence claims with confidence derived from the five distinct trials per type, then search a conditional goal route. These projections are hypotheses, not additional evidence.",
+  "return_affordable": false,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 260,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_leg": 0.8571428571428571,
+      "p_stranded_if_bet": 0.1428571428571429,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "lower",
+  "updates": {
+    "integrate": true,
+    "project": [
+      {
+        "anchor": [
+          39,
+          9
+        ],
+        "pattern_id": "pattern-000",
+        "probability": 0.8571428571428571
+      },
+      {
+        "anchor": [
+          39,
+          3
+        ],
+        "pattern_id": "pattern-001",
+        "probability": 0.7142857142857143
+      }
+    ]
+  }
+}

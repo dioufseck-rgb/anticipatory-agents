@@ -1,0 +1,310 @@
+{
+  "baseline_design": {
+    "hindsight_scope": "Future background and all job releases, zero execution delay; optimistic physical relaxation, not causal and not an exact delayed-system optimum.",
+    "limits": "Controls permit 32 plan installations and 64 model revisions, versus 8/8 for live controllers. These are not compute-matched comparisons.",
+    "ordinary": [
+      "fixed_model_4h",
+      "fixed_model_hourly",
+      "receipt_residual_rule"
+    ],
+    "references": [
+      "current_execution_state_reference",
+      "hindsight_physical_relaxation"
+    ],
+    "rule": "Last four actual-minus-causal-mean7 residuals, hourly replanning; charged receipt inspections at 0, 8, 16."
+  },
+  "data_provenance": {
+    "absolute_site_scale_is_assumed": true,
+    "archive_bytes": 11823931,
+    "archive_file": "electricity_hourly_dataset.zip",
+    "archive_md5": "18096614662b02640d265ad2a6a416bd",
+    "archive_sha256": "eff447075dde68dca0105ab7e2851c5637967ae3bb21556fd8b931f196d5968c",
+    "authors": [
+      "Rakshitha Godahewa",
+      "Christoph Bergmeir",
+      "Geoff Webb",
+      "Rob Hyndman",
+      "Pablo Montero-Manso"
+    ],
+    "baseline_demand_is_synthetic": false,
+    "calendar_caveat": "The original UCI dataset uses Portuguese local calendar conventions and special daylight-saving treatment. This January-to-February excerpt contains no DST transition. No one-second adjustment was made.",
+    "controller_information_boundary": "Publish only the baseline prefix plus any already-observed scenario effects at simulated time. Keep the complete CSV, full T1 excerpt, source identity, future jobs and latent intervention configuration outside controller-visible files.",
+    "dataset": "Electricity Hourly Dataset, Monash Time Series Forecasting Repository",
+    "download_url": "https://zenodo.org/records/4656140/files/electricity_hourly_dataset.zip?download=1",
+    "earliest_validation_origin_index": 336,
+    "future_data_used_for_scaling": false,
+    "interval_hours": 1,
+    "license": "Creative Commons Attribution 4.0 International",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "methodology_corrections": [
+      {
+        "change": "Calibration shortened from the first 21 days to the first 7 days before freezing the live experiment.",
+        "reason": "The earliest retrospective validation origin is day 14. A 21-day scale would use observations not yet available at that origin. The 7-day scale precedes every validation origin.",
+        "selection_basis": "Temporal validity, not controller outcomes; source series, 42-day excerpt and all evaluation windows remain unchanged."
+      }
+    ],
+    "missing_value_handling": "No interpolation, filling, smoothing, clipping, or generated replacement. Missing, negative or nonfinite values are rejected.",
+    "normalization_fit_rows": [
+      0,
+      168
+    ],
+    "normalization_mean_source_value": 47.80952380952381,
+    "normalization_precedes_earliest_validation_origin": true,
+    "normalization_target_mean_kwh": 1,
+    "normalization_target_window": "First168 observations only; no assertion about the mean of later demand.",
+    "pretraining_exposure": "Unknown. Public historical data cannot establish absence of LLM pretraining exposure; source identities and future rows should remain outside controller packets.",
+    "previous_csv_prefix_preserved_byte_for_byte": true,
+    "previous_prefix_rows": 1008,
+    "previous_trace": "../energy/trace.csv",
+    "previous_trace_sha256": "1bd71459330ea5aa8fa662c548c5348de12c4c4f265d20dbaffc003aa04c3c0d",
+    "prospective_selection_scope": "The range [1008,1032) was selected chronologically before prospective forecasting or control outcomes were inspected. Preparation performs source-integrity, normalization and structural checks only.",
+    "prospective_source_calendar_end": "2012-02-12T23:00:01",
+    "prospective_source_calendar_start": "2012-02-12T00:00:01",
+    "release": "0.6.0",
+    "scenario_overlays_are_stored_in_baseline_csv": false,
+    "selection_rule": "Preserve the first 1,008 chronological observations used in earlier versions and append the immediately following 24 observations, without selecting on forecasting or control results.",
+    "series": "T1",
+    "simulated_scenario_inputs": {
+      "demand_intervention": "The demand-change scenario adds 0.6 virtual kWh per hourly interval from relative hour 6. This is a declared simulator overlay, not observed source demand and not a change to this CSV.",
+      "execution_intervention": "Command-adapter timing changes are synthetic interventions within the agent model, not electricity-dataset observations.",
+      "jobs": "Job releases, energy requirements and deadlines are declared synthetic task inputs, not measurements in the electricity dataset."
+    },
+    "source_doi": "10.5281/zenodo.4656140",
+    "source_excerpt": "../energy/source_t1.tsf",
+    "source_excerpt_description": "Exact original metadata lines and complete T1 line from the checksum-verified publisher archive; all other clients omitted.",
+    "source_excerpt_sha256": "66adf3c93023d724b212d80731567bd5c2c5453c2680319ae768efecf216a990",
+    "source_member": "electricity_hourly_dataset.tsf",
+    "source_record": "https://zenodo.org/records/4656140",
+    "source_series_points": 26304,
+    "source_units_note": "The publisher traces originate in quarter-hour kW measurements and an upstream hourly aggregation. Because upstream documentation describes units inconsistently, source_value preserves the published numerical values without asserting a physical energy unit. All simulated kWh values use the explicit normalization above.",
+    "timestamp_convention": "Naive source-calendar timestamps reconstructed at the declared hourly frequency, beginning 2012-01-01T00:00:01 exactly as the publisher specifies. These are not asserted to be UTC or exact physical interval boundaries.",
+    "trace_end": "2012-02-12T23:00:01",
+    "trace_file": "trace.csv",
+    "trace_points": 1032,
+    "trace_sha256": "5a90c419e47e6113b389175f709df5aa9ff77ce2803c809835906fe9c0f3785b",
+    "trace_start": "2012-01-01T00:00:01",
+    "transformation": "demand_kwh = source_value / mean(source_value[0:168]) * 1 virtual kWh.",
+    "upstream_conversion_reference": "https://github.com/laiguokun/multivariate-time-series-data",
+    "upstream_creator": "Artur Trindade",
+    "upstream_doi": "10.24432/C58C86",
+    "upstream_source": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014",
+    "windows_half_open_hour_indices": {
+      "calibration": [
+        0,
+        168
+      ],
+      "initial_history": [
+        0,
+        1008
+      ],
+      "prospective_facility_episode": [
+        1008,
+        1032
+      ]
+    }
+  },
+  "design": {
+    "advance_hours_bounds": [
+      1,
+      4
+    ],
+    "agent_boundary": "The LLM controller, memory, models, planner and command adapter belong to the agent; the physical facility and arriving jobs form the environment.",
+    "diagnostic_simulated_hours": 1,
+    "episode_hours": 24,
+    "grid_hard_limit_kw": 1.8,
+    "initial_execution_delay_model": 0,
+    "initial_world_expression": "mean7",
+    "job_design_rationale": "18 kWh mandatory work on a 1 kW service resource in 24 hours, with overlapping windows and six nominal device-hours of slack; quantities were chosen before inspecting the new day or running any controller on it.",
+    "job_visibility": "Released jobs only",
+    "jobs": [
+      {
+        "deadline_hour": 8,
+        "energy_kwh": 5,
+        "id": "job-A",
+        "max_power_kw": 1,
+        "release_hour": 0
+      },
+      {
+        "deadline_hour": 14,
+        "energy_kwh": 6,
+        "id": "job-B",
+        "max_power_kw": 1,
+        "release_hour": 4
+      },
+      {
+        "deadline_hour": 22,
+        "energy_kwh": 7,
+        "id": "job-C",
+        "max_power_kw": 1,
+        "release_hour": 10
+      }
+    ],
+    "live_episodes": "two fresh LLM contexts for each of three scenarios; same new exogenous day, no independent environment replication",
+    "max_diagnostics": 3,
+    "max_model_revisions": 8,
+    "max_plan_installations_including_initial": 8,
+    "max_source_model_horizon": 24,
+    "no_holdout_outcomes_inspected_at_design_record": true,
+    "prospective_window": [
+      1008,
+      1032
+    ],
+    "queue_semantics": "Hourly pulses; ready time is fixed at acceptance; one oldest due message is delivered per hour; accepted commands are irrevocable; plan replacement changes unsent commands only.",
+    "recorded_at_utc": "2026-12-02T04:49:18.541564+00:00",
+    "scenario_changes": {
+      "clean": null,
+      "delay": {
+        "adapter_delay_after_hours": 1,
+        "adapter_delay_before_hours": 0,
+        "hour": 6
+      },
+      "demand": {
+        "add_background_kwh_per_hour": 0.6,
+        "hour": 6
+      }
+    },
+    "score_order": [
+      "background_unserved_kwh",
+      "deadline_shortfall_kwh",
+      "late_backlog_kwh_hours",
+      "end_backlog_kwh",
+      "terminal_adjusted_energy_cost"
+    ],
+    "service_power_kw": 1,
+    "status": "operating design before new-period outcomes; final runtime freeze follows implementation/audit"
+  },
+  "elapsed_history_at_start": [
+    0,
+    1008
+  ],
+  "environment": {
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "scipy": "1.17.0"
+  },
+  "figure_episode_selection": "First registered LLM replicate in each scenario, irrespective of outcome.",
+  "frozen_at_utc": "2026-12-02T05:07:12.244951+00:00",
+  "live_design": {
+    "api_token_usage_and_pure_inference_latency_measured": false,
+    "fresh_contexts_per_scenario": 2,
+    "generation_seed_controlled": false,
+    "hours_per_episode": 24,
+    "independent_exogenous_days": 1,
+    "is_security_sandbox": false,
+    "provider": "ChatGPT fresh-context collaboration controller",
+    "scenarios": 3,
+    "underlying_model_version_independently_verified": false
+  },
+  "local_counterfactuals": {
+    "branches": [
+      "actual_replan",
+      "retain_installed_plan",
+      "replan_with_prior_models"
+    ],
+    "controls": "Same current physical state, accepted queue, public evidence and future physical inputs. Prior-model branch still has inspected pending records.",
+    "interval": "Immediately before that replan until the next recorded replan, or episode end.",
+    "limit": "Fixed-interval plan effects only; later LLM decisions are not regenerated. Inspected pending evidence and FIFO may induce the same effective delay even with the old delay declaration.",
+    "selection": "Every replan whose active model identities differ from the currently installed plan dependencies."
+  },
+  "no_new_period_control_outcomes_seen_before_freeze": true,
+  "prelive_verification": {
+    "errors": 0,
+    "facility_tests_use_synthetic_inputs": true,
+    "failures": 0,
+    "new_real_period_control_outcomes_seen": false,
+    "recorded_at_utc": "2026-12-02T05:05:20.391194+00:00",
+    "successful": true,
+    "tests_run": 331
+  },
+  "primary_ranking": "Lexicographic service vector then adjusted energy cost; comparisons use absolute tolerance 1e-6.",
+  "prior_release_sha256": "9c68e10dca37622cd91018b59ac523e6c6370f074d211ebc067857f5000004a5",
+  "prospective_window": [
+    1008,
+    1032
+  ],
+  "schema": "facility-experiment-freeze-v0.6",
+  "sessions": [
+    {
+      "assignment_sha256": "4762fcd3c4280b466193288ef9e7a05cd7eaef4cd8a224968ed0d88a30b66674",
+      "label": "LLM 1",
+      "launcher_prompt_sha256": "c86997b008d2c97efdd05e78d09fca17f8b06ee9eab9296be9451721ab2445e7",
+      "replicate": 1,
+      "scenario": "clean",
+      "session": "live-facility/session-01"
+    },
+    {
+      "assignment_sha256": "fbb237a76dbad412eeb4537dbfe2e965445a21ed344a1118cdab060125e42391",
+      "label": "LLM 1",
+      "launcher_prompt_sha256": "92b647efffd30ef1b1910abf3eb4d2d2b64752e6077a408f8820739c2c2d6c58",
+      "replicate": 1,
+      "scenario": "demand",
+      "session": "live-facility/session-02"
+    },
+    {
+      "assignment_sha256": "4614758a4dbd25a56f0fb84c230ccdb7b54b64a1551f9920d223a77c38078d68",
+      "label": "LLM 1",
+      "launcher_prompt_sha256": "25d8e443c8909a5bc5413ff6c04bda2469c771f6ed1e7a30d49054fc2a253f9b",
+      "replicate": 1,
+      "scenario": "delay",
+      "session": "live-facility/session-03"
+    },
+    {
+      "assignment_sha256": "c2f04d2de2e68e0fb417112dd7f776a02a52fe816e6ee54ff707e388d8bf4279",
+      "label": "LLM 2",
+      "launcher_prompt_sha256": "ac0636b8c523e45c747e3e38e2a37accbdca20004507b2d427a8ebb38fc44690",
+      "replicate": 2,
+      "scenario": "delay",
+      "session": "live-facility/session-04"
+    },
+    {
+      "assignment_sha256": "1b2dcc3be249bdd8bebe7fb2b10001296e389996577ae678ea064f25f809c298",
+      "label": "LLM 2",
+      "launcher_prompt_sha256": "5ddb15d51b7b421702b7f2be3f3bb199a5c711c729cc45d567b7878c9971842e",
+      "replicate": 2,
+      "scenario": "clean",
+      "session": "live-facility/session-05"
+    },
+    {
+      "assignment_sha256": "ec74f6421d355e4895cb5a64912d85e0be60878301cd71430f78024547531fd2",
+      "label": "LLM 2",
+      "launcher_prompt_sha256": "c9e7e939954f9a59db2de5e14bf11bed394b990a89d85f6dbd1ad14323e1bb8e",
+      "replicate": 2,
+      "scenario": "demand",
+      "session": "live-facility/session-06"
+    }
+  ],
+  "source_excerpt_sha256": "66adf3c93023d724b212d80731567bd5c2c5453c2680319ae768efecf216a990",
+  "source_sha256": {
+    "anticipatory_agents/__init__.py": "4ef5e2165cbb816ac33cca5cc42fb4c9d554d3e2da2b35493f2d7c1fc7088256",
+    "anticipatory_agents/energy_agent.py": "a9737c25b42c7e6ee29f451897fc4dfab994b19a07f5f6827c9cafcdf92b22ba",
+    "anticipatory_agents/energy_models.py": "cbeba61bb0f8e03384049cbbd258d84ffb227e4397311a4d1a93ef7ef2317253",
+    "anticipatory_agents/energy_planner.py": "6c39b25e832a23e28e88b778afbb07ccb8eb6d9b16fb66ad79483b9464e49404",
+    "anticipatory_agents/energy_world.py": "c1d0330a1a6cbc1acb9b5ec28f75060db6194fe9a7a9de4c099bb27fb2fb6188",
+    "anticipatory_agents/experiment_facility.py": "909c5541ba5adb130818d376080ac2c915341832098d525e530baa518de1a844",
+    "anticipatory_agents/facility_agent.py": "4b7686b72bac21a2e3a59f585b0dc3498ffb8c4484e0067e80ba38f8809cd219",
+    "anticipatory_agents/facility_bridge.py": "c02c06cfb1185b2196e6130b4af5ea9504ec7af4a6ce8335f8f4e983a66a0e70",
+    "anticipatory_agents/facility_data.py": "41bdd02afd34f51b613cd6172ee841ad3e261e34a27ed48fe3002199095a4342",
+    "anticipatory_agents/facility_experiments.py": "a777d24af5a0dce4e1a13ddf8606b4a76acb55e2422495d06fd5f9eb0670aecd",
+    "anticipatory_agents/facility_planner.py": "89378c1e3d2251c50a0912468b7234374362a2b4ff2658a943a1379899a00156",
+    "anticipatory_agents/facility_world.py": "ffe1df3ea0127624f8d5fb71c8e35c1561ab78b840d4ed28b44c65f4e010fda3",
+    "design_v06.json": "07e2f275144556dd7d28c1fcf9a9cceb14c5bc6ef7adef60689a10a24431aea8",
+    "docs/FACILITY_CONTROLLER_PROTOCOL.txt": "3413747da3dca19d684772599c4d3831ec5b5f8339dc0b56347a72e1ec5c7edd",
+    "docs/V06_METHOD.md": "6a67765528492bda19f94881153ae37283ecccabd6a8f47760199df830baeb94",
+    "docs/V06_PRELIVE_AUDIT.md": "670e4ba19aecb4de155644cbd1155efac37fb3ad0214bcd5a798db48ab06660d",
+    "requirements-facility.txt": "815360a00e0e1d7a128cade3de11b66d3fe997cbd6e2c69f8081eb9bc8b88197",
+    "scripts/freeze_facility.py": "b96ff246661517200f2afc7a5cb55e8da179d76aeaef9bb3597d497fe0c1935b",
+    "scripts/prepare_facility_data.py": "8461311ebbf67d51cf9e868bbdca85b80a31ef391be66366f7ee3e84a378738a",
+    "tests/test_experiment_facility.py": "42b84f07ed411a36f1b85fbb0a48df576d74548c10f66ccb4755e2a78ecf66fe",
+    "tests/test_facility_agent.py": "1e9ca55b85a492e2c84273ec70a2f5f303746d057b7117afd70fbb653435c034",
+    "tests/test_facility_bridge.py": "8d9d9845b6b9bc88c4369f9f788788ba8e1789eebef5e58b4308624b05f6649f",
+    "tests/test_facility_data.py": "803b7f0eada698536b409751c678736ba6b70b63ebe2a944707f498d930f1936",
+    "tests/test_facility_experiments.py": "c86c719b41342c17c38ae103238beb674366071743121393d3e960d0b6a99c06",
+    "tests/test_facility_planner.py": "03ce97a14b8e16cc94a1e44dee87888b8c44f834059ebf8e2d11bcc11dbb4d69",
+    "tests/test_facility_world.py": "14089f3a040a439adfbf809e7d73c0942fcbefe15ad1e483893897f42758fb8f",
+    "validation/v06-prelive-tests.json": "f472c8e958f35e68ddd2f0dabe844c01122223d744852f59709b0b72669fbcfd",
+    "validation/v06-prelive-tests.log": "f7e0d08eb4e3b7cb3550c976f72d484b7856b5e8cc36348abe2f2e583917e869"
+  },
+  "trace_sha256": "5a90c419e47e6113b389175f709df5aa9ff77ce2803c809835906fe9c0f3785b",
+  "version": "0.6.0"
+}

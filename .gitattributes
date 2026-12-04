@@ -1,0 +1,9 @@
+# The prospective freeze verifies exact bytes, including line endings.
+# Disable automatic newline conversion on every platform.
+* -text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.mp4 binary
+*.pdf binary

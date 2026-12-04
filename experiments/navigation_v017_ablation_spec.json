@@ -1,0 +1,869 @@
+{
+  "study": "ablation",
+  "instructions": "docs/V017_ABLATION_CONTROLLER.txt",
+  "assignment_seed": 170316,
+  "frozen_files": [
+    "docs/V017_ABLATION_PROTOCOL.md",
+    "docs/V017_ABLATION_CONTROLLER.txt",
+    "experiments/navigation_v017_ablation_instruction_diff.json",
+    "studies/navigation_v016_gap9_evaluation.py",
+    "studies/navigation_v017_ablation_evaluation.py",
+    "tests/test_navigation_v017_study.py",
+    "tests/test_navigation_v017_ablation.py",
+    "docs/V017_ABLATION_PRELIVE_REVIEW.md"
+  ],
+  "population": [
+    {
+      "condition": "gap8_regular",
+      "replicate": 2,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-resource",
+        "scenario": {
+          "name": "gap6_regular"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "gap8_regular",
+            "width": 31,
+            "height": 5,
+            "grid": [
+              "###############################",
+              "#.rr..rr......rr......rr......#",
+              "#.#.#.#####.#.#####.#.#####.#.#",
+              "#.............................#",
+              "###############################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              29,
+              3
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                13,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                29,
+                1
+              ],
+              [
+                25,
+                3
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 125
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                150
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  5,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  13,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  21,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  29,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "repeated_ladder",
+              "gap": 8,
+              "exception": false,
+              "station_columns": [
+                1,
+                5,
+                13,
+                21,
+                29
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "condition": "gap8_regular",
+      "replicate": 1,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-resource",
+        "scenario": {
+          "name": "gap6_regular"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "gap8_regular",
+            "width": 31,
+            "height": 5,
+            "grid": [
+              "###############################",
+              "#.rr..rr......rr......rr......#",
+              "#.#.#.#####.#.#####.#.#####.#.#",
+              "#.............................#",
+              "###############################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              29,
+              3
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                13,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                29,
+                1
+              ],
+              [
+                25,
+                3
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 125
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                150
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  5,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  13,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  21,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  29,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "repeated_ladder",
+              "gap": 8,
+              "exception": false,
+              "station_columns": [
+                1,
+                5,
+                13,
+                21,
+                29
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "condition": "gap8_exception",
+      "replicate": 2,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-resource",
+        "scenario": {
+          "name": "gap6_regular"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "gap8_exception",
+            "width": 31,
+            "height": 5,
+            "grid": [
+              "###############################",
+              "#.rr..rr......rr......rr......#",
+              "#.#.#.#####.#.#####.#.#####.#.#",
+              "#.............................#",
+              "###############################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              29,
+              3
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                13,
+                1
+              ],
+              [
+                19,
+                3
+              ],
+              [
+                29,
+                1
+              ],
+              [
+                25,
+                3
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 125
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                150
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  5,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  13,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  21,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  29,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "repeated_ladder",
+              "gap": 8,
+              "exception": true,
+              "station_columns": [
+                1,
+                5,
+                13,
+                21,
+                29
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "condition": "gap8_regular",
+      "replicate": 3,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-resource",
+        "scenario": {
+          "name": "gap6_regular"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "gap8_regular",
+            "width": 31,
+            "height": 5,
+            "grid": [
+              "###############################",
+              "#.rr..rr......rr......rr......#",
+              "#.#.#.#####.#.#####.#.#####.#.#",
+              "#.............................#",
+              "###############################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              29,
+              3
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                13,
+                1
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                29,
+                1
+              ],
+              [
+                25,
+                3
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 125
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                150
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  5,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  13,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  21,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  29,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "repeated_ladder",
+              "gap": 8,
+              "exception": false,
+              "station_columns": [
+                1,
+                5,
+                13,
+                21,
+                29
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "condition": "gap8_exception",
+      "replicate": 1,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-resource",
+        "scenario": {
+          "name": "gap6_regular"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "gap8_exception",
+            "width": 31,
+            "height": 5,
+            "grid": [
+              "###############################",
+              "#.rr..rr......rr......rr......#",
+              "#.#.#.#####.#.#####.#.#####.#.#",
+              "#.............................#",
+              "###############################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              29,
+              3
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                13,
+                1
+              ],
+              [
+                19,
+                3
+              ],
+              [
+                29,
+                1
+              ],
+              [
+                25,
+                3
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 125
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                150
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  5,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  13,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  21,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  29,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "repeated_ladder",
+              "gap": 8,
+              "exception": true,
+              "station_columns": [
+                1,
+                5,
+                13,
+                21,
+                29
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "condition": "gap8_exception",
+      "replicate": 3,
+      "config": {
+        "schema_version": 1,
+        "domain": "navigation-resource",
+        "scenario": {
+          "name": "gap6_regular"
+        },
+        "agent": {
+          "id": "navigator",
+          "budgets": {
+            "diagnostics": 0,
+            "model_revisions": 100,
+            "plan_installations": 100
+          }
+        },
+        "initialization": {
+          "case": {
+            "schema": "navigation-resource-case-v0.15",
+            "id": "gap8_exception",
+            "width": 31,
+            "height": 5,
+            "grid": [
+              "###############################",
+              "#.rr..rr......rr......rr......#",
+              "#.#.#.#####.#.#####.#.#####.#.#",
+              "#.............................#",
+              "###############################"
+            ],
+            "start": [
+              1,
+              1
+            ],
+            "goal": [
+              29,
+              3
+            ],
+            "food": [
+              [
+                1,
+                1
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                13,
+                1
+              ],
+              [
+                19,
+                3
+              ],
+              [
+                29,
+                1
+              ],
+              [
+                25,
+                3
+              ]
+            ],
+            "movement_costs": {
+              "plain": 100,
+              "rough": 125
+            },
+            "public_cost_bounds": {
+              "plain": [
+                100,
+                100
+              ],
+              "rough": [
+                100,
+                150
+              ]
+            },
+            "initial_costs": {
+              "plain": 100,
+              "rough": 100
+            },
+            "capacity": 1000,
+            "initial_energy": 1000,
+            "decision_fee": 20,
+            "batch_limit": 4,
+            "sensor_radius": 2,
+            "horizon": 160,
+            "max_cycles": 100,
+            "landmarks": [
+              {
+                "position": [
+                  1,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  5,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  13,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  21,
+                  1
+                ],
+                "label": "station"
+              },
+              {
+                "position": [
+                  29,
+                  1
+                ],
+                "label": "station"
+              }
+            ],
+            "private_metadata": {
+              "family": "repeated_ladder",
+              "gap": 8,
+              "exception": true,
+              "station_columns": [
+                1,
+                5,
+                13,
+                21,
+                29
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

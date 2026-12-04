@@ -1,0 +1,91 @@
+{
+  "action": "cycle",
+  "anticipation": {
+    "could_refute": "A lower station absence, unexpected movement cost, or food elsewhere on the corridor would change the commitment model.",
+    "expected": "S,S,S,E reaches [35,9] at reserve 580; the lower station remains beyond sensing range. B is more likely than A to provide the necessary refill."
+  },
+  "commands": [
+    "S",
+    "S",
+    "S",
+    "E"
+  ],
+  "depends_on_prediction": false,
+  "execute": 4,
+  "leg_target": [
+    39,
+    9
+  ],
+  "p_food": [
+    {
+      "cell": [
+        39,
+        3
+      ],
+      "probability": 0.2857142857142857
+    },
+    {
+      "cell": [
+        39,
+        9
+      ],
+      "probability": 0.8571428571428571
+    }
+  ],
+  "p_goal_if_bet": 0.8571428571428571,
+  "p_leg": 0.8571428571428571,
+  "p_stranded_if_bet": 0.1428571428571429,
+  "packet_id": "971ec5a70b485437e6d6f00b4b1bf7a69092fd78223b7e780152a006203a9ab5",
+  "rationale": "Choose the lower B route: five distinct observed B stations had food, whereas one of five A stations did. My own add-one smoothing gives P(food)=6/7 for B and 2/7 for A, with transfer uncertainty retained. The lower onward bet has estimated score 6/7-3/7=3/7. This four-move approach keeps an established return affordable.",
+  "return_affordable": true,
+  "route_forecasts": [
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.2857142857142857,
+      "p_leg": 0.2857142857142857,
+      "p_stranded_if_bet": 0.7142857142857143,
+      "route": "upper"
+    },
+    {
+      "expected_reserve_at_goal": 280,
+      "expected_reserve_at_station": 160,
+      "p_goal_if_bet": 0.8571428571428571,
+      "p_leg": 0.8571428571428571,
+      "p_stranded_if_bet": 0.1428571428571429,
+      "route": "lower"
+    }
+  ],
+  "selected_route": "lower",
+  "updates": {
+    "capture": [
+      {
+        "anchor": [
+          28,
+          6
+        ],
+        "label": "Observed food at B marker; category representative, confidence estimated from five distinct B trials",
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "anchor": [
+          25,
+          6
+        ],
+        "label": "Observed absence at A marker; category representative, confidence estimated from five distinct A trials",
+        "offsets": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "integrate": true
+  }
+}
