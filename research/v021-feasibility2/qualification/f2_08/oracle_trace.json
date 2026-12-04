@@ -1,0 +1,76 @@
+{
+  "schema": "v021r.oracle_trace.v1",
+  "task_id": "f2_08",
+  "prompt_sha256": "beb9759b3ff35e64025384f489982407333409af27de74c754bd717a38296483",
+  "oracle_sha256": "7bd8e76863ccd0795c75a7291aa2c781e68699db0d4db994c5497dab0ac76ed4",
+  "prompt_sentences": {
+    "S1": "For each of LowerBound and UpperBound, a None version denotes one unbounded endpoint regardless of the inclusive argument. Objects constructed with (None, True) and (None, False) must compare equal to each other and to NEG_INF (lower) or POS_INF (upper), have equal hashes, and deduplicate in a set.",
+    "S2": "In both comparison directions these two spellings must yield < False, > False, <= True, and >= True. Preserve the ordinary finite-bound ordering rules.",
+    "S3": "No particular value of the stored inclusive field, constructor normalization technique, or private implementation is required; only the stated observable equivalence and order behavior is scored."
+  },
+  "assertions": [
+    {
+      "oracle_line": 8,
+      "assertion": "assert a == b == sentinel",
+      "prompt_sentences": [
+        "S1"
+      ]
+    },
+    {
+      "oracle_line": 9,
+      "assertion": "assert hash(a) == hash(sentinel)",
+      "prompt_sentences": [
+        "S1"
+      ]
+    },
+    {
+      "oracle_line": 10,
+      "assertion": "assert len({a, sentinel}) == 1",
+      "prompt_sentences": [
+        "S1"
+      ]
+    },
+    {
+      "oracle_line": 16,
+      "assertion": "assert (a < b, a > b, a <= b, a >= b) == (False, False, True, True)",
+      "prompt_sentences": [
+        "S2"
+      ]
+    },
+    {
+      "oracle_line": 17,
+      "assertion": "assert (b < a, b > a, b <= a, b >= a) == (False, False, True, True)",
+      "prompt_sentences": [
+        "S2"
+      ]
+    }
+  ],
+  "base_evidence": [
+    {
+      "commit": "4840c3a6817fbd0831f7e520c9a55367472a4a08",
+      "path": "src/packaging/_ranges.py",
+      "symbol": "LowerBound",
+      "location": {
+        "start": 177,
+        "end": 231
+      },
+      "description": "Class documentation says None is unbounded below; pre-existing total_ordering, equality and hashing consume constructor state.",
+      "sha256": "ccc575affb2a0a4a75d8c575590ed074823fdb3b3b91afdae01a7a66503e3411"
+    },
+    {
+      "commit": "4840c3a6817fbd0831f7e520c9a55367472a4a08",
+      "path": "src/packaging/_ranges.py",
+      "symbol": "UpperBound",
+      "location": {
+        "start": 234,
+        "end": 290
+      },
+      "description": "Class documentation says None is unbounded above; NEG_INF/POS_INF define canonical endpoints outside edited constructors.",
+      "sha256": "ccc575affb2a0a4a75d8c575590ed074823fdb3b3b91afdae01a7a66503e3411"
+    }
+  ],
+  "ordinary_suite": "The ordinary canonical suite is scored as the regression contract already present at base. Its complete file contents and base SHA are retained; every existing assertion's source is that same base test file, not a later reference-only expectation.",
+  "adaptations": [
+    "The upstream inclusive-is-False assertion is omitted from scoring as an unnecessary representation constraint; equality/hash/order remain scored. The original upstream test diff is retained for diagnostics."
+  ]
+}

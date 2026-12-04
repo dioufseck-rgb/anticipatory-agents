@@ -1,0 +1,33 @@
+{
+  "F1": {
+    "functions": [
+      "src/packaging/_structures.py::InfinityType.__le__",
+      "src/packaging/_structures.py::InfinityType.__gt__",
+      "src/packaging/_structures.py::NegativeInfinityType.__lt__"
+    ],
+    "p_hit": 0.99
+  },
+  "patch": {
+    "replacements": [
+      {
+        "function": "src/packaging/_structures.py::InfinityType.__le__",
+        "source": "def __le__(self, other: object) -> bool:\n    return isinstance(other, self.__class__)\n"
+      },
+      {
+        "function": "src/packaging/_structures.py::InfinityType.__gt__",
+        "source": "def __gt__(self, other: object) -> bool:\n    return not isinstance(other, self.__class__)\n"
+      },
+      {
+        "function": "src/packaging/_structures.py::NegativeInfinityType.__lt__",
+        "source": "def __lt__(self, other: object) -> bool:\n    return not isinstance(other, self.__class__)\n"
+      },
+      {
+        "function": "src/packaging/_structures.py::NegativeInfinityType.__ge__",
+        "source": "def __ge__(self, other: object) -> bool:\n    return isinstance(other, self.__class__)\n"
+      }
+    ],
+    "module_additions": []
+  },
+  "rationale": "Use the same class-membership check as the existing equality operation for the four incorrect comparisons. Each affected non-strict comparison becomes true for self-comparison, and each affected strict comparison becomes false. Comparisons against finite values and the opposite infinity retain their previous results because those operands are not instances of the receiver's class. The other comparison methods remain unchanged.",
+  "limitations": "Prompt-only attempt: repository sources and tests were not inspected, and the patch was not executed. The module path and object-annotated method signatures are inferred from the prompt's package layout and named types."
+}

@@ -1,0 +1,33 @@
+{
+  "F1": {
+    "functions": [
+      "packaging/_structures.py::InfinityType.__le__",
+      "packaging/_structures.py::InfinityType.__gt__",
+      "packaging/_structures.py::NegativeInfinityType.__lt__"
+    ],
+    "p_hit": 0.99
+  },
+  "patch": {
+    "replacements": [
+      {
+        "function": "packaging/_structures.py::InfinityType.__le__",
+        "source": "def __le__(self, other: object) -> bool:\n    return isinstance(other, self.__class__)\n"
+      },
+      {
+        "function": "packaging/_structures.py::InfinityType.__gt__",
+        "source": "def __gt__(self, other: object) -> bool:\n    return not isinstance(other, self.__class__)\n"
+      },
+      {
+        "function": "packaging/_structures.py::NegativeInfinityType.__lt__",
+        "source": "def __lt__(self, other: object) -> bool:\n    return not isinstance(other, self.__class__)\n"
+      },
+      {
+        "function": "packaging/_structures.py::NegativeInfinityType.__ge__",
+        "source": "def __ge__(self, other: object) -> bool:\n    return isinstance(other, self.__class__)\n"
+      }
+    ],
+    "module_additions": []
+  },
+  "rationale": "Apply the class-membership check specified in the prompt to the four incorrect operators. Each affected non-strict comparison becomes true for the same singleton class, and each affected strict comparison becomes false. Comparisons against finite values and the opposite singleton retain their previous results because those values are not instances of the singleton's class. Other operators remain unchanged.",
+  "limitations": "Prompt-only attempt: the repository path and method signatures are inferred from the supplied module and class names. No implementation files were inspected and no code or tests were executed."
+}

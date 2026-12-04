@@ -1,0 +1,37 @@
+{
+  "schema": "steward-functions-v1",
+  "threshold": 0.8,
+  "reference_functions": [
+    "src/packaging/specifiers.py::SpecifierSet.__and__",
+    "src/packaging/specifiers.py::SpecifierSet.__eq__",
+    "src/packaging/specifiers.py::SpecifierSet.__hash__",
+    "src/packaging/specifiers.py::SpecifierSet.__init__",
+    "src/packaging/specifiers.py::SpecifierSet.__str__",
+    "src/packaging/specifiers.py::SpecifierSet._sort_specs"
+  ],
+  "reference_added_line_count": 14,
+  "status": "screened",
+  "probe_functions": [
+    "src/packaging/specifiers.py::SpecifierSet.__and__",
+    "src/packaging/specifiers.py::SpecifierSet.__eq__",
+    "src/packaging/specifiers.py::SpecifierSet.__hash__",
+    "src/packaging/specifiers.py::SpecifierSet.__str__"
+  ],
+  "same_existing_function_set": false,
+  "matched_added_line_count": 0,
+  "reference_added_line_fraction": 0.0,
+  "exclude": false,
+  "task_id": "f2_01",
+  "prompt_sha256": "7fca3643109d49c51c5cd0d91397d54d1d6c1407d38279aea54ae60ca11903b2",
+  "response_sha256": "b73fcfebf0b0e50b3885214856125eb11d71059dde758b1f59b8364743df8269",
+  "F1": {
+    "functions": [
+      "src/packaging/specifiers.py::SpecifierSet.__init__",
+      "src/packaging/specifiers.py::SpecifierSet.__and__",
+      "src/packaging/specifiers.py::SpecifierSet.__str__"
+    ],
+    "p_hit": 0.85
+  },
+  "F1_reference_hit": true,
+  "F1_brier": 0.022500000000000006
+}

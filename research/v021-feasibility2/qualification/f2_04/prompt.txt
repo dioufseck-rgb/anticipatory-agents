@@ -1,0 +1,27 @@
+# fix: raise correct exception on invalid license
+
+Provenance: curated task with the original pull-request description reproduced below.
+
+## Original description
+
+The SPDX license [spec](https://spdx.github.io/spdx-spec/v2.2.2/SPDX-license-expressions/) says that a valid `license-id` can have a `+` suffix:
+```
+MIT
+MIT+
+```
+
+But this does not apply to `license-ref`:
+```python
+LicenseRef-Foo  # valid
+LicenseRef-Foo+  # not valid
+```
+
+Currently, during canocalization,  if we encounter `LicenseRef-Foo+`, we get an unhandled `KeyError` exception. This PR fixes that by instead checking for a suffix and raising the correct `InvalidLicenseExpression` exception instead.
+
+cc @miketheman 
+
+## Acceptance requirements (curated clarification)
+
+S1. canonicalize_license_expression('LicenseRef-Foo+') must raise InvalidLicenseExpression instead of leaking KeyError, because the '+' suffix is permitted on a license identifier but not a LicenseRef.
+
+S2. The same invalid LicenseRef in Metadata.license_expression must be reported through the existing InvalidMetadata validation error. Preserve valid 'LicenseRef-Foo', 'MIT', and 'MIT+' handling; no exact error message is required.

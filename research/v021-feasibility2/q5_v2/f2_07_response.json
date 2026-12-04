@@ -1,0 +1,29 @@
+{
+  "F1": {
+    "functions": [
+      "src/packaging/tags.py::parse_tag",
+      "src/packaging/utils.py::parse_wheel_filename"
+    ],
+    "p_hit": 0.99
+  },
+  "patch": {
+    "replacements": [
+      {
+        "function": "src/packaging/tags.py::parse_tag",
+        "source": "def parse_tag(tag: str) -> frozenset[Tag]:\n    \"\"\"Parse a tag, including compressed tags, into a frozenset of Tags.\n\n    Each interpreter member must satisfy str.isidentifier(). Custom\n    implementation identifiers are accepted, and Tag handles normalization.\n\n    Raises InvalidTag if the tag has the wrong number of components, an\n    invalid interpreter member, or an empty ABI or platform member.\n    \"\"\"\n    try:\n        interpreter_field, abi_field, platform_field = tag.split(\"-\")\n    except ValueError as exc:\n        raise InvalidTag(f\"Invalid tag: {tag!r}\") from exc\n\n    interpreters = interpreter_field.split(\".\")\n    abis = abi_field.split(\".\")\n    platforms = platform_field.split(\".\")\n\n    for interpreter in interpreters:\n        if not interpreter.isidentifier():\n            raise InvalidTag(f\"Invalid interpreter tag: {interpreter!r}\")\n    if not all(abis) or not all(platforms):\n        raise InvalidTag(f\"Invalid tag: {tag!r}\")\n\n    return frozenset(\n        Tag(interpreter, abi, platform)\n        for interpreter in interpreters\n        for abi in abis\n        for platform in platforms\n    )"
+      },
+      {
+        "function": "src/packaging/utils.py::parse_wheel_filename",
+        "source": "def parse_wheel_filename(\n    filename: str,\n) -> tuple[NormalizedName, Version, BuildTag, frozenset[Tag]]:\n    \"\"\"Return the normalized project name, version, build, and wheel tags.\n\n    Raises InvalidWheelFilename for an invalid wheel filename, including\n    malformed interpreter members in its compatibility tags.\n    \"\"\"\n    if not filename.endswith(\".whl\"):\n        raise InvalidWheelFilename(\n            f\"Invalid wheel filename (extension must be '.whl'): {filename!r}\"\n        )\n\n    filename = filename[:-4]\n    dashes = filename.count(\"-\")\n    if dashes not in (4, 5):\n        raise InvalidWheelFilename(\n            f\"Invalid wheel filename (wrong number of parts): {filename!r}\"\n        )\n\n    parts = filename.split(\"-\", dashes - 2)\n    name_part = parts[0]\n    if \"__\" in name_part or re.match(r\"^[\\w\\d._]*$\", name_part, re.UNICODE) is None:\n        raise InvalidWheelFilename(f\"Invalid project name: {filename!r}\")\n    name = canonicalize_name(name_part)\n\n    try:\n        version = Version(parts[1])\n    except InvalidVersion as exc:\n        raise InvalidWheelFilename(\n            f\"Invalid wheel filename (invalid version): {filename!r}\"\n        ) from exc\n\n    build: BuildTag = ()\n    if dashes == 5:\n        build_part = parts[2]\n        build_match = _build_tag_regex.match(build_part)\n        if build_match is None:\n            raise InvalidWheelFilename(\n                f\"Invalid build number: {build_part} in {filename!r}\"\n            )\n        build = (int(build_match.group(1)), build_match.group(2))\n\n    try:\n        tags = parse_tag(parts[-1])\n    except ValueError as exc:\n        raise InvalidWheelFilename(\n            f\"Invalid wheel filename (invalid compatibility tags): {filename!r}\"\n        ) from exc\n\n    return name, version, build, tags"
+      }
+    ],
+    "module_additions": [
+      {
+        "path": "src/packaging/tags.py",
+        "source": "class InvalidTag(ValueError):\n    \"\"\"Raised when a compatibility tag string is invalid.\"\"\""
+      }
+    ]
+  },
+  "rationale": "Validate every dot-compressed interpreter with str.isidentifier() before constructing any Tag objects. This rejects numeric and punctuation-bearing interpreter members while retaining custom identifiers, uppercase normalization, compressed expansion, and unrestricted non-empty ABI/platform members within the existing tag syntax. InvalidTag derives from ValueError, so the wheel parser translates tag parsing failures into InvalidWheelFilename while retaining the underlying exception as the cause.",
+  "limitations": "This is an untested prompt-only reconstruction. It assumes the standard existing utils globals NormalizedName, Version, BuildTag, Tag, re, canonicalize_name, InvalidVersion, _build_tag_regex, parse_tag, and InvalidWheelFilename. The prompt does not disclose whether InvalidTag already exists; the appended definition supplies it if missing but may duplicate an existing declaration. Empty ABI/platform members are rejected; only preservation of non-empty members is specified. Function docstrings are updated, but external API documentation and changelog edits are not representable in the supplied function-replacement schema."
+}

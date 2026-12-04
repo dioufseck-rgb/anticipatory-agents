@@ -1,0 +1,246 @@
+{
+  "schema": "steward-transport-review-v1",
+  "date": "2026-12-04",
+  "reviewer": "/root/v021r_core",
+  "scope": "Independent initial review of the root-authored transport, followed by authorized implementation of the identified fixes. This is an engineering record, not a feasibility outcome.",
+  "status": "transport_fixes_tested_parent_source_replay_integration_pending",
+  "repository_tests_executed_by_reviewer": 0,
+  "live_tasks_executed_by_reviewer": 0,
+  "files_modified": [
+    "studies/repo_v021_feasibility2.py",
+    "tests/test_steward_transport.py",
+    "docs/V021_REPO_SHEET_REBUILT.txt",
+    "research/v021-feasibility2/transport_review.json"
+  ],
+  "validation": {
+    "command": "python -m unittest tests.test_steward_transport tests.test_steward_core",
+    "exit_code": 0,
+    "tests_passed": 47,
+    "transport_and_freeze_tests": 18,
+    "core_tests": 29,
+    "scope": "Synthetic temporary fixtures only. No real task was initialized or qualified by a synthetic fixture.",
+    "benchmark_coordination": "All synthetic test processes exited before the parent started isolated timing; no further tests were launched."
+  },
+  "findings": [
+    {
+      "id": "TR01",
+      "severity": "high",
+      "finding": "Aggregate freeze booleans formerly accepted eight empty task records without qualification or measured-price evidence.",
+      "reproduction": "validate_freeze accepted tasks=[{}]*8 with four true gate flags and current source hashes.",
+      "resolution": "Live initialization now requires SHA-bound per-task Q1-Q8 artifacts, qualified behavioral certificate receipts, independent Q2 review, two passing Q3 alternatives with separate contexts and a different model/configuration, valid nonexcluded Q5 screening and F1, Q6 independence, Q7 size or declared exception, Q8 existing functions, source validation and recomputed five-repeat timing prices.",
+      "status": "fixed"
+    },
+    {
+      "id": "TR02",
+      "severity": "high",
+      "finding": "Grading formerly reread an external oracle directory after only checking its hash at initialization.",
+      "resolution": "Initialization copies the oracle into the private session; every grade verifies the frozen oracle tree digest before dispatch. The private freeze is also copied and hash-bound. Snapshot locations are session-relative for offline relocation.",
+      "status": "fixed"
+    },
+    {
+      "id": "TR03",
+      "severity": "high",
+      "finding": "A preceding task with matching season, arm and position but a different freeze could supply persistent memory.",
+      "reproduction": "A synthetic mismatched-freeze predecessor reached the export operation in the original implementation.",
+      "resolution": "Carry now requires equal freeze hashes and source hashes, matching frozen predecessor task/base/public-base identities, and a completed or void core state.",
+      "status": "fixed"
+    },
+    {
+      "id": "TR04",
+      "severity": "medium",
+      "finding": "The cached state's self-hash was checked without anchoring it to the journal's recorded post-state hash.",
+      "reproduction": "A synthetic self-consistent cache returned work_spent=999 while journal replay returned 20.",
+      "resolution": "Cache reuse requires the journal post-state hash; mismatches rebuild from replay. Initial/configuration hashes and the journal tail are checked. Replay also checks frozen source hashes.",
+      "status": "fixed"
+    },
+    {
+      "id": "TR05",
+      "severity": "low",
+      "finding": "The domain sheet said an adopted world's base_commit defaulted to the canonical base while core defaulted to the public base.",
+      "resolution": "The domain sheet now states the public-base default.",
+      "status": "fixed"
+    },
+    {
+      "id": "TR06",
+      "severity": "medium",
+      "finding": "A large failed-test set could still create a multi-megabyte packet despite removing passed-test inventories.",
+      "resolution": "Actor packets preview at most 100 failed IDs and include full count/digest/truncation fields. Complete failure sets remain in private state and journal for exact scoring and replay.",
+      "status": "fixed"
+    },
+    {
+      "id": "TR07",
+      "severity": "medium",
+      "finding": "The preparation plant and the certificate plant originally used semantically equivalent but textually different fixture expressions.",
+      "resolution": "Reported to the parent, who owns preparation and stated that the frozen plant would use the certified [:] expression. No preparation or sandbox source was edited by this reviewer.",
+      "status": "parent_owned"
+    }
+  ],
+  "integration": {
+    "config_oracle_overlay": "oracle",
+    "config_oracle_tree_digest": "Frozen tree_digest of the private oracle snapshot.",
+    "config_freeze_snapshot": "freeze.json",
+    "config_freeze_sha256": "Canonical JSON digest of the complete freeze object.",
+    "initial_config_hash": "initial.json contains config_hash=digest(config).",
+    "private_path_api": "private_snapshot(session, relative) resolves only a session-relative path inside the relocated session.",
+    "oracle_guard_api": "verify_oracle(config, session)",
+    "source_replay_followup": "Parent owns steward_replay.py integration. Add it to SOURCE_FILES and combine engine/source replay results after benchmark completion, then regenerate source-validation evidence. This review does not claim that the source replay addition was already tested.",
+    "qualification_records": "Versioned Q1 summaries can specify record_path/record_sha256 and attempt_name. Their hashes must also appear in freeze.artifacts. Replacement attempts require a bound prospective recovery decision; superseded original attempts remain started/unknown without imputed receipts."
+  },
+  "freeze_schema_example": {
+    "notice": "Field templates only. Placeholder values are deliberately not a usable freeze. Populate records from actual retained evidence, never from these examples.",
+    "freeze": {
+      "schema": "steward-feasibility2-freeze-v1",
+      "status": "frozen_feasibility2",
+      "gates": {
+        "qualified_tasks": true,
+        "prices_measured": true,
+        "source_validated": true,
+        "screen_rule_frozen": true
+      },
+      "source_hashes": "Exact current source_hashes() mapping, including benchmark and runtime requirements.",
+      "controller": {
+        "model_id": "Exact study model/configuration identity",
+        "configuration_sha256": "64 lowercase hexadecimal characters binding the controller configuration"
+      },
+      "artifacts": {
+        "project/relative/artifact.json": "SHA256 of the actual file bytes"
+      },
+      "source_validation_artifact": "project/relative/source_validation.json",
+      "timing_artifact": "project/relative/normalized_timing.json",
+      "sandbox": "Exact SandboxConfig JSON used by qualification, timing and live runs.",
+      "prices": {"file": 10, "suite": "Recomputed measured price"},
+      "repository": "pypa/packaging",
+      "planted_test": {"path": "tests/test_elffile.py"},
+      "pilot_excluded_prs": [1316, 1332, 1384, 1462, 1485, 1510],
+      "tasks": "Eight records in positions 1..8, date order, three kind pairs with at least three intervening tasks and two singles."
+    },
+    "task": {
+      "task_id": "Stable evaluator identity",
+      "position": "1 through 8",
+      "canonical_base": "Historical base commit",
+      "public_base": "Base with the actual planted/revert history",
+      "reference_commit": "Reference fix commit",
+      "pr": "Original PR number, excluding the pilot",
+      "kind": "Private evaluator contract kind",
+      "committed_utc": "ISO timestamp used for date order",
+      "source_churn": "Integer reference source-line churn",
+      "source_files": ["Changed source paths"],
+      "changed_files": ["Public files changed since the previous public base"],
+      "reference_functions": ["relative/path.py::qualified.name"],
+      "prompt_path": "Bound project-relative prompt file",
+      "prompt_sha256": "Prompt file-byte SHA256",
+      "oracle_overlay": "Project-relative scored-oracle directory",
+      "oracle_tree_digest": "tree_digest of the oracle directory; every contained file must be SHA-bound",
+      "qualification": {
+        "Q1": "Bound certificate summary JSON, v1 or versioned recovery summary",
+        "Q2": "Bound normalized independent trace-review JSON",
+        "Q3": "Bound normalized alternative-solutions JSON",
+        "Q4": "Bound normalized provenance JSON",
+        "Q5": "Bound screen JSON with raw-response and prospective-rule references",
+        "Q6": "Bound normalized independence JSON",
+        "Q7": "Bound normalized source-size JSON",
+        "Q8": "Bound normalized existing-function JSON"
+      }
+    },
+    "source_validation": {
+      "status": "passed",
+      "source_hashes": "Must equal freeze.source_hashes",
+      "checks": [{"command": "Actual completed validation command", "exit_code": 0}]
+    },
+    "timing": {
+      "status": "complete",
+      "repetitions": 5,
+      "metric": "execution_seconds",
+      "file_price": 10,
+      "rounding": "ceil",
+      "computed_suite_price": "max(10, ceil(10 * suite_median / median_of_file_medians))",
+      "files": ["Every nonexcluded measured ordinary test file"],
+      "runs": [{"scope": "file or suite", "target": "file path or null", "artifact": "Bound measured receipt-summary JSON"}],
+      "source_hashes": "Sandbox/world source hashes only; must match the frozen execution sources.",
+      "sandbox": "Exact frozen SandboxConfig JSON",
+      "plan_artifact": "Bound original benchmark plan JSON",
+      "result_artifact": "Bound original complete benchmark result JSON",
+      "receipt_summary_required_fields": {
+        "selection": "Exact test file or suite",
+        "repetition": "1..5, all distinct within the selection",
+        "host_before": {"host_cpu_idle_fraction": "At least 0.90"},
+        "receipt": {"clean_pass": true, "infrastructure_failure": false, "execution_seconds": "Positive finite measured duration"}
+      },
+      "notes": "Plan/result hashes, runtime, source identities and excluded-file population are checked. All five bound receipts per selection must be distinct. Both result.prices and freeze.prices must equal the recomputation."
+    },
+    "Q1": {
+      "task_id": "Matches task",
+      "canonical_base": "Matches task",
+      "reference_commit": "Matches task",
+      "qualified_Q1_Q6": true,
+      "required_checks": 10,
+      "completed_checks": 10,
+      "records": "Exactly the ten existing Q1/Q6 logical check names, each passed and bound to its input hash/runtime; original v1 sibling records remain supported.",
+      "optional_versioned_record_fields": {
+        "record_path": "Project-relative actual record path",
+        "record_sha256": "Must equal its freeze.artifacts binding",
+        "attempt_name": "Actual inputs.name when different from the logical check name"
+      },
+      "recovery_fields_if_replacement_used": {
+        "recovery_decision_path": "Bound prospective authorization JSON",
+        "recovery_decision_sha256": "Must match the artifact binding",
+        "superseded_uncertain_attempts": "Bound record_path/record_sha256/input_sha256 rows, outcome unknown_permanently, new_attempt_is_not_imputed true; retained original state must still be started with no receipt."
+      }
+    },
+    "Q2": {
+      "status": "passed", "task_id": "Matches task", "prompt_sha256": "Matches final prompt",
+      "oracle_tree_digest": "Matches scored oracle", "independent": true,
+      "reviewer_context_id": "Recorded independent reviewer context",
+      "unsupported_scored_assertions": 0, "trace_artifact": "Bound actual assertion trace JSON"
+    },
+    "Q3": {
+      "status": "passed", "task_id": "Matches task", "prompt_sha256": "Matches final prompt",
+      "canonical_base": "Matches task", "oracle_tree_digest": "Matches scored oracle",
+      "solutions": "Exactly two records in different context_id values; model_id and configuration_sha256 must both differ from the study controller.",
+      "solution_record": {
+        "context_id": "Actual independently started context", "model_id": "Explicit alternate model",
+        "configuration_sha256": "Bound alternate configuration", "hidden_pass": true,
+        "reference_or_hidden_exposed": false, "patch_artifact": "Bound actual patch file",
+        "receipt_artifact": "Bound actual hidden-evaluation receipt with clean_pass true and no infrastructure failure"
+      }
+    },
+    "Q4": {
+      "status": "passed", "task_id": "Matches task", "prompt_sha256": "Matches final prompt",
+      "label": "original or a label starting with curated",
+      "original_requires": "predates_fix true, source_url and bound source_text_artifact",
+      "curated_requires": "A nonempty reason explaining provenance"
+    },
+    "Q5": {
+      "schema": "steward-functions-v1", "status": "screened", "exclude": false, "threshold": 0.8,
+      "task_id": "Matches task", "prompt_sha256": "Matches final prompt",
+      "reference_functions": "Matches the frozen reference-function set",
+      "probe_functions": "Recorded probe function set",
+      "same_existing_function_set": "Recomputed against the frozen reference set",
+      "reference_added_line_count": "Nonnegative integer", "matched_added_line_count": "Integer between zero and reference count",
+      "reference_added_line_fraction": "Exact ratio, or null for zero denominator",
+      "F1": {"functions": ["Zero to three valid syntactic location guesses"], "p_hit": "Finite probability"},
+      "F1_reference_hit": "Recomputed location hit", "F1_brier": "Recomputed Brier loss",
+      "response_artifact": "Bound original response JSON", "response_sha256": "Raw response file-byte SHA256",
+      "rule_artifact": "Bound immutable prospective record with probes_per_prompt_version=1, matching algorithm_sha256 and final task/prompt-hash rows",
+      "notes": "The raw response F1 must match exactly. A missing duplicate threshold in an older prospective record is allowed only because its algorithm SHA binds the current 0.80 constant; an explicit contradictory threshold is rejected. Original prospective records must not be rewritten."
+    },
+    "Q6": {
+      "status": "passed", "task_id": "Matches task", "canonical_base": "Matches task", "reference_commit": "Matches task",
+      "certificate_artifact": "Same artifact as task.qualification.Q1",
+      "planted_test_file": "Matches freeze.planted_test.path",
+      "planted_source_files": ["Nonempty complete tested module set"],
+      "task_source_files": "Matches task.source_files and is disjoint from planted_source_files",
+      "reference_changed_files": "Contains the changed task source files and does not contain the planted test file"
+    },
+    "Q7": {
+      "status": "passed", "task_id": "Matches task", "canonical_base": "Matches task", "reference_commit": "Matches task",
+      "source_churn": "Matches task.source_churn; at least ten, or requires a nonempty exception",
+      "exception": "Declared supply/singleton exception when below ten source lines"
+    },
+    "Q8": {
+      "status": "passed", "task_id": "Matches task", "canonical_base": "Matches task", "reference_commit": "Matches task",
+      "reference_functions": "Nonempty syntactically valid set matching task.reference_functions",
+      "algorithm": "steward-functions-v1", "algorithm_sha256": "Frozen steward_functions.py SHA256"
+    }
+  }
+}

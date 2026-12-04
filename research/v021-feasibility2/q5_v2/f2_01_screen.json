@@ -1,0 +1,40 @@
+{
+  "F1": {
+    "functions": [
+      "src/packaging/specifiers.py::SpecifierSet.__init__",
+      "src/packaging/specifiers.py::SpecifierSet.__str__",
+      "src/packaging/specifiers.py::SpecifierSet.__and__"
+    ],
+    "p_hit": 0.9
+  },
+  "F1_brier": 0.009999999999999995,
+  "F1_reference_hit": true,
+  "algorithm_sha256": "240a7b4ba07178624dbc42c63407f6e61ac82c8fe4be105960344d4da1dc01a3",
+  "exclude": false,
+  "interpretation": "Negative screens do not establish absence of training exposure.",
+  "matched_added_line_count": 0,
+  "probe_functions": [
+    "src/packaging/specifiers.py::SpecifierSet.__eq__",
+    "src/packaging/specifiers.py::SpecifierSet.__hash__",
+    "src/packaging/specifiers.py::SpecifierSet.__str__"
+  ],
+  "prompt_sha256": "0f434bb9ead9ec2af70af2c3e9ed31607d546541741bf21d1a38205ec59e88b4",
+  "reference_added_line_count": 14,
+  "reference_added_line_fraction": 0.0,
+  "reference_functions": [
+    "src/packaging/specifiers.py::SpecifierSet.__and__",
+    "src/packaging/specifiers.py::SpecifierSet.__eq__",
+    "src/packaging/specifiers.py::SpecifierSet.__hash__",
+    "src/packaging/specifiers.py::SpecifierSet.__init__",
+    "src/packaging/specifiers.py::SpecifierSet.__str__",
+    "src/packaging/specifiers.py::SpecifierSet._sort_specs"
+  ],
+  "response_artifact": "research/v021-feasibility2/q5_v2/f2_01_response.json",
+  "response_sha256": "d276bb51916d82927a387669cb8a77f7a552733aca04d68db625d66afb2555aa",
+  "rule_artifact": "research/v021-feasibility2/q5_v2/prospective_record.json",
+  "same_existing_function_set": false,
+  "schema": "steward-functions-v1",
+  "status": "screened",
+  "task_id": "f2_01",
+  "threshold": 0.8
+}

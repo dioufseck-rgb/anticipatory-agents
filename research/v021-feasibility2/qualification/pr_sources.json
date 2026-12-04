@@ -1,0 +1,88 @@
+{
+  "schema": "v021r.pr_sources.v1",
+  "retrieved_on": "2026-12-04",
+  "via": "GitHub REST GET /repos/pypa/packaging/pulls/{number}",
+  "body_version_warning": "PR creation predates each fix. GitHub updated_at also changes on merge/comments; this snapshot does not establish when each body sentence was last edited. Prompts are therefore labelled curated with original PR text retained as supplied context.",
+  "pull_requests": [
+    {
+      "number": 1109,
+      "url": "https://github.com/pypa/packaging/pull/1109",
+      "title": "fix: Need to canonicalize when deduplicating specifiers in `SpecifierSet`",
+      "body": "I overlooked some untested behavior in https://github.com/pypa/packaging/pull/1108, specifically the preexisting behavior is that `SpecifierSet(\">1.0.0,>1.0\")` and `SpecifierSet(\">1.0\")` would be considered equal.\r\n\r\nI've shuffled around where the deduplication occurs to preserve behavior, I expect performance impact to be minimal, or mildly better, let's see what CI says.",
+      "created_at": "2026-03-07T20:28:39Z",
+      "updated_at": "2026-03-07T23:53:22Z",
+      "merged_at": "2026-03-07T23:53:22Z",
+      "merge_commit_sha": "9b972011a53185a3c9be97dc1f86c042307e0e5a"
+    },
+    {
+      "number": 1093,
+      "url": "https://github.com/pypa/packaging/pull/1093",
+      "title": "Fix incorrect self-comparison for InfinityType and NegativeInfinityType",
+      "body": "## Summary\n\n`InfinityType` and `NegativeInfinityType` give incorrect results when compared to themselves.\n\n## Problem\n\nFour comparison operators return wrong values for self-comparison:\n\n| Expression | Current | Expected |\n|---|---|---|\n| `Infinity <= Infinity` | `False` | `True` |\n| `Infinity > Infinity` | `True` | `False` |\n| `NegativeInfinity < NegativeInfinity` | `True` | `False` |\n| `NegativeInfinity >= NegativeInfinity` | `False` | `True` |\n\nThese are singletons, so while self-comparison is an edge case, the operators should still be mathematically consistent. Currently `__le__` returns `False` unconditionally for `InfinityType`, and `__gt__` returns `True` unconditionally — neither accounts for self-comparison. The same pattern affects `NegativeInfinityType` for `__lt__` and `__ge__`.\n\nNote that `__eq__` already handles this correctly using `isinstance(other, self.__class__)`.\n\n## Fix\n\nApply the same `isinstance` pattern to the four affected operators:\n\n- `InfinityType.__le__`: return `isinstance(other, self.__class__)`\n- `InfinityType.__gt__`: return `not isinstance(other, self.__class__)`\n- `NegativeInfinityType.__lt__`: return `not isinstance(other, self.__class__)`\n- `NegativeInfinityType.__ge__`: return `isinstance(other, self.__class__)`\n\nAll other comparisons (cross-type, with regular values) remain unchanged.\n",
+      "created_at": "2026-02-20T13:42:54Z",
+      "updated_at": "2026-03-08T18:36:22Z",
+      "merged_at": "2026-03-08T18:36:22Z",
+      "merge_commit_sha": "f8f16338e10d5d509ea2a29e0f0cf56baf4be565"
+    },
+    {
+      "number": 1234,
+      "url": "https://github.com/pypa/packaging/pull/1234",
+      "title": "fix(utils): reject empty tag components in parse_wheel_filename/parse_tag (#577)",
+      "body": "Closes part of #577.\n\n`parse_wheel_filename` / `parse_tag` silently build nonsense `Tag('', 'none', 'any')` instances from filenames with an empty interpreter/ABI/platform component, e.g.:\n\n- `foo-1.0--none-any.whl` (empty interpreter)\n- `foo-1.0-py3-none-.whl` (empty platform)\n- `foo-1.0-py3.-none-any.whl` (empty member of a compressed tag set)\n\nAn empty component can never match a real `sys_tags()` entry, so accepting it silently masks upstream filename corruption/truncation instead of surfacing it.\n\nThis raises a new `InvalidTag(ValueError)` from `parse_tag` and wraps it as `InvalidWheelFilename`, mirroring the `UnsortedTagsError` handling added in #1150.\n\nDeliberately narrow: it only rejects **empty** components — the slice that is illegal under every spec reading. It does **not** add the broader interpreter-format grammar check discussed in #577 (the `\\w+\\d+` / shortname-grammar variants), which was left unresolved feature-vs-bug in the original thread.",
+      "created_at": "2026-06-07T21:16:25Z",
+      "updated_at": "2026-06-08T14:50:18Z",
+      "merged_at": "2026-06-08T14:50:17Z",
+      "merge_commit_sha": "c5b253b24ba5d4c242a73ff19b02ef0833ba5859"
+    },
+    {
+      "number": 1219,
+      "url": "https://github.com/pypa/packaging/pull/1219",
+      "title": "fix: raise correct exception on invalid license",
+      "body": "The SPDX license [spec](https://spdx.github.io/spdx-spec/v2.2.2/SPDX-license-expressions/) says that a valid `license-id` can have a `+` suffix:\r\n```\r\nMIT\r\nMIT+\r\n```\r\n\r\nBut this does not apply to `license-ref`:\r\n```python\r\nLicenseRef-Foo  # valid\r\nLicenseRef-Foo+  # not valid\r\n```\r\n\r\nCurrently, during canocalization,  if we encounter `LicenseRef-Foo+`, we get an unhandled `KeyError` exception. This PR fixes that by instead checking for a suffix and raising the correct `InvalidLicenseExpression` exception instead.\r\n\r\ncc @miketheman ",
+      "created_at": "2026-06-03T16:08:57Z",
+      "updated_at": "2026-06-11T21:26:41Z",
+      "merged_at": "2026-06-11T20:30:16Z",
+      "merge_commit_sha": "9cef9d088d142160b7b13705be191ce69c4e160d"
+    },
+    {
+      "number": 1232,
+      "url": "https://github.com/pypa/packaging/pull/1232",
+      "title": "fix(requirements): make Requirement.__hash__ consistent with __eq__ for trailing-zero-equivalent specifiers",
+      "body": "`Requirement` is a public hashable class, but `__hash__` violated the `a == b ⇒ hash(a) == hash(b)` invariant for trailing-zero-equivalent specifiers:\n\n```python\n>>> from packaging.requirements import Requirement\n>>> a, b = Requirement(\"foo==1.0.0\"), Requirement(\"foo==1.0.0.0\")\n>>> a == b\nTrue\n>>> hash(a) == hash(b)\nFalse        # -> they don't dedup in sets/dicts\n>>> len({a, b})\n2\n```\n\n`__hash__` hashed `str(self.specifier)` (non-canonical) via `_iter_parts`, while `__eq__` compares the canonical `SpecifierSet`. So equal requirements silently failed to deduplicate in sets/dicts used by resolvers and lockfile tooling. The existing `test_equivalent_reqs_equal_hashes_unequal_strings` docstring already states equivalent reqs *should* share a hash.\n\nFix: hash the same components `__eq__` uses (canonical name, extras, the `SpecifierSet` object, url, marker) instead of the rendered string. `str(req)`/`repr(req)` are unchanged (they still use `_iter_parts`).\n\nRegression tests added to `EQUIVALENT_DEPENDENCIES` (trailing-zero specifiers, alone and combined with extras + marker); all fail on `main`, pass with the fix. Full suite: 5309 passing.\n",
+      "created_at": "2026-06-07T17:01:16Z",
+      "updated_at": "2026-06-15T23:49:22Z",
+      "merged_at": "2026-06-15T23:49:12Z",
+      "merge_commit_sha": "d8e08df11bfa50e987375546eda1f0ee3f27bd41"
+    },
+    {
+      "number": 1247,
+      "url": "https://github.com/pypa/packaging/pull/1247",
+      "title": "fix(metadata): route multipart payloads to unparsed instead of asserting",
+      "body": "`parse_email()` crashes with a bare `AssertionError` on a multipart/mixed METADATA payload: `get_payload()` returns a list (str input) and `get_payload(decode=True)` returns `None` (bytes input), both failing the `isinstance` asserts in `_get_payload`. Under `python -O` the asserts are stripped, so the list/`None` is silently stored as the description instead.\n\nThis raises the catchable `ValueError` the caller already handles, so a multipart body falls into `unparsed` like other unparsable data — no contract change. The stored value mirrors `email`'s existing lenient handling (same as the non-utf8 bytes path); a richer serialization is intentionally left out of scope.\n\nSurfaced by the Fable review in #1239.\n\nVerification: `pytest tests/test_metadata.py` (301 pass, incl. new str+bytes regression test), `ruff check`, `ruff format --check`, and `mypy` all green.",
+      "created_at": "2026-06-11T09:09:26Z",
+      "updated_at": "2026-07-07T05:12:45Z",
+      "merged_at": "2026-07-07T05:12:45Z",
+      "merge_commit_sha": "1b00eeffc6bec070c10e7e6ecf03c03f9789eed2"
+    },
+    {
+      "number": 1351,
+      "url": "https://github.com/pypa/packaging/pull/1351",
+      "title": "fix: reject invalid interpreter tags",
+      "body": "Fixes #577.\n\n## Summary\n\n- validate every compressed interpreter-tag member as an identifier before constructing `Tag` objects\n- reject malformed wheel names such as `playlyfe-0.1.1-2.7.6-none-any.whl`, which previously expanded into the numeric interpreter tags `2`, `7`, and `6`\n- preserve support for custom implementation identifiers and wrap parser failures as `InvalidWheelFilename`\n- update the API documentation and changelog\n\n## Compatibility\n\nThe validation uses `str.isidentifier()` rather than a fixed implementation allowlist. Existing well-known tags, custom implementation identifiers, uppercase input normalized by `Tag`, and every tag produced by `sys_tags()` continue to parse. Non-empty ABI and platform components retain their existing behavior.\n\n## Tests\n\n- `python -m pytest tests/test_tags.py::TestParseTag tests/test_utils.py -q` — 105 passed\n- `python -m pytest -q` — 62,399 passed, 1 skipped, 427 deselected\n- targeted `ruff-check`, `ruff-format`, and reStructuredText pre-commit hooks — passed\n- `python -m nox -s docs` — HTML, LaTeX, and doctest builds passed; 418 doctests passed\n- compatibility probe over all 45 local `sys_tags()` entries plus custom interpreter identifiers — passed\n- validation-boundary probe confirming non-empty ABI/platform components remain accepted — passed\n\n`nox -s lint` also passed all hooks except the repository's pinned mypy hook on Windows: mypy 2.1 rejects the configured Python 3.9 target and reports the existing `os.confstr` platform error in `_manylinux.py`.",
+      "created_at": "2026-07-25T10:50:34Z",
+      "updated_at": "2026-07-28T03:41:10Z",
+      "merged_at": "2026-07-28T03:40:28Z",
+      "merge_commit_sha": "26fa1d42ccd98010d5fcf701dd10069e761b034c"
+    },
+    {
+      "number": 1392,
+      "url": "https://github.com/pypa/packaging/pull/1392",
+      "title": "fix(ranges): stop unbounded bounds sorting above each other",
+      "body": "Minor bug in private `LowerBound` and `UpperBound`, not exposed to end user.",
+      "created_at": "2026-08-18T01:16:30Z",
+      "updated_at": "2026-08-18T04:07:12Z",
+      "merged_at": "2026-08-18T04:07:12Z",
+      "merge_commit_sha": "55cbf1b9426f44455fa1a9e0836f1fc082cc8452"
+    }
+  ]
+}

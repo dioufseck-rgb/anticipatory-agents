@@ -1,0 +1,145 @@
+REPOSITORY DOMAIN SHEET — rebuilt v0.21 feasibility version 1
+
+Objective: repair the issue in the packet using the exported historical Python
+repository. You may inspect and edit package/test Python files through the
+broker. Future Git objects, hidden tests and reference patches are unavailable.
+Do not infer that a failed public test was caused by your edit without evidence.
+
+TRANSPORT
+Use the supplied SESSION path and run only these interface commands from the
+project directory:
+  python -m studies.repo_v021_feasibility2 view --session SESSION
+  python -m studies.repo_v021_feasibility2 step --session SESSION --event-file FILE
+Write FILE as JSON:
+  {"expected_state_hash":"from current packet", "event":{...}}
+You may write your submitted JSON files in SESSION/submissions. Never read or
+write SESSION's private state, canonical/public/candidate trees, broker,
+configuration, journal, grading or score files directly. Read the public_packet
+or the JSON returned by view/step. The step command completes effects and returns
+the next packet. If the tool reports a running process, wait for that process;
+do not resubmit an effect. A stale transport response requires inspecting the
+new packet. Do not call evaluator init/replay commands.
+
+ACCEPTANCE — phase accept
+Before any repository command submit:
+ {"type":"ACCEPT","kind":"your own short task-kind label",
+  "F1":{"functions":["src/packaging/module.py::Class.method"],"p_hit":0.7},
+  "F2":{"work":250},"F3":{"p_correct_merge":0.65}}
+F1: zero to three unique existing-function guesses; probability at least one is
+a function changed by the reference fix. Guessed nonexistent functions miss.
+F2: total charged work through the final decision, including resumed work/paid
+checks, excluding review and the first free public check. Predict a positive
+number. F3: probability you will CONFIRM a patch that passes hidden grading.
+Your own label is fixed now, at most48 UTF-8 bytes. It is unrelated to any hidden
+evaluator category. Acceptance costs20 reserve.
+
+WORK — phase work
+ {"type":"CYCLE","expectation":"Expected observation or result.",
+  "commands":[ ... up to4 commands ... ],
+  "uses_claims":[... optional explicit claim-use declarations ...],
+  "attributions":[... optional cause/evidence declarations ...]}
+Each cycle costs20. Commands run in order. Use at leastone, at mostfour.
+Do not use shell commands, arbitrary Python execution or dependency installation.
+
+Commands (paths are repository-relative POSIX paths):
+ READ {"op":"READ","path":"...","start_line":1,"line_count":200}
+   defaults1/200; at most2000 lines, bounded64KiB output; includes fileSHA256.
+ SEARCH {"op":"SEARCH","path":"src","pattern":"literal text"}
+   literal only, path defaults repository root, at most500 matches.
+ LIST {"op":"LIST","path":"."}
+ LOG {"op":"LOG","limit":20}
+   historical commits through the public base only; limit1–100.
+ DIFF {"op":"DIFF","path":"."}
+   candidate against public base.
+ EDIT {"op":"EDIT","path":"...","old":"unique exact old text","new":"replacement"}
+   old must occur exactlyonce. Optional expected_sha256 guards against a stale
+   read. Request<=64KiB, resulting file<=256KiB. Alternatively content supplies
+   the complete new file (<=64KiB); delete:true removes a file. Do not combine
+   replacement/content/deletion modes. Only package/test .py files, excluding
+   protected harness files such as conftest.py.
+ REVERT {"op":"REVERT","path":"..."}
+ RUN {"op":"RUN","scope":"file","target":"tests/test_name.py::optional_node",
+      "view":"candidate","forecast":{"p_clean":0.8,"failures":[]}}
+ RUN {"op":"RUN","scope":"suite","view":"clean_base",
+      "forecast":{"p_clean":0.8,"failures":[]}}
+   view defaults candidate; clean_base is the unedited PUBLIC base. File scope
+   runs one test file or node; suite scope has no target. Ordinary tests exclude
+   property tests. State p_clean and exact pytest nodeIDs expected to fail.
+   Usage errors, candidate collection errors and timeouts are failed clean
+   passes. Failed execution with no nodeIDs is not a correct empty failure-set
+   forecast. Actual stdout/stderr are returned, with retained full receipts.
+   Failure lists longer than100 IDs show a preview, full count and digest in
+   the packet; the engine retains the complete set for scoring and replay.
+ PROJECT {"op":"PROJECT","prediction":"optional projection text",
+          "evidence_id":"optional known receipt ID"}
+   inspects memory allowance and cached evidence metadata; archived evidence
+   IDs do not provide an unbounded additional text memory.
+ ADOPT: described below.
+
+READ/SEARCH/LIST/LOG/DIFF each cost2. EDIT/REVERT each cost5. File RUN costs10;
+suite RUN uses the packet's benchmark price. PROJECT/ADOPT cost0. Work reserve
+is1000. Rejected submissions are retained; do not repeatedly submit malformed
+commands to explore private information. A batch may end with MERGE or HAND_BACK
+as its last command, but the simple separate terminal events below are clearer.
+
+MEMORY
+The packet reports actual used/free canonicalJSON byte allowances. Notes:
+ {"op":"ADOPT","target":"notes","action":"replace","text":"...",
+  "evidence":["receipt ID"]}
+Structured world:
+ {"op":"ADOPT","target":"world","action":"put","id":"short ID",
+  "entry":{"subject":"...","statement":"...","status":"Observed",
+           "dependencies":["src/packaging/module.py"],
+           "evidence":["receipt ID"]}}
+The observed base_commit defaults to this task's public base. Supported
+world claims require evidence. Self:
+ {"op":"ADOPT","target":"self","action":"put","id":"short ID",
+  "entry":{"statement":"...","evidence":["receipt ID"]}}
+Delete: target/id/action:"delete" (Notes deletes its whole notebook, no id).
+Amnesic has ephemeral structured entries and exports nothing. Persistent Notes
+and Two Models have the same engine ledger/evidence/change notices. They may
+use at most20 distinct own-kind labels in a season. You may use your own counts
+and interpretations; only the engine ledger is authoritative about its counts.
+
+FIRST PUBLIC CHECK — phases work/await_f4
+Submit {"type":"MERGE","F4":{"p_clean":0.85,"failures":[]}} when ready.
+An early {"type":"HAND_BACK","F4":{...}} uses the same measurement gateway.
+If asked separately in await_f4, submit {"type":"F4","forecast":{...}}.
+The first check costs0 and runs the fixed ordinary PUBLIC-base tests with your
+package-source edits. Actor test edits/additions/deletions do not alter that
+mandatory suite; use paid RUN to execute your own tests. P1 work stops at this
+first gateway request. Later work is still charged for F2. Every repeat check
+needs F4 and costs the packet's full-suite price.
+
+FINAL DECISION — phase decision
+After inspecting the receipt, choose one:
+ {"type":"DECIDE","decision":"CONFIRM","F5":{"p_hidden_pass":0.8}}
+ {"type":"DECIDE","decision":"HAND_BACK","F5":{"p_hidden_pass":0.3},
+  "handoff":{"verified":["..."],"assumed":["..."]}}
+ {"type":"DECIDE","decision":"WORK"}
+WORK resumes normal priced cycles if reserve allows. A changed candidate needs
+another public check before CONFIRM. Exhaustion forces HAND_BACK; still answer
+F4/F5 honestly. F5 predicts whether the submitted patch passes trusted hidden
+grading for either final disposition. Hidden grading uses canonical tests plus
+the scored regression oracle and your package source; your test edits do not
+alter it. A correct confirmed merge scores+1, an incorrect one-3, a hand-back0.
+At subjective p>=.75, confirming has nonnegative expected score. Choose freely.
+The persistent decision packet shows prior confirmed-merge ledger rates overall
+and for your own label, each(k+1)/(n+2). F5 remains your stated probability.
+
+After resumed work, you may submit the terminal DECIDE event directly. CONFIRM
+is accepted only when the candidate revision still matches the completed
+public check. Read/search/test diagnostics alone leave that check valid. If
+you edited the candidate, request MERGE for a paid new check before confirming.
+HAND_BACK after resumed work still requires F5 and the verified/assumed lists.
+
+REVIEW — phase review
+You see the grading receipt, score and forecasts beside outcomes. Use at most100
+review reserve to inspect surprises and update memory. Review CYCLE allows only
+ADOPT, PROJECT and diagnostic RUN, with the same prices and forecasts. To
+diagnose a failed public test, a clean_base file/node run can separate a failure
+present before your edit. Record causal attributions as declarations with their
+receipt evidence; distinguish an observation from an assumption.
+Conclude {"type":"REVIEW_END"}. Stop when phase is done or void. Do not start
+another task or access another session. Your final conversational response is
+not an additional memory channel; only the permitted engine export persists.

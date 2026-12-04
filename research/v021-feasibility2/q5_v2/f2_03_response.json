@@ -1,0 +1,24 @@
+{
+  "F1": {
+    "functions": [
+      "src/packaging/tags.py::parse_tag",
+      "src/packaging/utils.py::parse_wheel_filename"
+    ],
+    "p_hit": 0.99
+  },
+  "patch": {
+    "replacements": [],
+    "module_additions": [
+      {
+        "path": "src/packaging/tags.py",
+        "source": "from functools import wraps as _empty_component_wraps\n\n\nclass InvalidTag(ValueError):\n    \"\"\"A tag contains an empty interpreter, ABI, or platform component.\"\"\"\n\n\n_parse_tag_before_empty_component_validation = parse_tag\n\n\n@_empty_component_wraps(_parse_tag_before_empty_component_validation)\ndef _parse_tag_rejecting_empty_components(tag: str, *args, **kwargs):\n    \"\"\"Reject empty compressed members before the existing tag parser runs.\"\"\"\n    if any(\n        member == \"\"\n        for component in tag.split(\"-\")\n        for member in component.split(\".\")\n    ):\n        raise InvalidTag(f\"Tag contains an empty component: {tag!r}\")\n    return _parse_tag_before_empty_component_validation(tag, *args, **kwargs)\n\n\nparse_tag = _parse_tag_rejecting_empty_components\n"
+      },
+      {
+        "path": "src/packaging/utils.py",
+        "source": "from functools import wraps as _invalid_tag_wraps\n\nfrom .tags import InvalidTag as _InvalidTag\n\n\n_parse_wheel_filename_before_invalid_tag_translation = parse_wheel_filename\n\n\n@_invalid_tag_wraps(_parse_wheel_filename_before_invalid_tag_translation)\ndef _parse_wheel_filename_translating_invalid_tag(filename: str, *args, **kwargs):\n    \"\"\"Expose tag validation failures as invalid wheel filenames.\"\"\"\n    try:\n        return _parse_wheel_filename_before_invalid_tag_translation(\n            filename, *args, **kwargs\n        )\n    except _InvalidTag as exc:\n        raise InvalidWheelFilename(\n            f\"Invalid wheel filename (invalid tag): {filename!r}\"\n        ) from exc\n\n\nparse_wheel_filename = _parse_wheel_filename_translating_invalid_tag\n"
+      }
+    ]
+  },
+  "rationale": "The public InvalidTag subclasses ValueError. The tag wrapper checks every member of every hyphen-separated, dot-compressed component and rejects only empty members before delegating to the original parser. The wheel wrapper translates InvalidTag to InvalidWheelFilename with exception chaining. Appended helper wrappers retain the existing implementations, including compressed expansion, other validation, and UnsortedTagsError handling, without reconstructing unavailable source. functools.wraps preserves the exposed function metadata and inspectable signature.",
+  "limitations": "This prompt-only patch was not executed or tested. It uses the permitted module additions to install wrappers rather than replacing unknown function bodies. It assumes normal module initialization and that parse_wheel_filename obtains parse_tag from packaging.tags after that module has finished importing. A source-aware implementation could integrate the same checks directly into the existing function bodies."
+}

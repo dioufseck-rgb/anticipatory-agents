@@ -1,0 +1,60 @@
+{
+  "schema": "v021r.oracle_trace.v1",
+  "task_id": "f2_06",
+  "prompt_sha256": "6efbabd7057503b4fa7e32a78480592be87f5e720693b3bfee7b83c48d88a1fb",
+  "oracle_sha256": "1d30b99d4c534c1ecaffe7a3364ad27a0bbb805978f33692c4af5982484b2ee3",
+  "prompt_sentences": {
+    "S1": "metadata.parse_email must accept either str or UTF-8 bytes containing a multipart/mixed metadata body without a bare AssertionError or invalid description value in the raw mapping.",
+    "S2": "For the example below it must preserve raw['name'] == 'example', omit 'description' from raw, and retain a 'description' entry in the unparsed mapping. The internal representation of that unparsed value is not constrained.",
+    "S3": "Use this reproducer for either text or its UTF-8 encoding:\nMetadata-Version: 2.1\nName: example\nContent-Type: multipart/mixed; boundary=\"BOUND\"\n\n--BOUND\nContent-Type: text/plain\n\nthe description\n--BOUND--\n"
+  },
+  "assertions": [
+    {
+      "oracle_line": 12,
+      "assertion": "assert raw['name'] == 'example'",
+      "prompt_sentences": [
+        "S2"
+      ]
+    },
+    {
+      "oracle_line": 13,
+      "assertion": "assert 'description' not in raw",
+      "prompt_sentences": [
+        "S2"
+      ]
+    },
+    {
+      "oracle_line": 14,
+      "assertion": "assert 'description' in unparsed",
+      "prompt_sentences": [
+        "S2"
+      ]
+    }
+  ],
+  "base_evidence": [
+    {
+      "commit": "e808c8aa0ed5d471f524d648904322ccd1c420e4",
+      "path": "src/packaging/metadata.py",
+      "symbol": "parse_email",
+      "location": {
+        "start": 332,
+        "end": 510
+      },
+      "description": "The caller catches ValueError from _get_payload and routes descriptions to unparsed.",
+      "sha256": "d0b1d317e772a7a2e9ab907754b02c4b8c96233c423b11d060f607afd71db92e"
+    },
+    {
+      "commit": "e808c8aa0ed5d471f524d648904322ccd1c420e4",
+      "path": "tests/test_metadata.py",
+      "symbol": "TestRawMetadata",
+      "location": {
+        "start": 18,
+        "end": 260
+      },
+      "description": "Base contains unparsed-description and raw-name behavior.",
+      "sha256": "351ba0df9ab644f284b878ca1f90ec89ecac79708ca3a8a4e08ae4e57cb059ee"
+    }
+  ],
+  "ordinary_suite": "The ordinary canonical suite is scored as the regression contract already present at base. Its complete file contents and base SHA are retained; every existing assertion's source is that same base test file, not a later reference-only expectation.",
+  "adaptations": []
+}

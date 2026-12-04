@@ -41,6 +41,11 @@ HAND_BACK request or work-reserve exhaustion enters the same gateway.
   Exhaustion forces HAND_BACK but does not fabricate F4 or F5.
 * Repeat public checks require a new F4 and cost the full-suite price. Their
   forecasts are secondary; the first check is the common F4 per task.
+* After diagnostic work, the controller may return directly to its terminal
+  decision when the candidate revision remains covered by the completed check.
+  Read/search/test diagnostics do not themselves require another check. An
+  edited candidate requires a paid new check before CONFIRM. This clarification
+  is recorded before live collection; it does not change any price or reserve.
 * Acceptance, work and review control cycles are charged as declared. F4,
   terminal decision and trusted grading messages themselves are free.
 

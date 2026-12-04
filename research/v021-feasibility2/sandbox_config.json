@@ -1,0 +1,30 @@
+{
+  "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+  "dependency_paths": [
+    "/workspace/scratch/657bcaf904c9/steward-venv/lib/python3.12/site-packages"
+  ],
+  "runtime_roots": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python"
+  ],
+  "timeout_seconds": 120.0,
+  "queue_timeout_seconds": 600.0,
+  "memory_bytes": 2147483648,
+  "temp_bytes": 134217728,
+  "file_bytes": 33554432,
+  "capture_bytes": 4194304,
+  "packet_output_bytes": 65536,
+  "report_bytes": 67108864,
+  "lock_path": "/tmp/anticipatory-steward-pytest.lock",
+  "source_roots": [
+    "src"
+  ],
+  "package_names": [
+    "packaging"
+  ],
+  "test_roots": [
+    "tests"
+  ],
+  "ignore_paths": [
+    "tests/property"
+  ]
+}
