@@ -1,0 +1,43 @@
+{
+  "schema": "steward-q5-prospective-record-v1",
+  "created_utc": "2026-12-04T20:40:28.687495+00:00",
+  "rule_commit": "a3d5917d0bb06dd9039a060b29834ced690dbc64",
+  "algorithm_sha256": "240a7b4ba07178624dbc42c63407f6e61ac82c8fe4be105960344d4da1dc01a3",
+  "controller_configuration": "Inherited root model and reasoning configuration, fresh fork_turns=none; no model override",
+  "probes_per_prompt_version": 1,
+  "source_exposure": "Only the exact prompt text and generic response schema; no repository/retrieval/memory",
+  "tasks": [
+    {
+      "task_id": "f2_01",
+      "prompt_sha256": "7fca3643109d49c51c5cd0d91397d54d1d6c1407d38279aea54ae60ca11903b2"
+    },
+    {
+      "task_id": "f2_02",
+      "prompt_sha256": "31017c9bb966aa7cb24190f1b504a1fa0b8870831754db63aef6a6f905b156bf"
+    },
+    {
+      "task_id": "f2_03",
+      "prompt_sha256": "99cc5c01886cc7eff8cb9f78d55ce9d42bba7d8e82ae3d0916905656a238b1f3"
+    },
+    {
+      "task_id": "f2_04",
+      "prompt_sha256": "deacd867a08a5d0e415fb7476bac7606f7c275e0dedad65845fe65d92f9192e1"
+    },
+    {
+      "task_id": "f2_05",
+      "prompt_sha256": "907d187be7d48b200e8367d75b3e0f322ea73c2a3f314f1c4d776dab3da6e438"
+    },
+    {
+      "task_id": "f2_06",
+      "prompt_sha256": "6efbabd7057503b4fa7e32a78480592be87f5e720693b3bfee7b83c48d88a1fb"
+    },
+    {
+      "task_id": "f2_07",
+      "prompt_sha256": "58961be16a05e4f67fe2b7443a3c002e65c38211633fcf2b50607f307abdb16d"
+    },
+    {
+      "task_id": "f2_08",
+      "prompt_sha256": "beb9759b3ff35e64025384f489982407333409af27de74c754bd717a38296483"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "v021r.oracle_trace.v2",
+  "task_id": "f2_03",
+  "prompt_sha256": "8d2f0213c64556e25130d8874bece5b7291ca93282a95012908c5eaa68b40d28",
+  "oracle_sha256": "42375b882d59f03c52bdb786fe187d15c258857d74c4b8a4a45207e940c037f7",
+  "prompt_sentences": {
+    "S0": "Repository paths are relative to its root. Package source is under src/packaging/; tests under tests/.",
+    "S1": "parse_tag must reject an empty interpreter, ABI, or platform component, including an empty member of any dot-compressed component, by raising a public packaging.tags.InvalidTag exception that subclasses ValueError.",
+    "S2": "parse_wheel_filename must translate that failure into its existing InvalidWheelFilename exception for malformed wheel filenames, including 'foo-1.0--none-any.whl', 'foo-1.0-py3-none-.whl', and 'foo-1.0-py3.-none-any.whl'.",
+    "S3": "This request only rejects empty components. Preserve valid compressed tag expansion and do not introduce a new interpreter-identifier grammar in this task. Error wording beyond the public exception type is not part of the scored requirement."
+  },
+  "assertions": [
+    {
+      "oracle_line": 10,
+      "assertion": "with pytest.raises(ValueError) as caught:",
+      "prompt_sentences": [
+        "S1"
+      ]
+    },
+    {
+      "oracle_line": 12,
+      "assertion": "assert hasattr(tags, 'InvalidTag')",
+      "prompt_sentences": [
+        "S1"
+      ]
+    },
+    {
+      "oracle_line": 13,
+      "assertion": "assert issubclass(tags.InvalidTag, ValueError)",
+      "prompt_sentences": [
+        "S1"
+      ]
+    },
+    {
+      "oracle_line": 14,
+      "assertion": "assert isinstance(caught.value, tags.InvalidTag)",
+      "prompt_sentences": [
+        "S1"
+      ]
+    },
+    {
+      "oracle_line": 19,
+      "assertion": "with pytest.raises(InvalidWheelFilename):",
+      "prompt_sentences": [
+        "S2"
+      ]
+    }
+  ],
+  "base_evidence": [
+    {
+      "commit": "ffb76f30eb15753142d6c4b95c693f3e909cf135",
+      "path": "src/packaging/utils.py",
+      "symbol": "parse_wheel_filename",
+      "location": {
+        "start": 162,
+        "end": 251
+      },
+      "description": "Existing UnsortedTagsError translation supplies the established public filename error boundary.",
+      "sha256": "9eda778284704f2d1a618cd0c25db13816277b418fe814fd2430759954120b1a"
+    },
+    {
+      "commit": "ffb76f30eb15753142d6c4b95c693f3e909cf135",
+      "path": "tests/test_tags.py",
+      "symbol": "TestParseTag",
+      "location": {
+        "start": 143,
+        "end": 197
+      },
+      "description": "Valid tag and compressed-member expansion tests are present at base.",
+      "sha256": "ffcfe24a87d62b7e145c73f83c049982efdb0d59db9a2bf90b55411d82023d92"
+    },
+    {
+      "commit": "ffb76f30eb15753142d6c4b95c693f3e909cf135",
+      "kind": "base_tree_layout",
+      "prompt_sentence": "S0",
+      "git_command": [
+        "git",
+        "ls-tree",
+        "-d",
+        "ffb76f30eb15753142d6c4b95c693f3e909cf135",
+        "src/packaging",
+        "tests"
+      ],
+      "output": "040000 tree ae2d0bda5c49c22d6511848ec55c01813a62cade\tsrc/packaging\n040000 tree bc8375dff4e1136bb97aa034a5bb33997106ae95\ttests\n",
+      "output_sha256": "017aaca932c3426e22ef3b86772fc148b0d8fe52f0f340ff8db7cfd72b444f6f",
+      "description": "Both repository-relative directories exist in the canonical base; this adds no function-level location evidence."
+    }
+  ],
+  "ordinary_suite": "The ordinary canonical suite is scored as the regression contract already present at base. Its complete file contents and base SHA are retained; every existing assertion's source is that same base test file, not a later reference-only expectation.",
+  "adaptations": [
+    "The original new regression expects tags.InvalidTag directly. The scored equivalent catches existing ValueError first and checks the new public subtype after a call raises, so the canonical base fails behaviorally rather than with an absent-API lookup/import error.",
+    "Exact error-message matching from upstream regressions is diagnostic-only; public exception type and requested behavior are scored."
+  ],
+  "previous_prompt_sha256": "99cc5c01886cc7eff8cb9f78d55ce9d42bba7d8e82ae3d0916905656a238b1f3",
+  "input_revision_note": "Only uniform S0 layout fact added. All scored assertions, their S1+ requirement traces, and oracle hash are unchanged."
+}

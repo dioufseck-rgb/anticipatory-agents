@@ -1,0 +1,41 @@
+# fix: reject invalid interpreter tags
+
+Provenance: curated task with the original pull-request description reproduced below.
+
+## Repository layout
+
+S0. Repository paths are relative to its root. Package source is under src/packaging/; tests under tests/.
+
+## Original description
+
+Fixes #577.
+
+## Summary
+
+- validate every compressed interpreter-tag member as an identifier before constructing `Tag` objects
+- reject malformed wheel names such as `playlyfe-0.1.1-2.7.6-none-any.whl`, which previously expanded into the numeric interpreter tags `2`, `7`, and `6`
+- preserve support for custom implementation identifiers and wrap parser failures as `InvalidWheelFilename`
+- update the API documentation and changelog
+
+## Compatibility
+
+The validation uses `str.isidentifier()` rather than a fixed implementation allowlist. Existing well-known tags, custom implementation identifiers, uppercase input normalized by `Tag`, and every tag produced by `sys_tags()` continue to parse. Non-empty ABI and platform components retain their existing behavior.
+
+## Tests
+
+- `python -m pytest tests/test_tags.py::TestParseTag tests/test_utils.py -q` — 105 passed
+- `python -m pytest -q` — 62,399 passed, 1 skipped, 427 deselected
+- targeted `ruff-check`, `ruff-format`, and reStructuredText pre-commit hooks — passed
+- `python -m nox -s docs` — HTML, LaTeX, and doctest builds passed; 418 doctests passed
+- compatibility probe over all 45 local `sys_tags()` entries plus custom interpreter identifiers — passed
+- validation-boundary probe confirming non-empty ABI/platform components remain accepted — passed
+
+`nox -s lint` also passed all hooks except the repository's pinned mypy hook on Windows: mypy 2.1 rejects the configured Python 3.9 target and reports the existing `os.confstr` platform error in `_manylinux.py`.
+
+## Acceptance requirements (curated clarification)
+
+S1. Each dot-compressed interpreter member passed to parse_tag must be a Python identifier (the str.isidentifier rule). Invalid examples include '2-none-any', '2.7.6-none-any', 'py3.2-none-any', and 'py+3-none-any'; reject them with InvalidTag.
+
+S2. Accept custom identifiers including 'sillywalk', 'graalpy311', and '_custom' as interpreter members. Preserve their ordinary Tag expansion, uppercase normalization, and existing behavior of non-empty ABI and platform members.
+
+S3. parse_wheel_filename must report malformed interpreter members as InvalidWheelFilename, including 'playlyfe-0.1.1-2.7.6-none-any.whl'. Exact error wording and private helpers are not constrained.

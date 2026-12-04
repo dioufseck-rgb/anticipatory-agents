@@ -1,0 +1,21 @@
+# fix: Need to canonicalize when deduplicating specifiers in `SpecifierSet`
+
+Provenance: curated task with the original pull-request description reproduced below.
+
+## Repository layout
+
+S0. Repository paths are relative to its root. Package source is under src/packaging/; tests under tests/.
+
+## Original description
+
+I overlooked some untested behavior in https://github.com/pypa/packaging/pull/1108, specifically the preexisting behavior is that `SpecifierSet(">1.0.0,>1.0")` and `SpecifierSet(">1.0")` would be considered equal.
+
+I've shuffled around where the deduplication occurs to preserve behavior, I expect performance impact to be minimal, or mildly better, let's see what CI says.
+
+## Acceptance requirements (curated clarification)
+
+S1. Semantically equivalent specifiers must be deduplicated in SpecifierSet equality, hashing and string output: SpecifierSet('>1.0.0,>1.0') and SpecifierSet('>1.0') must compare equal, have equal hashes, and render identically.
+
+S2. Combining SpecifierSet('>=1.0') and SpecifierSet('>=1.0,<5.0') with & must render '<5.0,>=1.0', retaining each equivalent constraint only once.
+
+S3. Preserve the existing behavior of non-equivalent specifiers and pre-release policy; no particular cache field or helper name is required.

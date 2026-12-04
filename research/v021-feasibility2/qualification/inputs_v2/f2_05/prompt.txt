@@ -1,0 +1,37 @@
+# fix(requirements): make Requirement.__hash__ consistent with __eq__ for trailing-zero-equivalent specifiers
+
+Provenance: curated task with the original pull-request description reproduced below.
+
+## Repository layout
+
+S0. Repository paths are relative to its root. Package source is under src/packaging/; tests under tests/.
+
+## Original description
+
+`Requirement` is a public hashable class, but `__hash__` violated the `a == b ⇒ hash(a) == hash(b)` invariant for trailing-zero-equivalent specifiers:
+
+```python
+>>> from packaging.requirements import Requirement
+>>> a, b = Requirement("foo==1.0.0"), Requirement("foo==1.0.0.0")
+>>> a == b
+True
+>>> hash(a) == hash(b)
+False        # -> they don't dedup in sets/dicts
+>>> len({a, b})
+2
+```
+
+`__hash__` hashed `str(self.specifier)` (non-canonical) via `_iter_parts`, while `__eq__` compares the canonical `SpecifierSet`. So equal requirements silently failed to deduplicate in sets/dicts used by resolvers and lockfile tooling. The existing `test_equivalent_reqs_equal_hashes_unequal_strings` docstring already states equivalent reqs *should* share a hash.
+
+Fix: hash the same components `__eq__` uses (canonical name, extras, the `SpecifierSet` object, url, marker) instead of the rendered string. `str(req)`/`repr(req)` are unchanged (they still use `_iter_parts`).
+
+Regression tests added to `EQUIVALENT_DEPENDENCIES` (trailing-zero specifiers, alone and combined with extras + marker); all fail on `main`, pass with the fix. Full suite: 5309 passing.
+
+
+## Acceptance requirements (curated clarification)
+
+S1. Equivalent Requirement objects must compare equal and have equal hashes when their specifiers differ only by trailing release zeros. This includes ('foo==1.0.0', 'foo==1.0.0.0') and ('foo>=1.0', 'foo>=1.0.0').
+
+S2. The same rule applies when extras and markers are present, for example 'foo[a]==1.0.0; python_version>="3.8"' versus 'foo[a]==1.0.0.0; python_version>="3.8"'.
+
+S3. Preserve the original string spellings of these equivalent requirements: their rendered strings remain different. Preserve the existing equality fields and normal behavior of unequal requirements; do not choose a constant hash as a workaround.
