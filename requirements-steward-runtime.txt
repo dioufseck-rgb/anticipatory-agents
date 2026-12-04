@@ -1,0 +1,12 @@
+# Frozen runtime for the rebuilt v0.21 feasibility implementation, 2026-12-04.
+# Python 3.12.16; candidate src is placed ahead of installed packaging.
+attrs==26.1.0
+hypothesis==6.142.4
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+pretend==1.0.9
+Pygments==2.21.0
+pytest==8.4.2
+sortedcontainers==2.4.0
+tomli-w==1.2.0
