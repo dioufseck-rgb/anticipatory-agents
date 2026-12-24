@@ -1,0 +1,159 @@
+{
+  "builds": [
+    {
+      "accepted": true,
+      "source_sha256": "8c6b086ae8c9b678899e5b3c2a2d4226b033a406556735a313e9576eb430fa08",
+      "construction_seconds": 0,
+      "fixture": true,
+      "note": "Reference fixture; no construction or LLM call occurred.",
+      "hidden_diagnostic": {
+        "pass": true,
+        "planned_traces": 96,
+        "correct_traces": 96
+      }
+    }
+  ],
+  "arms": {
+    "worksheet": {
+      "episodes": 3,
+      "mean_realized_cost": 0.0,
+      "mean_regret": 0.0,
+      "invalid_decisions": 0,
+      "query_failures": 0,
+      "decisions": 15,
+      "forced_decisions": 6,
+      "optimal_valid_decisions": 15,
+      "decision_inference": {
+        "attempts": 15,
+        "returned_with_usage": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cached_input": 0
+        },
+        "estimated_usd": null,
+        "unknown_usage_requests": 15
+      },
+      "construction_inference": [],
+      "decision_seconds": 0.005727556999772787,
+      "construction_seconds": 0
+    },
+    "built": {
+      "episodes": 3,
+      "mean_realized_cost": 0.0,
+      "mean_regret": 0.0,
+      "invalid_decisions": 0,
+      "query_failures": 0,
+      "decisions": 15,
+      "forced_decisions": 6,
+      "optimal_valid_decisions": 15,
+      "decision_inference": {
+        "attempts": 15,
+        "returned_with_usage": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cached_input": 0
+        },
+        "estimated_usd": null,
+        "unknown_usage_requests": 15
+      },
+      "construction_inference": [
+        null
+      ],
+      "decision_seconds": 0.9015908320016024,
+      "construction_seconds": 0
+    },
+    "reference": {
+      "episodes": 3,
+      "mean_realized_cost": 0.0,
+      "mean_regret": 0.0,
+      "invalid_decisions": 0,
+      "query_failures": 0,
+      "decisions": 15,
+      "forced_decisions": 6,
+      "optimal_valid_decisions": 15,
+      "decision_inference": {
+        "attempts": 15,
+        "returned_with_usage": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cached_input": 0
+        },
+        "estimated_usd": null,
+        "unknown_usage_requests": 15
+      },
+      "construction_inference": [],
+      "decision_seconds": 0.9261185490049684,
+      "construction_seconds": 0
+    },
+    "rule": {
+      "episodes": 3,
+      "mean_realized_cost": 0.0,
+      "mean_regret": 0.0,
+      "invalid_decisions": 0,
+      "query_failures": 0,
+      "decisions": 15,
+      "forced_decisions": 6,
+      "optimal_valid_decisions": 15,
+      "decision_inference": {
+        "attempts": 0,
+        "returned_with_usage": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cached_input": 0
+        },
+        "estimated_usd": 0,
+        "unknown_usage_requests": 0
+      },
+      "construction_inference": [],
+      "decision_seconds": 0.0009875419982563471,
+      "construction_seconds": 0
+    }
+  },
+  "break_even": [
+    {
+      "replicate": 0,
+      "curve": [
+        {
+          "episodes": 1,
+          "worksheet_seconds": 0.0020910080002067843,
+          "built_seconds": 0.30183509699963906,
+          "worksheet_decisions": 5,
+          "built_decisions": 5,
+          "worksheet_cost": 0.0,
+          "built_cost": 0.0,
+          "paid_back_without_cost_increase": false
+        },
+        {
+          "episodes": 2,
+          "worksheet_seconds": 0.0038843649981572526,
+          "built_seconds": 0.5868015010000818,
+          "worksheet_decisions": 10,
+          "built_decisions": 10,
+          "worksheet_cost": 0.0,
+          "built_cost": 0.0,
+          "paid_back_without_cost_increase": false
+        },
+        {
+          "episodes": 3,
+          "worksheet_seconds": 0.005727556999772787,
+          "built_seconds": 0.9015908320016024,
+          "worksheet_decisions": 15,
+          "built_decisions": 15,
+          "worksheet_cost": 0.0,
+          "built_cost": 0.0,
+          "paid_back_without_cost_increase": false
+        }
+      ],
+      "first_crossing": null,
+      "sustained_crossing": null
+    }
+  ],
+  "statistical_status": "descriptive pilot only",
+  "mode": "smoke",
+  "empirical_evidence": false,
+  "total_elapsed_seconds": 2.131710044999636
+}

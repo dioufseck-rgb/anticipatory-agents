@@ -1,0 +1,27 @@
+{
+  "status": "engineering_passed",
+  "live_llm_build_run": false,
+  "tests": 22,
+  "generated_native_trace_comparisons": 384,
+  "smoke_episodes": 12,
+  "smoke_empirical_evidence": false,
+  "python": "3.12.16",
+  "pythonpdevs": "2.4.2",
+  "openai": "3.76.1",
+  "docker_local_available": false,
+  "isolation_status": "Docker execution check configured in CI, not locally exercised",
+  "files": {
+    "studies/model_build/admission.py": "7ffb88c29faa7bda955778e128fac634e648bad304d6e6d5a879830da0282cc5",
+    "studies/model_build/reference.py": "8c6b086ae8c9b678899e5b3c2a2d4226b033a406556735a313e9576eb430fa08",
+    "studies/model_build/__main__.py": "49823ba87f41273b3c6384e2da16b86788998e1436fcd93182025e1f42928bf1",
+    "studies/model_build/__init__.py": "e3b3baf197dca357cd8ddaf7fdd0291ca4fe717bc89f98a15fb2599515f8a273",
+    "studies/model_build/worker.py": "225d24ec16def29b137f3d8310486a09a40e58e284ece2ae854cf5b2c887c31c",
+    "studies/model_build/domain.py": "86d186ed118e771dfc76122d9513c6a933db779a2baaef7bca6559a2ef19b36a",
+    "studies/model_build/execution.py": "16e32907c3987decee08ca53e9aaf1df346c3f93b4ef1ba3425197bf3b695337",
+    "studies/model_build/provider.py": "d50a331f7fdcd235f69afa929259524b5e477cfc7ea3fb011ce32338c5355a73",
+    "studies/model_build/experiment.py": "6b87d8aab4427991ea8d7013d7e66f17f0c57cca6d599de73db34296b850cacf",
+    "studies/model_build/public_contract.md": "4cb18f7affa55cc35d512d13479dbf714497e414575d771a872f8ae226852687",
+    "experiments/model_build_b1.json": "80d604e8ac23efe444106da6280ee47dcf625e5274a788d7bb10fb5f1f2d78b5",
+    "tests/model_build/test_b1.py": "7ed82bc3d0d10cd78644fc54214d3d385418e33b912ad2bbb5ef4a0a59f27392"
+  }
+}
