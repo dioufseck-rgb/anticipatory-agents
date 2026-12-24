@@ -21,6 +21,24 @@ ISOLATED = isolation_available()
 
 class WorkshopTests(unittest.TestCase):
     @unittest.skipUnless(ISOLATED,'local sandbox namespaces unavailable')
+    def test_fail_fast_retains_first_failure_and_makes_no_next_call(self):
+        from studies.workshop_b2 import build
+        calls=[]
+        class FailingProvider:
+            def __init__(self,*args):pass
+            def ask(self,tag,messages,phase):
+                calls.append(tag)
+                return None,{'event':'provider_failure','status_code':503}
+        with tempfile.TemporaryDirectory() as folder:
+            out=Path(folder)/'run'
+            with patch.object(build,'Provider',FailingProvider),patch.dict('os.environ',{'OPENAI_API_KEY':'offline-test-canary'}),patch('sys.argv',['build','--output',str(out),'--stop-on-provider-error']):
+                with self.assertRaises(build.ProviderInfrastructureStop):build.main()
+            self.assertEqual(len(calls),1)
+            self.assertTrue((out/'rep-0/attempt-0.json').exists())
+            self.assertFalse((out/'rep-1').exists())
+            self.assertEqual(json.loads((out/'status.json').read_text())['status'],'incomplete')
+
+    @unittest.skipUnless(ISOLATED,'local sandbox namespaces unavailable')
     def test_build_lifecycle_offline_no_hidden_feedback(self):
         from studies.workshop_b2 import build
         calls=[]

@@ -110,3 +110,28 @@ Use the B1 pinned requirements and native engine. The local candidate sandbox
 requires bubblewrap/libseccomp. Never run generated source outside isolation.
 Keep raw live records private until a publication audit. The committed
 qualification records are synthetic engineering outputs only.
+
+## Retry after provider failures
+
+A short diagnostic using the same credential and model succeeded in 4.65 seconds
+after pilot-001 returned three 503 errors. Pilot-002 uses a new directory and the
+same builder prompt, model, reasoning setting, output budget and checks. Its
+administrative stopping rule is stricter: `--stop-on-provider-error` retains the
+first provider failure and stops the whole collection before another assignment.
+Unattempted assignments are not counted as model failures. This flag is frozen
+with the run and tested offline. There are still no automatic API retries.
+
+Pilot-002 stopped after its first request again returned 503, at 94.97 seconds.
+Pilot-003 changes only the API transport to SDK streaming (`--stream`) and keeps
+the fail-fast rule. The model, prompts, reasoning, output budget, admission and
+hidden checks are unchanged. This probes a possible intermediary timeout; that
+cause is not established by the 503 records. Stream event content is never
+recorded; only first-event latency, count, total latency and terminal status are
+retained, alongside the usual final response. Transport is frozen in config.
+
+Outcome: pilot-003 received its first event at 5.05 seconds and 131 events in
+total, then ended with RuntimeError at 113.55 seconds without a final model
+response. The exact exception message was not retained, so a missing completion
+event is only a possible diagnosis based on SDK inspection. The batch stopped
+after this first request; two assignments were not attempted. No additional paid
+calls were made after that failure. Both retry records are retained separately.

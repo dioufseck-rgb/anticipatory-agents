@@ -1,7 +1,7 @@
 """Explicit live construction entry point; no implicit paid execution."""
 from pathlib import Path
 import argparse,hashlib,json,os,time,importlib.metadata
-from studies.model_build.provider import Provider
+from studies.model_build.provider import Provider, ProviderInfrastructureStop
 from studies.model_build.isolation import identity
 from .candidate import assess_file
 from .validation import public_cases,hidden_cases
@@ -12,12 +12,16 @@ def save(path,data):path.write_text(json.dumps(data,indent=2)+'\n')
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--stop-on-provider-error',action='store_true',help='Stop the whole collection after a recorded provider failure')
+    p.add_argument('--stream',action='store_true',help='Stream response events while retaining only final source and transport timings')
+    args=p.parse_args()
     if not os.environ.get('OPENAI_API_KEY'):raise SystemExit('Configure OPENAI_API_KEY privately before a live run.')
     here=Path(__file__).parent;root=here.parents[1]
     if not assess_file(here/'reference.py',public_cases())['pass']:raise SystemExit('Isolated runtime preflight failed; no API calls made.')
     config=json.loads((root/'experiments/model_build_b1.json').read_text())
-    config.update(max_api_calls=9,replicates=3,max_build_attempts=3,hidden_seed=482103)
+    config.update(max_api_calls=9,replicates=3,max_build_attempts=3,hidden_seed=482103,
+                  stop_on_provider_error=args.stop_on_provider_error,transport='stream' if args.stream else 'nonstream')
     out=args.output;out.mkdir(parents=True,exist_ok=False)
     files=list(here.glob('*.py'))+list(here.glob('*.md'))+[root/'studies/model_build/provider.py',root/'studies/model_build/isolation.py']
     manifest={}
@@ -32,7 +36,12 @@ def main():
         examples.append(dict(name=name,state=s,action=a,until=t,outcomes=o,expected='ValueError' if reject else advance(s,a,t,o)))
     save(out/'status.json',{'status':'running'})
     try:
-        provider=Provider(out,config)
+        if args.stream:
+            from openai import OpenAI
+            from .transport import StreamingClient
+            client=StreamingClient(OpenAI(timeout=config['api_timeout_seconds'],max_retries=0),out)
+            provider=Provider(out,config,client=client)
+        else:provider=Provider(out,config)
         for rep in range(3):
             folder=out/f'rep-{rep}';folder.mkdir();started=time.perf_counter()
             messages=[{'role':'system','content':(here/'public_contract.md').read_text()},
@@ -57,6 +66,8 @@ def main():
                 digest=hashlib.sha256(admitted.read_bytes()).hexdigest()
                 save(folder/'hidden.json',assess_file(admitted,hidden_cases(seed=config['hidden_seed']+10000*rep)))
                 if hashlib.sha256(admitted.read_bytes()).hexdigest()!=digest:raise RuntimeError('Frozen source changed')
+            if args.stop_on_provider_error and meter['event']=='provider_failure':
+                raise ProviderInfrastructureStop('Provider failure recorded; collection stopped without another request')
         save(out/'status.json',{'status':'collection_complete','source_review':'required_before_mechanistic_claims'})
     except BaseException as exc:
         save(out/'status.json',{'status':'incomplete','error':type(exc).__name__});raise
