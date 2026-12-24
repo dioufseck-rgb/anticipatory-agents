@@ -1,0 +1,8 @@
+**
+!studies/
+!studies/model_build/
+!studies/model_build/vendor/
+!studies/model_build/vendor/pypdevs-2.4.2-py3-none-any.whl
+!studies/workshop_b2/
+!studies/workshop_b2/worker.py
+!studies/workshop_b2/Dockerfile

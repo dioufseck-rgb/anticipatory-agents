@@ -1,0 +1,19 @@
+{
+  "status": "infrastructure_blocked",
+  "planned_builds": 3,
+  "attempted_builds": 1,
+  "unattempted_builds": 2,
+  "returned_sources": 0,
+  "failure": {
+    "event": "provider_failure",
+    "tag": "rep-0/build/0",
+    "phase": "build",
+    "error_type": "InternalServerError",
+    "wall_seconds": 94.96943839099913,
+    "status_code": 503,
+    "tokens": null,
+    "estimated_usd": null
+  },
+  "frozen_files_verified": true,
+  "change": "Stop the whole batch after first provider failure; modeling inputs unchanged."
+}

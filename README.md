@@ -1,5 +1,28 @@
 # Anticipatory agents
 
+**B2 Use screening:** [standalone OpenAI runner](studies/workshop_b2_use/README.md).
+Python standard library only; defaults to `gpt-5.4-2026-03-05`. This separate
+screening pilot compares direct reasoning with supplied optimal action values;
+it does not measure model construction or DEVS tool use.
+
+**Windows / VS Code:** [B2 setup and run guide](docs/WINDOWS_B2.md).
+Python 3.12 is sufficient; Docker is optional. Includes a PowerShell launcher
+and offline preflight. Generated models run in native subprocesses by default
+(with host user permissions, not a security sandbox).
+
+**B2 engineering benchmark: [coupled workshop model construction](docs/MODEL_BUILD_B2.md).**
+Two machines and one technician introduce separate setup, processing, inspection,
+and rework commitments. Native DEVS matches an independent oracle on 862
+generated queries; all six deliberately defective models are rejected by the
+public checks. An explicit conditional tree branches over actions and inspection
+outcomes. These are engineering results. The [first live attempt](results/workshop_b2/pilot-001/B2_Build_Report.md)
+received provider 503 errors on all three assigned builds; no model source was
+returned, so it provides no evidence about LLM construction ability.
+The unchanged [pilot-002 retry](results/workshop_b2/pilot-002/README.md) again
+received 503 at 95 seconds. A [streamed retry](results/workshop_b2/pilot-003/README.md)
+received 131 events but ended without a final response. Both stopped after one
+request; no generated B2 model has yet been evaluated.
+
 **New research track: [B1 — model construction and reuse](docs/MODEL_BUILD_B1.md).**
 The implementation compares direct LLM reasoning, an LLM-built PythonPDEVS
 predictor, a verified supplied predictor and a supplied dispatch rule. It records

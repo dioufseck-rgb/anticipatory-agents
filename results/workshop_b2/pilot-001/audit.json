@@ -1,0 +1,49 @@
+{
+  "status": "audited",
+  "api_calls": 3,
+  "returned": 0,
+  "provider_failures": 3,
+  "builds": [
+    {
+      "build": 1,
+      "behaviorally_admitted": false,
+      "source": null,
+      "sha256": null,
+      "construction_seconds": 97.81550726800197,
+      "mechanistic_admission": "pending_source_review",
+      "attempts": 1,
+      "provider_failures": 1
+    },
+    {
+      "build": 2,
+      "behaviorally_admitted": false,
+      "source": null,
+      "sha256": null,
+      "construction_seconds": 91.38114143399798,
+      "mechanistic_admission": "pending_source_review",
+      "attempts": 1,
+      "provider_failures": 1
+    },
+    {
+      "build": 3,
+      "behaviorally_admitted": false,
+      "source": null,
+      "sha256": null,
+      "construction_seconds": 91.42064291600036,
+      "mechanistic_admission": "pending_source_review",
+      "attempts": 1,
+      "provider_failures": 1
+    }
+  ],
+  "source_review": {
+    "scope": "Not applicable: all three assigned builds received HTTP 503 provider failures before any source response. No generated model was available for behavioral or mechanistic assessment. This is an infrastructure-blocked pilot, not three demonstrated modeling failures.",
+    "models": []
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "cached_input": 0
+  },
+  "failed_call_tokens": "unknown; not imputed",
+  "frozen_file_hashes_verified": true
+}

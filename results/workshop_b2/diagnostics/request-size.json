@@ -1,0 +1,13 @@
+{
+  "scope": "offline inspection; no new API calls",
+  "prompt_characters": 10778,
+  "prompt_utf8_bytes": 10778,
+  "serialized_journal_request_bytes": 12256,
+  "messages": 2,
+  "public_examples": 9,
+  "builder_reasoning": "medium",
+  "max_output_tokens": 8192,
+  "input_tokens": "not measured",
+  "finding": "Input payload is modest. Output budget exhaustion and service/transport failure remain competing explanations. Historical streaming records lack the terminal event type and reason.",
+  "implementation_fix": "Preserve completed/incomplete/failed terminal responses, event-type counts, incomplete reason and response error code; tolerate unavailable usage without turning it into AttributeError. No stream-event content is logged."
+}

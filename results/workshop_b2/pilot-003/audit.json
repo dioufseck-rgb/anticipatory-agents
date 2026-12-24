@@ -1,0 +1,26 @@
+{
+  "status": "infrastructure_blocked",
+  "planned_builds": 3,
+  "attempted_builds": 1,
+  "unattempted_builds": 2,
+  "returned_sources": 0,
+  "failure": {
+    "event": "provider_failure",
+    "tag": "rep-0/build/0",
+    "phase": "build",
+    "error_type": "RuntimeError",
+    "wall_seconds": 113.55027483099911,
+    "status_code": null,
+    "tokens": null,
+    "estimated_usd": null
+  },
+  "transport": {
+    "transport": "stream",
+    "first_event_seconds": 5.053938475000905,
+    "events": 131,
+    "wall_seconds": 113.54577006199906,
+    "terminal_status": "interrupted"
+  },
+  "frozen_files_verified": true,
+  "interpretation": "Stream events arrived, but no final response was returned. Exact exception message was not retained. This does not establish the root cause."
+}

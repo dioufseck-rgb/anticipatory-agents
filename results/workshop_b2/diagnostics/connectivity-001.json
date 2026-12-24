@@ -1,0 +1,16 @@
+{
+  "kind": "connectivity_diagnostic_not_experiment",
+  "model": "gpt-5.4-2026-03-05",
+  "reasoning": "low",
+  "max_output_tokens": 256,
+  "status": "completed",
+  "output": {
+    "ok": true
+  },
+  "input_tokens": 15,
+  "output_tokens": 23,
+  "wall_seconds": 4.651658011000109,
+  "api_calls": 1,
+  "automatic_retries": 0,
+  "interpretation": "The supplied credential and model worked for a short request. This does not establish reliability of longer construction requests."
+}

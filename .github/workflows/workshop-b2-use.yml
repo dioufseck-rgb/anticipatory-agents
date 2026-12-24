@@ -1,0 +1,22 @@
+name: Workshop B2 Use
+on:
+  push:
+    paths: ['studies/workshop_b2_use/**', 'tests/workshop_b2_use/**', '.github/workflows/workshop-b2-use.yml']
+  pull_request:
+    paths: ['studies/workshop_b2_use/**', 'tests/workshop_b2_use/**', '.github/workflows/workshop-b2-use.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests/workshop_b2_use -v
+      - run: python studies/workshop_b2_use/b2_use.py run --out use-offline --cases 1 --jobs 3 --workers 1 --mock
+      - run: python studies/workshop_b2_use/b2_use.py run --out use-offline --cases 1 --jobs 3 --workers 1 --mock

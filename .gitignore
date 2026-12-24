@@ -14,6 +14,7 @@ htmlcov/
 
 # B1 live records require a separate publication audit; do not auto-publish API logs.
 /runs/b1/
+/runs/b2/
 .venv-b1/
 
 # Stored losslessly as .json.gz; restore before checking the scientific freeze.
