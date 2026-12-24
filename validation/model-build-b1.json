@@ -23,5 +23,16 @@
     "studies/model_build/public_contract.md": "4cb18f7affa55cc35d512d13479dbf714497e414575d771a872f8ae226852687",
     "experiments/model_build_b1.json": "80d604e8ac23efe444106da6280ee47dcf625e5274a788d7bb10fb5f1f2d78b5",
     "tests/model_build/test_b1.py": "7ed82bc3d0d10cd78644fc54214d3d385418e33b912ad2bbb5ef4a0a59f27392"
+  },
+  "precollection_local_amendment": {
+    "tests_passed": 26,
+    "runtime": "bubblewrap + seccomp",
+    "additional_isolated_trace_comparisons": 96,
+    "network_denied": true,
+    "host_credentials_absent": true,
+    "host_files_absent": true,
+    "source_read_only": true,
+    "timeout_enforced": true,
+    "live_calls_before_amendment": 0
   }
 }

@@ -49,6 +49,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--config", type=Path, default=ROOT / "experiments/model_build_b1.json")
     parser.add_argument("--image", default="situated-build-b1:local")
+    parser.add_argument("--runtime", choices=["docker", "bwrap"], default="docker")
     args = parser.parse_args()
     out = args.output.resolve()
     if args.mode == "verify":
@@ -70,11 +71,19 @@ def main():
     if args.mode == "live":
         if not os.environ.get("OPENAI_API_KEY"):
             raise SystemExit("Configure OPENAI_API_KEY privately before a live run.")
-        image = image_id(args.image)  # Fail before creating a run if isolation unavailable.
-        probe = subprocess.run(["docker", "run", "--rm", "--network", "none", image,
-                                "python", "-c", "import pypdevs"], capture_output=True, timeout=30)
-        if probe.returncode:
-            raise SystemExit("isolated runtime preflight failed")
+        if args.runtime == "bwrap":
+            from .isolation import identity
+            from .execution import Predictor
+            from .admission import assess, public_checks
+            image = identity()
+            if not assess(Predictor(HERE / "reference.py", image=image), public_checks())["pass"]:
+                raise SystemExit("isolated runtime preflight failed")
+        else:
+            image = image_id(args.image)  # Fail before creating a run if isolation unavailable.
+            probe = subprocess.run(["docker", "run", "--rm", "--network", "none", image,
+                                    "python", "-c", "import pypdevs"], capture_output=True, timeout=30)
+            if probe.returncode:
+                raise SystemExit("isolated runtime preflight failed")
     else:
         config.update(replicates=1, cases_per_build=3)
     out.mkdir(parents=True, exist_ok=False)

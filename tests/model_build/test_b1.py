@@ -6,11 +6,13 @@ import json
 import math
 import tempfile
 import unittest
+import os
+import shutil
 
 from studies.model_build import admission, domain, experiment
 from studies.model_build.__main__ import FixtureProvider
 from studies.model_build.execution import Predictor
-from studies.model_build.provider import CallLimit, Provider
+from studies.model_build.provider import CallLimit, Provider, ProviderInfrastructureStop
 from studies.model_build.reference import Schedule, simulate
 
 CONFIG = json.loads((experiment.HERE.parents[1] / "experiments/model_build_b1.json").read_text())
@@ -171,6 +173,19 @@ class Boundaries(unittest.TestCase):
 
 
 class Accounting(unittest.TestCase):
+    def test_auth_failure_stops_after_recording(self):
+        class Rejected(Exception):
+            status_code = 401
+        class Client:
+            def __init__(self): self.responses = self
+            def create(self, **kw): raise Rejected()
+        with tempfile.TemporaryDirectory() as d:
+            p = Provider(d, CONFIG, client=Client())
+            with self.assertRaises(ProviderInfrastructureStop):
+                p.ask("auth", [], "build")
+            rows = [json.loads(x) for x in (Path(d)/"api.jsonl").read_text().splitlines()]
+            self.assertEqual(rows[-1]["status_code"], 401)
+            self.assertEqual(p.count, 1)
     def test_real_sdk_request_offline(self):
         try:
             import httpx2
@@ -244,6 +259,57 @@ class Accounting(unittest.TestCase):
         with self.assertRaises(experiment.FrozenArtifactChanged):
             experiment.episode(FixtureProvider(), domain.generated_case(2), "built", Fake(), "test", CONFIG,
                                frozen_sha="wrong-frozen-hash")
+
+
+class LocalIsolation(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if not shutil.which("bwrap"):
+            raise unittest.SkipTest("bubblewrap unavailable; Docker has a separate CI check")
+        from studies.model_build.isolation import identity
+        cls.runtime = identity()
+        if not admission.assess(Predictor(experiment.HERE/'reference.py', image=cls.runtime), admission.public_checks())["pass"]:
+            raise unittest.SkipTest("bubblewrap namespaces unavailable in this host")
+
+    def test_native_predictions_isolated(self):
+        result = admission.assess(Predictor(experiment.HERE/'reference.py', image=self.runtime), admission.hidden_checks(939500))
+        self.assertTrue(result["pass"])
+        self.assertEqual(len(result["checks"]), 96)
+
+    def test_no_host_files_credentials_network_or_writes(self):
+        with tempfile.TemporaryDirectory() as d:
+            sentinel = Path(d)/"host-only.txt"
+            sentinel.write_text("host-only-canary")
+            source = Path(d)/"model.py"
+            assertions = '''
+import os, socket
+assert 'OPENAI_API_KEY' not in os.environ
+assert 'B1_HOST_SECRET' not in os.environ
+assert not os.path.exists(HOST_SENTINEL)
+try:
+    socket.socket()
+except PermissionError:
+    pass
+else:
+    raise AssertionError('network permitted')
+try:
+    open('/candidate/model.py', 'w')
+except OSError:
+    pass
+else:
+    raise AssertionError('source writable')
+'''.replace('HOST_SENTINEL', repr(str(sentinel)))
+            source.write_text(assertions + (experiment.HERE/'reference.py').read_text())
+            with patch.dict(os.environ, {"B1_HOST_SECRET":"canary", "OPENAI_API_KEY":"offline-canary"}):
+                result = admission.assess(Predictor(source, image=self.runtime), admission.public_checks())
+            self.assertTrue(result["pass"], result)
+
+    def test_infinite_candidate_times_out(self):
+        with tempfile.TemporaryDirectory() as d:
+            source=Path(d)/"model.py"; source.write_text("while True: pass\n")
+            import subprocess
+            with self.assertRaises(subprocess.TimeoutExpired):
+                Predictor(source, image=self.runtime, timeout=0.25).batch([admission.public_checks()[0]["request"]])
 
 
 if __name__ == "__main__":

@@ -195,3 +195,31 @@ artifact is retained for 90 days and should be archived before expiry.
 There is no automatic rerun. A missing-secret failure occurs before any API call
 and can safely be rerun after configuration. If inference has begun, inspect the
 retained attempt before deciding how to resume or conduct a distinct replication.
+
+## Pre-collection runtime amendment: local isolation
+
+Before any B1 model call, the user requested direct use of their API credential.
+The hosted launch stopped at its missing-secret check with zero API calls. The
+local host has no Docker daemon but supports bubblewrap filesystem/user/PID
+namespaces. `--runtime bwrap` therefore provides an alternate isolated backend.
+All network socket syscalls are denied using libseccomp (the host prohibits
+creating a network namespace). Credential-bearing environment variables are
+removed; the host repository, evaluator, and other files are not mounted.
+Only the Python runtime, virtual environment, worker and candidate source are
+mounted read-only. Disposable `/tmp` is writable. CPU, address-space, process
+and file-descriptor limits apply. No unsandboxed candidate execution is allowed.
+
+The worker disables the upstream network syslog handler by setting the simulator
+logging level to None before native simulation. The pinned public logging setter
+raises AttributeError, so this is a documented logging-only adapter change;
+transition functions, time advance and simulator scheduling are untouched.
+Isolation tests check native output parity, denied networking, absent host
+credentials/files, read-only source and timeout of an infinite candidate.
+
+Model, reasoning budgets, generated population, construction feedback, arms and
+scoring remain unchanged. Runtime startup cost remains included in query time.
+Do not pool latency measurements from the two runtime backends. The local
+runtime fingerprint and exact adapter source are retained in each run freeze.
+Authentication, configuration, permission and rate/quota failures (HTTP
+400/401/403/404/429) are journaled and stop the run without retry. This prevents
+turning an unusable API configuration into hundreds of failed decision samples.

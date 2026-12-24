@@ -7,6 +7,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import os
 import sys
 import time
 
@@ -18,6 +19,9 @@ def run(model_path, requests):
 
     def counted(self, *args, **kwargs):
         calls[0] += 1
+        # Pinned upstream defaults to a network syslog handler. Disable only
+        # logging; transition and simulator scheduling semantics are unchanged.
+        self.loglevel = None
         return original(self, *args, **kwargs)
 
     Simulator.simulate = counted
@@ -45,5 +49,11 @@ def run(model_path, requests):
 
 
 if __name__ == "__main__":
+    if os.environ.get("B1_LIMITS") == "1":
+        import resource
+        resource.setrlimit(resource.RLIMIT_AS, (256*1024*1024, 256*1024*1024))
+        resource.setrlimit(resource.RLIMIT_CPU, (30, 30))
+        resource.setrlimit(resource.RLIMIT_NOFILE, (64, 64))
+        resource.setrlimit(resource.RLIMIT_NPROC, (32, 32))
     payload = json.load(sys.stdin)
     print(json.dumps(run(sys.argv[1], payload["requests"]), allow_nan=False))

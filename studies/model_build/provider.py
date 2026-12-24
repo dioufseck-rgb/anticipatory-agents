@@ -9,6 +9,10 @@ class CallLimit(RuntimeError):
     pass
 
 
+class ProviderInfrastructureStop(RuntimeError):
+    pass
+
+
 def append(path, row):
     with Path(path).open("a") as stream:
         stream.write(json.dumps(row, allow_nan=False) + "\n")
@@ -60,6 +64,9 @@ class Provider:
         except Exception as exc:
             row = {"event": "provider_failure", "tag": tag, "phase": phase,
                    "error_type": type(exc).__name__, "wall_seconds": time.perf_counter()-started,
+                   "status_code": getattr(exc, "status_code", None),
                    "tokens": None, "estimated_usd": None}
             append(self.out / "api.jsonl", row)
+            if row["status_code"] in (400, 401, 403, 404, 429):
+                raise ProviderInfrastructureStop("Provider configuration, access, or quota blocked the run") from None
             return None, row
