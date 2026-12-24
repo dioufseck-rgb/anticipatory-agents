@@ -1,0 +1,108 @@
+# B2: constructing and validating a coupled workshop model
+
+Status: implemented engineering benchmark, not live LLM evidence. B1 remains
+unchanged. This stage tests modeling difficulty, not merely larger permutations.
+
+## Primary question
+
+Can an LLM construct and repair a coupled-resource event model that survives
+independent checks on unseen states and interventions? The first collection is
+three fresh builders, at most three attempts each, using B1's model and medium
+builder reasoning. Maximum nine API calls. No performance pass rate or inferential
+claim is pre-registered: this remains a development pilot.
+
+Two machines share one technician. Setup occupies both; processing occupies only
+the machine; inspection occupies both. A failed first inspection causes one
+rework cycle and a second, successful inspection. Machines remain occupied
+through inspection and rework. Actions cannot preempt commitments. All mechanisms
+are supplied; learning an unannounced change is outside this stage.
+
+## Representation and event semantics
+
+The reference uses native PythonPDEVS 2.4.2, an autonomous atomic model containing
+both machines and their shared capacity constraint. This is a coupled physical
+process, not a claim of a port-composed DEVS reference. All mutable control state
+is in `self.state`; the output function is pure. A zero-time internal transition
+applies a pending action, followed by positive-duration phase transitions and a
+finite observation barrier. Phase completions tied at the barrier are all
+processed before returning control. The wrapper does not compute future traces.
+
+The interface is `advance(snapshot, action, until, outcomes)`. A snapshot retains
+absolute deadlines, occupancy, inspection counts and completed jobs. Restarting
+an engine at elapsed zero must retain those commitments, not restart durations.
+This implements observable state restoration between calls, not migration of a
+running PythonPDEVS engine. State changes are confined to engine transitions.
+
+The independent oracle is a separate event-calendar implementation, with no
+imports of reference dynamics. Shared fixtures and serialization checks do not
+define transitions. Agreement between two implementations is not a proof;
+hand-specified mechanisms and deliberately injected defects are also checked.
+
+## Admission and validation of admission
+
+Nine public tests cover setup, shared-technician exclusion, machine retention,
+release eligibility, mid-processing continuation, simultaneous completions,
+inspection failure, successful release and inspection prerequisites. Invalid
+actions must raise ValueError without mutating the supplied snapshot.
+
+Six engineering mutants intentionally restart processing, ignore rework,
+ignore interventions, release machines early, release the technician early,
+or lose a simultaneous completion. The gate must reject each and accept the
+reference. These are chosen mechanism defects, not a statistical estimate of
+false-acceptance probability; passing this mutation suite does not validate the
+validator against all errors.
+
+Held-out diagnostics generate 40 trajectories of up to 24 intervention queries
+each. Those cases are unseen by the builder, but known to benchmark authors.
+They include half-minute snapshot boundaries. Exact states and resource
+invariants are compared. Additional tests compare a continuous forecast with
+segmented restoration and verify input immutability and rework commitments.
+
+Builder attempts receive only the public contract and public expected results,
+then public-check feedback. Generated code runs in the existing bubblewrap and
+seccomp boundary without credentials or host evaluator files. Every successful
+query must execute native PythonPDEVS. Source is frozen before hidden checks;
+hidden failures do not trigger repair or artifact exclusion. Failed builds and
+all attempted calls remain in the denominator. There are no automatic retries.
+
+Behavioral admission and mechanistic admission are separate fields. Review each
+frozen source for transition-based phase progression, resource occupation and
+readiness, pure output functions, snapshot continuity, and absence of a
+precomputed trace in the wrapper. Native-call counts cannot certify these facts.
+The initial source review is by the research assistant; independent expert review
+is still needed for publication-level certification.
+
+## Tree exploration
+
+The engineering explorer maintains explicit nodes and action/outcome edges.
+It commits an action once and forks its post-action state over first-inspection
+pass/fail outcomes at the next event. Prefix states are shared by descendants.
+No probabilities are invented. A finite depth/query budget bounds exploration.
+Truncated leaves have no asserted terminal value or optimality. It is currently
+a structural demonstration, not a scored controller or an optimal-policy baseline.
+Action generation is supplied from the public contract. The builder does not
+construct the search algorithm or a model of its own future policy.
+
+## Measures and limits
+
+Report first-attempt and eventual behavioral admission, source-review outcome,
+held-out state accuracy, defect-detection matrix, repair attempts, native calls,
+construction time and API usage. Next-action ranking, realized operational cost,
+and end-to-end amortization require a subsequent controlled actor comparison;
+they are not measured by the offline qualification or the construction-only run.
+No numerical superiority or LLM construction ability follows from engineering
+tests of the supplied reference. No live LLM calls have yet been made in B2.
+
+## Commands
+
+```bash
+python -m unittest discover -s tests/workshop_b2 -v
+python -m studies.workshop_b2 --output runs/b2/qualification-new
+# Explicit paid construction, after private credential configuration:
+python -m studies.workshop_b2.build --output runs/b2/build-pilot-new
+```
+
+Use the B1 pinned requirements and native engine. The local candidate sandbox
+requires bubblewrap/libseccomp. Never run generated source outside isolation.
+Keep raw live records private until a publication audit. The committed
+qualification records are synthetic engineering outputs only.

@@ -1,5 +1,12 @@
 # Anticipatory agents
 
+**B2 engineering benchmark: [coupled workshop model construction](docs/MODEL_BUILD_B2.md).**
+Two machines and one technician introduce separate setup, processing, inspection,
+and rework commitments. Native DEVS matches an independent oracle on 862
+generated queries; all six deliberately defective models are rejected by the
+public checks. An explicit conditional tree branches over actions and inspection
+outcomes. These are engineering results; no live B2 LLM builds have been run.
+
 **New research track: [B1 — model construction and reuse](docs/MODEL_BUILD_B1.md).**
 The implementation compares direct LLM reasoning, an LLM-built PythonPDEVS
 predictor, a verified supplied predictor and a supplied dispatch rule. It records

@@ -1,0 +1,19 @@
+name: Workshop B2
+on:
+  push:
+    paths: ['studies/workshop_b2/**', 'tests/workshop_b2/**', '.github/workflows/workshop-b2.yml']
+  pull_request:
+    paths: ['studies/workshop_b2/**', 'tests/workshop_b2/**', '.github/workflows/workshop-b2.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r studies/model_build/requirements.txt
+      - run: python -m unittest discover -s tests/workshop_b2 -v
+      - run: python -m studies.workshop_b2 --output /tmp/b2-qualification

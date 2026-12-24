@@ -1,0 +1,2753 @@
+{
+  "root": 0,
+  "nodes": [
+    {
+      "id": 0,
+      "state": {
+        "now": 5.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": [
+            "inspect",
+            0
+          ],
+          "outcomes": {
+            "A": "pass"
+          },
+          "child": 1
+        },
+        {
+          "action": [
+            "inspect",
+            0
+          ],
+          "outcomes": {
+            "A": "fail"
+          },
+          "child": 14
+        },
+        {
+          "action": [
+            "start",
+            1,
+            "B"
+          ],
+          "outcomes": {},
+          "child": 23
+        },
+        {
+          "action": [
+            "start",
+            1,
+            "C"
+          ],
+          "outcomes": {},
+          "child": 34
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "state": {
+        "now": 6.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 6.0
+        },
+        "machines": [
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": [
+            "start",
+            0,
+            "B"
+          ],
+          "outcomes": {},
+          "child": 2
+        },
+        {
+          "action": [
+            "start",
+            0,
+            "C"
+          ],
+          "outcomes": {},
+          "child": 5
+        },
+        {
+          "action": [
+            "start",
+            1,
+            "B"
+          ],
+          "outcomes": {},
+          "child": 8
+        },
+        {
+          "action": [
+            "start",
+            1,
+            "C"
+          ],
+          "outcomes": {},
+          "child": 11
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "state": {
+        "now": 7.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 6.0
+        },
+        "machines": [
+          {
+            "job": "B",
+            "phase": "process",
+            "end": 10.0,
+            "inspections": 0
+          },
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": [
+            "start",
+            1,
+            "C"
+          ],
+          "outcomes": {},
+          "child": 3
+        },
+        {
+          "action": null,
+          "outcomes": {},
+          "child": 4
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "state": {
+        "now": 8.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 6.0
+        },
+        "machines": [
+          {
+            "job": "B",
+            "phase": "process",
+            "end": 10.0,
+            "inspections": 0
+          },
+          {
+            "job": "C",
+            "phase": "process",
+            "end": 10.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 4,
+      "state": {
+        "now": 10.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 6.0
+        },
+        "machines": [
+          {
+            "job": "B",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 5,
+      "state": {
+        "now": 7.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 6.0
+        },
+        "machines": [
+          {
+            "job": "C",
+            "phase": "process",
+            "end": 9.0,
+            "inspections": 0
+          },
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": [
+            "start",
+            1,
+            "B"
+          ],
+          "outcomes": {},
+          "child": 6
+        },
+        {
+          "action": null,
+          "outcomes": {},
+          "child": 7
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "state": {
+        "now": 8.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 6.0
+        },
+        "machines": [
+          {
+            "job": "C",
+            "phase": "process",
+            "end": 9.0,
+            "inspections": 0
+          },
+          {
+            "job": "B",
+            "phase": "process",
+            "end": 11.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 7,
+      "state": {
+        "now": 9.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 6.0
+        },
+        "machines": [
+          {
+            "job": "C",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 8,
+      "state": {
+        "now": 7.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 6.0
+        },
+        "machines": [
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "B",
+            "phase": "process",
+            "end": 10.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": [
+            "start",
+            0,
+            "C"
+          ],
+          "outcomes": {},
+          "child": 9
+        },
+        {
+          "action": null,
+          "outcomes": {},
+          "child": 10
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "state": {
+        "now": 8.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 6.0
+        },
+        "machines": [
+          {
+            "job": "C",
+            "phase": "process",
+            "end": 10.0,
+            "inspections": 0
+          },
+          {
+            "job": "B",
+            "phase": "process",
+            "end": 10.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 10,
+      "state": {
+        "now": 10.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 6.0
+        },
+        "machines": [
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "B",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 11,
+      "state": {
+        "now": 7.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 6.0
+        },
+        "machines": [
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "C",
+            "phase": "process",
+            "end": 9.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": [
+            "start",
+            0,
+            "B"
+          ],
+          "outcomes": {},
+          "child": 12
+        },
+        {
+          "action": null,
+          "outcomes": {},
+          "child": 13
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "state": {
+        "now": 8.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 6.0
+        },
+        "machines": [
+          {
+            "job": "B",
+            "phase": "process",
+            "end": 11.0,
+            "inspections": 0
+          },
+          {
+            "job": "C",
+            "phase": "process",
+            "end": 9.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 13,
+      "state": {
+        "now": 9.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 6.0
+        },
+        "machines": [
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "C",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 14,
+      "state": {
+        "now": 6.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "rework",
+            "end": 8.0,
+            "inspections": 1
+          },
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": [
+            "start",
+            1,
+            "B"
+          ],
+          "outcomes": {},
+          "child": 15
+        },
+        {
+          "action": [
+            "start",
+            1,
+            "C"
+          ],
+          "outcomes": {},
+          "child": 17
+        },
+        {
+          "action": null,
+          "outcomes": {},
+          "child": 19
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "state": {
+        "now": 7.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "rework",
+            "end": 8.0,
+            "inspections": 1
+          },
+          {
+            "job": "B",
+            "phase": "process",
+            "end": 10.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": null,
+          "outcomes": {},
+          "child": 16
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "state": {
+        "now": 8.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 1
+          },
+          {
+            "job": "B",
+            "phase": "process",
+            "end": 10.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 17,
+      "state": {
+        "now": 7.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "rework",
+            "end": 8.0,
+            "inspections": 1
+          },
+          {
+            "job": "C",
+            "phase": "process",
+            "end": 9.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": null,
+          "outcomes": {},
+          "child": 18
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "state": {
+        "now": 8.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 1
+          },
+          {
+            "job": "C",
+            "phase": "process",
+            "end": 9.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 19,
+      "state": {
+        "now": 8.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 1
+          },
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": [
+            "inspect",
+            0
+          ],
+          "outcomes": {},
+          "child": 20
+        },
+        {
+          "action": [
+            "start",
+            1,
+            "B"
+          ],
+          "outcomes": {},
+          "child": 21
+        },
+        {
+          "action": [
+            "start",
+            1,
+            "C"
+          ],
+          "outcomes": {},
+          "child": 22
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "state": {
+        "now": 9.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 9.0
+        },
+        "machines": [
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 21,
+      "state": {
+        "now": 9.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 1
+          },
+          {
+            "job": "B",
+            "phase": "process",
+            "end": 12.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 22,
+      "state": {
+        "now": 9.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 1
+          },
+          {
+            "job": "C",
+            "phase": "process",
+            "end": 11.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 23,
+      "state": {
+        "now": 6.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "B",
+            "phase": "process",
+            "end": 9.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": [
+            "inspect",
+            0
+          ],
+          "outcomes": {
+            "A": "pass"
+          },
+          "child": 24
+        },
+        {
+          "action": [
+            "inspect",
+            0
+          ],
+          "outcomes": {
+            "A": "fail"
+          },
+          "child": 27
+        },
+        {
+          "action": null,
+          "outcomes": {},
+          "child": 29
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "state": {
+        "now": 7.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 7.0
+        },
+        "machines": [
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "B",
+            "phase": "process",
+            "end": 9.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": [
+            "start",
+            0,
+            "C"
+          ],
+          "outcomes": {},
+          "child": 25
+        },
+        {
+          "action": null,
+          "outcomes": {},
+          "child": 26
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "state": {
+        "now": 8.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 7.0
+        },
+        "machines": [
+          {
+            "job": "C",
+            "phase": "process",
+            "end": 10.0,
+            "inspections": 0
+          },
+          {
+            "job": "B",
+            "phase": "process",
+            "end": 9.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 26,
+      "state": {
+        "now": 9.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 7.0
+        },
+        "machines": [
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "B",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 27,
+      "state": {
+        "now": 7.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "rework",
+            "end": 9.0,
+            "inspections": 1
+          },
+          {
+            "job": "B",
+            "phase": "process",
+            "end": 9.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": null,
+          "outcomes": {},
+          "child": 28
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "state": {
+        "now": 9.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 1
+          },
+          {
+            "job": "B",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 29,
+      "state": {
+        "now": 9.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "B",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": [
+            "inspect",
+            0
+          ],
+          "outcomes": {
+            "A": "pass"
+          },
+          "child": 30
+        },
+        {
+          "action": [
+            "inspect",
+            0
+          ],
+          "outcomes": {
+            "A": "fail"
+          },
+          "child": 31
+        },
+        {
+          "action": [
+            "inspect",
+            1
+          ],
+          "outcomes": {
+            "B": "pass"
+          },
+          "child": 32
+        },
+        {
+          "action": [
+            "inspect",
+            1
+          ],
+          "outcomes": {
+            "B": "fail"
+          },
+          "child": 33
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "state": {
+        "now": 10.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 10.0
+        },
+        "machines": [
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "B",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 31,
+      "state": {
+        "now": 10.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "rework",
+            "end": 12.0,
+            "inspections": 1
+          },
+          {
+            "job": "B",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 32,
+      "state": {
+        "now": 10.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "B": 10.0
+        },
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 33,
+      "state": {
+        "now": 10.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "B",
+            "phase": "rework",
+            "end": 13.0,
+            "inspections": 1
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 34,
+      "state": {
+        "now": 6.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "C",
+            "phase": "process",
+            "end": 8.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": [
+            "inspect",
+            0
+          ],
+          "outcomes": {
+            "A": "pass"
+          },
+          "child": 35
+        },
+        {
+          "action": [
+            "inspect",
+            0
+          ],
+          "outcomes": {
+            "A": "fail"
+          },
+          "child": 38
+        },
+        {
+          "action": null,
+          "outcomes": {},
+          "child": 40
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "state": {
+        "now": 7.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 7.0
+        },
+        "machines": [
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "C",
+            "phase": "process",
+            "end": 8.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": [
+            "start",
+            0,
+            "B"
+          ],
+          "outcomes": {},
+          "child": 36
+        },
+        {
+          "action": null,
+          "outcomes": {},
+          "child": 37
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "state": {
+        "now": 8.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 7.0
+        },
+        "machines": [
+          {
+            "job": "B",
+            "phase": "process",
+            "end": 11.0,
+            "inspections": 0
+          },
+          {
+            "job": "C",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 37,
+      "state": {
+        "now": 8.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 7.0
+        },
+        "machines": [
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "C",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 38,
+      "state": {
+        "now": 7.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "rework",
+            "end": 9.0,
+            "inspections": 1
+          },
+          {
+            "job": "C",
+            "phase": "process",
+            "end": 8.0,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": null,
+          "outcomes": {},
+          "child": 39
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "state": {
+        "now": 8.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "rework",
+            "end": 9.0,
+            "inspections": 1
+          },
+          {
+            "job": "C",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 40,
+      "state": {
+        "now": 8.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "C",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [
+        {
+          "action": [
+            "inspect",
+            0
+          ],
+          "outcomes": {
+            "A": "pass"
+          },
+          "child": 41
+        },
+        {
+          "action": [
+            "inspect",
+            0
+          ],
+          "outcomes": {
+            "A": "fail"
+          },
+          "child": 42
+        },
+        {
+          "action": [
+            "inspect",
+            1
+          ],
+          "outcomes": {
+            "C": "pass"
+          },
+          "child": 43
+        },
+        {
+          "action": [
+            "inspect",
+            1
+          ],
+          "outcomes": {
+            "C": "fail"
+          },
+          "child": 44
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "state": {
+        "now": 9.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "A": 9.0
+        },
+        "machines": [
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "C",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 42,
+      "state": {
+        "now": 9.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "rework",
+            "end": 11.0,
+            "inspections": 1
+          },
+          {
+            "job": "C",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 43,
+      "state": {
+        "now": 9.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {
+          "C": 9.0
+        },
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": null,
+            "phase": "idle",
+            "end": null,
+            "inspections": 0
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    },
+    {
+      "id": 44,
+      "state": {
+        "now": 9.0,
+        "jobs": {
+          "A": {
+            "release": 0,
+            "setup": 1,
+            "process": 4,
+            "inspect": 1,
+            "rework": 2,
+            "due": 7,
+            "weight": 5
+          },
+          "B": {
+            "release": 0,
+            "setup": 1,
+            "process": 3,
+            "inspect": 1,
+            "rework": 3,
+            "due": 8,
+            "weight": 2
+          },
+          "C": {
+            "release": 2,
+            "setup": 1,
+            "process": 2,
+            "inspect": 1,
+            "rework": 1,
+            "due": 10,
+            "weight": 1
+          }
+        },
+        "done": {},
+        "machines": [
+          {
+            "job": "A",
+            "phase": "await_inspection",
+            "end": null,
+            "inspections": 0
+          },
+          {
+            "job": "C",
+            "phase": "rework",
+            "end": 10.0,
+            "inspections": 1
+          }
+        ]
+      },
+      "edges": [],
+      "truncated": true
+    }
+  ],
+  "model_queries": 86,
+  "budget": 100,
+  "scope": "conditional tree only; truncated leaves have no asserted value or optimality"
+}
