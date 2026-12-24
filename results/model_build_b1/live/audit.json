@@ -1,0 +1,619 @@
+{
+  "status": "verified",
+  "episodes": 144,
+  "decisions": 702,
+  "api_attempts": 538,
+  "returned": 538,
+  "provider_failures": 0,
+  "frozen_files": 18,
+  "costs_recomputed": true,
+  "regret_telescoping_verified": true,
+  "call_accounting_reconciled": true,
+  "independent_bellman_values_verified": true,
+  "paired_jobs_verified": true,
+  "metrics": {
+    "worksheet": {
+      "episodes": 36,
+      "cost": 2.8194444444444446,
+      "regret": 1.5972222222222223,
+      "optimal_episodes": 34,
+      "decisions": 178,
+      "valid": 178,
+      "forced": 57,
+      "optimal_decisions": 176,
+      "meaningful": 121,
+      "optimal_meaningful": 119,
+      "seconds": 900.1333488619948,
+      "mean_seconds": 5.056928926190982,
+      "median_seconds": 4.383370797999305,
+      "mean_meaningful_seconds": 6.2064773305784975,
+      "mean_forced_seconds": 2.616659506350819,
+      "query_seconds": 0.0,
+      "query_failures": 0,
+      "prediction_tables": 0,
+      "exact_prediction_tables": 0,
+      "tokens": {
+        "input": 123712,
+        "output": 54347,
+        "cached_input": 0
+      }
+    },
+    "built": {
+      "episodes": 36,
+      "cost": 1.2222222222222223,
+      "regret": 0.0,
+      "optimal_episodes": 36,
+      "decisions": 178,
+      "valid": 178,
+      "forced": 59,
+      "optimal_decisions": 178,
+      "meaningful": 119,
+      "optimal_meaningful": 119,
+      "seconds": 738.3173664789865,
+      "mean_seconds": 4.147850373477453,
+      "median_seconds": 3.548504697499993,
+      "mean_meaningful_seconds": 4.938820828520943,
+      "mean_forced_seconds": 2.5525031844914277,
+      "query_seconds": 17.958655367003303,
+      "query_failures": 0,
+      "prediction_tables": 178,
+      "exact_prediction_tables": 178,
+      "tokens": {
+        "input": 122393,
+        "output": 39648,
+        "cached_input": 0
+      }
+    },
+    "reference": {
+      "episodes": 36,
+      "cost": 1.2222222222222223,
+      "regret": 0.0,
+      "optimal_episodes": 36,
+      "decisions": 178,
+      "valid": 178,
+      "forced": 59,
+      "optimal_decisions": 178,
+      "meaningful": 119,
+      "optimal_meaningful": 119,
+      "seconds": 724.1741371769967,
+      "mean_seconds": 4.068394029084251,
+      "median_seconds": 3.5855196339998656,
+      "mean_meaningful_seconds": 4.787630304008402,
+      "mean_forced_seconds": 2.6177310338982536,
+      "query_seconds": 18.134929449000992,
+      "query_failures": 0,
+      "prediction_tables": 178,
+      "exact_prediction_tables": 178,
+      "tokens": {
+        "input": 122606,
+        "output": 38901,
+        "cached_input": 0
+      }
+    },
+    "rule": {
+      "episodes": 36,
+      "cost": 4.097222222222222,
+      "regret": 2.875,
+      "optimal_episodes": 26,
+      "decisions": 168,
+      "valid": 168,
+      "forced": 60,
+      "optimal_decisions": 157,
+      "meaningful": 108,
+      "optimal_meaningful": 97,
+      "seconds": 0.012475351999455597,
+      "mean_seconds": 7.425804761580712e-05,
+      "median_seconds": 4.928799990011612e-05,
+      "mean_meaningful_seconds": 7.225225928980055e-05,
+      "mean_forced_seconds": 7.786846660261896e-05,
+      "query_seconds": 0.0,
+      "query_failures": 0,
+      "prediction_tables": 0,
+      "exact_prediction_tables": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "cached_input": 0
+      }
+    }
+  },
+  "builds": [
+    {
+      "accepted": true,
+      "attempts": 2,
+      "construction_seconds": 107.60483597100028,
+      "source_file": "attempt-1.py",
+      "source_sha256": "ee86c3f7febdef053b8504a6b6ec658712efb79380ebaf52f6583be7c54f9845",
+      "inference": {
+        "attempts": 2,
+        "returned_with_usage": 2,
+        "tokens": {
+          "input": 4319,
+          "output": 7528,
+          "cached_input": 1408
+        },
+        "estimated_usd": null,
+        "unknown_usage_requests": 0
+      },
+      "scope": "public behavioral admission, not proof of semantic adequacy",
+      "replicate": 0,
+      "hidden_correct": 96
+    },
+    {
+      "accepted": true,
+      "attempts": 1,
+      "construction_seconds": 48.64737498999966,
+      "source_file": "attempt-0.py",
+      "source_sha256": "e76c8960079b47104df36e24e4b9ef9a64e044314ce97c45ead7733e9bec6b5c",
+      "inference": {
+        "attempts": 1,
+        "returned_with_usage": 1,
+        "tokens": {
+          "input": 1594,
+          "output": 3232,
+          "cached_input": 0
+        },
+        "estimated_usd": null,
+        "unknown_usage_requests": 0
+      },
+      "scope": "public behavioral admission, not proof of semantic adequacy",
+      "replicate": 1,
+      "hidden_correct": 96
+    },
+    {
+      "accepted": true,
+      "attempts": 1,
+      "construction_seconds": 51.12312692500018,
+      "source_file": "attempt-0.py",
+      "source_sha256": "990d55e8aff28ae38bde630a591862ec64defbe37b7d80e4942ac0f38ae5b399",
+      "inference": {
+        "attempts": 1,
+        "returned_with_usage": 1,
+        "tokens": {
+          "input": 1594,
+          "output": 4036,
+          "cached_input": 0
+        },
+        "estimated_usd": null,
+        "unknown_usage_requests": 0
+      },
+      "scope": "public behavioral admission, not proof of semantic adequacy",
+      "replicate": 2,
+      "hidden_correct": 96
+    }
+  ],
+  "lifetime": [
+    {
+      "replicate": 0,
+      "first_crossing": null,
+      "sustained_crossing": null,
+      "curve": [
+        {
+          "episodes": 1,
+          "worksheet_seconds": 22.006823466999776,
+          "built_seconds": 123.72085797900036,
+          "worksheet_cost": 0.0,
+          "built_cost": 0.0,
+          "worksheet_decisions": 5,
+          "built_decisions": 5,
+          "eligible": false
+        },
+        {
+          "episodes": 2,
+          "worksheet_seconds": 41.63146829700054,
+          "built_seconds": 146.27286584299873,
+          "worksheet_cost": 0.0,
+          "built_cost": 0.0,
+          "worksheet_decisions": 10,
+          "built_decisions": 10,
+          "eligible": false
+        },
+        {
+          "episodes": 3,
+          "worksheet_seconds": 59.73408651700265,
+          "built_seconds": 164.4924887720008,
+          "worksheet_cost": 0.0,
+          "built_cost": 0.0,
+          "worksheet_decisions": 15,
+          "built_decisions": 15,
+          "eligible": false
+        },
+        {
+          "episodes": 4,
+          "worksheet_seconds": 78.92942164000124,
+          "built_seconds": 180.99162459200124,
+          "worksheet_cost": 0.0,
+          "built_cost": 0.0,
+          "worksheet_decisions": 19,
+          "built_decisions": 19,
+          "eligible": false
+        },
+        {
+          "episodes": 5,
+          "worksheet_seconds": 107.03523586000483,
+          "built_seconds": 197.6391694649992,
+          "worksheet_cost": 2.5,
+          "built_cost": 2.5,
+          "worksheet_decisions": 23,
+          "built_decisions": 23,
+          "eligible": false
+        },
+        {
+          "episodes": 6,
+          "worksheet_seconds": 159.5661743310029,
+          "built_seconds": 239.90222402699874,
+          "worksheet_cost": 13.5,
+          "built_cost": 13.5,
+          "worksheet_decisions": 29,
+          "built_decisions": 29,
+          "eligible": false
+        },
+        {
+          "episodes": 7,
+          "worksheet_seconds": 197.44392310100193,
+          "built_seconds": 262.9853006739977,
+          "worksheet_cost": 19.5,
+          "built_cost": 19.5,
+          "worksheet_decisions": 34,
+          "built_decisions": 34,
+          "eligible": false
+        },
+        {
+          "episodes": 8,
+          "worksheet_seconds": 212.3287613010034,
+          "built_seconds": 283.07137608999983,
+          "worksheet_cost": 19.5,
+          "built_cost": 19.5,
+          "worksheet_decisions": 39,
+          "built_decisions": 39,
+          "eligible": false
+        },
+        {
+          "episodes": 9,
+          "worksheet_seconds": 228.3919321860012,
+          "built_seconds": 296.1589131369983,
+          "worksheet_cost": 19.5,
+          "built_cost": 19.5,
+          "worksheet_decisions": 43,
+          "built_decisions": 43,
+          "eligible": false
+        },
+        {
+          "episodes": 10,
+          "worksheet_seconds": 244.63031729299837,
+          "built_seconds": 315.5805655289969,
+          "worksheet_cost": 19.5,
+          "built_cost": 19.5,
+          "worksheet_decisions": 48,
+          "built_decisions": 48,
+          "eligible": false
+        },
+        {
+          "episodes": 11,
+          "worksheet_seconds": 290.14190036999753,
+          "built_seconds": 339.3843859659937,
+          "worksheet_cost": 67.5,
+          "built_cost": 19.5,
+          "worksheet_decisions": 54,
+          "built_decisions": 53,
+          "eligible": false
+        },
+        {
+          "episodes": 12,
+          "worksheet_seconds": 305.1644849889981,
+          "built_seconds": 351.55978532199515,
+          "worksheet_cost": 67.5,
+          "built_cost": 19.5,
+          "worksheet_decisions": 58,
+          "built_decisions": 57,
+          "eligible": false
+        }
+      ]
+    },
+    {
+      "replicate": 1,
+      "first_crossing": null,
+      "sustained_crossing": null,
+      "curve": [
+        {
+          "episodes": 1,
+          "worksheet_seconds": 21.715165040997817,
+          "built_seconds": 70.48500363200219,
+          "worksheet_cost": 0.0,
+          "built_cost": 0.0,
+          "worksheet_decisions": 4,
+          "built_decisions": 4,
+          "eligible": false
+        },
+        {
+          "episodes": 2,
+          "worksheet_seconds": 42.33825222199994,
+          "built_seconds": 87.14209544400182,
+          "worksheet_cost": 0.0,
+          "built_cost": 0.0,
+          "worksheet_decisions": 9,
+          "built_decisions": 9,
+          "eligible": false
+        },
+        {
+          "episodes": 3,
+          "worksheet_seconds": 62.298655995000445,
+          "built_seconds": 106.39402229000007,
+          "worksheet_cost": 0.0,
+          "built_cost": 0.0,
+          "worksheet_decisions": 14,
+          "built_decisions": 14,
+          "eligible": false
+        },
+        {
+          "episodes": 4,
+          "worksheet_seconds": 92.06146888499825,
+          "built_seconds": 126.7111835129981,
+          "worksheet_cost": 0.0,
+          "built_cost": 0.0,
+          "worksheet_decisions": 19,
+          "built_decisions": 19,
+          "eligible": false
+        },
+        {
+          "episodes": 5,
+          "worksheet_seconds": 119.6392195519984,
+          "built_seconds": 155.18918887299878,
+          "worksheet_cost": 1.0,
+          "built_cost": 1.0,
+          "worksheet_decisions": 23,
+          "built_decisions": 23,
+          "eligible": false
+        },
+        {
+          "episodes": 6,
+          "worksheet_seconds": 157.45647618399744,
+          "built_seconds": 181.53634805900037,
+          "worksheet_cost": 1.5,
+          "built_cost": 1.5,
+          "worksheet_decisions": 29,
+          "built_decisions": 29,
+          "eligible": false
+        },
+        {
+          "episodes": 7,
+          "worksheet_seconds": 185.41169987899593,
+          "built_seconds": 206.05699302399807,
+          "worksheet_cost": 1.5,
+          "built_cost": 1.5,
+          "worksheet_decisions": 35,
+          "built_decisions": 35,
+          "eligible": false
+        },
+        {
+          "episodes": 8,
+          "worksheet_seconds": 212.73442054199586,
+          "built_seconds": 226.6764398409996,
+          "worksheet_cost": 9.0,
+          "built_cost": 9.0,
+          "worksheet_decisions": 40,
+          "built_decisions": 40,
+          "eligible": false
+        },
+        {
+          "episodes": 9,
+          "worksheet_seconds": 226.05876359499598,
+          "built_seconds": 240.82166548299938,
+          "worksheet_cost": 9.0,
+          "built_cost": 9.0,
+          "worksheet_decisions": 44,
+          "built_decisions": 44,
+          "eligible": false
+        },
+        {
+          "episodes": 10,
+          "worksheet_seconds": 250.7687514979989,
+          "built_seconds": 263.87904722999883,
+          "worksheet_cost": 9.0,
+          "built_cost": 9.0,
+          "worksheet_decisions": 49,
+          "built_decisions": 49,
+          "eligible": false
+        },
+        {
+          "episodes": 11,
+          "worksheet_seconds": 280.8392984619968,
+          "built_seconds": 288.2010324769981,
+          "worksheet_cost": 10.5,
+          "built_cost": 10.5,
+          "worksheet_decisions": 54,
+          "built_decisions": 54,
+          "eligible": false
+        },
+        {
+          "episodes": 12,
+          "worksheet_seconds": 303.1531587899972,
+          "built_seconds": 315.4252272049962,
+          "worksheet_cost": 10.5,
+          "built_cost": 10.5,
+          "worksheet_decisions": 59,
+          "built_decisions": 60,
+          "eligible": false
+        }
+      ]
+    },
+    {
+      "replicate": 2,
+      "first_crossing": 11,
+      "sustained_crossing": 11,
+      "curve": [
+        {
+          "episodes": 1,
+          "worksheet_seconds": 20.503204313001334,
+          "built_seconds": 67.8132037330015,
+          "worksheet_cost": 2.5,
+          "built_cost": 2.5,
+          "worksheet_decisions": 4,
+          "built_decisions": 4,
+          "eligible": false
+        },
+        {
+          "episodes": 2,
+          "worksheet_seconds": 45.567524348001825,
+          "built_seconds": 91.27579441900343,
+          "worksheet_cost": 11.5,
+          "built_cost": 11.5,
+          "worksheet_decisions": 8,
+          "built_decisions": 8,
+          "eligible": false
+        },
+        {
+          "episodes": 3,
+          "worksheet_seconds": 62.79270369199912,
+          "built_seconds": 110.43698161800057,
+          "worksheet_cost": 11.5,
+          "built_cost": 11.5,
+          "worksheet_decisions": 13,
+          "built_decisions": 13,
+          "eligible": false
+        },
+        {
+          "episodes": 4,
+          "worksheet_seconds": 78.68510040300134,
+          "built_seconds": 125.56931384500058,
+          "worksheet_cost": 11.5,
+          "built_cost": 11.5,
+          "worksheet_decisions": 19,
+          "built_decisions": 19,
+          "eligible": false
+        },
+        {
+          "episodes": 5,
+          "worksheet_seconds": 96.1055597350005,
+          "built_seconds": 142.21312081400174,
+          "worksheet_cost": 11.5,
+          "built_cost": 11.5,
+          "worksheet_decisions": 25,
+          "built_decisions": 25,
+          "eligible": false
+        },
+        {
+          "episodes": 6,
+          "worksheet_seconds": 118.24247631600156,
+          "built_seconds": 162.08638769300342,
+          "worksheet_cost": 11.5,
+          "built_cost": 11.5,
+          "worksheet_decisions": 31,
+          "built_decisions": 31,
+          "eligible": false
+        },
+        {
+          "episodes": 7,
+          "worksheet_seconds": 138.86026462200425,
+          "built_seconds": 172.0641271270033,
+          "worksheet_cost": 11.5,
+          "built_cost": 11.5,
+          "worksheet_decisions": 35,
+          "built_decisions": 35,
+          "eligible": false
+        },
+        {
+          "episodes": 8,
+          "worksheet_seconds": 173.842387849003,
+          "built_seconds": 188.83438351100085,
+          "worksheet_cost": 21.0,
+          "built_cost": 11.5,
+          "worksheet_decisions": 40,
+          "built_decisions": 40,
+          "eligible": false
+        },
+        {
+          "episodes": 9,
+          "worksheet_seconds": 206.21142810900346,
+          "built_seconds": 210.80344871500165,
+          "worksheet_cost": 21.5,
+          "built_cost": 12.0,
+          "worksheet_decisions": 46,
+          "built_decisions": 46,
+          "eligible": false
+        },
+        {
+          "episodes": 10,
+          "worksheet_seconds": 229.05651723200208,
+          "built_seconds": 234.62104111399822,
+          "worksheet_cost": 21.5,
+          "built_cost": 12.0,
+          "worksheet_decisions": 52,
+          "built_decisions": 52,
+          "eligible": false
+        },
+        {
+          "episodes": 11,
+          "worksheet_seconds": 256.8725367450006,
+          "built_seconds": 254.82388174199696,
+          "worksheet_cost": 23.5,
+          "built_cost": 14.0,
+          "worksheet_decisions": 56,
+          "built_decisions": 56,
+          "eligible": true
+        },
+        {
+          "episodes": 12,
+          "worksheet_seconds": 291.81570508299956,
+          "built_seconds": 278.7076918379953,
+          "worksheet_cost": 23.5,
+          "built_cost": 14.0,
+          "worksheet_decisions": 61,
+          "built_decisions": 61,
+          "eligible": true
+        }
+      ]
+    }
+  ],
+  "source_review": {
+    "status": "complete",
+    "scope": "Post-freeze source review; never fed to builder or actor; does not change assignment or primary behavioral admission",
+    "reviewer": "research assistant; not an independent human certification",
+    "models": [
+      {
+        "replicate": 0,
+        "source_sha256": "ee86c3f7febdef053b8504a6b6ec658712efb79380ebaf52f6583be7c54f9845",
+        "classification": "transition_based_atomic_predictor",
+        "evidence": "The constructor initializes only the next completion. intTransition records that completion, advances the index/clock, and calculates the next time advance. Simulator.simulate drives those transitions. The wrapper reads the terminal completion ledger. There are no intercomponent ports in the accepted revision.",
+        "formal_scope": "Autonomous atomic DEVS with empty external input/output sets; completion records are state observations. Fixed-order deterministic predictions only.",
+        "previous_attempt": "Rejected coupled predictor emitted a dictionary instead of a Parallel DEVS message list; a post hoc isolated replay reproduced a TypeError in the collector."
+      },
+      {
+        "replicate": 1,
+        "source_sha256": "e76c8960079b47104df36e24e4b9ef9a64e044314ce97c45ead7733e9bec6b5c",
+        "classification": "precomputed_schedule_devs_replay",
+        "evidence": "_build_schedule iterates through the whole order, calculating all start/finish times before PredictionRoot or Simulator is constructed. OrderPredictor then emits those records at their precomputed offsets; the collector receives proper Parallel DEVS bags.",
+        "formal_scope": "The event-replay network is a valid DEVS construction, but the scheduling consequences are derived by an external recurrence. This is not clean evidence of mechanism synthesis within DEVS transitions.",
+        "interpretation": "Behaviorally correct specialized predictor; native-simulator-call instrumentation and trace checks do not establish where the operative dynamics are computed. Keep this model in the assigned arm, and distinguish numerical admission from mechanistic conformance."
+      },
+      {
+        "replicate": 2,
+        "source_sha256": "990d55e8aff28ae38bde630a591862ec64defbe37b7d80e4942ac0f38ae5b399",
+        "classification": "precomputed_schedule_devs_replay",
+        "evidence": "_build_plan computes all completion records and inter-completion gaps before PredictionModel and Simulator are constructed. FixedOrderWorker emits the precomputed records using those gaps; its internal transition only increments the index. The collector receives proper Parallel DEVS message bags.",
+        "formal_scope": "Valid autonomous DEVS replay network. The scheduling recurrence runs outside the transitions, so this is not clean evidence of synthesis of the scheduling mechanisms within DEVS.",
+        "interpretation": "Behaviorally correct specialized predictor; retained in its assigned arm. Source classification is post hoc and does not alter numerical admission."
+      }
+    ]
+  },
+  "paired_cost_comparisons_vs_worksheet": [
+    [
+      "built",
+      2,
+      34,
+      0
+    ],
+    [
+      "reference",
+      2,
+      34,
+      0
+    ],
+    [
+      "rule",
+      1,
+      26,
+      9
+    ]
+  ]
+}

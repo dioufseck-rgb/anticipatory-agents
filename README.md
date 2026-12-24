@@ -1,5 +1,18 @@
 # Anticipatory agents
 
+**New research track: [B1 — model construction and reuse](docs/MODEL_BUILD_B1.md).**
+The implementation compares direct LLM reasoning, an LLM-built PythonPDEVS
+predictor, a verified supplied predictor and a supplied dispatch rule. It records
+construction costs and tests when repeated use repays them. The
+[completed B1 pilot](results/model_build_b1/live/B1_Pilot_Report.md) contains three
+builds, 144 episodes and 538 API calls. All three predictors passed numerical
+checks; the built arm was optimal on 36/36 cases versus 34/36 for the worksheet.
+Use was 18.0% faster, but charging construction made total time 5.1% longer;
+one build paid back within twelve cases. Two sources computed schedules before
+DEVS replay, so numerical success is distinct from mechanistic conformance.
+Source and reproducible engineering checks are in
+[studies/model_build](studies/model_build/).
+
 Inspectable experiments in which an agent builds explicit claims about a world, plans against those claims and its remaining energy, executes a batch of actions, and updates its model from returned observations.
 
 **Current study: v0.20 — food forecasts and movement costs.** All **28 fresh controller contexts** finished: **16 goals, 12 certified safe stops, and zero stranded or unsafe stops**. Every final outcome matched the prospectively frozen two-model rule. All eight controllers with an untested rough cost probed safely, then adopted the observed law. A deterministic two-model rule achieved the same outcomes with fewer commands and paid cycles. See the [complete v0.20 findings](FINDINGS-v0.20.md) and [independent results review](docs/V020_RESULTS_REVIEW.md).

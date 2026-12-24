@@ -1,0 +1,336 @@
+{
+  "status": "development preflight; no LLM calls",
+  "cases": [
+    {
+      "replicate": 0,
+      "case": 0,
+      "seed": 824100,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 0,
+      "case": 1,
+      "seed": 824101,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 0,
+      "case": 2,
+      "seed": 824102,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 0,
+      "case": 3,
+      "seed": 824103,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 0,
+      "case": 4,
+      "seed": 824104,
+      "optimal_cost": 2.5,
+      "rule_cost": 2.5,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 0,
+      "case": 5,
+      "seed": 824105,
+      "optimal_cost": 11.0,
+      "rule_cost": 22.0,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 0,
+      "case": 6,
+      "seed": 824106,
+      "optimal_cost": 6.0,
+      "rule_cost": 6.0,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 0,
+      "case": 7,
+      "seed": 824107,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 0,
+      "case": 8,
+      "seed": 824108,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 0,
+      "case": 9,
+      "seed": 824109,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 0,
+      "case": 10,
+      "seed": 824110,
+      "optimal_cost": 0.0,
+      "rule_cost": 2.5,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 0,
+      "case": 11,
+      "seed": 824111,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 1,
+      "case": 0,
+      "seed": 834100,
+      "optimal_cost": 0.0,
+      "rule_cost": 7.0,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 1,
+      "case": 1,
+      "seed": 834101,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 1,
+      "case": 2,
+      "seed": 834102,
+      "optimal_cost": 0.0,
+      "rule_cost": 15.0,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 1,
+      "case": 3,
+      "seed": 834103,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 1,
+      "case": 4,
+      "seed": 834104,
+      "optimal_cost": 1.0,
+      "rule_cost": 1.0,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 1,
+      "case": 5,
+      "seed": 834105,
+      "optimal_cost": 0.5,
+      "rule_cost": 2.5,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 1,
+      "case": 6,
+      "seed": 834106,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 6,
+      "rule_forced_decisions": 3
+    },
+    {
+      "replicate": 1,
+      "case": 7,
+      "seed": 834107,
+      "optimal_cost": 7.5,
+      "rule_cost": 7.5,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 1,
+      "case": 8,
+      "seed": 834108,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 1,
+      "case": 9,
+      "seed": 834109,
+      "optimal_cost": 0.0,
+      "rule_cost": 25.0,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 1,
+      "case": 10,
+      "seed": 834110,
+      "optimal_cost": 1.5,
+      "rule_cost": 1.5,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 1,
+      "case": 11,
+      "seed": 834111,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 2,
+      "case": 0,
+      "seed": 844100,
+      "optimal_cost": 2.5,
+      "rule_cost": 2.5,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 2,
+      "case": 1,
+      "seed": 844101,
+      "optimal_cost": 9.0,
+      "rule_cost": 9.0,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 2,
+      "case": 2,
+      "seed": 844102,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 2,
+      "case": 3,
+      "seed": 844103,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 6,
+      "rule_forced_decisions": 3
+    },
+    {
+      "replicate": 2,
+      "case": 4,
+      "seed": 844104,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 6,
+      "rule_forced_decisions": 3
+    },
+    {
+      "replicate": 2,
+      "case": 5,
+      "seed": 844105,
+      "optimal_cost": 0.0,
+      "rule_cost": 15.0,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 2,
+      "case": 6,
+      "seed": 844106,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 2,
+      "case": 7,
+      "seed": 844107,
+      "optimal_cost": 0.0,
+      "rule_cost": 11.5,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 2,
+      "case": 8,
+      "seed": 844108,
+      "optimal_cost": 0.5,
+      "rule_cost": 12.5,
+      "rule_decisions": 5,
+      "rule_forced_decisions": 2
+    },
+    {
+      "replicate": 2,
+      "case": 9,
+      "seed": 844109,
+      "optimal_cost": 0.0,
+      "rule_cost": 0.0,
+      "rule_decisions": 6,
+      "rule_forced_decisions": 3
+    },
+    {
+      "replicate": 2,
+      "case": 10,
+      "seed": 844110,
+      "optimal_cost": 2.0,
+      "rule_cost": 2.0,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    },
+    {
+      "replicate": 2,
+      "case": 11,
+      "seed": 844111,
+      "optimal_cost": 0.0,
+      "rule_cost": 2.5,
+      "rule_decisions": 4,
+      "rule_forced_decisions": 1
+    }
+  ],
+  "summary": {
+    "cases": 36,
+    "zero_optimum": 25,
+    "rule_optimal": 26,
+    "total_optimum": 44.0,
+    "total_rule": 147.5
+  }
+}

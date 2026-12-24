@@ -1,0 +1,19 @@
+{
+  "protocol": "B1-development-pilot-1",
+  "status": "implementation; no live Build observations collected",
+  "model": "gpt-5.4-2026-03-05",
+  "builder_reasoning": "medium",
+  "actor_reasoning": "low",
+  "builder_output_tokens": 8192,
+  "actor_output_tokens": 4096,
+  "api_timeout_seconds": 180,
+  "query_timeout_seconds": 30,
+  "max_build_attempts": 3,
+  "max_api_calls": 900,
+  "replicates": 3,
+  "cases_per_build": 12,
+  "evaluation_seed": 824100,
+  "hidden_seed": 921100,
+  "order_seed": 792100,
+  "price_per_million": null
+}

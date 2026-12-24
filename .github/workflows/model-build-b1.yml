@@ -1,0 +1,29 @@
+name: Model Build B1
+on:
+  push:
+    paths: ['studies/model_build/**', 'tests/model_build/**', 'experiments/model_build_b1.json', '.github/workflows/model-build-b1.yml']
+  pull_request:
+    paths: ['studies/model_build/**', 'tests/model_build/**', 'experiments/model_build_b1.json', '.github/workflows/model-build-b1.yml']
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r studies/model_build/requirements.txt
+      - run: python -m unittest discover -s tests/model_build -v
+      - run: python -m studies.model_build smoke --output /tmp/b1-smoke
+      - run: python -m studies.model_build verify --output /tmp/b1-smoke
+      - run: docker build -t situated-build-b1:local studies/model_build
+      - run: |
+          python - <<'PY'
+          from studies.model_build.execution import Predictor, image_id
+          from studies.model_build.admission import assess, public_checks
+          from studies.model_build.experiment import HERE
+          result = assess(Predictor(HERE/'reference.py', image=image_id('situated-build-b1:local')), public_checks())
+          assert result['pass'], result
+          PY
