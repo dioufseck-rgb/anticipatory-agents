@@ -1,0 +1,7 @@
+{
+  "launch": "B1-pilot-001",
+  "authorized_scope": "Three independent builds, twelve cases per build, four paired arms; user requested live execution",
+  "config_sha256": "80d604e8ac23efe444106da6280ee47dcf625e5274a788d7bb10fb5f1f2d78b5",
+  "no_automatic_retry": true,
+  "rerun_rule": "Inspect the earlier attempt first. A run blocked before API calls can be retried after configuring the secret. A partially collected run must not be silently repeated or pooled."
+}

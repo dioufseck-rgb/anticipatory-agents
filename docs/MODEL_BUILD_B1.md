@@ -175,3 +175,23 @@ This pilot is descriptive. It has no confirmatory pass/fail threshold and does
 not reuse the earlier Use go rule. Before confirmatory collection, freeze an
 independent population, sample size, noninferiority margin and statistical plan.
 Do not treat implementation tests or smoke timings as empirical Build evidence.
+
+## Hosted execution
+
+The `Model Build B1 live pilot` workflow provides the isolated Docker runtime.
+It requires a repository Actions secret named `OPENAI_API_KEY`; the key is
+available only to the credential check, API controller, and output credential
+scan. It is never mounted or passed into generated-model containers. The launch
+manifest pins the exact existing pilot configuration. Editing unrelated files
+does not launch another paid run.
+
+The workflow checks the frozen records and saves experiment files as an Actions
+artifact on completion or recoverable failure, after a credential scan. On this
+public repository those artifacts are intended research records, not private
+storage; no personal input data is included. Raw records remain outside Git and
+still require scientific review before inclusion in a results release. The
+artifact is retained for 90 days and should be archived before expiry.
+
+There is no automatic rerun. A missing-secret failure occurs before any API call
+and can safely be rerun after configuration. If inference has begun, inspect the
+retained attempt before deciding how to resume or conduct a distinct replication.
