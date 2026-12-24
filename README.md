@@ -3,9 +3,15 @@
 **New research track: [B1 — model construction and reuse](docs/MODEL_BUILD_B1.md).**
 The implementation compares direct LLM reasoning, an LLM-built PythonPDEVS
 predictor, a verified supplied predictor and a supplied dispatch rule. It records
-construction costs and tests when repeated use repays them. This is a separate
-development pilot; no live Build results are claimed. Source and reproducible
-engineering checks are in [studies/model_build](studies/model_build/).
+construction costs and tests when repeated use repays them. The
+[completed B1 pilot](results/model_build_b1/live/B1_Pilot_Report.md) contains three
+builds, 144 episodes and 538 API calls. All three predictors passed numerical
+checks; the built arm was optimal on 36/36 cases versus 34/36 for the worksheet.
+Use was 18.0% faster, but charging construction made total time 5.1% longer;
+one build paid back within twelve cases. Two sources computed schedules before
+DEVS replay, so numerical success is distinct from mechanistic conformance.
+Source and reproducible engineering checks are in
+[studies/model_build](studies/model_build/).
 
 Inspectable experiments in which an agent builds explicit claims about a world, plans against those claims and its remaining energy, executes a batch of actions, and updates its model from returned observations.
 

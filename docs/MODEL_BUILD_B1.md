@@ -1,7 +1,13 @@
 # B1: can construction repay its cost?
 
-Implementation date: 23 December 2026. Status: development pilot, **not yet run
-with live LLM construction**. The checked-in smoke results use an explicitly
+Implementation date: 23 December 2026. Status: **live development pilot completed**:
+three builds, 144 episodes, 538 API calls. See the
+[audited live report](../results/model_build_b1/live/B1_Pilot_Report.md) and
+[post-freeze source review](MODEL_BUILD_B1_SOURCE_REVIEW.md). All three predictors
+passed numerical checks; two precomputed the schedule before native DEVS replay.
+Use was faster, but construction made aggregate time 5.1% longer; one build paid
+back by case 11. The pre-collection version of this protocol is retained verbatim
+in the records archive. The checked-in smoke results use an explicitly
 omniscient scripted fixture and a supplied reference model. They verify the
 harness, not the research hypothesis. B1 is separate from the prior Use protocol
 and its failed 10% numerical-headroom gate.

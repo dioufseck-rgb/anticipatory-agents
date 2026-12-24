@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "scope": "Synthetic scheduling records and generated code only; retained public prompts, visible outputs, usage, source and checks reviewed for repository release",
+  "archive_sha256": "34285bcbfe9a7d8d8e22b2e4937dcb81aa594c14b41c2317ae452de6cd26516d",
+  "archive_bytes": 754319,
+  "manifest_entries_verified": 78,
+  "credential_pattern_scan": "passed",
+  "model_sources_inspected": 3,
+  "raw_hidden_reasoning": "not requested or retained",
+  "api_retries": 0,
+  "empirical_calls": 538,
+  "episodes": 144
+}
