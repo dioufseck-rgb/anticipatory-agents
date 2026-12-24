@@ -5,7 +5,9 @@ Two machines and one technician introduce separate setup, processing, inspection
 and rework commitments. Native DEVS matches an independent oracle on 862
 generated queries; all six deliberately defective models are rejected by the
 public checks. An explicit conditional tree branches over actions and inspection
-outcomes. These are engineering results; no live B2 LLM builds have been run.
+outcomes. These are engineering results. The [first live attempt](results/workshop_b2/pilot-001/B2_Build_Report.md)
+received provider 503 errors on all three assigned builds; no model source was
+returned, so it provides no evidence about LLM construction ability.
 
 **New research track: [B1 — model construction and reuse](docs/MODEL_BUILD_B1.md).**
 The implementation compares direct LLM reasoning, an LLM-built PythonPDEVS

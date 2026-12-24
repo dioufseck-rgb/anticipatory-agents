@@ -91,7 +91,11 @@ construction time and API usage. Next-action ranking, realized operational cost,
 and end-to-end amortization require a subsequent controlled actor comparison;
 they are not measured by the offline qualification or the construction-only run.
 No numerical superiority or LLM construction ability follows from engineering
-tests of the supplied reference. No live LLM calls have yet been made in B2.
+tests of the supplied reference. The [first live attempt](../results/workshop_b2/pilot-001/B2_Build_Report.md)
+made three assigned requests, all ending in HTTP 503 provider failures before
+source was returned. No repairs, hidden evaluations or mechanistic source reviews
+were possible. A future collection must use a new run directory and preserve
+these infrastructure failures; it must not replace them with successful trials.
 
 ## Commands
 
