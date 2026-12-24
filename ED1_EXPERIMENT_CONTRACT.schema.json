@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ED1 model-experiment request (draft v0.1)",
+  "description": "Syntax only. The host must additionally enforce snapshot identity, legality, outcome observability, budget accounting, conditional probabilities and no oracle leakage.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "query_id",
+    "snapshot_id",
+    "model_version",
+    "query_type",
+    "root_actions",
+    "conditions",
+    "continuation_policy",
+    "horizon",
+    "replications",
+    "outputs"
+  ],
+  "properties": {
+    "query_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "snapshot_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "query_type": {
+      "enum": [
+        "compare_actions",
+        "scenario_diagnostic"
+      ]
+    },
+    "root_actions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(wait|start:[A-E]|inspect:[A-E])$"
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "job",
+          "first_inspection"
+        ],
+        "properties": {
+          "job": {
+            "type": "string",
+            "pattern": "^[A-E]$"
+          },
+          "first_inspection": {
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          }
+        }
+      }
+    },
+    "continuation_policy": {
+      "const": "fixed_rule_v1"
+    },
+    "horizon": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "event_epochs"
+          ],
+          "properties": {
+            "kind": {
+              "const": "events"
+            },
+            "event_epochs": {
+              "enum": [
+                2,
+                4,
+                8
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "completion"
+            }
+          }
+        }
+      ]
+    },
+    "replications": {
+      "enum": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "event_trace",
+          "job_completion_times",
+          "resource_occupancy",
+          "readiness",
+          "cost",
+          "remaining_commitments"
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "query_type": {
+            "const": "compare_actions"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "root_actions": {
+            "minItems": 2
+          }
+        }
+      }
+    }
+  ]
+}
