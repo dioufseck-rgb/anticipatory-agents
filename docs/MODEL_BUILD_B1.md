@@ -223,3 +223,9 @@ runtime fingerprint and exact adapter source are retained in each run freeze.
 Authentication, configuration, permission and rate/quota failures (HTTP
 400/401/403/404/429) are journaled and stop the run without retry. This prevents
 turning an unusable API configuration into hundreds of failed decision samples.
+
+The first local launch stopped during SDK initialization because the host proxy
+requires `socksio`, before any API request or construction attempt. That empty
+run is retained as `pilot-local-001`; the dependency was added before restarting
+in a fresh directory. It is an infrastructure preflight failure, not a failed
+LLM build or a discarded observation.
