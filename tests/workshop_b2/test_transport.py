@@ -44,7 +44,7 @@ class StreamTests(unittest.TestCase):
         client=SimpleNamespace(responses=SimpleNamespace(stream=stream))
         with tempfile.TemporaryDirectory() as d:
             out=Path(d);adapter=StreamingClient(client,out)
-            request=dict(model='fixture',input='public',max_output_tokens=8192,store=False,reasoning={'effort':'medium'})
+            request=dict(model='fixture',input='public',max_output_tokens=32768,store=False,reasoning={'effort':'medium'})
             self.assertIs(adapter.responses.create(**request),final)
             self.assertEqual(received,request)
             text=(out/'transport.jsonl').read_text();self.assertNotIn('private-event-canary',text)

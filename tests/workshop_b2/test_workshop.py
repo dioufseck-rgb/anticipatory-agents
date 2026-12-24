@@ -51,9 +51,9 @@ class WorkshopTests(unittest.TestCase):
     @unittest.skipUnless(ISOLATED,'local sandbox namespaces unavailable')
     def test_build_lifecycle_offline_no_hidden_feedback(self):
         from studies.workshop_b2 import build
-        calls=[]
+        calls=[];configs=[]
         class FakeProvider:
-            def __init__(self,*args):pass
+            def __init__(self,out,config):configs.append(dict(config))
             def ask(self,tag,messages,phase):
                 calls.append((tag,messages))
                 return {'source':Path(reference.__file__).read_text()},{'event':'fixture'}
@@ -61,6 +61,11 @@ class WorkshopTests(unittest.TestCase):
             out=Path(folder)/'run'
             with patch.object(build,'Provider',FakeProvider),patch.dict('os.environ',{'OPENAI_API_KEY':'offline-test-canary'}),patch('sys.argv',['build','--output',str(out)]):build.main()
             self.assertEqual(len(calls),3)
+            frozen=json.loads((out/'freeze.json').read_text())['config']
+            self.assertEqual(configs,[frozen])
+            self.assertEqual(frozen['builder_output_tokens'],32768)
+            self.assertEqual(frozen['api_timeout_seconds'],900)
+            self.assertEqual(frozen['max_api_calls'],9)
             for _,messages in calls:
                 self.assertEqual(len(messages),2)
                 self.assertNotIn('hidden_seed',json.dumps(messages))

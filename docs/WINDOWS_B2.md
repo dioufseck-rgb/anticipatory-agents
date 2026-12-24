@@ -46,9 +46,10 @@ already set. Paste it at that hidden prompt, not into a command or source file.
 The key is not written to run records or passed in the worker environment.
 
 Run mode makes paid API calls: three builders, at most three attempts each,
-maximum nine calls. It retains the existing model, medium reasoning, 8,192-token
-output cap, public feedback, hidden diagnostics, streaming and provider-failure
-stopping rule. There are no automatic API retries.
+maximum nine calls. The current B2 settings use a **32,768-token output cap**
+(including reasoning) and a **900-second SDK timeout**. The model, medium
+reasoning, public feedback, hidden diagnostics, streaming and provider-failure
+stopping rule remain the same. There are no automatic API retries.
 
 Results go into a new `runs/b2/windows-YYYYMMDD-HHMMSS/` folder. To name it:
 

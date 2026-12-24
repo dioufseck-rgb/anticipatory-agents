@@ -32,7 +32,8 @@ def main():
         if key:os.environ['OPENAI_API_KEY']=key
     if not os.environ.get('OPENAI_API_KEY'):raise SystemExit('Configure OPENAI_API_KEY privately or use --prompt-key.')
     config=json.loads((root/'experiments/model_build_b1.json').read_text(encoding='utf-8'))
-    config.update(max_api_calls=9,replicates=3,max_build_attempts=3,hidden_seed=482103,
+    config.update(builder_output_tokens=32768,api_timeout_seconds=900,
+                  max_api_calls=9,replicates=3,max_build_attempts=3,hidden_seed=482103,
                   stop_on_provider_error=args.stop_on_provider_error,transport='stream' if args.stream else 'nonstream',
                   execution_backend=runtime.backend,candidate_sandboxed=runtime.backend!='native')
     out=args.output;out.mkdir(parents=True,exist_ok=False)

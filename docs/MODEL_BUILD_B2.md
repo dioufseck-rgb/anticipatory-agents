@@ -154,3 +154,25 @@ The adapter now retains terminal status/reason, error code and event-type counts
 without event contents. It passes incomplete responses back for correct status
 accounting and reports explicit failed responses as provider failures. Offline
 tests exercise these cases. No new paid request accompanied this correction.
+
+## Output-budget and timeout amendment (24 December 2026)
+
+New B2 runs override the inherited B1 defaults with
+`builder_output_tokens=32768` and `api_timeout_seconds=900`, up from 8,192 tokens
+and 180 seconds. Both streaming and non-streaming clients use this timeout;
+the build request uses the larger output cap. The effective settings are frozen
+in each new run's `freeze.json`, and the request journal retains the output cap.
+B1 configuration and earlier frozen runs remain unchanged.
+
+This is a development-pilot amendment, not a demonstrated remedy. The output
+cap includes reasoning, so a larger budget may allow the model to finish its
+source. A longer SDK timeout may permit a slower response; it cannot override
+a server/proxy timeout or prevent HTTP 503. The SDK timeout is not a guaranteed
+900-second total wall-clock deadline for a stream. The previous stream lacked
+the terminal details needed to establish output exhaustion retrospectively.
+
+The model, reasoning level, prompts, public/hidden checks, nine-call limit and
+fail-fast rule are unchanged. A new run must use a fresh output directory and
+be reported separately from the earlier attempts. The increased output allowance
+can increase cost. Offline verification of the amendment makes no paid API calls
+and supplies no new evidence about LLM construction success.
