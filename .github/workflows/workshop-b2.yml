@@ -8,6 +8,8 @@ permissions:
   contents: read
 jobs:
   offline:
+    env:
+      B2_TEST_RUNTIME: native
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
@@ -19,6 +21,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -r studies/model_build/requirements.txt
       - run: python -m unittest discover -s tests/workshop_b2 -v
+      - run: python -m studies.workshop_b2.preflight --runtime native
       - run: python -m studies.workshop_b2 --output b2-qualification
       - if: runner.os == 'Windows'
         shell: pwsh
@@ -29,6 +32,10 @@ jobs:
           if ($errors.Count) { throw ($errors | Out-String) }
           python -m studies.workshop_b2.build --help
           if ($LASTEXITCODE -ne 0) { throw 'Windows build entry point failed' }
+          powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_b2_windows.ps1 -Mode Setup
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Setup failed' }
+          powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_b2_windows.ps1 -Mode Test
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Test failed' }
   docker:
     runs-on: ubuntu-latest
     steps:

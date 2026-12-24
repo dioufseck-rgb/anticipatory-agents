@@ -10,10 +10,10 @@ from studies.workshop_b2.tree import explore
 
 
 def isolation_available():
-    if os.environ.get('B2_TEST_RUNTIME')=='docker':
-        # CI must fail rather than silently skip when Docker qualification fails.
+    if os.environ.get('B2_TEST_RUNTIME') in ('native','docker'):
+        # CI must fail rather than silently skip an explicitly requested runtime.
         from studies.workshop_b2.runtime import resolve
-        resolve('docker')
+        resolve(os.environ['B2_TEST_RUNTIME'])
         return True
     if not shutil.which('bwrap'):return False
     try:
@@ -26,8 +26,8 @@ ISOLATED = isolation_available()
 
 class WorkshopTests(unittest.TestCase):
     def setUp(self):
-        if os.environ.get('B2_TEST_RUNTIME')=='docker':
-            runtime_patch=patch('studies.workshop_b2.runtime.default_backend',return_value='docker')
+        if os.environ.get('B2_TEST_RUNTIME') in ('native','docker'):
+            runtime_patch=patch('studies.workshop_b2.runtime.default_backend',return_value=os.environ['B2_TEST_RUNTIME'])
             runtime_patch.start();self.addCleanup(runtime_patch.stop)
 
     @unittest.skipUnless(ISOLATED,'local sandbox namespaces unavailable')

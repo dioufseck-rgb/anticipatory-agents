@@ -1,9 +1,11 @@
-"""Candidate worker, mounted alone with candidate source in the B1 sandbox."""
-import importlib.util,json,sys,resource
+"""Candidate worker shared by native subprocess and sandboxed runtimes."""
+import importlib.util,json,sys
 from copy import deepcopy
-resource.setrlimit(resource.RLIMIT_AS,(256*1024*1024,256*1024*1024))
-resource.setrlimit(resource.RLIMIT_CPU,(30,30))
-resource.setrlimit(resource.RLIMIT_NOFILE,(64,64))
+if sys.platform!='win32':
+    import resource
+    resource.setrlimit(resource.RLIMIT_AS,(256*1024*1024,256*1024*1024))
+    resource.setrlimit(resource.RLIMIT_CPU,(30,30))
+    resource.setrlimit(resource.RLIMIT_NOFILE,(64,64))
 from pypdevs.simulator import Simulator
 original=Simulator.simulate
 counter=0

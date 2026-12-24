@@ -15,13 +15,14 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True)
     p.add_argument('--stop-on-provider-error',action='store_true',help='Stop the whole collection after a recorded provider failure')
     p.add_argument('--stream',action='store_true',help='Stream response events while retaining only final source and transport timings')
-    p.add_argument('--runtime',choices=['auto','bwrap','docker'],default='auto')
+    p.add_argument('--runtime',choices=['auto','native','bwrap','docker'],default='auto')
     p.add_argument('--image',default=DEFAULT_IMAGE)
     p.add_argument('--prompt-key',action='store_true',help='Prompt privately if OPENAI_API_KEY is not already set')
     args=p.parse_args()
     here=Path(__file__).parent;root=here.parents[1]
     runtime=resolve(args.runtime,args.image)
-    if not assess_file(here/'reference.py',public_cases(),runtime=runtime)['pass']:raise SystemExit('Isolated runtime preflight failed; no API calls made.')
+    if runtime.backend=='native':print('Native mode: generated Python runs with your user permissions; no filesystem/network sandbox.',flush=True)
+    if not assess_file(here/'reference.py',public_cases(),runtime=runtime)['pass']:raise SystemExit('Runtime preflight failed; no API calls made.')
     if args.output.exists():raise SystemExit('Output already exists; choose a new directory to preserve prior runs.')
     if args.prompt_key and not os.environ.get('OPENAI_API_KEY'):
         import getpass,warnings
@@ -33,7 +34,7 @@ def main():
     config=json.loads((root/'experiments/model_build_b1.json').read_text(encoding='utf-8'))
     config.update(max_api_calls=9,replicates=3,max_build_attempts=3,hidden_seed=482103,
                   stop_on_provider_error=args.stop_on_provider_error,transport='stream' if args.stream else 'nonstream',
-                  execution_backend=runtime.backend)
+                  execution_backend=runtime.backend,candidate_sandboxed=runtime.backend!='native')
     out=args.output;out.mkdir(parents=True,exist_ok=False)
     files=list(here.glob('*.py'))+list(here.glob('*.md'))+[here/'Dockerfile',here/'Dockerfile.dockerignore',
           root/'studies/model_build/provider.py',root/'studies/model_build/isolation.py',

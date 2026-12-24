@@ -59,9 +59,10 @@ invariants are compared. Additional tests compare a continuous forecast with
 segmented restoration and verify input immutability and rework commitments.
 
 Builder attempts receive only the public contract and public expected results,
-then public-check feedback. Generated code runs in the existing Linux bubblewrap
-and seccomp boundary, or in restricted Docker Linux containers for a Windows
-controller, without credentials or host evaluator files. Every successful
+then public-check feedback. Linux defaults to bubblewrap/seccomp; Windows now
+defaults to a native Python subprocess, with Docker optional. Native workers
+filter the credential environment but have host user filesystem/network access;
+they are not sandboxed. Docker and bubblewrap exclude host evaluator mounts. Every successful
 query must execute native PythonPDEVS. Source is frozen before hidden checks;
 hidden failures do not trigger repair or artifact exclusion. Failed builds and
 all attempted calls remain in the denominator. There are no automatic retries.
@@ -108,11 +109,12 @@ python -m studies.workshop_b2.build --output runs/b2/build-pilot-new
 ```
 
 Use the B1 pinned requirements and native engine. The local candidate sandbox
-requires bubblewrap/libseccomp on Linux, or Docker Desktop Linux containers on
-Windows. See the [Windows / VS Code guide](WINDOWS_B2.md) for the PowerShell
-launcher and offline runtime preflight. The backend and immutable runtime ID are
-frozen per run; container timings should be reported separately from bubblewrap.
-Never run generated source outside isolation.
+uses bubblewrap/libseccomp by default on Linux. Windows needs only Python 3.12
+and defaults to native subprocesses; Docker isolation is optional. See the
+[Windows / VS Code guide](WINDOWS_B2.md). Backend, runtime identity and whether
+candidate execution is sandboxed are frozen per run. Report timing separately
+by backend. Native preflight checks behavior and environment filtering, not
+filesystem or network isolation.
 Keep raw live records private until a publication audit. The committed
 qualification records are synthetic engineering outputs only.
 

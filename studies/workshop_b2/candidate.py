@@ -1,4 +1,4 @@
-"""Isolated qualification of a standalone generated predictor; no host execution."""
+"""Qualification of a standalone predictor through the selected worker runtime."""
 from pathlib import Path
 import json
 from .runtime import resolve

@@ -1,8 +1,9 @@
 # Anticipatory agents
 
 **Windows / VS Code:** [B2 setup and run guide](docs/WINDOWS_B2.md).
-The controller runs in Windows Python; generated models run in Docker Desktop
-Linux containers. Includes a PowerShell launcher and an offline preflight.
+Python 3.12 is sufficient; Docker is optional. Includes a PowerShell launcher
+and offline preflight. Generated models run in native subprocesses by default
+(with host user permissions, not a security sandbox).
 
 **B2 engineering benchmark: [coupled workshop model construction](docs/MODEL_BUILD_B2.md).**
 Two machines and one technician introduce separate setup, processing, inspection,

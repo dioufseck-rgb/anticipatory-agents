@@ -1,13 +1,13 @@
-"""Cross-platform controller; candidate execution always stays isolated."""
+"""Candidate runtimes. Native subprocesses are explicitly NOT a security sandbox."""
 from dataclasses import dataclass
 from pathlib import Path
-import csv,io,json,os,subprocess,sys,uuid
+import csv,hashlib,io,json,os,subprocess,sys,tempfile,uuid
 
 DEFAULT_IMAGE='situated-build-b2:local'
 
 
 def default_backend():
-    return 'bwrap' if sys.platform.startswith('linux') else 'docker'
+    return 'bwrap' if sys.platform.startswith('linux') else 'native'
 
 
 def bind_mount(source):
@@ -25,6 +25,17 @@ class Runtime:
 
     def run(self,source,requests,timeout=35):
         source=Path(source).resolve()
+        if self.backend=='native':
+            # A clean environment avoids accidentally forwarding API keys.
+            # It does not prevent candidate access to host files or networking.
+            with tempfile.TemporaryDirectory(prefix='b2-worker-') as folder:
+                allowed={'SYSTEMROOT','WINDIR','COMSPEC','SYSTEMDRIVE','PATH','LANG','LC_ALL','LC_CTYPE'}
+                env={k:v for k,v in os.environ.items() if k.upper() in allowed}
+                env.update(HOME=folder,USERPROFILE=folder,TEMP=folder,TMP=folder)
+                cmd=[sys.executable,'-I','-B','-X','utf8',
+                     str(Path(__file__).with_name('worker.py').resolve()),str(source)]
+                return subprocess.run(cmd,input=json.dumps(requests),text=True,encoding='utf-8',
+                    capture_output=True,timeout=timeout,cwd=folder,env=env)
         if self.backend=='bwrap':
             from studies.model_build.isolation import command
             cmd,fd=command(source,Path(__file__).with_name('worker.py').resolve())
@@ -52,9 +63,14 @@ class Runtime:
 
 def resolve(backend='auto',image=DEFAULT_IMAGE):
     if backend=='auto':backend=default_backend()
+    if backend=='native':
+        details={'backend':'native','python':sys.version,'platform':sys.platform,
+                 'runtime_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                 'worker_sha256':hashlib.sha256(Path(__file__).with_name('worker.py').read_bytes()).hexdigest()}
+        return Runtime('native','native:'+hashlib.sha256(json.dumps(details,sort_keys=True).encode()).hexdigest())
     if backend=='bwrap':
         if not sys.platform.startswith('linux'):
-            raise RuntimeError('bubblewrap requires Linux; use --runtime docker on Windows')
+            raise RuntimeError('bubblewrap requires Linux; use --runtime native or docker on Windows')
         from studies.model_build.isolation import identity
         return Runtime('bwrap',identity())
     if backend!='docker':raise ValueError('Unknown runtime')

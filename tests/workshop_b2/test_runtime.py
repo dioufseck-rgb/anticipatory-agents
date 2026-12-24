@@ -1,14 +1,34 @@
-import csv,io,subprocess,unittest
+import csv,io,json,os,subprocess,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 from studies.workshop_b2 import runtime
 
 
 class RuntimeTests(unittest.TestCase):
-    def test_windows_auto_selects_docker_and_rejects_bwrap(self):
+    def test_windows_auto_selects_native_and_rejects_bwrap(self):
         with patch.object(runtime.sys,'platform','win32'):
-            self.assertEqual(runtime.default_backend(),'docker')
+            self.assertEqual(runtime.resolve().backend,'native')
             with self.assertRaisesRegex(RuntimeError,'requires Linux'):runtime.resolve('bwrap')
+
+    def test_native_worker_uses_utf8_and_filters_credential_environment(self):
+        with tempfile.TemporaryDirectory(prefix='b2 native, ') as folder:
+            source=Path(folder)/'model.py'
+            source.write_text('''import os
+def advance(state,action,until,outcomes):
+    return {'text':'modèle', 'keys_absent':not any(k in os.environ for k in ['OPENAI_API_KEY','B2_TEST_SECRET']), 'cwd':os.getcwd()}
+''',encoding='utf-8')
+            with patch.dict(os.environ,{'OPENAI_API_KEY':'offline-canary','B2_TEST_SECRET':'offline-canary'}):
+                result=runtime.resolve('native').run(source,[dict(state={},action=None,until=0,outcomes={})])
+            self.assertEqual(result.returncode,0,result.stderr)
+            row=json.loads(result.stdout)[0]
+            self.assertIsNone(row['error']);self.assertTrue(row['value']['keys_absent'])
+            self.assertEqual(row['value']['text'],'modèle')
+            self.assertFalse(Path(row['value']['cwd']).exists())
+
+    def test_native_nonterminating_candidate_times_out(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source=Path(folder)/'model.py';source.write_text('while True: pass\n',encoding='utf-8')
+            with self.assertRaises(subprocess.TimeoutExpired):runtime.resolve('native').run(source,[],timeout=0.5)
 
     def test_mount_preserves_windows_drive_spaces_and_commas(self):
         source=r'C:\Users\Research, Lab\model.py'
