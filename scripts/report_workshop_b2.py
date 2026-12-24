@@ -26,8 +26,10 @@ def main():
         rows.append(record)
     assert sum(r['attempts'] for r in rows)==len(starts)
     returned=[x for x in end if x['event']=='returned'];failed=[x for x in end if x['event']=='provider_failure']
+    known=[x for x in returned if x.get('tokens') is not None]
     summary={'status':'audited','api_calls':len(starts),'returned':len(returned),'provider_failures':len(failed),'builds':rows,'source_review':review,
-             'tokens':{k:sum(x['tokens'][k] for x in returned) for k in ['input','output','cached_input']},'failed_call_tokens':'unknown; not imputed','frozen_file_hashes_verified':True}
+             'tokens':{k:sum(x['tokens'][k] for x in known) for k in ['input','output','cached_input']},
+             'returned_calls_without_usage':len(returned)-len(known),'failed_call_tokens':'unknown; not imputed','frozen_file_hashes_verified':True}
     (out/'audit.json').write_text(json.dumps(summary,indent=2)+'\n')
     lines=['# B2 live model-construction pilot','',
       '**Infrastructure-blocked: no model source returned; no modeling conclusion is supported.**' if not returned else '**Development pilot; not a construction success-rate estimate.**','',

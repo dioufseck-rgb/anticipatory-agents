@@ -135,3 +135,15 @@ response. The exact exception message was not retained, so a missing completion
 event is only a possible diagnosis based on SDK inspection. The batch stopped
 after this first request; two assignments were not attempted. No additional paid
 calls were made after that failure. Both retry records are retained separately.
+
+Offline request inspection found 10,778 prompt characters and 12,256 bytes in
+the serialized journal request, with nine public examples. The output cap was
+8,192 tokens including reasoning. Input size does not look unusually large;
+output exhaustion remains a possible explanation for the streamed outcome.
+The SDK final-response helper requires a completed event even when the stream
+has explicitly ended incomplete or failed. The old adapter did not retain these
+terminal details, so its RuntimeError is not proof of a connection failure.
+The adapter now retains terminal status/reason, error code and event-type counts
+without event contents. It passes incomplete responses back for correct status
+accounting and reports explicit failed responses as provider failures. Offline
+tests exercise these cases. No new paid request accompanied this correction.

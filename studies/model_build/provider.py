@@ -45,14 +45,17 @@ class Provider:
                 model=self.config["model"], input=messages, reasoning={"effort": reasoning},
                 text={"format": {"type": "json_object"}}, max_output_tokens=budget, store=False)
             usage = response.usage
-            tokens = {"input": usage.input_tokens, "output": usage.output_tokens,
+            tokens = None if usage is None else {"input": usage.input_tokens, "output": usage.output_tokens,
                       "cached_input": getattr(usage.input_tokens_details, "cached_tokens", 0)}
             prices = self.config.get("price_per_million")
-            usd = None if prices is None else ((tokens["input"]-tokens["cached_input"]) * prices["input"]
+            usd = None if prices is None or tokens is None else ((tokens["input"]-tokens["cached_input"]) * prices["input"]
                    + tokens["cached_input"] * prices["cached_input"] + tokens["output"] * prices["output"]) / 1e6
-            row = {"event": "returned", "tag": tag, "phase": phase, "status": response.status,
+            row = {"event": "provider_failure" if response.status == "failed" else "returned", "tag": tag, "phase": phase, "status": response.status,
                    "response_id": response.id, "output_text": response.output_text, "tokens": tokens,
                    "estimated_usd": usd, "wall_seconds": time.perf_counter()-started}
+            if response.status == "failed":
+                row.update(error_type="ResponseFailed",status_code=None,
+                           response_error_code=getattr(getattr(response,"error",None),"code",None))
             append(self.out / "api.jsonl", row)
             value = None
             if response.status == "completed":
