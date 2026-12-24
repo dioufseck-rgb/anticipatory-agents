@@ -1,5 +1,10 @@
 # Anticipatory agents
 
+**B2 Use screening:** [standalone OpenAI runner](studies/workshop_b2_use/README.md).
+Python standard library only; defaults to `gpt-5.4-2026-03-05`. This separate
+screening pilot compares direct reasoning with supplied optimal action values;
+it does not measure model construction or DEVS tool use.
+
 **Windows / VS Code:** [B2 setup and run guide](docs/WINDOWS_B2.md).
 Python 3.12 is sufficient; Docker is optional. Includes a PowerShell launcher
 and offline preflight. Generated models run in native subprocesses by default
