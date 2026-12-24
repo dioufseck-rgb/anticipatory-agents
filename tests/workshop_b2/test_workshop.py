@@ -1,5 +1,5 @@
 import unittest
-import shutil,tempfile
+import os,shutil,tempfile
 from pathlib import Path
 from unittest.mock import patch
 import json
@@ -10,6 +10,11 @@ from studies.workshop_b2.tree import explore
 
 
 def isolation_available():
+    if os.environ.get('B2_TEST_RUNTIME')=='docker':
+        # CI must fail rather than silently skip when Docker qualification fails.
+        from studies.workshop_b2.runtime import resolve
+        resolve('docker')
+        return True
     if not shutil.which('bwrap'):return False
     try:
         from studies.workshop_b2.candidate import assess_file
@@ -20,6 +25,11 @@ ISOLATED = isolation_available()
 
 
 class WorkshopTests(unittest.TestCase):
+    def setUp(self):
+        if os.environ.get('B2_TEST_RUNTIME')=='docker':
+            runtime_patch=patch('studies.workshop_b2.runtime.default_backend',return_value='docker')
+            runtime_patch.start();self.addCleanup(runtime_patch.stop)
+
     @unittest.skipUnless(ISOLATED,'local sandbox namespaces unavailable')
     def test_fail_fast_retains_first_failure_and_makes_no_next_call(self):
         from studies.workshop_b2 import build

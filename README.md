@@ -1,5 +1,9 @@
 # Anticipatory agents
 
+**Windows / VS Code:** [B2 setup and run guide](docs/WINDOWS_B2.md).
+The controller runs in Windows Python; generated models run in Docker Desktop
+Linux containers. Includes a PowerShell launcher and an offline preflight.
+
 **B2 engineering benchmark: [coupled workshop model construction](docs/MODEL_BUILD_B2.md).**
 Two machines and one technician introduce separate setup, processing, inspection,
 and rework commitments. Native DEVS matches an independent oracle on 862

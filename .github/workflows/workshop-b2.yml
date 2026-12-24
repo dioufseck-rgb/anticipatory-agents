@@ -1,19 +1,44 @@
 name: Workshop B2
 on:
   push:
-    paths: ['studies/workshop_b2/**', 'tests/workshop_b2/**', '.github/workflows/workshop-b2.yml']
+    paths: ['studies/workshop_b2/**', 'studies/model_build/requirements.txt', 'studies/model_build/vendor/**', 'tests/workshop_b2/**', 'scripts/run_b2_windows.ps1', '.github/workflows/workshop-b2.yml']
   pull_request:
-    paths: ['studies/workshop_b2/**', 'tests/workshop_b2/**', '.github/workflows/workshop-b2.yml']
+    paths: ['studies/workshop_b2/**', 'studies/model_build/requirements.txt', 'studies/model_build/vendor/**', 'tests/workshop_b2/**', 'scripts/run_b2_windows.ps1', '.github/workflows/workshop-b2.yml']
 permissions:
   contents: read
 jobs:
   offline:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r studies/model_build/requirements.txt
+      - run: python -m unittest discover -s tests/workshop_b2 -v
+      - run: python -m studies.workshop_b2 --output b2-qualification
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'scripts/run_b2_windows.ps1'), [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count) { throw ($errors | Out-String) }
+          python -m studies.workshop_b2.build --help
+          if ($LASTEXITCODE -ne 0) { throw 'Windows build entry point failed' }
+  docker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
       - run: pip install -r studies/model_build/requirements.txt
+      - run: docker build -f studies/workshop_b2/Dockerfile -t situated-build-b2:local .
+      - run: python -m studies.workshop_b2.preflight --runtime docker
       - run: python -m unittest discover -s tests/workshop_b2 -v
-      - run: python -m studies.workshop_b2 --output /tmp/b2-qualification
+        env:
+          B2_TEST_RUNTIME: docker
