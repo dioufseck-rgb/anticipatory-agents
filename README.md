@@ -1,5 +1,13 @@
 # Anticipatory agents
 
+**Situated-agent research execution:** [roadmap and current milestone](docs/SITUATED_RESEARCH_PLAN.md),
+[DEVS specification](docs/AGENT_DEVS_SPEC.md), and
+[offline architecture runners](studies/situated_agent/README.md).
+The architecture branch adds complete-pair computed decisions, reusable model
+adapters and a native phased scheduler. The first timing experiment is an
+offline qualification; model maintenance and the coupled-workshop clock study
+remain subsequent milestones.
+
 **B2 Use screening:** [standalone OpenAI runner](studies/workshop_b2_use/README.md).
 Python standard library only; defaults to `gpt-5.4-2026-03-05`. This separate
 screening pilot compares direct reasoning with supplied optimal action values;

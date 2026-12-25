@@ -1,0 +1,66 @@
+# Situated-agent architecture
+
+Phase A implementation for the [research roadmap](../../docs/SITUATED_RESEARCH_PLAN.md).
+The supplied B2/ED1/L1 components remain available unchanged. This package adds
+explicit interfaces, a computed selector, native decision-clock semantics and
+offline qualification. It does not yet implement live model maintenance.
+
+## Components
+
+| File | Responsibility |
+|---|---|
+| `contracts.py` | Versioned model, report, prediction, experiment, decision and trace contracts |
+| `adapters.py` | Native B2 model copies, unchanged ED1 experiment queries, admitted L1 model reuse |
+| `decision.py` | Fixed experiment design and selection over complete paired futures |
+| `scheduler.py` | Shared report handling; idle, computation and output phases; reactive, periodic, model and rule clocks |
+| `workshop_run.py` | Computed controller integrated into the existing workshop episode driver |
+| `replay.py` | ED1 initial-input parity, L1 admission and optional archived-query replay |
+| `clock_case.py` | Small coupled DEVS timing world and supplied one-transition readiness model |
+| `clock_oracle.py` | Independent algebraic check, kept outside the controller |
+| `clock_experiment.py` | Predeclared offline timing sweep, tuning and evidence retention |
+
+The computed selector uses a supplied continuation rule, not exact optimal
+continuation. Every requested root must have the same full set of completed
+planning futures. It either ranks that complete set or explicitly rejects/falls
+back on incomplete evidence. The workshop engineering runner uses strict mode.
+
+The scheduler sends versioned **proposals**. The world admits them against its
+current observations and physical legality. Parallel DEVS output precedes
+confluent transitions; mapping a simultaneous report cannot retroactively
+retract an already-emitted output. See the exact boundary in the
+[formal specification](../../docs/AGENT_DEVS_SPEC.md).
+
+## Run offline
+
+Python 3.12, the repository's vendored PythonPDEVS wheel, `jsonschema` and
+`pytest` are sufficient for the offline commands. From the repository root:
+
+```bash
+python -m pip install studies/model_build/vendor/pypdevs-2.4.2-py3-none-any.whl jsonschema pytest
+python -m pytest --import-mode=importlib tests/workshop_b2 tests/workshop_b2_use tests/experiment_design_ed1 tests/model_lifetime_l1 tests/situated_agent -q
+python -m studies.situated_agent.replay --out results/architecture/parity-local.json
+python -m studies.situated_agent.workshop_run --out results/architecture/workshop-local
+python -m studies.situated_agent.clock_experiment --out results/architecture/clock-local
+```
+
+The same `python -m` commands run in Windows PowerShell; Docker and an API key
+are not required. Run in the project's activated virtual environment. Use fresh
+output directories: the experiment runners refuse to overwrite earlier runs.
+
+To additionally replay the private retained L1 query journals, supply
+`--l1-run runs/l1/live-001` to `replay`. A public checkout without those journals
+can still run admission, initial-query parity and all new offline experiments.
+The ED1 initial-state checks are not a replay of every historical live query.
+
+## Scope
+
+The clock experiment is a scheduler qualification. A supplied simple alarm is
+expected to match the model timer on its one-job mechanism. It is not workshop
+E3, a fresh LLM build, a latency calibration, or a lifetime break-even result.
+The workshop bridge still uses the legacy event-driven clock; porting it to the
+running-clock scheduler is the next integration task. All four timing arms
+share the same model-based action selector; only their wake policy changes.
+
+The [claims table](../../docs/CLAIMS.md) and
+[clock protocol](../../docs/C2_CLOCK_PROTOCOL.md) separate these checks from
+the later experiments on mapping, evaluation, repair and construction.
