@@ -83,3 +83,15 @@ The [retained workshop results](../../results/architecture/workshop-clock-001/RE
 cover all 1,456 assignments. The archive verifier checks their exact trace hashes,
 physical evolution, costs, tuning choices and summary tables without new policy
 evaluation or API calls.
+
+## Preparing for a pending result (C2-WORKSHOP-2)
+
+`workshop_contingent.py` lets an agent prepare one action per possible inspection
+result before that result is known. `contingent_audit.py` recomputes every window,
+prepared action and selection from public reports. The design is frozen in the
+[protocol](../../docs/C2_WORKSHOP_CONTINGENT_PROTOCOL.md); the main run is pending.
+
+```bash
+python -m studies.situated_agent.workshop_contingent_experiment --smoke --out /tmp/c2w2-smoke
+python scripts/audit_workshop_contingent_archive.py /tmp/c2w2-smoke
+```
