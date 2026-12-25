@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-25",
+  "kind": "captured_terminal_result",
+  "command": ".venv-l1/bin/python -m pytest --import-mode=importlib tests/workshop_b2 tests/workshop_b2_use tests/experiment_design_ed1 tests/model_lifetime_l1 tests/situated_agent -q",
+  "exit_code": 0,
+  "passed": 175,
+  "subtests_passed": 4087,
+  "reported_seconds": 50.35,
+  "warning_count": 1,
+  "warning": "External anyio pytest plugin: PytestRemovedIn10Warning",
+  "includes": [
+    "144 gate-disabled comparisons with the frozen running-clock implementation",
+    "24 gated resource/native complete-trace comparisons (48 episodes) on the workshop fixture",
+    "More than 3500 resource/native alarm comparisons on reachable generated snapshots",
+    "Independent gate predicate, cause tracking and outcome-revelation checks",
+    "Injected audit-failure evidence-retention check"
+  ],
+  "api_calls": 0
+}
