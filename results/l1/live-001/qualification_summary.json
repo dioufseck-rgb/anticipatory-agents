@@ -1,0 +1,8 @@
+{
+  "source_sha256": "afd642674e043533d27b8d0ec732f68962f0d8e0e96bb89eb1444a5865f11e11",
+  "episodes": 40,
+  "checks": 890,
+  "passed": 890,
+  "overall_pass": true,
+  "feedback_to_builder_or_selectors": false
+}

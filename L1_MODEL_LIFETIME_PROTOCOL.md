@@ -1,6 +1,6 @@
 # L1 — Build once, use many times
 
-25 December 2026. Protocol draft and offline framework. No new live experiment is authorized or reported here.
+25 December 2026. Initial protocol draft. A subsequent one-build/three-operation live development pilot was authorized by “Run it” and completed under a USD 10 ceiling; see [the execution report](results/l1/live-001/REPORT.md) for its narrower scope, results and amendments. The broader confirmation and maintenance program below remains proposed.
 
 ## Research question
 
@@ -83,12 +83,12 @@ Report realized operational loss across paired streams. Exact post-run one-step 
 - Keep build/validation/use/repair accounting and unresolved usage separate, with cumulative dollar crossing diagnostics.
 - Run an offline supplied-model/scripted-controller integration check. No API client or live mode exists in the L1 demo.
 
-## Remaining before a paid L1 pilot
+## Initial implementation checklist (status after the first pilot)
 
-1. Connect the bounded builder to the L1 class contract and record provider receipts for every build/repair attempt. The existing B2 builder produces a `predict` interface and is not automatically compatible.
+1. Completed for the development pilot: connect the bounded builder to the L1 class contract and record provider receipts for every build/repair attempt. The existing B2 builder produces a `predict` interface and is not automatically compatible.
 2. Freeze independent lineage/stream assignments, hidden diagnostics, memory parity, failure/fallback handling, prompts, maximum attempts, and the primary comparison.
-3. Add a paired live L1 runner with resume-safe assignment and lifetime spend ceilings, using the existing journaled OpenAI provider. The offline demo is not that runner.
-4. Produce a concrete cost estimate and obtain new paid-run authorization. The earlier ED1 authorization covered its completed calibration and development stages only.
+3. Completed for the development pilot: add a paired live L1 runner with resume-safe assignment and lifetime spend ceilings, using the existing journaled OpenAI provider. The live entry point is now `studies.model_lifetime_l1.pilot`; the offline demo remains separate.
+4. The subsequent “Run it” authorized this small L1 pilot, which used USD 2.1848 under a conservative USD 10 ceiling. It did not authorize the larger confirmatory scope. The earlier ED1 authorization remains separate.
 5. Run stable reuse first. Implement and qualify structural migration separately before L1b.
 
 ## Reproduce the offline check

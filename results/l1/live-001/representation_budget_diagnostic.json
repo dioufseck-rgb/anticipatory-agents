@@ -1,0 +1,123 @@
+{
+  "operation": 3,
+  "first_divergence_step": 3,
+  "same_snapshot": true,
+  "matched_complete_paths": 16,
+  "all_shared_paths_equal": true,
+  "arms": {
+    "S": {
+      "chosen": "start:D",
+      "summary": {
+        "start:A": {
+          "all_requested_paths_completed": false,
+          "completed": 3,
+          "completed_subset_mean": 4.333333333333333,
+          "mean_terminal_cost": null,
+          "not_started": 5,
+          "requested": 8,
+          "sample_sd": null,
+          "truncated": 0
+        },
+        "start:C": {
+          "all_requested_paths_completed": false,
+          "completed": 3,
+          "completed_subset_mean": 8.333333333333334,
+          "mean_terminal_cost": null,
+          "not_started": 5,
+          "requested": 8,
+          "sample_sd": null,
+          "truncated": 0
+        },
+        "start:D": {
+          "all_requested_paths_completed": false,
+          "completed": 3,
+          "completed_subset_mean": 4.0,
+          "mean_terminal_cost": null,
+          "not_started": 5,
+          "requested": 8,
+          "sample_sd": null,
+          "truncated": 0
+        },
+        "start:E": {
+          "all_requested_paths_completed": false,
+          "completed": 4,
+          "completed_subset_mean": 6.0,
+          "mean_terminal_cost": null,
+          "not_started": 4,
+          "requested": 8,
+          "sample_sd": null,
+          "truncated": 0
+        },
+        "wait": {
+          "all_requested_paths_completed": false,
+          "completed": 3,
+          "completed_subset_mean": 5.333333333333333,
+          "mean_terminal_cost": null,
+          "not_started": 4,
+          "requested": 8,
+          "sample_sd": null,
+          "truncated": 1
+        }
+      },
+      "work": 512,
+      "paired": 3
+    },
+    "B": {
+      "chosen": "start:A",
+      "summary": {
+        "start:A": {
+          "all_requested_paths_completed": false,
+          "completed": 4,
+          "completed_subset_mean": 4.5,
+          "mean_terminal_cost": null,
+          "not_started": 3,
+          "requested": 8,
+          "sample_sd": null,
+          "truncated": 1
+        },
+        "start:C": {
+          "all_requested_paths_completed": false,
+          "completed": 4,
+          "completed_subset_mean": 8.5,
+          "mean_terminal_cost": null,
+          "not_started": 4,
+          "requested": 8,
+          "sample_sd": null,
+          "truncated": 0
+        },
+        "start:D": {
+          "all_requested_paths_completed": false,
+          "completed": 4,
+          "completed_subset_mean": 5.0,
+          "mean_terminal_cost": null,
+          "not_started": 4,
+          "requested": 8,
+          "sample_sd": null,
+          "truncated": 0
+        },
+        "start:E": {
+          "all_requested_paths_completed": false,
+          "completed": 5,
+          "completed_subset_mean": 6.4,
+          "mean_terminal_cost": null,
+          "not_started": 3,
+          "requested": 8,
+          "sample_sd": null,
+          "truncated": 0
+        },
+        "wait": {
+          "all_requested_paths_completed": false,
+          "completed": 5,
+          "completed_subset_mean": 7.0,
+          "mean_terminal_cost": null,
+          "not_started": 3,
+          "requested": 8,
+          "sample_sd": null,
+          "truncated": 0
+        }
+      },
+      "work": 512,
+      "paired": 4
+    }
+  }
+}

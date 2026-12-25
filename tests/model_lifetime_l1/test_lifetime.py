@@ -89,6 +89,13 @@ class LifecycleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'receipt'):
             admit(self.source, self.root/'no', origin='llm_built', source_review={}, trusted_code=True)
 
+    def test_json_action_contract_at_admission(self):
+        source = self.root/"json_only.py"
+        source.write_text(self.source.read_text().replace(
+            "        super().__init__('workshop')",
+            "        super().__init__('workshop')\n        if action is not None and not isinstance(action, list): raise ValueError('JSON lists required')"))
+        self.assertEqual(self.register(source)["status"], "admitted")
+
     def test_three_operation_demo(self):
         result = run(self.root/'demo', 3)
         self.assertEqual(result['llm_calls'], 0)

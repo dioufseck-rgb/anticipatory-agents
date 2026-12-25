@@ -1,0 +1,43 @@
+{
+  "unique_generations": 96,
+  "known_api_usd": 2.1848,
+  "unknown_usage_reserved_usd": 0,
+  "statuses": {
+    "completed": 95,
+    "incomplete": 1
+  },
+  "recovered_operation_records": 10,
+  "copied_response_ids_and_request_hashes_preserved": true,
+  "built_model_versions": [
+    "l1-sha256:afd642674e043533d27b8d0ec732f68962f0d8e0e96bb89eb1444a5865f11e11"
+  ],
+  "query_statistics": {
+    "S": {
+      "queries": 33,
+      "native_transitions": 12390,
+      "completed_paths": 542,
+      "requested_paths": 696,
+      "simulation_wall_seconds": 5.65199607500017
+    },
+    "B": {
+      "queries": 33,
+      "native_transitions": 10393,
+      "completed_paths": 613,
+      "requested_paths": 712,
+      "simulation_wall_seconds": 7.655663882999306
+    }
+  },
+  "failures": [
+    {
+      "call_id": "operation-1/D/decision-6/select",
+      "status": "incomplete",
+      "error_code": "max_output_tokens",
+      "usage": {
+        "cached_input": 0,
+        "input": 1688,
+        "output": 4096
+      },
+      "estimated_usd": 0.06566
+    }
+  ]
+}

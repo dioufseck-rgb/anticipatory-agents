@@ -68,7 +68,11 @@ def admit(source, destination, *, origin, source_review, trusted_code=False, bui
             if not finished:
                 raise RuntimeError('admission transition cap')
             return result
-        report['behavioral'] = assess(predict, public_cases())
+        # The public contract is JSON: native test tuples must cross the same
+        # serialization boundary as requests sent to a generated model.
+        admission_cases = [(n, s, list(a) if isinstance(a, tuple) else a, t, o, reject)
+                           for n, s, a, t, o, reject in public_cases()]
+        report['behavioral'] = assess(predict, admission_cases)
         if not report['behavioral']['pass']:
             raise ValueError('behavioral admission failed')
         if digest(path.read_bytes()) != model_hash:

@@ -1,0 +1,7 @@
+{
+  "kind": "admission_harness_correction_before_first_admission",
+  "reason": "Public contract uses JSON lists; public_cases internally supplies tuple actions. Normalize only the admission action container to JSON list. Generated source unchanged; no new API request.",
+  "path": "studies/model_lifetime_l1/lifecycle.py",
+  "before_sha256": "fadbadc507d78c563a8d5ceb41faa19977b592b4e87f1c394dd93d1b5b458017",
+  "after_sha256": "897fe32e5220ab05b451b248adbe98e89160908284b64f03cd1c62c0651992d7"
+}

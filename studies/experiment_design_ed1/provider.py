@@ -162,7 +162,7 @@ class JournaledProvider:
                                      + u['output'] * self.prices['output']) / 1e6) if self.backend.live else 0.0
 
     def complete(self, call_id, call):
-        if call.role not in ('designer', 'selector') or type(call.max_output_tokens) is not int or call.max_output_tokens <= 0:
+        if call.role not in ('designer', 'selector', 'builder') or type(call.max_output_tokens) is not int or call.max_output_tokens <= 0:
             raise ValueError('invalid call contract')
         with self._lock():
             return self._complete_locked(call_id, call)
