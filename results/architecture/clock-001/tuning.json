@@ -1,0 +1,560 @@
+[
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 0.0,
+        "mean_wakeups": 39.25,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 0.0,
+        "mean_wakeups": 20.125,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 0.296875,
+        "mean_wakeups": 10.78125,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 0.859375,
+        "mean_wakeups": 6.09375,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 3.46875,
+        "mean_wakeups": 3.8125,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-0_attention-0_delay-0",
+    "selected_period": 0.5
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 0.265625,
+        "mean_wakeups": 13.4375,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 0.453125,
+        "mean_wakeups": 10.34375,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 0.453125,
+        "mean_wakeups": 10.34375,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 1.09375,
+        "mean_wakeups": 5.96875,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 3.390625,
+        "mean_wakeups": 3.71875,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-0_attention-0_delay-0.5",
+    "selected_period": 0.25
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 2.09375,
+        "mean_wakeups": 4.875,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 2.828125,
+        "mean_wakeups": 4.5,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 2.0625,
+        "mean_wakeups": 3.875,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 3.703125,
+        "mean_wakeups": 3.28125,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 3.703125,
+        "mean_wakeups": 3.28125,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-0_attention-0_delay-2",
+    "selected_period": 1.0
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 3.9250000000000003,
+        "mean_wakeups": 39.25,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 2.0125,
+        "mean_wakeups": 20.125,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 1.375,
+        "mean_wakeups": 10.78125,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 1.46875,
+        "mean_wakeups": 6.09375,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 3.85,
+        "mean_wakeups": 3.8125,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-0_attention-0.1_delay-0",
+    "selected_period": 1.0
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 1.609375,
+        "mean_wakeups": 13.4375,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 1.4875,
+        "mean_wakeups": 10.34375,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 1.4875,
+        "mean_wakeups": 10.34375,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 1.690625,
+        "mean_wakeups": 5.96875,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 3.7624999999999997,
+        "mean_wakeups": 3.71875,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-0_attention-0.1_delay-0.5",
+    "selected_period": 1.0
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 2.58125,
+        "mean_wakeups": 4.875,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 3.278125,
+        "mean_wakeups": 4.5,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 2.45,
+        "mean_wakeups": 3.875,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 4.03125,
+        "mean_wakeups": 3.28125,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 4.03125,
+        "mean_wakeups": 3.28125,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-0_attention-0.1_delay-2",
+    "selected_period": 1.0
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 39.25,
+        "mean_wakeups": 39.25,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 20.125,
+        "mean_wakeups": 20.125,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 11.078125,
+        "mean_wakeups": 10.78125,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 6.953125,
+        "mean_wakeups": 6.09375,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 7.28125,
+        "mean_wakeups": 3.8125,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-0_attention-1_delay-0",
+    "selected_period": 2.0
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 13.703125,
+        "mean_wakeups": 13.4375,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 10.796875,
+        "mean_wakeups": 10.34375,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 10.796875,
+        "mean_wakeups": 10.34375,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 7.0625,
+        "mean_wakeups": 5.96875,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 7.109375,
+        "mean_wakeups": 3.71875,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-0_attention-1_delay-0.5",
+    "selected_period": 2.0
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 6.96875,
+        "mean_wakeups": 4.875,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 7.328125,
+        "mean_wakeups": 4.5,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 5.9375,
+        "mean_wakeups": 3.875,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 6.984375,
+        "mean_wakeups": 3.28125,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 6.984375,
+        "mean_wakeups": 3.28125,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-0_attention-1_delay-2",
+    "selected_period": 1.0
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 0.0,
+        "mean_wakeups": 39.25,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 0.0,
+        "mean_wakeups": 20.125,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 0.0,
+        "mean_wakeups": 10.78125,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 0.0,
+        "mean_wakeups": 6.09375,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 0.0,
+        "mean_wakeups": 3.8125,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-1_attention-0_delay-0",
+    "selected_period": 4.0
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 0.265625,
+        "mean_wakeups": 13.4375,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 0.453125,
+        "mean_wakeups": 10.34375,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 0.453125,
+        "mean_wakeups": 10.34375,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 0.5625,
+        "mean_wakeups": 5.96875,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 0.625,
+        "mean_wakeups": 3.71875,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-1_attention-0_delay-0.5",
+    "selected_period": 0.25
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 2.09375,
+        "mean_wakeups": 4.875,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 2.828125,
+        "mean_wakeups": 4.5,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 2.0,
+        "mean_wakeups": 3.875,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 3.0625,
+        "mean_wakeups": 3.28125,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 3.0625,
+        "mean_wakeups": 3.28125,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-1_attention-0_delay-2",
+    "selected_period": 1.0
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 3.9250000000000003,
+        "mean_wakeups": 39.25,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 2.0125,
+        "mean_wakeups": 20.125,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 1.078125,
+        "mean_wakeups": 10.78125,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 0.609375,
+        "mean_wakeups": 6.09375,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 0.38125000000000003,
+        "mean_wakeups": 3.8125,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-1_attention-0.1_delay-0",
+    "selected_period": 4.0
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 1.609375,
+        "mean_wakeups": 13.4375,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 1.4875,
+        "mean_wakeups": 10.34375,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 1.4875,
+        "mean_wakeups": 10.34375,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 1.159375,
+        "mean_wakeups": 5.96875,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 0.9968750000000001,
+        "mean_wakeups": 3.71875,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-1_attention-0.1_delay-0.5",
+    "selected_period": 4.0
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 2.58125,
+        "mean_wakeups": 4.875,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 3.278125,
+        "mean_wakeups": 4.5,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 2.3875,
+        "mean_wakeups": 3.875,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 3.390625,
+        "mean_wakeups": 3.28125,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 3.390625,
+        "mean_wakeups": 3.28125,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-1_attention-0.1_delay-2",
+    "selected_period": 1.0
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 39.25,
+        "mean_wakeups": 39.25,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 20.125,
+        "mean_wakeups": 20.125,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 10.78125,
+        "mean_wakeups": 10.78125,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 6.09375,
+        "mean_wakeups": 6.09375,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 3.8125,
+        "mean_wakeups": 3.8125,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-1_attention-1_delay-0",
+    "selected_period": 4.0
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 13.703125,
+        "mean_wakeups": 13.4375,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 10.796875,
+        "mean_wakeups": 10.34375,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 10.796875,
+        "mean_wakeups": 10.34375,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 6.53125,
+        "mean_wakeups": 5.96875,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 4.34375,
+        "mean_wakeups": 3.71875,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-1_attention-1_delay-0.5",
+    "selected_period": 4.0
+  },
+  {
+    "candidates": [
+      {
+        "mean_total_cost": 6.96875,
+        "mean_wakeups": 4.875,
+        "period": 0.25
+      },
+      {
+        "mean_total_cost": 7.328125,
+        "mean_wakeups": 4.5,
+        "period": 0.5
+      },
+      {
+        "mean_total_cost": 5.875,
+        "mean_wakeups": 3.875,
+        "period": 1.0
+      },
+      {
+        "mean_total_cost": 6.34375,
+        "mean_wakeups": 3.28125,
+        "period": 2.0
+      },
+      {
+        "mean_total_cost": 6.34375,
+        "mean_wakeups": 3.28125,
+        "period": 4.0
+      }
+    ],
+    "dial_id": "announced-1_attention-1_delay-2",
+    "selected_period": 1.0
+  }
+]

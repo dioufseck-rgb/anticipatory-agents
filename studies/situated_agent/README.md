@@ -32,11 +32,13 @@ retract an already-emitted output. See the exact boundary in the
 
 ## Run offline
 
-Python 3.12, the repository's vendored PythonPDEVS wheel, `jsonschema` and
-`pytest` are sufficient for the offline commands. From the repository root:
+Python 3.12, the repository's vendored PythonPDEVS wheel and `jsonschema` are
+sufficient for the new offline runners. The command below also installs the
+OpenAI SDK needed by parts of the historical test suite; installing it makes
+no API call. From the repository root:
 
 ```bash
-python -m pip install studies/model_build/vendor/pypdevs-2.4.2-py3-none-any.whl jsonschema pytest
+python -m pip install studies/model_build/vendor/pypdevs-2.4.2-py3-none-any.whl jsonschema pytest openai
 python -m pytest --import-mode=importlib tests/workshop_b2 tests/workshop_b2_use tests/experiment_design_ed1 tests/model_lifetime_l1 tests/situated_agent -q
 python -m studies.situated_agent.replay --out results/architecture/parity-local.json
 python -m studies.situated_agent.workshop_run --out results/architecture/workshop-local

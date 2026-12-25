@@ -1,0 +1,634 @@
+{
+  "kind": "phase_a_offline_parity",
+  "api_calls": 0,
+  "source_hashes": {
+    "studies/workshop_b2/reference.py": "cb834ae8f8575e2a70ebd533d2c24e07ca3cf5a32f5b7ad0685165c5c5c1f75f",
+    "studies/experiment_design_ed1/policy.py": "d04f6a701b350e89436facdd8de328a303ef6a7570e3182d4327bd0a1441502c",
+    "studies/experiment_design_ed1/service.py": "571d1141e682ce8aecb176085f2406e2724de1d71330dfb5649de8b6f2da21d6",
+    "studies/model_lifetime_l1/lifecycle.py": "897fe32e5220ab05b451b248adbe98e89160908284b64f03cd1c62c0651992d7",
+    "studies/situated_agent/contracts.py": "4f5747cfab56e197e5dbea491d7a14bc72a6fb38d5f4895b779d4c17d2773ede",
+    "studies/situated_agent/adapters.py": "ec50ea4c4440da7683bcd9096afb51820fcce692395d531afbe158e48c57e47d",
+    "studies/situated_agent/decision.py": "2ec0ac4ca187c688764335eb5d10095473bec2b3bf5d9ab6006024a40a1bb99f"
+  },
+  "ed1_initial_states": [
+    {
+      "snapshot_id": "8938f1f7994c978c687bfe5336f48513cfafe02d75d76f88eca91e9402702828",
+      "model_version": "workshop-b2-pypdevs-2.4.2-ed1-v1",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "wait",
+      "complete_paired_futures": 8
+    },
+    {
+      "snapshot_id": "dac389b73f19a7d1fd07e7f6002c9fd2b0ac395a376b733a52ada067d15e69ca",
+      "model_version": "workshop-b2-pypdevs-2.4.2-ed1-v1",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "start:A",
+      "complete_paired_futures": 8
+    },
+    {
+      "snapshot_id": "a156a3847e2d94ea9478257359531fd37d04ca37ef869c0cb50e1d3814e8b89d",
+      "model_version": "workshop-b2-pypdevs-2.4.2-ed1-v1",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "wait",
+      "complete_paired_futures": 8
+    },
+    {
+      "snapshot_id": "63ff71b9820aea1aed0fabfb46e9efe97e93da429f943ba9e595d6d1e95eb9f7",
+      "model_version": "workshop-b2-pypdevs-2.4.2-ed1-v1",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "wait",
+      "complete_paired_futures": 8
+    },
+    {
+      "snapshot_id": "f0196d7fc4a8f9cfd325b83641043c35e182bc89d7f2b9a133c5b405fad4b95b",
+      "model_version": "workshop-b2-pypdevs-2.4.2-ed1-v1",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "start:A",
+      "complete_paired_futures": 8
+    },
+    {
+      "snapshot_id": "c7f89f97cdde0c5b8b4d391c56cfb03db9b3fdb92a7d153631ef5c42d60b17c7",
+      "model_version": "workshop-b2-pypdevs-2.4.2-ed1-v1",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "wait",
+      "complete_paired_futures": 8
+    },
+    {
+      "snapshot_id": "0f775ea7a210b42efebb83f0d43cc38bd1b63374063d05c4802cbaaf69fd0b76",
+      "model_version": "workshop-b2-pypdevs-2.4.2-ed1-v1",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "start:A",
+      "complete_paired_futures": 8
+    },
+    {
+      "snapshot_id": "7017df010d0c6d5effa78d0b92cef2b5b69bdcc11534e224b8056340dd7f9fe9",
+      "model_version": "workshop-b2-pypdevs-2.4.2-ed1-v1",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "start:B",
+      "complete_paired_futures": 8
+    },
+    {
+      "snapshot_id": "96dd351d48465cf8c99b354f5ef79cbabc05b70430d9946c39ff047df97b71cf",
+      "model_version": "workshop-b2-pypdevs-2.4.2-ed1-v1",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "wait",
+      "complete_paired_futures": 8
+    },
+    {
+      "snapshot_id": "822df8cf3d12a2cab32d4483721559569b3c72bb8802103273219cb937d33d9a",
+      "model_version": "workshop-b2-pypdevs-2.4.2-ed1-v1",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "start:E",
+      "complete_paired_futures": 8
+    },
+    {
+      "snapshot_id": "08a4f2adc319351695c804f78c1a7673eb6154c1e9cebdff169a017eaff0f6f0",
+      "model_version": "workshop-b2-pypdevs-2.4.2-ed1-v1",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "wait",
+      "complete_paired_futures": 8
+    },
+    {
+      "snapshot_id": "472d115e23aac181913250b4b87d11b30dd7bedd38fb96c81d73844aaf77ca28",
+      "model_version": "workshop-b2-pypdevs-2.4.2-ed1-v1",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "wait",
+      "complete_paired_futures": 8
+    }
+  ],
+  "l1_initial_states": [
+    {
+      "snapshot_id": "6763f4838d4ad8e6550c0ff5f654594c1c1213f87f16e071233e0fcfd7cf4759",
+      "model_version": "l1-sha256:afd642674e043533d27b8d0ec732f68962f0d8e0e96bb89eb1444a5865f11e11",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "wait",
+      "complete_paired_futures": 8
+    },
+    {
+      "snapshot_id": "356c9fde9701f575e61df96da30662f8c44974c650e7a041acbde4818e2ed11b",
+      "model_version": "l1-sha256:afd642674e043533d27b8d0ec732f68962f0d8e0e96bb89eb1444a5865f11e11",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "wait",
+      "complete_paired_futures": 8
+    },
+    {
+      "snapshot_id": "f789bea30f8f51fafda607d531fd0cf7676b10fc22e6735003bbacba007a98d1",
+      "model_version": "l1-sha256:afd642674e043533d27b8d0ec732f68962f0d8e0e96bb89eb1444a5865f11e11",
+      "exact_query_parity": true,
+      "status": "computed_complete_pairs",
+      "action": "wait",
+      "complete_paired_futures": 8
+    }
+  ],
+  "l1_admission_matches": true,
+  "l1_artifact_sha256": "afd642674e043533d27b8d0ec732f68962f0d8e0e96bb89eb1444a5865f11e11",
+  "l1_equal_future_cross_model_comparison": [
+    {
+      "operation": 1,
+      "physical_predictions_equal": true,
+      "paired_futures_per_action": 8,
+      "supplied_transitions": 322,
+      "built_transitions": 228
+    },
+    {
+      "operation": 2,
+      "physical_predictions_equal": true,
+      "paired_futures_per_action": 8,
+      "supplied_transitions": 309,
+      "built_transitions": 218
+    },
+    {
+      "operation": 3,
+      "physical_predictions_equal": true,
+      "paired_futures_per_action": 8,
+      "supplied_transitions": 328,
+      "built_transitions": 235
+    }
+  ],
+  "l1_archived_query_replay": [
+    {
+      "operation": 1,
+      "arm": "S",
+      "snapshot_id": "bb75ff91699d3222a984a2006b503735fcfd137b4591a8058bf2fb23c8cc6eb0",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "S",
+      "snapshot_id": "47be82ba88f8fa11c7d30f0f989592cbeb8f02664356402cec56681db26beaf7",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "S",
+      "snapshot_id": "8b4e6ffb41aa9ea70cae0cad0320ee031eaa70abf1c9a378edc122d68dd8eef4",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "S",
+      "snapshot_id": "66f64a3454e7f01f4b2ee558bf5ef1021f2dcb8cce6213cc61288a1188850528",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "S",
+      "snapshot_id": "47ad932035e0a58915dd02fbca8d6d677f8537b2db6597ee59e9c882e64d7b24",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "S",
+      "snapshot_id": "9f79a77da6b35066199f0de13b5b2312f916d6affb6fa942599ce03769982337",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "S",
+      "snapshot_id": "91bf1f776a8b53ad18524f762cb2f5b53cb265e73beb388b5748f4ae3b7024f1",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "S",
+      "snapshot_id": "ae192f8155c6e0ea31485c63d8ac29b9c2ce5e893c8c10c087febd5d8dce7df6",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "S",
+      "snapshot_id": "fd455f01ddd291f8fc0da1a747afc238a6954b000668b97c9b5626ad6fb8a534",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "S",
+      "snapshot_id": "ec870a7c459ed195c374ecc64e40bea73063fe1dd7617f238a6600a58dfc66db",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "B",
+      "snapshot_id": "bb75ff91699d3222a984a2006b503735fcfd137b4591a8058bf2fb23c8cc6eb0",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "B",
+      "snapshot_id": "47be82ba88f8fa11c7d30f0f989592cbeb8f02664356402cec56681db26beaf7",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "B",
+      "snapshot_id": "8b4e6ffb41aa9ea70cae0cad0320ee031eaa70abf1c9a378edc122d68dd8eef4",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "B",
+      "snapshot_id": "66f64a3454e7f01f4b2ee558bf5ef1021f2dcb8cce6213cc61288a1188850528",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "B",
+      "snapshot_id": "47ad932035e0a58915dd02fbca8d6d677f8537b2db6597ee59e9c882e64d7b24",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "B",
+      "snapshot_id": "9f79a77da6b35066199f0de13b5b2312f916d6affb6fa942599ce03769982337",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "B",
+      "snapshot_id": "91bf1f776a8b53ad18524f762cb2f5b53cb265e73beb388b5748f4ae3b7024f1",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "B",
+      "snapshot_id": "ae192f8155c6e0ea31485c63d8ac29b9c2ce5e893c8c10c087febd5d8dce7df6",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "B",
+      "snapshot_id": "fd455f01ddd291f8fc0da1a747afc238a6954b000668b97c9b5626ad6fb8a534",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 1,
+      "arm": "B",
+      "snapshot_id": "ec870a7c459ed195c374ecc64e40bea73063fe1dd7617f238a6600a58dfc66db",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "S",
+      "snapshot_id": "6a9260c021474a6676f88e10b8072971d0ec0972e2412e8cfadc62e09358c19e",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "S",
+      "snapshot_id": "833d9f404ee75496bd1646ff490d104bf9f17c52fe5198b2fe0b76d5b6c664b1",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "S",
+      "snapshot_id": "b8e12be7bfcbd826dbf266a94e5e26f213448df6d2c00988d358f11405de092a",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "S",
+      "snapshot_id": "041737ca9782791c0ddd936a49388002c1b169bed7be7c449ac65deb618192ac",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "S",
+      "snapshot_id": "f4aa15f4268899b8a99d434cda23d498d5d14058935981db1135eb395d9b78b4",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "S",
+      "snapshot_id": "3682c4ac2f87e91ac1d6efae11af1031f781809ad018f6c4f7b5c8d77636b395",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "S",
+      "snapshot_id": "d21dae4f2e4661b71dac5f44922e1d9c7431b240418bc18ec4f175fcf2b2d9e8",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "S",
+      "snapshot_id": "d0ca1722879bac61c01ec76fecb74dad5f200a72a7262f36f25bcd85682111d4",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "S",
+      "snapshot_id": "414a5befa20fdb29cc56642ee288bd4050634bb555b22d7e0d25c48b058ea070",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "S",
+      "snapshot_id": "f2fcde6564ed9e7de84a8ae821ab291f22eb61e8193384e483b2bdf2beb1c79e",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "S",
+      "snapshot_id": "25cb3686162c541a00b8bd89ffcd994bf5ca3960ae71c7c2a23a37233f23d99e",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "S",
+      "snapshot_id": "a9dc59af896023304e03b67fdbb2cb6f7badcf5675bf76cc67e46cf3138aaafc",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "B",
+      "snapshot_id": "6a9260c021474a6676f88e10b8072971d0ec0972e2412e8cfadc62e09358c19e",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "B",
+      "snapshot_id": "833d9f404ee75496bd1646ff490d104bf9f17c52fe5198b2fe0b76d5b6c664b1",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "B",
+      "snapshot_id": "b8e12be7bfcbd826dbf266a94e5e26f213448df6d2c00988d358f11405de092a",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "B",
+      "snapshot_id": "041737ca9782791c0ddd936a49388002c1b169bed7be7c449ac65deb618192ac",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "B",
+      "snapshot_id": "f4aa15f4268899b8a99d434cda23d498d5d14058935981db1135eb395d9b78b4",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "B",
+      "snapshot_id": "3682c4ac2f87e91ac1d6efae11af1031f781809ad018f6c4f7b5c8d77636b395",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "B",
+      "snapshot_id": "d21dae4f2e4661b71dac5f44922e1d9c7431b240418bc18ec4f175fcf2b2d9e8",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "B",
+      "snapshot_id": "d0ca1722879bac61c01ec76fecb74dad5f200a72a7262f36f25bcd85682111d4",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "B",
+      "snapshot_id": "414a5befa20fdb29cc56642ee288bd4050634bb555b22d7e0d25c48b058ea070",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "B",
+      "snapshot_id": "f2fcde6564ed9e7de84a8ae821ab291f22eb61e8193384e483b2bdf2beb1c79e",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "B",
+      "snapshot_id": "25cb3686162c541a00b8bd89ffcd994bf5ca3960ae71c7c2a23a37233f23d99e",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 2,
+      "arm": "B",
+      "snapshot_id": "a9dc59af896023304e03b67fdbb2cb6f7badcf5675bf76cc67e46cf3138aaafc",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "S",
+      "snapshot_id": "489703670959462715b5a27d520b6843e5054ef2090af3da00795bb258cd9137",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "S",
+      "snapshot_id": "0adeed38445763dd5caa50abea3ba7ad9e13d5b4f65978fecc257e8060d5ba1b",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "S",
+      "snapshot_id": "ce1ce627344682c2b03c0096eeaa998167bf6be39e1a52d00cbf360623083d48",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "S",
+      "snapshot_id": "2ba9bab697f90b278f3d971527a1ebe8146f833268ff9c0f4b3aabeb78932bfd",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "S",
+      "snapshot_id": "92bb2870bc176970ebc5cae8d6ba39e45680a900509af7f73ef5e0620d667f03",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "S",
+      "snapshot_id": "a0985b7ca166922ed55f8ab4809362cd57aaeedeffe88694c8600f1fa73b37c4",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "S",
+      "snapshot_id": "38ecb781be4a3a8539c629164f425b0583bc5fb056f003a9a16188aa1dde6d86",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "S",
+      "snapshot_id": "59ee4992e1a61403b0f8a7ff6efb67a7581b0122f90a0a448713db1ecce33e25",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "S",
+      "snapshot_id": "ed41755d7c6c7ba6b7b9f2b8c3c1eb17bebcd0b2a47bc912176ab0f17b1dffd5",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "S",
+      "snapshot_id": "e0ab76b7aa13c3eb47da530a8e910a165e97e4e7c171f3302bf0a01d9615d65a",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "S",
+      "snapshot_id": "01bd3af9cb5966861980c616fd5f8f8d6761915da696f70711adb412599eb06c",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "B",
+      "snapshot_id": "489703670959462715b5a27d520b6843e5054ef2090af3da00795bb258cd9137",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "B",
+      "snapshot_id": "0adeed38445763dd5caa50abea3ba7ad9e13d5b4f65978fecc257e8060d5ba1b",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "B",
+      "snapshot_id": "a5c0214e5691d822899ef9194345c1c7adef314636175da1770e1ae372c48bf7",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "B",
+      "snapshot_id": "5adb3a36b4e056004c141615cb40557bc59a48b0fb2d2d8d80af29f15836ae41",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "B",
+      "snapshot_id": "5ded6b2fb335b85492c247d3a120f8da7c63f94bc6a0dc6dae5cc363bb0ad19d",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "B",
+      "snapshot_id": "00a7d60bb7ad67fe4c67d8547dfe8e2a73a46ddff9ad9913167786da019e1808",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "B",
+      "snapshot_id": "c646f1516ee1befb76cc97b16fc940f5e7bfee66b0b359f5a4e7fbb7297a13c1",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "B",
+      "snapshot_id": "1da802b933b89a88e5f9a38cb61043b5ba0f0ad4bde7f5fa584a707f7d26859d",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "B",
+      "snapshot_id": "76752521c2013323f5dbb55f8ca7ca4d27a2005098ef1255b6c2d9b20d96167a",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "B",
+      "snapshot_id": "ce47665c667cbc1a55b864157ba462b6b3983d5f646b0c41a8a61412216325f8",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    },
+    {
+      "operation": 3,
+      "arm": "B",
+      "snapshot_id": "3c7dce6d901e7243afcc34ba505e8d7ce3d062048de1ee3c3b2e877cfad5a911",
+      "query_id": "fixed-1",
+      "exact_query_parity": true
+    }
+  ],
+  "l1_archived_query_replay_status": "verified",
+  "ed1_archived_live_query_replay_status": "not_performed_raw_journals_not_loaded",
+  "limitations": [
+    "No fresh LLM decisions reproduced or generated.",
+    "Initial-state parity is not a replay of every archived ED1 query.",
+    "Native work counts may differ between equivalent model representations.",
+    "No structural migration or C2 gain established."
+  ]
+}

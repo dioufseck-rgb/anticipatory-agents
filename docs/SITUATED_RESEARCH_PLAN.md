@@ -90,17 +90,37 @@ policy restricted to observations available at the time.
 
 ## First milestone: architecture and offline clock qualification
 
-| Order | Deliverable | Completion evidence | Initial status |
+| Order | Deliverable | Completion evidence | Status on 25 December |
 |---|---|---|---|
-| 1 | Branch from L1; run existing focused tests | Base commit and test logs | Branch created; tests to record |
+| 1 | Branch from L1; run existing focused tests | Base commit and test logs | Done: 85 baseline tests and 6 subtests; 116 tests and 114 subtests with new code |
 | 2 | Claims and evidence table | `docs/CLAIMS.md` with bounded claims | Execution baseline written |
-| 3 | Agent and workshop DEVS specification | Same-time transitions, output staging, elapsed time and missing-event checks defined | Specification written; implementation cross-check required |
-| 4 | Interfaces and trace format | Supplied adapters implement the concrete subset; future protocols explicit | In progress |
-| 5 | Wrap B2/ED1/L1 | Query/model/admission parity checks; no legacy result rewriting | In progress |
-| 6 | Computed selector | Complete paired evidence, deterministic ties, explicit incomplete-evidence handling | In progress |
-| 7 | Common phased scheduler | Native tests for simultaneous reports, absolute periodic cadence and running world clock | In progress |
-| 8 | Attention/delay qualification world | Independent analytical/calendar checks against native execution | In progress |
-| 9 | Offline four-clock comparison | Full grid and per-case trace, tuned periodic comparator, negative/tied regions | Not run at baseline |
+| 3 | Agent and workshop DEVS specification | Same-time transitions, output staging, elapsed time and missing-event checks defined | Written and cross-checked; future requirements labeled |
+| 4 | Interfaces and trace format | Supplied adapters implement the concrete subset; future protocols explicit | Concrete model/query subset implemented; general report adapter and live later components remain |
+| 5 | Wrap B2/ED1/L1 | Query/model/admission parity checks; no legacy result rewriting | 12 ED1 + 3 L1 initial-query checks; L1 admission and 66 archived queries reproduced; full ED1 live-query replay remains open |
+| 6 | Computed selector | Complete paired evidence, deterministic ties, explicit incomplete-evidence handling | 30/30 offline workshop episodes, 328 decisions, 506 independently checked physical steps; supplied/built choices equal |
+| 7 | Common phased scheduler | Native tests for simultaneous reports, absolute periodic cadence and running world clock | Implemented and tested, including expiry recovery and bounded zero-time replanning |
+| 8 | Attention/delay qualification world | Independent analytical/calendar checks against native execution | Native coupled one-job world qualified; not yet the coupled B2 workshop |
+| 9 | Offline four-clock comparison | Full grid and per-case trace, tuned periodic comparator, negative/tied regions | 7,488 native/reference comparisons passed; simple/model timers tied on all 1,152 development pairs |
+
+See the [first execution report](../results/architecture/PHASE_A_REPORT.md).
+The narrow engineering milestone is complete. Full Gate A is not declared closed:
+the complete ED1 live-query archive has not been replayed, and the phased
+scheduler has not yet replaced the legacy workshop's paused event-driven clock.
+
+### Immediate next implementation
+
+1. Couple the native B2 world, phased agent and action admission through ports.
+   Preserve technician ownership and locked completion times while computation
+   is pending. Add a typed-report boundary instead of leaking authoritative
+   world state to a future imperfect mapper.
+2. Reproduce the old free-attention, zero-delay, fully announced regime, then
+   add silent inspection-readiness notifications and charged wakes separately.
+3. Compare report-driven, tuned periodic, simple event/deadline timer and
+   model-derived timing with the same supplied action selector. Qualify against
+   the independent workshop oracle before interpreting headroom.
+4. Recover the ED1 query archive for the remaining archival Gate-A check. Freeze
+   a separate paid E1 protocol and high-effort price pilot only after these
+   offline checks. No paid experiment was run in this milestone.
 
 The timing microcase is an engineering qualification and sensitivity experiment.
 A model timer tying a simple deadline rule is expected to be possible and is a

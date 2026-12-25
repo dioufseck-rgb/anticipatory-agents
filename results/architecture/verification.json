@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-25",
+  "base_commit": "ec104f2351c0b72bd95c65b3047135554d1258bf",
+  "runtime_local_commit": "689ec437207da716d9b91fe70f9aec05c90a894b",
+  "runtime_published_commit": "5da1726449d8e52c124fbea8998e392ae584b158",
+  "runtime_tree": "cf64730972ef6393d3bc2ca0cd590f30781129bc",
+  "runtime_commit_note": "Local freeze and connected-GitHub publication have different commit metadata but exactly equal Git trees. Source hashes are recorded separately in each run.",
+  "baseline_tests": {
+    "passed": 85,
+    "subtests_passed": 6
+  },
+  "final_tests": {
+    "passed": 116,
+    "subtests_passed": 114,
+    "seconds": 25.56,
+    "command": ".venv-l1/bin/python -m pytest --import-mode=importlib tests/workshop_b2 tests/workshop_b2_use tests/experiment_design_ed1 tests/model_lifetime_l1 tests/situated_agent -q"
+  },
+  "test_collection_note": "The first combined invocation without --import-mode=importlib stopped at collection because two historical folders contain test_provider.py; importlib mode resolved this without changing historical code.",
+  "api_calls": 0,
+  "api_usd": 0,
+  "execution_notes": [
+    "A scratch workshop integration run was interrupted during coordination before the final freeze; it is not used as evidence. The retained workshop-001 run completed all assignments.",
+    "After both runs finished, documentation was corrected for expired-timer replanning, dependency instructions and clock trace identity. No runtime Python changed after the freeze.",
+    "Clock exports preserve within-component ordering. They do not reconstruct a total superdense ordering across components."
+  ],
+  "open_gate_items": [
+    "Full archived ED1 live-query replay",
+    "Phased scheduler connected to coupled B2 workshop",
+    "General typed-report adapter"
+  ]
+}

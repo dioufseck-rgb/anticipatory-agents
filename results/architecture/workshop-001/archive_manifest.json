@@ -1,0 +1,185 @@
+{
+  "encoding": "gzip of exact original JSON bytes",
+  "files": [
+    {
+      "original": "case-0-built.json",
+      "archive": "case-0-built.json.gz",
+      "uncompressed_sha256": "af7fab64b2069ea8d8dbee813fbf0ff2e9d616bea208d1e27a01787a4fa11bcc",
+      "uncompressed_bytes": 288209
+    },
+    {
+      "original": "case-0-supplied.json",
+      "archive": "case-0-supplied.json.gz",
+      "uncompressed_sha256": "51f45aa9b6a7b85cbe3ce30743ba68f25eda429311a643f68823ea4fbec3aff1",
+      "uncompressed_bytes": 284831
+    },
+    {
+      "original": "case-1-built.json",
+      "archive": "case-1-built.json.gz",
+      "uncompressed_sha256": "df2db830d1ae6409d735f022c68586981048c40b275bf1b7f0b6a89b3d46df47",
+      "uncompressed_bytes": 219228
+    },
+    {
+      "original": "case-1-supplied.json",
+      "archive": "case-1-supplied.json.gz",
+      "uncompressed_sha256": "c52af98c9c1bff277c52d6b006c44bb5e9af48a4f28bc59fb1dce0c5d384d3b9",
+      "uncompressed_bytes": 216181
+    },
+    {
+      "original": "case-10-built.json",
+      "archive": "case-10-built.json.gz",
+      "uncompressed_sha256": "cada1d9befe184f062a4fb92b8556f496df0719bcbb1c20e4b7a2400e6dbe08e",
+      "uncompressed_bytes": 291431
+    },
+    {
+      "original": "case-10-supplied.json",
+      "archive": "case-10-supplied.json.gz",
+      "uncompressed_sha256": "1bcb54fe57392a463f65ddfff571a124e30637d121322f76aa51383d2222576f",
+      "uncompressed_bytes": 287732
+    },
+    {
+      "original": "case-11-built.json",
+      "archive": "case-11-built.json.gz",
+      "uncompressed_sha256": "e7b54cf47adfc5c837617f85eb93e01e6a72fbaf18d87192c7b626abb9996133",
+      "uncompressed_bytes": 330177
+    },
+    {
+      "original": "case-11-supplied.json",
+      "archive": "case-11-supplied.json.gz",
+      "uncompressed_sha256": "11ac5aa08d84a87fc13ae4381fa6c8302384d549b99f714569fbe077675d8e2a",
+      "uncompressed_bytes": 325446
+    },
+    {
+      "original": "case-12-built.json",
+      "archive": "case-12-built.json.gz",
+      "uncompressed_sha256": "2476e836ef994509035cd8e4c28eaa3c493e8fc0923b58622e2920a5431f02ca",
+      "uncompressed_bytes": 295586
+    },
+    {
+      "original": "case-12-supplied.json",
+      "archive": "case-12-supplied.json.gz",
+      "uncompressed_sha256": "5863f428e9a0f988837d001378f87e082195953775e959feb6b566b46354960e",
+      "uncompressed_bytes": 291544
+    },
+    {
+      "original": "case-13-built.json",
+      "archive": "case-13-built.json.gz",
+      "uncompressed_sha256": "8449c19903b6ebc6c3f6dc7ea42edbd6568b93885d65124b89e3dfc2cbd0d39d",
+      "uncompressed_bytes": 284607
+    },
+    {
+      "original": "case-13-supplied.json",
+      "archive": "case-13-supplied.json.gz",
+      "uncompressed_sha256": "ac205a9cde21c8fcb9513d871270da8496b9f7f46d61bf22c6637ace1bbdee55",
+      "uncompressed_bytes": 280907
+    },
+    {
+      "original": "case-14-built.json",
+      "archive": "case-14-built.json.gz",
+      "uncompressed_sha256": "762f94058f5c33ae7232618c87032632404b71506609089b6ec636b33c5fcbe9",
+      "uncompressed_bytes": 312171
+    },
+    {
+      "original": "case-14-supplied.json",
+      "archive": "case-14-supplied.json.gz",
+      "uncompressed_sha256": "7c0680b8b45ea27fd92cfc6fb2b873c25e575faca4b01f19c2c819ab746b051c",
+      "uncompressed_bytes": 308127
+    },
+    {
+      "original": "case-2-built.json",
+      "archive": "case-2-built.json.gz",
+      "uncompressed_sha256": "84cd087e404bd1535f0eba109aa000cc8328f0b806429afc5f075988207d287f",
+      "uncompressed_bytes": 292208
+    },
+    {
+      "original": "case-2-supplied.json",
+      "archive": "case-2-supplied.json.gz",
+      "uncompressed_sha256": "258ab8de13db3174cd5b36148d90f3f3fbeb4d39eaf0c545d6810148865c40c9",
+      "uncompressed_bytes": 288503
+    },
+    {
+      "original": "case-3-built.json",
+      "archive": "case-3-built.json.gz",
+      "uncompressed_sha256": "5c5b17b9ee5cf558886d5df8a218eda0d149ab43c9e227e4402871dec7697766",
+      "uncompressed_bytes": 276180
+    },
+    {
+      "original": "case-3-supplied.json",
+      "archive": "case-3-supplied.json.gz",
+      "uncompressed_sha256": "17ee275b8db9e7050767ba637e45ad17651ff554ef735fe4da875b1753b361fa",
+      "uncompressed_bytes": 273137
+    },
+    {
+      "original": "case-4-built.json",
+      "archive": "case-4-built.json.gz",
+      "uncompressed_sha256": "6cff99b002ce35736078b892d0229a16a32dbd2779e00b58e56648233e93bb66",
+      "uncompressed_bytes": 288070
+    },
+    {
+      "original": "case-4-supplied.json",
+      "archive": "case-4-supplied.json.gz",
+      "uncompressed_sha256": "f0bcb50de8542c373ef06705db1a59016b3f0c666ec2b78b476507241e287035",
+      "uncompressed_bytes": 284698
+    },
+    {
+      "original": "case-5-built.json",
+      "archive": "case-5-built.json.gz",
+      "uncompressed_sha256": "9537b1a8d648a21603aeb49445108db1f19b7b5a0b8a1fb3f5840a7c0ebb2134",
+      "uncompressed_bytes": 326560
+    },
+    {
+      "original": "case-5-supplied.json",
+      "archive": "case-5-supplied.json.gz",
+      "uncompressed_sha256": "a06895d7dba599c4137f2aea89546059de7d1bfc3e1f0f99996aef12d068ee62",
+      "uncompressed_bytes": 322189
+    },
+    {
+      "original": "case-6-built.json",
+      "archive": "case-6-built.json.gz",
+      "uncompressed_sha256": "6271d07c19274b45bc88b3f622eb9cb0acc38300aa6636c5008842dfe6d4527d",
+      "uncompressed_bytes": 292072
+    },
+    {
+      "original": "case-6-supplied.json",
+      "archive": "case-6-supplied.json.gz",
+      "uncompressed_sha256": "143ef1c26597d9fa62b697d16639da8beb432cf9219c0851ce4c8469283c3023",
+      "uncompressed_bytes": 288360
+    },
+    {
+      "original": "case-7-built.json",
+      "archive": "case-7-built.json.gz",
+      "uncompressed_sha256": "58ecf65f05591ee28cbdbe7b27e69c56429827376094c52a3509f9d3237537b8",
+      "uncompressed_bytes": 219819
+    },
+    {
+      "original": "case-7-supplied.json",
+      "archive": "case-7-supplied.json.gz",
+      "uncompressed_sha256": "105c9a808f1d0ef18d45dacd8e0246b9ddaa329547e340e70c5acba527bee3a9",
+      "uncompressed_bytes": 216772
+    },
+    {
+      "original": "case-8-built.json",
+      "archive": "case-8-built.json.gz",
+      "uncompressed_sha256": "a76692954198870c98f23de02b8e872f46d726028b54cc0f9c566c26d85647c2",
+      "uncompressed_bytes": 328994
+    },
+    {
+      "original": "case-8-supplied.json",
+      "archive": "case-8-supplied.json.gz",
+      "uncompressed_sha256": "2ef99dbb3c0beecd1609b99b5d01483e3b2cf58529fa71a98f2f8dfa54d938f4",
+      "uncompressed_bytes": 324933
+    },
+    {
+      "original": "case-9-built.json",
+      "archive": "case-9-built.json.gz",
+      "uncompressed_sha256": "4d0ba6399ade74917c9e0dedf3393eb7c95dbab5f5430b68f5d9cf86e3b2ddc9",
+      "uncompressed_bytes": 239181
+    },
+    {
+      "original": "case-9-supplied.json",
+      "archive": "case-9-supplied.json.gz",
+      "uncompressed_sha256": "01dda618fdd7352dc87c2bc51e5044f1c28eb7e8421e21d3e41a9eddaa927aec",
+      "uncompressed_bytes": 235810
+    }
+  ]
+}

@@ -157,7 +157,9 @@ physical changes, before this scheduler is used with irreversible actions.
 | Simple timer | Install the supplied `timer(now, state)` result |
 
 If a proposed wake has already expired during deliberation, record it as expired
-instead of scheduling a negative time advance. An explicit `passivate` suppresses
+and request one immediate replan instead of a negative time advance. Repeated
+timer expiry at that same physical timestamp is deferred and logged, preventing
+an unbounded zero-time loop. An explicit `passivate` suppresses
 idle timers until a later report. New reports can wake every policy. None of
 these policies confers a different report channel or hidden world information.
 
@@ -238,6 +240,20 @@ The true world and a planning clone may use the same supplied implementation at
 this stage, but planning outcomes are separate from actual-world outcomes.
 Independent calendar/oracle checks remain evaluation-only. Model mismatch must
 be introduced explicitly before claiming robustness to a wrong mechanism.
+
+### Trace identity in the clock qualification
+
+Clock exports use the common `TraceRow` shape, but their `snapshot_id` identifies
+the case's initial parameters, not a hash of each evolving state. Model identity
+is `clock-preparation-v1`; exact source hashes are in the run manifest. Each row
+retains a component-local sequence. Neither sorting by physical time nor the
+shared trace shape establishes a total causal order across zero-time microsteps.
+Proposal decision numbers link emitted proposals to world admission records.
+
+The typed `Report` contract uses `observed_at`/`received_at`; the scheduler's
+callback dictionaries use `event_time`/`received_time`. A general typed-report
+adapter and a full epistemic mapper remain integration work. Clock report-count
+versioning is qualified only for its lossless, single-source report channel.
 
 ## 6. Predictions, revisions and future interfaces
 

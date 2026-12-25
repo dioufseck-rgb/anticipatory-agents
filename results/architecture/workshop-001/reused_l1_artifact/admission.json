@@ -1,0 +1,66 @@
+{
+  "source_sha256": "afd642674e043533d27b8d0ec732f68962f0d8e0e96bb89eb1444a5865f11e11",
+  "origin": "supplied",
+  "build_receipt": null,
+  "source_review": {
+    "source_sha256": "afd642674e043533d27b8d0ec732f68962f0d8e0e96bb89eb1444a5865f11e11",
+    "safe_to_execute": true,
+    "transition_derived": true,
+    "reviewer": "Codex source inspection 2026-12-25",
+    "notes": "Constructor copies snapshot and scenario inputs. intTransition applies legal actions and advances to endogenous completion/barrier; helper methods invoked by transitions derive phases and resource release. No schedule precomputation, hidden evaluator imports, filesystem, network, environment access or subprocesses. Autonomous atomic DEVS with empty ports; no external event stream. All simultaneous completion indices processed in one transition. Exported advance is not the metered execution entry point. Candidate consumes one transition for immediate commit/barrier, while reference consumes two; work-budget comparability must be reported.",
+    "review_seconds": 40.43206453323364
+  },
+  "status": "admitted",
+  "behavioral": {
+    "pass": true,
+    "checks": [
+      {
+        "name": "setup",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "technician_exclusion",
+        "pass": true,
+        "error": "ValueError"
+      },
+      {
+        "name": "processing_retains_machine",
+        "pass": true,
+        "error": "ValueError"
+      },
+      {
+        "name": "unreleased",
+        "pass": true,
+        "error": "ValueError"
+      },
+      {
+        "name": "mid_processing",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "simultaneous_completions",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "inspection_failure",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "successful_release",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "inspection_prerequisite",
+        "pass": true,
+        "error": "ValueError"
+      }
+    ]
+  },
+  "scope": "B2 stable mechanism; public behavioral checks plus source-review attestation",
+  "validation_seconds": 0.011687993000123242
+}
