@@ -1,0 +1,177 @@
+{
+  "api_calls": 0,
+  "api_usd": 0,
+  "computed_diagnostics": 4,
+  "elapsed_seconds": 192.49515996400078,
+  "legacy_parity_cases": 12,
+  "model_simple_pairs": [
+    {
+      "attention": 0.0,
+      "delay": 0.0,
+      "losses": 0,
+      "mean_difference": 0.0,
+      "notify": "all",
+      "ties": 12,
+      "wins": 0
+    },
+    {
+      "attention": 0.0,
+      "delay": 0.5,
+      "losses": 0,
+      "mean_difference": 0.0,
+      "notify": "all",
+      "ties": 12,
+      "wins": 0
+    },
+    {
+      "attention": 0.0,
+      "delay": 2.0,
+      "losses": 1,
+      "mean_difference": -0.4166666666666667,
+      "notify": "all",
+      "ties": 10,
+      "wins": 1
+    },
+    {
+      "attention": 0.1,
+      "delay": 0.0,
+      "losses": 0,
+      "mean_difference": 0.0,
+      "notify": "all",
+      "ties": 12,
+      "wins": 0
+    },
+    {
+      "attention": 0.1,
+      "delay": 0.5,
+      "losses": 0,
+      "mean_difference": -0.04166666666666726,
+      "notify": "all",
+      "ties": 9,
+      "wins": 3
+    },
+    {
+      "attention": 0.1,
+      "delay": 2.0,
+      "losses": 1,
+      "mean_difference": -0.4250000000000001,
+      "notify": "all",
+      "ties": 10,
+      "wins": 1
+    },
+    {
+      "attention": 1.0,
+      "delay": 0.0,
+      "losses": 0,
+      "mean_difference": 0.0,
+      "notify": "all",
+      "ties": 12,
+      "wins": 0
+    },
+    {
+      "attention": 1.0,
+      "delay": 0.5,
+      "losses": 0,
+      "mean_difference": -0.4166666666666667,
+      "notify": "all",
+      "ties": 9,
+      "wins": 3
+    },
+    {
+      "attention": 1.0,
+      "delay": 2.0,
+      "losses": 1,
+      "mean_difference": -0.5,
+      "notify": "all",
+      "ties": 10,
+      "wins": 1
+    },
+    {
+      "attention": 0.0,
+      "delay": 0.0,
+      "losses": 0,
+      "mean_difference": 0.0,
+      "notify": "readiness_silent",
+      "ties": 12,
+      "wins": 0
+    },
+    {
+      "attention": 0.0,
+      "delay": 0.5,
+      "losses": 0,
+      "mean_difference": 0.0,
+      "notify": "readiness_silent",
+      "ties": 12,
+      "wins": 0
+    },
+    {
+      "attention": 0.0,
+      "delay": 2.0,
+      "losses": 1,
+      "mean_difference": -0.4166666666666667,
+      "notify": "readiness_silent",
+      "ties": 10,
+      "wins": 1
+    },
+    {
+      "attention": 0.1,
+      "delay": 0.0,
+      "losses": 0,
+      "mean_difference": -0.1666666666666671,
+      "notify": "readiness_silent",
+      "ties": 3,
+      "wins": 9
+    },
+    {
+      "attention": 0.1,
+      "delay": 0.5,
+      "losses": 0,
+      "mean_difference": -0.16666666666666666,
+      "notify": "readiness_silent",
+      "ties": 3,
+      "wins": 9
+    },
+    {
+      "attention": 0.1,
+      "delay": 2.0,
+      "losses": 1,
+      "mean_difference": -0.4250000000000001,
+      "notify": "readiness_silent",
+      "ties": 10,
+      "wins": 1
+    },
+    {
+      "attention": 1.0,
+      "delay": 0.0,
+      "losses": 0,
+      "mean_difference": -1.6666666666666667,
+      "notify": "readiness_silent",
+      "ties": 3,
+      "wins": 9
+    },
+    {
+      "attention": 1.0,
+      "delay": 0.5,
+      "losses": 0,
+      "mean_difference": -1.6666666666666667,
+      "notify": "readiness_silent",
+      "ties": 3,
+      "wins": 9
+    },
+    {
+      "attention": 1.0,
+      "delay": 2.0,
+      "losses": 1,
+      "mean_difference": -0.5,
+      "notify": "readiness_silent",
+      "ties": 10,
+      "wins": 1
+    }
+  ],
+  "physical_records_checked": 49405,
+  "primary_assignments": 1440,
+  "retained_assignments": 1456,
+  "source_hashes_unchanged": true,
+  "status": "passed",
+  "unique_traces": 514
+}

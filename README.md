@@ -9,6 +9,9 @@ the agent deliberates, with independent physical and information-timing audits.
 The [workshop clock protocol](docs/C2_WORKSHOP_CLOCK_PROTOCOL.md) isolates four
 timing policies with a shared supplied action rule. Live model maintenance
 remains a subsequent milestone.
+The [completed clock findings](results/architecture/WORKSHOP_CLOCK_REPORT.md)
+retain 1,456 offline assignments: proactive timers reduce delay-related loss,
+while the strong simple timer captures nearly all operating gains.
 
 **B2 Use screening:** [standalone OpenAI runner](studies/workshop_b2_use/README.md).
 Python standard library only; defaults to `gpt-5.4-2026-03-05`. This separate

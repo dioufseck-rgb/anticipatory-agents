@@ -48,6 +48,7 @@ python -m studies.situated_agent.replay --out results/architecture/parity-local.
 python -m studies.situated_agent.workshop_run --out results/architecture/workshop-local
 python -m studies.situated_agent.clock_experiment --out results/architecture/clock-local
 python -m studies.situated_agent.workshop_clock_experiment --out results/architecture/workshop-clock-local
+python scripts/audit_workshop_clock_archive.py results/architecture/workshop-clock-local
 ```
 
 The same `python -m` commands run in Windows PowerShell; Docker and an API key
@@ -78,3 +79,7 @@ the later experiments on mapping, evaluation, repair and construction.
 The [workshop protocol](../../docs/C2_WORKSHOP_CLOCK_PROTOCOL.md) and
 [workshop DEVS specification](../../docs/WORKSHOP_CLOCK_SPEC.md) define the
 running-clock experiment, its strong simple-timer baseline and failure accounting.
+The [retained workshop results](../../results/architecture/workshop-clock-001/REPORT.md)
+cover all 1,456 assignments. The archive verifier checks their exact trace hashes,
+physical evolution, costs, tuning choices and summary tables without new policy
+evaluation or API calls.

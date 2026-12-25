@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-25",
+  "kind": "captured_terminal_result_transcription",
+  "scope": "Transcription of the previously captured terminal test result; no fresh test run was performed to create this record.",
+  "command": ".venv-l1/bin/python -m pytest --import-mode=importlib tests/workshop_b2 tests/workshop_b2_use tests/experiment_design_ed1 tests/model_lifetime_l1 tests/situated_agent -q",
+  "exit_code": 0,
+  "passed": 148,
+  "subtests_passed": 133,
+  "reported_seconds": 29.94,
+  "warning_count": 1,
+  "warnings": [
+    {
+      "category": "PytestRemovedIn10Warning",
+      "source": "external anyio pytest plugin",
+      "count": 1
+    }
+  ],
+  "associated_implementation_commit": "4251e64928b2002c664769f151eb8e8f83f83997",
+  "commit_scope": "Associated published implementation/source-freeze commit; this field does not assert the exact test-time HEAD.",
+  "report": "results/architecture/WORKSHOP_CLOCK_REPORT.md",
+  "api_calls": 0
+}

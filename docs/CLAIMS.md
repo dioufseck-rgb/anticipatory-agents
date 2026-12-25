@@ -42,12 +42,14 @@ free-notification, paused-deliberation harness does not isolate C2.
 | ED1 experiment design | The LLM requested valid and targeted experiments, but adaptive design added little here at substantially greater API cost. | That live experiment design is economically valuable, or that the skill is unnecessary in other settings. |
 | B1 and L1 builds | Four behaviorally admitted predictors from complete descriptions. B1 build 1 and the L1 build derive dynamics inside native DEVS transitions. | Four independent mechanistic DEVS syntheses: B1 builds 2 and 3 calculate schedules before DEVS execution and replay them. Their replay networks can be valid DEVS while supporting a different construction claim. |
 | L1 reuse | One admitted dynamics core assisted 33 decisions over three fresh operations without rebuilding and matched 890 withheld transition checks. | General build reliability; maintenance of changing laws; API-dollar break-even. Supplied and built arms received unequal completed planning futures under a transition cap. |
+| C2-WORKSHOP-0 | The native workshop advances during deliberation. On 12 development cases, full reporting and delay 0.5, both proactive timers lowered mean operating loss from 42.083 to 30.125 versus report-driven control. At delay 2 the model timer averaged 79.750 versus 80.167 for the simple timer: one case won, one lost, ten tied. | Broad superiority of model-derived timing; a learned self-model; optimal scheduling; an LLM benefit. All arms use a supplied action rule and known fixed delay. The exact timing headroom gate remains open. |
 | Earlier timing battery | The program summary reports 96% of available gain versus 78% for a self-timed prose agent, with one pass criterion missed. | C2 in the current workshop. Link and independently verify the evidence archive before publication. |
 | Announced-notice v0.5 result | The proposed plan reports 48/48 classifications and a small repair test. | Verified workshop evidence on this branch. Archive identification and verification remain pending; unrelated `docs/V05_*` files must not be used as its backing. |
 
 Sources: [ED1 development report](../results/ed1/live/development-001/REPORT.md),
 [B1 source qualification](../results/model_build_b1/live/B1_Pilot_Report.md),
-[L1 development report](../results/l1/live-001/REPORT.md).
+[L1 development report](../results/l1/live-001/REPORT.md),
+[workshop clock probe](../results/architecture/workshop-clock-001/REPORT.md).
 
 ## Experiments and pass criteria to freeze before paid runs
 
@@ -94,7 +96,10 @@ protocol, actual sample-size justification and sealed evaluation assignments.
 ## Current implementation boundary
 
 Phase A introduces supplied contracts, adapters, a computed selector and a native
-clock qualification harness. It does not make the mapper, evaluator, builder or
+clock qualification harness. The subsequent workshop integration runs the world
+during deliberation, supplies clean typed reports and stops projections at unseen
+inspection outcomes. All 1,456 retained assignments passed independent physical,
+information-timing and norm audits. It does not make the mapper, evaluator, builder or
 maintainer live. Schema metadata can grow at the interface level; executable
 structural migration is not implemented merely by declaring that interface.
 

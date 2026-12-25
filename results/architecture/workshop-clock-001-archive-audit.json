@@ -1,0 +1,18 @@
+{
+  "api_calls": 0,
+  "archive": "/workspace/scratch/853e0884d046/repo/results/architecture/workshop-clock-001",
+  "committed_actions_verified": 16063,
+  "first_inspection_results_verified": 6815,
+  "journal_equivalent": true,
+  "paired_comparisons_recomputed": 18,
+  "physical_records_verified": 49405,
+  "physical_transitions_verified": 33342,
+  "planned_assignment_coverage_exact": true,
+  "retained_assignments_verified": 1456,
+  "scope": "offline archive verification; no new policy evaluation or LLM calls",
+  "source_hashes_verified": 28,
+  "status": "passed",
+  "summary_rows_recomputed": 72,
+  "tuning_selections_verified": 18,
+  "unique_trace_hashes_verified": 514
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "case_index": 0,
+    "legacy_parity": {
+      "both_complete": true,
+      "commitment_schedule_equal": true,
+      "completion_state_equal": true,
+      "legacy_cost": 3.0,
+      "legacy_final_time": 21.0,
+      "matches_legacy": true,
+      "new_cost": 3.0,
+      "new_final_time": 21.0,
+      "records_checked": 29
+    },
+    "model_decisions": 29,
+    "operating_cost": 3.0,
+    "policy": "reactive",
+    "rejected_actions": 0,
+    "simulation_queries": 11,
+    "status": "completed",
+    "wakeups": 29
+  },
+  {
+    "case_index": 0,
+    "model_decisions": 29,
+    "operating_cost": 3.0,
+    "policy": "model_timed",
+    "rejected_actions": 0,
+    "simulation_queries": 11,
+    "status": "completed",
+    "wakeups": 30
+  },
+  {
+    "case_index": 1,
+    "legacy_parity": {
+      "both_complete": true,
+      "commitment_schedule_equal": true,
+      "completion_state_equal": true,
+      "legacy_cost": 26.0,
+      "legacy_final_time": 25.0,
+      "matches_legacy": true,
+      "new_cost": 26.0,
+      "new_final_time": 25.0,
+      "records_checked": 27
+    },
+    "model_decisions": 27,
+    "operating_cost": 26.0,
+    "policy": "reactive",
+    "rejected_actions": 0,
+    "simulation_queries": 11,
+    "status": "completed",
+    "wakeups": 27
+  },
+  {
+    "case_index": 1,
+    "model_decisions": 27,
+    "operating_cost": 26.0,
+    "policy": "model_timed",
+    "rejected_actions": 0,
+    "simulation_queries": 11,
+    "status": "completed",
+    "wakeups": 28
+  }
+]

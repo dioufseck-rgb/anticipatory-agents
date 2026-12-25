@@ -1,0 +1,470 @@
+[
+  {
+    "scores": [
+      {
+        "mean_cost": 16.875,
+        "mean_wakes": 65.375,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 16.875,
+        "mean_wakes": 39,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 16.875,
+        "mean_wakes": 34.75,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 16.875,
+        "mean_wakes": 32,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 4.0,
+    "setting": "all/c0/d0"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 30.5625,
+        "mean_wakes": 38.125,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 29.875,
+        "mean_wakes": 34.875,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 30.75,
+        "mean_wakes": 31.5,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 31.75,
+        "mean_wakes": 30.125,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 1.0,
+    "setting": "all/c0/d0.5"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 87.9375,
+        "mean_wakes": 20.5,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 85.75,
+        "mean_wakes": 20.125,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 85.5,
+        "mean_wakes": 20,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 86.875,
+        "mean_wakes": 19.75,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 2.0,
+    "setting": "all/c0/d2"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 23.4125,
+        "mean_wakes": 65.375,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 20.775,
+        "mean_wakes": 39,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 20.35,
+        "mean_wakes": 34.75,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 20.075,
+        "mean_wakes": 32,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 4.0,
+    "setting": "all/c0.1/d0"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 34.375,
+        "mean_wakes": 38.125,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 33.3625,
+        "mean_wakes": 34.875,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 33.9,
+        "mean_wakes": 31.5,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 34.762499999999996,
+        "mean_wakes": 30.125,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 1.0,
+    "setting": "all/c0.1/d0.5"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 89.9875,
+        "mean_wakes": 20.5,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 87.7625,
+        "mean_wakes": 20.125,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 87.5,
+        "mean_wakes": 20,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 88.85,
+        "mean_wakes": 19.75,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 2.0,
+    "setting": "all/c0.1/d2"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 82.25,
+        "mean_wakes": 65.375,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 55.875,
+        "mean_wakes": 39,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 51.625,
+        "mean_wakes": 34.75,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 48.875,
+        "mean_wakes": 32,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 4.0,
+    "setting": "all/c1/d0"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 68.6875,
+        "mean_wakes": 38.125,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 64.75,
+        "mean_wakes": 34.875,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 62.25,
+        "mean_wakes": 31.5,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 61.875,
+        "mean_wakes": 30.125,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 4.0,
+    "setting": "all/c1/d0.5"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 108.4375,
+        "mean_wakes": 20.5,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 105.875,
+        "mean_wakes": 20.125,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 105.5,
+        "mean_wakes": 20,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 106.625,
+        "mean_wakes": 19.75,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 2.0,
+    "setting": "all/c1/d2"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 16.875,
+        "mean_wakes": 65.375,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 16.875,
+        "mean_wakes": 39,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 21.0,
+        "mean_wakes": 32.375,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 24.25,
+        "mean_wakes": 29.125,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 1.0,
+    "setting": "readiness_silent/c0/d0"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 30.5625,
+        "mean_wakes": 38.125,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 29.8125,
+        "mean_wakes": 34.5,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 34.8125,
+        "mean_wakes": 31,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 42.3125,
+        "mean_wakes": 29.5,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 1.0,
+    "setting": "readiness_silent/c0/d0.5"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 87.9375,
+        "mean_wakes": 20.5,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 85.75,
+        "mean_wakes": 20.125,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 86.75,
+        "mean_wakes": 19.875,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 94.5,
+        "mean_wakes": 19.75,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 1.0,
+    "setting": "readiness_silent/c0/d2"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 23.4125,
+        "mean_wakes": 65.375,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 20.775,
+        "mean_wakes": 39,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 24.2375,
+        "mean_wakes": 32.375,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 27.1625,
+        "mean_wakes": 29.125,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 1.0,
+    "setting": "readiness_silent/c0.1/d0"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 34.375,
+        "mean_wakes": 38.125,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 33.2625,
+        "mean_wakes": 34.5,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 37.9125,
+        "mean_wakes": 31,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 45.262499999999996,
+        "mean_wakes": 29.5,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 1.0,
+    "setting": "readiness_silent/c0.1/d0.5"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 89.9875,
+        "mean_wakes": 20.5,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 87.7625,
+        "mean_wakes": 20.125,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 88.7375,
+        "mean_wakes": 19.875,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 96.475,
+        "mean_wakes": 19.75,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 1.0,
+    "setting": "readiness_silent/c0.1/d2"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 82.25,
+        "mean_wakes": 65.375,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 55.875,
+        "mean_wakes": 39,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 53.375,
+        "mean_wakes": 32.375,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 53.375,
+        "mean_wakes": 29.125,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 4.0,
+    "setting": "readiness_silent/c1/d0"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 68.6875,
+        "mean_wakes": 38.125,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 64.3125,
+        "mean_wakes": 34.5,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 65.8125,
+        "mean_wakes": 31,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 71.8125,
+        "mean_wakes": 29.5,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 1.0,
+    "setting": "readiness_silent/c1/d0.5"
+  },
+  {
+    "scores": [
+      {
+        "mean_cost": 108.4375,
+        "mean_wakes": 20.5,
+        "period": 0.5
+      },
+      {
+        "mean_cost": 105.875,
+        "mean_wakes": 20.125,
+        "period": 1.0
+      },
+      {
+        "mean_cost": 106.625,
+        "mean_wakes": 19.875,
+        "period": 2.0
+      },
+      {
+        "mean_cost": 114.25,
+        "mean_wakes": 19.75,
+        "period": 4.0
+      }
+    ],
+    "selected_period": 1.0,
+    "setting": "readiness_silent/c1/d2"
+  }
+]
