@@ -16,6 +16,11 @@ htmlcov/
 /runs/b1/
 /runs/b2/
 .venv-b1/
+.venv-ed1/
+
+# ED1 detailed records are archived losslessly as .json.gz.
+/results/ed1/offline/fixed_experiments.json
+/results/ed1/offline/conditional_example.json
 
 # Stored losslessly as .json.gz; restore before checking the scientific freeze.
 /results/v019/baseline_preflight.json

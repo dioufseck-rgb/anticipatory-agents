@@ -1,6 +1,12 @@
 # ED1: Designing experiments for an anticipatory agent
 
-24 December 2026. Draft protocol v0.1. Proposed engineering defaults; not preregistered, implemented or evaluated.
+24 December 2026. Draft protocol v0.1 with an offline implementation addendum. Proposed engineering defaults; not preregistered and no live ED1 evaluation.
+
+Implementation update: the native query service, fixed continuation adapter,
+shared work/round limits and balanced fixed experiments are implemented in
+[`studies/experiment_design_ed1`](studies/experiment_design_ed1/README.md).
+See the [offline qualification](results/ed1/offline/REPORT.md). The adaptive
+LLM designer, common selector and live closed-loop study remain to be built.
 
 ## 1. Research question and scope
 
@@ -72,7 +78,7 @@ The adjacent ED1_EXPERIMENT_CONTRACT.schema.json describes the request shape. Ea
 - The explicitly declared continuation policy.
 - A horizon in future event epochs or until all jobs finish.
 - The number of paired stochastic replications.
-- Requested outputs and whether another investigation is contemplated.
+- Requested outputs. Whether to investigate again is a later designer decision within the remaining round budget.
 
 The norm stays fixed: total weighted tardiness. The designer cannot change the objective to make its preferred action look attractive.
 
@@ -199,4 +205,7 @@ Build: replace the supplied model with an independently constructed model while 
 
 Maintain: introduce parameter drift and then a missing structural prerequisite. Test whether the agent designs a discriminating experiment, distinguishes noise from misspecification, and admits a repair while preserving active commitments.
 
-Status: specification only. No ED1 implementation, qualification, live LLM calls or findings are claimed.
+Status: executable query layer and fixed procedure qualified offline. No live
+ED1 LLM calls, agent-designed experiments or operational superiority are claimed.
+The offline cases and conditional example are development diagnostics, not
+preregistered or confirmatory evidence.
