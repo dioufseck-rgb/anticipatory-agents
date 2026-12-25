@@ -133,6 +133,10 @@ class JournaledProvider:
                 'active_provider_seconds': sum(r.get('active_seconds', 0) for r in rows)}
 
     def _reservation(self, call):
+        if self.backend.live and 'json' not in canonical(call.payload).lower():
+            # Responses JSON mode validates input, not top-level instructions.
+            # Fail locally before journaling a submission or sending a POST.
+            raise EpisodeFailure('json_mode_requires_json_in_input')
         size = len(call.system.encode('utf-8')) + len(canonical(call.payload).encode('utf-8'))
         if size > self.max_input_bytes:
             raise EpisodeFailure('input_byte_limit')
@@ -273,6 +277,7 @@ class OpenAIBackend:
             model=call.model, instructions=call.system, input=canonical(call.payload),
             reasoning={'effort': call.reasoning}, max_output_tokens=call.max_output_tokens,
             text={'format': {'type': 'json_object'}}, store=True, background=True,
+            service_tier='default',
         )
         return self.normalize(response)
 

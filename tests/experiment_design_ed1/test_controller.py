@@ -56,6 +56,7 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(selectors[0].payload['experiments'], [])
         self.assertTrue(selectors[1].payload['experiments'])
         self.assertEqual(selectors[2].payload['experiments'], [])
+        self.assertTrue(all(c.payload['response_format'] == 'JSON object' for c in selectors))
         self.assertEqual([len(p.calls) for p in providers], [1, 1, 2])
 
     def test_designer_gets_results_then_stops_without_advising_selector(self):

@@ -37,7 +37,7 @@ class FakeBackend:
 
 
 def call(payload=None):
-    return Call('selector', 'configured-model', 'low', 128, 'Return JSON only.', payload or {'state': 'visible'})
+    return Call('selector', 'configured-model', 'low', 128, 'Return JSON only.', payload or {'state': 'visible', 'response_format': 'JSON'})
 
 
 class ProviderTests(unittest.TestCase):
@@ -174,6 +174,15 @@ class ProviderTests(unittest.TestCase):
             p.complete('x', call())
         self.assertEqual(backend.posts, 0)
 
+    def test_json_mode_requires_json_in_input_before_submission(self):
+        backend = FakeBackend([])
+        backend.live = True
+        p = self.provider(backend, prices={'input': 2, 'cached_input': .2, 'output': 8}, max_usd=.1)
+        with self.assertRaisesRegex(EpisodeFailure, 'json_mode_requires_json_in_input'):
+            p.complete('x', call({'state': 'visible'}))
+        self.assertEqual(backend.posts, 0)
+        self.assertEqual(p.records(), [])
+
     def test_openai_adapter_background_store_and_no_raw_reasoning_persistence(self):
         class Responses:
             def create(self, **kwargs):
@@ -186,6 +195,7 @@ class ProviderTests(unittest.TestCase):
         p.complete('x', call())
         self.assertTrue(responses.kwargs['store'])
         self.assertTrue(responses.kwargs['background'])
+        self.assertEqual(responses.kwargs['service_tier'], 'default')
         self.assertEqual(responses.kwargs['reasoning'], {'effort': 'low'})
         self.assertNotIn('PRIVATE_CANARY', json.dumps(p.records()))
         with self.assertRaises(ValueError):

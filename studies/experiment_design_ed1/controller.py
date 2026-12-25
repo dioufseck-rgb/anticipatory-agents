@@ -11,7 +11,7 @@ from .policy import legal_actions
 from .provider import Call, EpisodeFailure, canonical
 from .service import ExperimentService, SCHEMA, fixed_experiments
 
-PROMPT_VERSION = 'ed1-controller-v1'
+PROMPT_VERSION = 'ed1-controller-v2'
 MODEL = 'gpt-5.4-2026-03-05'
 
 WORLD = """Run a two-machine workshop with one shared technician. Minimize total
@@ -100,7 +100,7 @@ def public_evidence(ledger):
 
 
 def public_context(service, worksheet, observations):
-    return {'prompt_version': PROMPT_VERSION, 'current_state': service.snapshot,
+    return {'prompt_version': PROMPT_VERSION, 'response_format': 'JSON object', 'current_state': service.snapshot,
             'snapshot_id': service.snapshot_id, 'model_version': service.model_version,
             'failure_probability': service.failure_probability,
             'legal_actions': list(legal_actions(service.snapshot)),
