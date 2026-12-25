@@ -49,3 +49,10 @@ as independent cases or subtract realized loss from an expected optimum.
 Raw live API journals remain local under the existing publication boundary.
 Only source, aggregate results and audit conclusions may be published without
 further authorization.
+
+## Completed execution
+
+All nine new assignments completed with 148 calls and no failures. Additional
+usage-priced cost was $4.717875; combined with the high baseline, $8.0753875.
+The independent audit passed. See the [completed comparison](../results/e1-matched-calibration/LIVE_COMPARISON_SUMMARY.md)
+for decision quality, time, cost and experiment-design findings.

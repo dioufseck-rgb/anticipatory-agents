@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "issues": [],
+  "assigned": 9,
+  "status_counts": {
+    "completed": 9
+  },
+  "source_hashes_match": {
+    "scripts/run_e1_matched_live.py": true,
+    "studies/experiment_design_ed1/__init__.py": true,
+    "studies/experiment_design_ed1/controller.py": true,
+    "studies/experiment_design_ed1/evaluate.py": true,
+    "studies/experiment_design_ed1/policy.py": true,
+    "studies/experiment_design_ed1/provider.py": true,
+    "studies/experiment_design_ed1/qualify.py": true,
+    "studies/experiment_design_ed1/run.py": true,
+    "studies/experiment_design_ed1/service.py": true,
+    "studies/workshop_b2/__init__.py": true,
+    "studies/workshop_b2/__main__.py": true,
+    "studies/workshop_b2/build.py": true,
+    "studies/workshop_b2/candidate.py": true,
+    "studies/workshop_b2/oracle.py": true,
+    "studies/workshop_b2/preflight.py": true,
+    "studies/workshop_b2/reference.py": true,
+    "studies/workshop_b2/runtime.py": true,
+    "studies/workshop_b2/spec.py": true,
+    "studies/workshop_b2/transport.py": true,
+    "studies/workshop_b2/tree.py": true,
+    "studies/workshop_b2/validation.py": true,
+    "studies/workshop_b2/worker.py": true
+  },
+  "checks": {
+    "independent_calendar_steps": 154,
+    "high_baseline_calendar_steps": 50,
+    "replayed_calls": 148,
+    "replayed_query_ledger_entries": 66,
+    "privately_scored_choices": 97
+  },
+  "call_status_counts": {
+    "completed": 148
+  },
+  "usage_tokens": {
+    "cached_input": 0,
+    "input": 1406172,
+    "output": 80163
+  },
+  "usage_priced_usd": 4.717875,
+  "unknown_usage_reserved_usd": 0.0,
+  "combined_with_high_usd": 8.0753875,
+  "api_wait_polling_seconds": 1540.8044423139818,
+  "arms": {
+    "D": {
+      "assigned": 3,
+      "status_counts": {
+        "completed": 3
+      },
+      "completed": 3,
+      "mean_realized_cost": 25.0,
+      "mean_pathwise_action_regret": 7.02313333333333,
+      "api_usd": 0.6953875,
+      "api_calls": 33,
+      "episode_wall_seconds": 626.9466951720005,
+      "optimal_choices": 29,
+      "chosen_count": 33,
+      "native_simulator_calls": 0,
+      "designer_calls": 0
+    },
+    "F": {
+      "assigned": 3,
+      "status_counts": {
+        "completed": 3
+      },
+      "completed": 3,
+      "mean_realized_cost": 20.333333333333332,
+      "mean_pathwise_action_regret": 0.9736333333333332,
+      "api_usd": 0.655285,
+      "api_calls": 32,
+      "episode_wall_seconds": 293.7707919960012,
+      "optimal_choices": 30,
+      "chosen_count": 32,
+      "native_simulator_calls": 9425,
+      "designer_calls": 0
+    },
+    "A": {
+      "assigned": 3,
+      "status_counts": {
+        "completed": 3
+      },
+      "completed": 3,
+      "mean_realized_cost": 20.333333333333332,
+      "mean_pathwise_action_regret": 0.9736333333333332,
+      "api_usd": 3.3672025000000003,
+      "api_calls": 83,
+      "episode_wall_seconds": 658.7756624640006,
+      "optimal_choices": 30,
+      "chosen_count": 32,
+      "native_simulator_calls": 9257,
+      "designer_calls": 51
+    }
+  },
+  "high_baseline": {
+    "count": 3,
+    "mean_api_usd": 1.1191708333333334,
+    "mean_episode_wall_seconds": 935.671850161,
+    "mean_realized_terminal_cost": 18.0,
+    "mean_pathwise_action_regret_sum": 0.22603333333333295,
+    "valid_choices": 31,
+    "optimal_choices": 30
+  },
+  "limitations": [
+    "Three previously observed calibration cases, not a confirmation study.",
+    "All clocks pause during API calls; measured times include retrieval and polling.",
+    "Pathwise action regret is not exact expected whole-policy regret.",
+    "Query replay reuses the frozen model service; independent calendar replay verifies actual physical transitions.",
+    "Cost uses returned token usage and the recorded quote, not billing invoices."
+  ],
+  "runtime_versions": {
+    "python": "3.12.16",
+    "pypdevs": "2.4.2",
+    "openai": "3.76.1"
+  },
+  "scope": "Aggregate audit result. Detailed journals, outputs and physical traces remain in the local live archive."
+}
