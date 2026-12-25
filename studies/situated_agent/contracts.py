@@ -5,6 +5,8 @@ these contracts are serialization records, not a security/immutability sandbox.
 """
 from dataclasses import dataclass, field
 from typing import Any, Mapping, Protocol, runtime_checkable
+from copy import deepcopy
+from math import isfinite
 
 
 @dataclass(frozen=True)
@@ -16,6 +18,25 @@ class Report:
     kind: str
     payload: Mapping[str, Any] = field(default_factory=dict)
     retracts: tuple[str, ...] = ()
+
+
+def report_to_scheduler(report: Report, *, sequence: int) -> dict:
+    """Explicit bridge from typed observation times to the DEVS report port.
+
+    This preserves provenance and retraction references; it does not reconcile
+    conflicting evidence or promote report contents to verified physical state.
+    """
+    if not isinstance(report, Report) or type(sequence) is not int or sequence <= 0:
+        raise ValueError('typed report and positive source sequence required')
+    for value in (report.observed_at, report.received_at):
+        if type(value) not in (int, float) or not isfinite(value) or value < 0:
+            raise ValueError('report times must be finite and nonnegative')
+    if report.observed_at > report.received_at:
+        raise ValueError('observation cannot follow report receipt')
+    return {'report_id': report.report_id, 'kind': report.kind, 'source': report.source,
+            'event_time': report.observed_at, 'received_time': report.received_at,
+            'sequence': sequence, 'values': deepcopy(dict(report.payload)),
+            'retracts': list(report.retracts)}
 
 
 @dataclass(frozen=True)

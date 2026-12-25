@@ -4,9 +4,11 @@
 [DEVS specification](docs/AGENT_DEVS_SPEC.md), and
 [offline architecture runners](studies/situated_agent/README.md).
 The architecture branch adds complete-pair computed decisions, reusable model
-adapters and a native phased scheduler. The first timing experiment is an
-offline qualification; model maintenance and the coupled-workshop clock study
-remain subsequent milestones.
+adapters and a native phased scheduler. The coupled workshop now advances while
+the agent deliberates, with independent physical and information-timing audits.
+The [workshop clock protocol](docs/C2_WORKSHOP_CLOCK_PROTOCOL.md) isolates four
+timing policies with a shared supplied action rule. Live model maintenance
+remains a subsequent milestone.
 
 **B2 Use screening:** [standalone OpenAI runner](studies/workshop_b2_use/README.md).
 Python standard library only; defaults to `gpt-5.4-2026-03-05`. This separate

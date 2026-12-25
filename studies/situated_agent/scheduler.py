@@ -34,7 +34,7 @@ from pypdevs.DEVS import AtomicDEVS
 class PhasedAgent(AtomicDEVS):
     def __init__(self, *, assimilate, decide, initial_state=None,
                  wake_policy='reactive', period=None, initial_wake=0,
-                 delay=0, timer=None, revalidate=None, name='situated_agent'):
+                 delay=0, timer=None, revalidate=None, settle_reports=False, name='situated_agent'):
         super().__init__(name)
         if wake_policy not in ('reactive', 'periodic', 'model_timed', 'rule_timer'):
             raise ValueError('unknown wake policy')
@@ -49,6 +49,9 @@ class PhasedAgent(AtomicDEVS):
         self.assimilate, self.decide = assimilate, decide
         self.delay, self.timer, self.revalidate = delay, timer, revalidate
         self.wake_policy, self.period = wake_policy, period
+        if type(settle_reports) is not bool:
+            raise ValueError('settle_reports must be bool')
+        self.settle_reports = settle_reports
         self.reports_in = self.addInPort('reports_in')
         self.proposals_out = self.addOutPort('proposals_out')
         self.state = dict(now=0.0, mapped_state=deepcopy(initial_state or {}),
@@ -69,7 +72,7 @@ class PhasedAgent(AtomicDEVS):
 
     def timeAdvance(self):
         s = self.state
-        due = s['now'] if s['phase'] == 'ready' else (
+        due = s['now'] if s['phase'] in ('ready', 'settling', 'waking') else (
             s['compute_due'] if s['phase'] == 'computing' else s['next_wake'])
         return max(0.0, due - s['now'])
 
@@ -93,7 +96,7 @@ class PhasedAgent(AtomicDEVS):
         # A DEVS bag has no intrinsic order. Declare deterministic reconciliation
         # order; domain-specific retractions still belong to the mapper.
         reports.sort(key=lambda r: (r.get('event_time', self.state['now']),
-                                    str(r.get('source', '')), str(r.get('sequence', '')),
+                                    str(r.get('source', '')), self._sequence_key(r.get('sequence')),
                                     json.dumps(r, sort_keys=True)))
         for report in reports:
             now = self.state['now']
@@ -109,6 +112,11 @@ class PhasedAgent(AtomicDEVS):
         if reports:
             self.state['suspended'] = False
         return bool(reports)
+
+    @staticmethod
+    def _sequence_key(value):
+        # Numeric source revisions must not sort lexically (10 before 9).
+        return (0, value) if type(value) in (int, float) and isfinite(value) else (1, str(value))
 
     def _start(self, reason):
         s = self.state
@@ -134,6 +142,13 @@ class PhasedAgent(AtomicDEVS):
         s['phase'] = 'computing'
         self._record('decision_start', reason=reason, decision_number=s['decision_number'],
                      observation_version=s['observation_version'], computation_duration=duration)
+
+    def _wake(self, reason):
+        if self.settle_reports:
+            self.state['phase'] = 'waking'
+            self.state['wake_reason'] = reason
+        else:
+            self._start(reason)
 
     def _schedule_idle(self, decision):
         s = self.state
@@ -206,8 +221,12 @@ class PhasedAgent(AtomicDEVS):
     def intTransition(self):
         self._advance_clock(self.timeAdvance())
         phase = self.state['phase']
-        if phase == 'idle': self._start('timer')
-        elif phase == 'computing': self._complete()
+        if phase == 'idle': self._wake('timer')
+        elif phase == 'waking': self._start(self.state['wake_reason'])
+        elif phase == 'computing':
+            if self.settle_reports: self.state['phase'] = 'settling'
+            else: self._complete()
+        elif phase == 'settling': self._complete()
         else: self._finish_ready()
         return self.state
 
@@ -215,7 +234,7 @@ class PhasedAgent(AtomicDEVS):
         self._advance_clock(self.elapsed)
         got_report = self._map(inputs)
         if got_report and self.state['phase'] == 'idle':
-            self._start('report')
+            self._wake('report')
         return self.state
 
     def confTransition(self, inputs):
@@ -223,8 +242,13 @@ class PhasedAgent(AtomicDEVS):
         self._advance_clock(self.timeAdvance())
         got_report = self._map(inputs)
         if phase == 'idle':
-            self._start('report_and_timer' if got_report else 'timer')
+            self._wake('report_and_timer' if got_report else 'timer')
+        elif phase == 'waking':
+            self._start('coalesced_reports' if got_report else self.state['wake_reason'])
         elif phase == 'computing':
+            if self.settle_reports: self.state['phase'] = 'settling'
+            else: self._complete()
+        elif phase == 'settling':
             self._complete()
         else:
             # READY output already occurred. Preserve that audit fact, but do
@@ -236,5 +260,5 @@ class PhasedAgent(AtomicDEVS):
             self._finish_ready()
             if got_report:
                 self.state['suspended'] = False
-                self._start('report_after_ready_output')
+                self._wake('report_after_ready_output')
         return self.state

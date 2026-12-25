@@ -18,6 +18,10 @@ offline qualification. It does not yet implement live model maintenance.
 | `clock_case.py` | Small coupled DEVS timing world and supplied one-transition readiness model |
 | `clock_oracle.py` | Independent algebraic check, kept outside the controller |
 | `clock_experiment.py` | Predeclared offline timing sweep, tuning and evidence retention |
+| `workshop_world.py` | Native coupled-workshop world, selective reports and versioned action admission |
+| `workshop_clock.py` | Running-clock integration, known-state projection and inspection uncertainty barriers |
+| `workshop_clock_audit.py` | Independent physical, information-timing, cost and legacy-equivalence checks |
+| `workshop_clock_experiment.py` | Workshop timing probe with separate tuning cases and per-assignment evidence checkpoints |
 
 The computed selector uses a supplied continuation rule, not exact optimal
 continuation. Every requested root must have the same full set of completed
@@ -43,6 +47,7 @@ python -m pytest --import-mode=importlib tests/workshop_b2 tests/workshop_b2_use
 python -m studies.situated_agent.replay --out results/architecture/parity-local.json
 python -m studies.situated_agent.workshop_run --out results/architecture/workshop-local
 python -m studies.situated_agent.clock_experiment --out results/architecture/clock-local
+python -m studies.situated_agent.workshop_clock_experiment --out results/architecture/workshop-clock-local
 ```
 
 The same `python -m` commands run in Windows PowerShell; Docker and an API key
@@ -59,10 +64,17 @@ The ED1 initial-state checks are not a replay of every historical live query.
 The clock experiment is a scheduler qualification. A supplied simple alarm is
 expected to match the model timer on its one-job mechanism. It is not workshop
 E3, a fresh LLM build, a latency calibration, or a lifetime break-even result.
-The workshop bridge still uses the legacy event-driven clock; porting it to the
-running-clock scheduler is the next integration task. All four timing arms
-share the same model-based action selector; only their wake policy changes.
+The original `workshop_run` bridge retains its historical event-driven clock.
+The separate `workshop_clock` system connects the full workshop to the running
+scheduler. Its primary probe uses the same supplied priority rule for every
+clock policy; four small computed-selector diagnostics are reported separately.
+The world evolves during every declared deliberation interval. Deterministic
+projections stop at unresolved inspection results until their reports arrive.
+Neither probe establishes the value of live LLM construction or repair.
 
 The [claims table](../../docs/CLAIMS.md) and
 [clock protocol](../../docs/C2_CLOCK_PROTOCOL.md) separate these checks from
 the later experiments on mapping, evaluation, repair and construction.
+The [workshop protocol](../../docs/C2_WORKSHOP_CLOCK_PROTOCOL.md) and
+[workshop DEVS specification](../../docs/WORKSHOP_CLOCK_SPEC.md) define the
+running-clock experiment, its strong simple-timer baseline and failure accounting.
