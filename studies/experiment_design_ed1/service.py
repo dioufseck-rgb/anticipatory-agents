@@ -85,7 +85,7 @@ def observation(state):
     }
 
 
-class MeteredWorkshop(Workshop):
+class MeteredTransitions:
     def __init__(self, snapshot, action, until, outcomes, budget, trace):
         super().__init__(snapshot, action, until, outcomes)
         self.budget = budget
@@ -109,11 +109,17 @@ class MeteredWorkshop(Workshop):
         return result
 
 
-def native_advance(state, action, until, outcomes, budget, trace=None):
+class MeteredWorkshop(MeteredTransitions, Workshop):
+    pass
+
+
+def native_advance(state, action, until, outcomes, budget, trace=None, *, workshop_class=Workshop):
     """Stop inside native execution at completion OR the logical-work cap."""
     if not budget.remaining:
         return deepcopy(state), False
-    root = MeteredWorkshop(state, action, until, outcomes, budget, trace)
+    model_class = MeteredWorkshop if workshop_class is Workshop else type(
+        "MeteredCandidate", (MeteredTransitions, workshop_class), {})
+    root = model_class(state, action, until, outcomes, budget, trace)
     simulator = Simulator(root)
     simulator.setClassicDEVS(False)
     simulator.loglevel = None
@@ -123,7 +129,7 @@ def native_advance(state, action, until, outcomes, budget, trace=None):
     return deepcopy(root.state['plant']), root.state['finished']
 
 
-def rollout(snapshot, root_action, outcomes, failure_probability, horizon, budget, outputs):
+def rollout(snapshot, root_action, outcomes, failure_probability, horizon, budget, outputs, *, advance_fn=native_advance):
     state = deepcopy(snapshot)
     trace = [] if 'event_trace' in outputs else None
     action = root_action
@@ -134,7 +140,7 @@ def rollout(snapshot, root_action, outcomes, failure_probability, horizon, budge
     while budget.remaining:
         native_action = legal_actions(state)[action]
         if native_action is not None:
-            state, barrier_complete = native_advance(state, native_action, state['now'], outcomes, budget, trace)
+            state, barrier_complete = advance_fn(state, native_action, state['now'], outcomes, budget, trace)
             root_committed = True
             if not barrier_complete:
                 break
@@ -143,7 +149,7 @@ def rollout(snapshot, root_action, outcomes, failure_probability, horizon, budge
             raise RuntimeError('nonterminal rollout has no next event')
         if not budget.remaining:
             break
-        state, _ = native_advance(state, None, at, outcomes, budget, trace)
+        state, _ = advance_fn(state, None, at, outcomes, budget, trace)
         root_committed = True
         epochs += 1
         if len(state['done']) == len(state['jobs']):
@@ -207,7 +213,8 @@ class ExperimentService:
     a round. Results are copied on return. invalidate() closes this snapshot's
     service after the real operation changes; historical ledger entries remain.
     """
-    def __init__(self, snapshot, *, planning_seed, failure_probability=0.3, work_limit=512, max_rounds=3):
+    def __init__(self, snapshot, *, planning_seed, failure_probability=0.3, work_limit=512, max_rounds=3,
+                 advance_fn=native_advance, model_version=MODEL_VERSION):
         validate_snapshot(snapshot)
         if not 0 <= failure_probability <= 1 or not isfinite(failure_probability):
             raise ValueError('invalid failure probability')
@@ -217,7 +224,8 @@ class ExperimentService:
             raise ValueError('planning seed must be a harness-owned integer')
         self._snapshot = deepcopy(snapshot)
         self.snapshot_id = snapshot_id(snapshot)
-        self.model_version = MODEL_VERSION
+        self.model_version = model_version
+        self._advance = advance_fn
         self.failure_probability = failure_probability
         self._seed = planning_seed
         self._stream_id = sha256(f'ED1:{planning_seed}:{self.snapshot_id}:{failure_probability}'.encode()).hexdigest()[:16]
@@ -307,7 +315,7 @@ class ExperimentService:
                 outcomes = self._outcomes(r, conditions)
                 for action in request['root_actions']:
                     path = rollout(self._snapshot, action, outcomes, self.failure_probability,
-                                   request['horizon'], self.budget, request['outputs'])
+                                   request['horizon'], self.budget, request['outputs'], advance_fn=self._advance)
                     path['planning_replication_id'] = f'{self._stream_id}:r{r}'
                     paths.append(path)
             complete_sets = [{p['planning_replication_id'] for p in paths

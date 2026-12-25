@@ -131,10 +131,11 @@ def validate_selection(value, state):
 
 
 class Controller:
-    def __init__(self, provider, arm, config=None):
+    def __init__(self, provider, arm, config=None, *, service_factory=ExperimentService):
         if arm not in ('D', 'F', 'A'):
             raise ValueError('unknown arm')
         self.provider, self.arm = provider, arm
+        self.service_factory = service_factory
         self.config = config or ControllerConfig()
         if self.config.max_design_rounds != 3:
             raise ValueError('ED1 v1 freezes at most three design rounds')
@@ -143,7 +144,7 @@ class Controller:
     def decide(self, state, *, decision_id, planning_seed, case_index, decision_index,
                worksheet='', observations=None, failure_probability=.3):
         config = self.config
-        session = ExperimentService(state, planning_seed=planning_seed, failure_probability=failure_probability,
+        session = self.service_factory(state, planning_seed=planning_seed, failure_probability=failure_probability,
                                     work_limit=config.work_limit, max_rounds=config.max_design_rounds)
         context = public_context(session, worksheet, observations or [])
         design = []

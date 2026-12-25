@@ -1,0 +1,93 @@
+{
+  "kind": "offline_integration_only",
+  "origin": "supplied",
+  "llm_calls": 0,
+  "artifact_loads_for_reuse": 1,
+  "decision_sessions": 29,
+  "admissions": 1,
+  "operations": [
+    {
+      "operation": 1,
+      "status": "completed",
+      "task_cost": 6.0,
+      "artifact_sha256": "cb834ae8f8575e2a70ebd533d2c24e07ca3cf5a32f5b7ad0685165c5c5c1f75f",
+      "decisions": 8
+    },
+    {
+      "operation": 2,
+      "status": "completed",
+      "task_cost": 21.0,
+      "artifact_sha256": "cb834ae8f8575e2a70ebd533d2c24e07ca3cf5a32f5b7ad0685165c5c5c1f75f",
+      "decisions": 11
+    },
+    {
+      "operation": 3,
+      "status": "completed",
+      "task_cost": 13.0,
+      "artifact_sha256": "cb834ae8f8575e2a70ebd533d2c24e07ca3cf5a32f5b7ad0685165c5c5c1f75f",
+      "decisions": 10
+    }
+  ],
+  "charges": [
+    {
+      "event_id": "admit",
+      "stage": "validation",
+      "operation": 0,
+      "usd": 0,
+      "seconds": 0.008207036000158041,
+      "reserved_usd": 0
+    },
+    {
+      "event_id": "operation-1",
+      "stage": "decision",
+      "operation": 1,
+      "usd": 0,
+      "seconds": 1.5717303239998728,
+      "reserved_usd": 0
+    },
+    {
+      "event_id": "operation-2",
+      "stage": "decision",
+      "operation": 2,
+      "usd": 0,
+      "seconds": 2.2545296760001747,
+      "reserved_usd": 0
+    },
+    {
+      "event_id": "operation-3",
+      "stage": "decision",
+      "operation": 3,
+      "usd": 0,
+      "seconds": 2.1832044319999113,
+      "reserved_usd": 0
+    }
+  ],
+  "cumulative": [
+    {
+      "operations": 1,
+      "known_usd": 0,
+      "reserved_usd": 0,
+      "wall_seconds": 1.5799373600000308,
+      "known_usd_per_operation": 0.0
+    },
+    {
+      "operations": 2,
+      "known_usd": 0,
+      "reserved_usd": 0,
+      "wall_seconds": 3.8344670360002056,
+      "known_usd_per_operation": 0.0
+    },
+    {
+      "operations": 3,
+      "known_usd": 0,
+      "reserved_usd": 0,
+      "wall_seconds": 6.017671468000117,
+      "known_usd_per_operation": 0.0
+    }
+  ],
+  "limitations": [
+    "Scripted selector; no LLM build, maintenance, or economic result.",
+    "Admission execution and reuse each import the source once.",
+    "World clock pauses during decisions."
+  ]
+}

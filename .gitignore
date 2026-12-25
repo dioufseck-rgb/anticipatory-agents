@@ -53,3 +53,7 @@ htmlcov/
 /results/ed1/live/**/schedule.png
 
 /results/ed1/live/**/case_results.png
+
+# L1 offline/private run artifacts
+/runs/l1/
+.venv-l1/

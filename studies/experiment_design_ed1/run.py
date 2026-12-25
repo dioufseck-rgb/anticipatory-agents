@@ -78,9 +78,10 @@ def update_predictions(predictions, before, after, action, new_predictions):
 
 
 def run_episode(controller, snapshot, *, assignment_id, world_seed, planning_seed, case_index,
-                failure_probability=.3, max_steps=100, checkpoint=None):
+                failure_probability=.3, max_steps=100, checkpoint=None, initial_worksheet=""):
+    """Carry factual memory when requested; plant state is fresh per operation."""
     world = Environment(snapshot, world_seed=world_seed, failure_probability=failure_probability)
-    worksheet = ''
+    worksheet = initial_worksheet
     observations, decisions, steps, predictions = [], [], [], []
     result = {'assignment_id': assignment_id, 'arm': controller.arm, 'status': 'running',
               'decisions': decisions, 'steps': steps, 'prediction_checks': predictions}
@@ -126,7 +127,7 @@ def run_episode(controller, snapshot, *, assignment_id, world_seed, planning_see
         raise
     finally:
         state = world.state
-        result.update(final_state=state, accrued_cost=cost(state),
+        result.update(final_state=state, final_worksheet=worksheet, accrued_cost=cost(state),
                       terminal_cost=cost(state) if result['status'] == 'completed' else None,
                       episode_wall_seconds=time.perf_counter() - started)
         if result['status'] == 'completed':

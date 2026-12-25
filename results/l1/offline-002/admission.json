@@ -1,0 +1,64 @@
+{
+  "source_sha256": "cb834ae8f8575e2a70ebd533d2c24e07ca3cf5a32f5b7ad0685165c5c5c1f75f",
+  "origin": "supplied",
+  "build_receipt": null,
+  "source_review": {
+    "source_sha256": "cb834ae8f8575e2a70ebd533d2c24e07ca3cf5a32f5b7ad0685165c5c5c1f75f",
+    "transition_derived": true,
+    "reviewer": "L1 integration source review",
+    "notes": "Actions and phase changes derive in intTransition; constructor copies snapshot; no schedule replay."
+  },
+  "status": "admitted",
+  "behavioral": {
+    "pass": true,
+    "checks": [
+      {
+        "name": "setup",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "technician_exclusion",
+        "pass": true,
+        "error": "ValueError"
+      },
+      {
+        "name": "processing_retains_machine",
+        "pass": true,
+        "error": "ValueError"
+      },
+      {
+        "name": "unreleased",
+        "pass": true,
+        "error": "ValueError"
+      },
+      {
+        "name": "mid_processing",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "simultaneous_completions",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "inspection_failure",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "successful_release",
+        "pass": true,
+        "error": null
+      },
+      {
+        "name": "inspection_prerequisite",
+        "pass": true,
+        "error": "ValueError"
+      }
+    ]
+  },
+  "scope": "B2 stable mechanism; public behavioral checks plus source-review attestation",
+  "validation_seconds": 0.007979863000173282
+}
