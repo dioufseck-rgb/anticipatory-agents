@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "planned_assignments": 36,
+  "completed": 35,
+  "failed": 1,
+  "unique_generation_submissions": 575,
+  "completed_responses": 574,
+  "incomplete_responses": 1,
+  "source_and_case_freeze_match": true,
+  "freeze_record_precedes_first_submission": true,
+  "native_kernel_and_evaluator_match_frozen_git_commit": true,
+  "all_requests_checked_for_forbidden_evaluator_and_seed_fields": 575,
+  "all_requested_model_and_effort_match": true,
+  "reported_usage_costs_reconcile": true,
+  "private_regret_evaluators_agree": true,
+  "secret_pattern_scan_passed": true,
+  "relevant_tests_passed_before_run": 65,
+  "separate_scripted_reference_trajectory_checks": 9,
+  "note": "Input key audit supplements source isolation; it is not a proof against every possible information channel. Timing and case bootstraps are exploratory."
+}

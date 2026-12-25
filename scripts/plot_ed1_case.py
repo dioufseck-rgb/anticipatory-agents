@@ -64,7 +64,8 @@ def plot(run, out, case):
     axes[-1].set_xlabel('Simulated minutes; letters identify jobs')
     axes[0].legend(handles=[Patch(facecolor=color, label=phase.replace('_',' ').title()) for phase,color in COLORS.items()],
                    loc='lower left', bbox_to_anchor=(0,1.22), ncol=5, frameon=False, fontsize=9)
-    fig.suptitle('Observed workshop schedules · one paired calibration case', fontsize=15, x=.02, ha='left')
+    stage = 'calibration' if 'calibration' in run.name else 'development'
+    fig.suptitle(f'Observed workshop schedules · {stage} case {case + 1}', fontsize=15, x=.02, ha='left')
     out.mkdir(parents=True, exist_ok=True)
     fig.savefig(out / 'schedule.png', dpi=180)
     fig.savefig(out / 'schedule.svg')

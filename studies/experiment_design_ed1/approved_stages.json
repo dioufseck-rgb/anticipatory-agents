@@ -43,9 +43,15 @@
         "F",
         "A"
       ],
-      "status": "running_frozen_twelve_case_development",
+      "status": "completed_twelve_case_development",
       "note": "Planned fresh case range. Freeze the source and prompts after calibration before running development. All amendments share the USD 40 stage ceiling.",
-      "freeze": "../../results/ed1/live/development_freeze.json"
+      "freeze": "../../results/ed1/live/development_freeze.json",
+      "completed_episodes": 35,
+      "failed_episodes": 1,
+      "api_submissions": 575,
+      "reported_api_usd": 19.28582,
+      "unknown_usage_reserved_usd": 0,
+      "report": "../../results/ed1/live/development-001/REPORT.md"
     }
   ],
   "accounting_rules": [
@@ -54,5 +60,8 @@
     "Do not transfer or increase stage ceilings without further authorization.",
     "Do not run confirmation or robustness stages under this authorization.",
     "Do not repeat uncertain submissions; recover known response IDs first."
-  ]
+  ],
+  "reported_api_usd_all_stages": 20.613495,
+  "unknown_usage_reserved_usd_all_stages": 0.6390575,
+  "budget_debit_including_reservations": 21.2525525
 }

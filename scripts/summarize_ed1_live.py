@@ -75,6 +75,7 @@ def summarize(run, out):
                               'api_submissions': len(cs),
                               'known_usd': sum(c['known_usd'] or 0 for c in cs),
                               'reserved_usd': sum(c['unknown_usage_reserved_usd'] for c in cs),
+                              'episode_wall_seconds': episode.get('episode_wall_seconds'),
                               'provider_seconds': sum(c['provider_seconds'] or 0 for c in cs)})
             for d in es:
                 accepted = [q for q in d['experiments'] if q['response']['status'] == 'ok']
@@ -114,31 +115,56 @@ def summarize(run, out):
     for arm in manifest['arms']:
         cr = [r for r in case_rows if r['arm'] == arm]
         completed = [r for r in cr if r['status'] == 'completed']
+        common = [r for r in completed if r['case'] in complete]
         ds = [r for r in decisions if r['arm'] == arm]
         cs = [r for r in call_rows if r['arm'] == arm]
+        aq = [q for q in queries if q['arm'] == arm and q['status'] == 'ok']
         arms[arm] = {'assigned': len(cr), 'status_counts': dict(Counter(r['status'] for r in cr)),
                      'mean_realized_cost_completed_only': mean(r['realized_cost'] for r in completed) if completed else None,
+                     'all_three_complete_mean_realized_cost': mean(r['realized_cost'] for r in common) if common else None,
+                     'all_three_complete_mean_action_regret': mean(r['sum_action_regret_along_realized_path'] for r in common) if common and all(r['sum_action_regret_along_realized_path'] is not None for r in common) else None,
+                     'all_three_complete_mean_provider_seconds': mean(r['provider_seconds'] for r in common) if common else None,
+                     'all_three_complete_mean_episode_wall_seconds': mean(r['episode_wall_seconds'] for r in common) if common else None,
+                     'all_three_complete_mean_api_usd': mean(r['known_usd'] for r in common) if common else None,
                      'sum_action_regret_completed_only': sum(r['sum_action_regret_along_realized_path'] or 0 for r in completed),
                      'initial_expected_optimum_sum_completed_only': sum(r['initial_expected_optimum'] or 0 for r in completed),
                      'optimal_choices_all_valid': sum(r['action_regret'] is not None and r['action_regret'] < 1e-8 for r in ds),
                      'scored_valid_choices': sum(r['action_regret'] is not None for r in ds),
                      'api_submissions': len(cs), 'designer_submissions': sum(c['role'] == 'designer' for c in cs),
                      'known_usd': sum(c['known_usd'] or 0 for c in cs),
+                     'designer_known_usd': sum(c['known_usd'] or 0 for c in cs if c['role'] == 'designer'),
+                     'selector_known_usd': sum(c['known_usd'] or 0 for c in cs if c['role'] == 'selector'),
+                     'input_tokens_reported': sum(c['input_tokens'] or 0 for c in cs),
+                     'cached_input_tokens_reported': sum(c['cached_input_tokens'] or 0 for c in cs),
+                     'output_tokens_including_reasoning_reported': sum(c['output_tokens_including_reasoning'] or 0 for c in cs),
                      'unknown_usage_reserved_usd': sum(c['unknown_usage_reserved_usd'] for c in cs),
                      'provider_seconds': sum(c['provider_seconds'] or 0 for c in cs),
+                     'episode_wall_seconds_all_started': sum(r['episode_wall_seconds'] or 0 for r in cr),
+                     'designer_provider_seconds': sum(c['provider_seconds'] or 0 for c in cs if c['role'] == 'designer'),
+                     'selector_provider_seconds': sum(c['provider_seconds'] or 0 for c in cs if c['role'] == 'selector'),
                      'median_provider_seconds_per_submission': median(c['provider_seconds'] or 0 for c in cs) if cs else None,
                      'model_transitions': sum(d['model_transitions'] for d in ds),
                      'model_wall_seconds': sum(d['model_wall_seconds'] for d in ds),
                      'explicit_design_stops': sum(d['explicit_stop'] for d in ds),
                      'accepted_queries': sum(d['accepted_queries'] for d in ds),
+                     'conditional_queries': sum(bool(json.loads(q['conditions'])) for q in aq),
+                     'short_horizon_queries': sum(json.loads(q['horizon'])['kind'] == 'events' for q in aq),
+                     'requested_replications_distribution': dict(Counter(q['replications_requested'] for q in aq)),
                      'rejected_queries': sum(d['rejected_queries'] for d in ds)}
     comparisons = []
     for first, second in [('F', 'D'), ('A', 'D'), ('A', 'F')]:
         if first not in arms or second not in arms:
             continue
-        differences = [episodes[(i, first)]['terminal_cost'] - episodes[(i, second)]['terminal_cost'] for i in complete]
-        comparisons.append({'comparison': first + '_minus_' + second, 'complete_paired_cases': len(complete),
+        pair_cases = [i for i in range(len(manifest['snapshots']))
+                      if all(episodes.get((i, arm), {}).get('status') == 'completed' for arm in (first, second))]
+        differences = [episodes[(i, first)]['terminal_cost'] - episodes[(i, second)]['terminal_cost'] for i in pair_cases]
+        regrets = [scores[(i, first)]['sum_action_regret_PRIVATE'] - scores[(i, second)]['sum_action_regret_PRIVATE']
+                   for i in pair_cases if (i, first) in scores and (i, second) in scores]
+        comparisons.append({'comparison': first + '_minus_' + second, 'complete_paired_cases': len(pair_cases),
+                            'case_indices': pair_cases,
                             'realized_cost_differences': differences,
+                            'sampled_action_regret_differences': regrets,
+                            'mean_sampled_action_regret_difference': mean(regrets) if regrets else None,
                             'mean_realized_difference': mean(differences) if differences else None,
                             'wins_ties_losses': [sum(x < 0 for x in differences), sum(x == 0 for x in differences), sum(x > 0 for x in differences)]})
     output = {'run': run.name, 'prompt_version': manifest['prompt_version'],

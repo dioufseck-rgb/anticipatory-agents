@@ -9,9 +9,13 @@ The current delivery includes an offline-qualified service, a bounded designer,
 a common selector, a sequential D/F/A runner and a journaled OpenAI adapter.
 The complete loop has now run live on one corrected calibration case after a
 request-contract failure in the first attempt. All three corrected episodes
-completed. The twelve-case development set is frozen and running; comparative
-conclusions await its results. See the [live calibration report](../../results/ed1/live/calibration-002/REPORT.md)
-and [pre-run development freeze](../../results/ed1/live/development_freeze.json).
+completed. The twelve-case live development run is complete: 35/36 episodes
+completed, with one direct-arm output-cap failure. On the eleven common completed
+cases, fixed simulation assistance lowered mean action regret and episode time;
+adaptive design added little at substantially higher API cost. Realized-cost
+improvement remains uncertain. See the [development report](../../results/ed1/live/development-001/REPORT.md),
+[live calibration report](../../results/ed1/live/calibration-002/REPORT.md) and
+[pre-run development freeze](../../results/ed1/live/development_freeze.json).
 See [the protocol](../../ED1_EXPERIMENT_DESIGN.md) and
 [the model-layer report](../../results/ed1/offline/REPORT.md) plus
 [the integration report](../../results/ed1/integration/REPORT.md).

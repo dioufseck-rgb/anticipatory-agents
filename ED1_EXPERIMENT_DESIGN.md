@@ -12,8 +12,11 @@ are implemented and exercised with scripted responses. Corrected live calibratio
 completed all three episodes after the first attempt exposed a JSON-input defect.
 The [calibration report](results/ed1/live/calibration-002/REPORT.md) separates
 working request construction from evidence of experiment-design competence.
-The twelve-case development set is [frozen](results/ed1/live/development_freeze.json)
-and running with the corrected source.
+The twelve-case development set was [frozen](results/ed1/live/development_freeze.json)
+and has completed with the corrected source: 35 completed episodes and one
+direct-arm output-cap failure. The [development report](results/ed1/live/development-001/REPORT.md)
+separates sampled action regret, realized cost, latency and investigation expense.
+The protocol below records the design; the report records its results.
 
 ## 1. Research question and scope
 
@@ -213,8 +216,11 @@ Build: replace the supplied model with an independently constructed model while 
 Maintain: introduce parameter drift and then a missing structural prerequisite. Test whether the agent designs a discriminating experiment, distinguishes noise from misspecification, and admits a repair while preserving active commitments.
 
 Status: the executable query layer, fixed procedure and closed-loop orchestration
-passed offline checks and corrected live calibration. Live LLM-designed requests,
-validation feedback, stopping and action selection have been observed. No
-operational superiority or model-building/maintenance result is established.
+passed offline checks, corrected live calibration and twelve-case development.
+Live LLM-designed requests, validation feedback, stopping and sequential action
+selection have been observed. Fixed assistance improved sampled action regret
+and episode time versus direct reasoning on common completed cases. Adaptive
+design added little at higher cost; general operational superiority and
+model-building/maintenance claims remain unestablished.
 Offline and calibration cases are development diagnostics, not preregistered
 or confirmatory evidence.

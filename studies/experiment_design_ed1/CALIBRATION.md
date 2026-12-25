@@ -1,10 +1,10 @@
 # ED1 calibration and development scope
 
-24 December 2026. Calibration completed; twelve-case development frozen and running. This is not preregistered confirmation.
+24 December 2026. Calibration and the frozen twelve-case development run completed. This is not preregistered confirmation.
 
 The first attempt failed on selector JSON-mode input validation; the corrected
 fresh case completed all three arms. See [calibration 001](../../results/ed1/live/calibration-001/REPORT.md),
-[calibration 002](../../results/ed1/live/calibration-002/REPORT.md), and the
+[calibration 002](../../results/ed1/live/calibration-002/REPORT.md), the [development report](../../results/ed1/live/development-001/REPORT.md), and the
 [development freeze](../../results/ed1/live/development_freeze.json). The table
 below retains the original first-calibration specification for provenance.
 

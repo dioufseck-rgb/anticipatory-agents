@@ -1,0 +1,114 @@
+[
+  {
+    "comparison": "F_minus_D",
+    "n_cases": 11,
+    "case_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11
+    ],
+    "method": "Exploratory paired-case percentile bootstrap; 20000 resamples; conditions on both episodes completing. Excludes repeated-LLM and selection uncertainty.",
+    "realized_cost_differences": {
+      "mean": -1.2727272727272727,
+      "percentile_95_interval": [
+        -6.454545454545454,
+        3.727272727272727
+      ]
+    },
+    "sampled_action_regret_differences": {
+      "mean": -3.3725454545454534,
+      "percentile_95_interval": [
+        -6.1281,
+        -0.9099090909090909
+      ]
+    },
+    "bootstrap_seed": 8800,
+    "sorted_resample_indices_zero_based": [
+      500,
+      19499
+    ]
+  },
+  {
+    "comparison": "A_minus_D",
+    "n_cases": 11,
+    "case_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11
+    ],
+    "method": "Exploratory paired-case percentile bootstrap; 20000 resamples; conditions on both episodes completing. Excludes repeated-LLM and selection uncertainty.",
+    "realized_cost_differences": {
+      "mean": -1.0,
+      "percentile_95_interval": [
+        -6.181818181818182,
+        4.090909090909091
+      ]
+    },
+    "sampled_action_regret_differences": {
+      "mean": -3.4812818181818166,
+      "percentile_95_interval": [
+        -6.215399999999999,
+        -1.0914181818181812
+      ]
+    },
+    "bootstrap_seed": 8801,
+    "sorted_resample_indices_zero_based": [
+      500,
+      19499
+    ]
+  },
+  {
+    "comparison": "A_minus_F",
+    "n_cases": 12,
+    "case_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "method": "Exploratory paired-case percentile bootstrap; 20000 resamples; conditions on both episodes completing. Excludes repeated-LLM and selection uncertainty.",
+    "realized_cost_differences": {
+      "mean": 0.25,
+      "percentile_95_interval": [
+        0.0,
+        0.75
+      ]
+    },
+    "sampled_action_regret_differences": {
+      "mean": -0.09967499999999951,
+      "percentile_95_interval": [
+        -0.29902499999999854,
+        0.0
+      ]
+    },
+    "bootstrap_seed": 8802,
+    "sorted_resample_indices_zero_based": [
+      500,
+      19499
+    ]
+  }
+]

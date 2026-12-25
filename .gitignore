@@ -51,3 +51,5 @@ htmlcov/
 /results/ed1/live/**/visible_records.json.gz
 /results/ed1/live/**/source_snapshot.json.gz
 /results/ed1/live/**/schedule.png
+
+/results/ed1/live/**/case_results.png

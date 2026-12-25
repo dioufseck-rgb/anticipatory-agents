@@ -65,15 +65,33 @@ def evaluate(directory):
                     rollout_q = {name(a): rule_q(s, a) for a in legal}
                     d = lookup[snapshot_id(state)]
                     covered = set()
+                    paired_samples = []
                     for q in d['experiments']:
                         if q['response']['status'] == 'ok':
                             covered.update(q['request']['root_actions'])
+                            request, response = q['request'], q['response']
+                            paired = set(response['paired_complete_replications'])
+                            if not request['conditions'] and paired:
+                                means = {}
+                                for root in request['root_actions']:
+                                    costs = [p.get('terminal_cost') for p in response['paths']
+                                             if p['root_action'] == root and p['planning_replication_id'] in paired]
+                                    if len(costs) == len(paired) and all(c is not None for c in costs):
+                                        means[root] = sum(costs) / len(costs)
+                                if len(means) == len(request['root_actions']):
+                                    best = min(means.values())
+                                    paired_samples.append({'query_id': request['query_id'],
+                                                           'paired_replications': len(paired),
+                                                           'all_legal_roots_requested': set(means) == set(optimal_q),
+                                                           'paired_sample_means': means,
+                                                           'sample_minimizers': [a for a,v in means.items() if abs(v-best)<1e-8]})
                     opt = min(optimal_q.values())
                     roll = min(rollout_q.values())
                     reference['decisions'].append({
                         'arm': arm, 'decision_id': d['decision_id'], 'at': state['now'],
                         'selected': step['action'], 'optimal_continuation_q': optimal_q,
                         'fixed_rule_continuation_q': rollout_q,
+                        'unconditional_paired_sample_references': paired_samples,
                         'chosen_optimal_continuation_regret': optimal_q[step['action']] - opt,
                         'chosen_rollout_regret': rollout_q[step['action']] - roll,
                         'optimal_root_in_requested_experiments': any(abs(v - opt) < 1e-8 and a in covered for a, v in optimal_q.items()),
