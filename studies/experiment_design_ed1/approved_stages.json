@@ -1,0 +1,43 @@
+{
+  "protocol": "ED1",
+  "authorization_date": "2026-12-24",
+  "authorization_text": "ok for first 2 steps",
+  "authorization_context": "Calibration estimated at USD 5-10 and development at USD 20-40; confirmation and robustness not approved.",
+  "currency": "USD",
+  "combined_ceiling": 50.0,
+  "model": "gpt-5.4-2026-03-05",
+  "reasoning": "low",
+  "price_quote": "prices_2026-12-24.json",
+  "stages": [
+    {
+      "id": "calibration",
+      "ceiling": 10.0,
+      "first_run_cases": 1,
+      "maximum_cases": 3,
+      "case_seed_start": 6400000,
+      "world_seed_start": 8400100,
+      "planning_seed_start": 9500100,
+      "arms": ["D", "F", "A"],
+      "status": "authorized_not_started_missing_runtime_key",
+      "note": "Begin with one paired case. Any additional calibration cases or amended runs share this same USD 10 ceiling."
+    },
+    {
+      "id": "development",
+      "ceiling": 40.0,
+      "cases": 12,
+      "case_seed_start": 6500000,
+      "world_seed_start": 8500000,
+      "planning_seed_start": 9600000,
+      "arms": ["D", "F", "A"],
+      "status": "authorized_pending_calibration_review_and_source_freeze",
+      "note": "Planned fresh case range. Freeze the source and prompts after calibration before running development. All amendments share the USD 40 stage ceiling."
+    }
+  ],
+  "accounting_rules": [
+    "Subtract all reported spend and unresolved usage reservations from the corresponding stage ceiling before opening any new run directory.",
+    "A new directory or source amendment does not create a new budget.",
+    "Do not transfer or increase stage ceilings without further authorization.",
+    "Do not run confirmation or robustness stages under this authorization.",
+    "Do not repeat uncertain submissions; recover known response IDs first."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "model": "gpt-5.4-2026-03-05",
+  "checked_on": "2026-12-24",
+  "currency": "USD",
+  "service_tier": "standard",
+  "background_completion_window": "soonest",
+  "context": "Up to 272000 input tokens; ED1's input byte cap is below this threshold.",
+  "per_million": {
+    "input": 2.5,
+    "cached_input": 0.25,
+    "output": 15.0
+  },
+  "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-5.4",
+    "https://developers.openai.com/api/docs/guides/background"
+  ],
+  "note": "No batch, flex or delayed-background discount assumed. No regional-processing or private-inference premium included. Recheck if execution is materially delayed or account-specific pricing differs."
+}
