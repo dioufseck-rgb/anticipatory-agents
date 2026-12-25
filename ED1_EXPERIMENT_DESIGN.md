@@ -5,8 +5,12 @@
 Implementation update: the native query service, fixed continuation adapter,
 shared work/round limits and balanced fixed experiments are implemented in
 [`studies/experiment_design_ed1`](studies/experiment_design_ed1/README.md).
-See the [offline qualification](results/ed1/offline/REPORT.md). The adaptive
-LLM designer, common selector and live closed-loop study remain to be built.
+See the [model-layer qualification](results/ed1/offline/REPORT.md) and
+[closed-loop integration report](results/ed1/integration/REPORT.md). The bounded
+designer, common selector, native sequential runner and journaled OpenAI adapter
+are now implemented and exercised with scripted responses. The live LLM study
+has not run; model/SDK compatibility and experiment-design competence remain
+unmeasured.
 
 ## 1. Research question and scope
 
@@ -205,7 +209,8 @@ Build: replace the supplied model with an independently constructed model while 
 
 Maintain: introduce parameter drift and then a missing structural prerequisite. Test whether the agent designs a discriminating experiment, distinguishes noise from misspecification, and admits a repair while preserving active commitments.
 
-Status: executable query layer and fixed procedure qualified offline. No live
-ED1 LLM calls, agent-designed experiments or operational superiority are claimed.
+Status: executable query layer, fixed procedure and closed-loop orchestration
+qualified offline. No live ED1 LLM calls, LLM-designed experiments or operational
+superiority are claimed.
 The offline cases and conditional example are development diagnostics, not
 preregistered or confirmatory evidence.

@@ -1,0 +1,14 @@
+{
+  "mode": "scripted_only",
+  "new_submissions_on_resume": 0,
+  "serialized_requests_audited": 180,
+  "largest_input_bytes": 27092,
+  "scripted_archive_sha256": "fa16fef2e4cc808b6411b7068d1cc3e568f9d76135369203639ed892bf2e6cf5",
+  "tests": {
+    "ed1": 41,
+    "existing_workshop": 23,
+    "failed": 0
+  },
+  "live_calls": 0,
+  "api_key_configured": false
+}

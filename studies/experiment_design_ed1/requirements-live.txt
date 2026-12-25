@@ -1,0 +1,4 @@
+# Optional SDK; the offline service does not need a key or this package.
+-r requirements.txt
+# Request shape checked with this SDK; live network compatibility awaits calibration.
+openai==3.76.1

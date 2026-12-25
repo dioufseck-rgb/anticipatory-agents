@@ -15,6 +15,7 @@ htmlcov/
 # B1 live records require a separate publication audit; do not auto-publish API logs.
 /runs/b1/
 /runs/b2/
+/runs/ed1/
 .venv-b1/
 .venv-ed1/
 
