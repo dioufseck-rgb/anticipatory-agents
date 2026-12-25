@@ -17,9 +17,19 @@
       "case_seed_start": 6400000,
       "world_seed_start": 8400100,
       "planning_seed_start": 9500100,
-      "arms": ["D", "F", "A"],
-      "status": "authorized_not_started_missing_runtime_key",
-      "note": "Begin with one paired case. Any additional calibration cases or amended runs share this same USD 10 ceiling."
+      "arms": [
+        "D",
+        "F",
+        "A"
+      ],
+      "status": "completed_two_calibration_cases",
+      "note": "Begin with one paired case. Any additional calibration cases or amended runs share this same USD 10 ceiling.",
+      "reported_api_usd": 1.327675,
+      "unknown_usage_reserved_usd": 0.6390575,
+      "reports": [
+        "../../results/ed1/live/calibration-001/REPORT.md",
+        "../../results/ed1/live/calibration-002/REPORT.md"
+      ]
     },
     {
       "id": "development",
@@ -28,9 +38,14 @@
       "case_seed_start": 6500000,
       "world_seed_start": 8500000,
       "planning_seed_start": 9600000,
-      "arms": ["D", "F", "A"],
-      "status": "authorized_pending_calibration_review_and_source_freeze",
-      "note": "Planned fresh case range. Freeze the source and prompts after calibration before running development. All amendments share the USD 40 stage ceiling."
+      "arms": [
+        "D",
+        "F",
+        "A"
+      ],
+      "status": "running_frozen_twelve_case_development",
+      "note": "Planned fresh case range. Freeze the source and prompts after calibration before running development. All amendments share the USD 40 stage ceiling.",
+      "freeze": "../../results/ed1/live/development_freeze.json"
     }
   ],
   "accounting_rules": [

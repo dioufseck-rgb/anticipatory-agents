@@ -1,6 +1,12 @@
-# Proposed first live ED1 calibration
+# ED1 calibration and development scope
 
-24 December 2026. Calibration and development authorized; **not executed and not preregistered**. The current runtime has no configured OpenAI API key.
+24 December 2026. Calibration completed; twelve-case development frozen and running. This is not preregistered confirmation.
+
+The first attempt failed on selector JSON-mode input validation; the corrected
+fresh case completed all three arms. See [calibration 001](../../results/ed1/live/calibration-001/REPORT.md),
+[calibration 002](../../results/ed1/live/calibration-002/REPORT.md), and the
+[development freeze](../../results/ed1/live/development_freeze.json). The table
+below retains the original first-calibration specification for provenance.
 
 Purpose: establish that the real OpenAI path supports the frozen call contract
 and that the agent can request, interpret and stop model experiments during
@@ -19,7 +25,7 @@ sequential operation. One case cannot establish comparative performance.
 | Norm | Total weighted tardiness; first-inspection failure probability 0.3 |
 | World clock | Pauses during deliberation; report deliberation separately |
 | Spending ceiling | USD 10 for all calibration runs; USD 40 separately for development; USD 50 combined |
-| Key and prices | Private environment key still required; standard model prices verified on 24 December 2026 |
+| Key and prices | Runtime credential supplied; standard model prices verified on 24 December 2026 |
 
 The user's approval covers the first two stages only. See
 [`approved_stages.json`](approved_stages.json) for the scope and accounting rules,

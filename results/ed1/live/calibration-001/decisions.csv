@@ -1,0 +1,4 @@
+case,arm,decision_id,status,action,action_regret,design_rounds,explicit_stop,accepted_queries,rejected_queries,model_transitions,model_wall_seconds,queries_with_completed_pair,chosen_action_simulated
+0,D,case-0/D/decision-0,failed,,,0,False,0,0,0,0,0,False
+0,F,case-0/F/decision-0,failed,,,0,False,1,0,512,0.22528659899944614,1,False
+0,A,case-0/A/decision-0,failed,,,1,False,1,0,512,0.16134251399944333,1,False

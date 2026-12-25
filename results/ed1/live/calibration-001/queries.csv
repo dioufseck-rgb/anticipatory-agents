@@ -1,0 +1,3 @@
+case,arm,decision_id,query_id,status,error,roots,conditions,horizon,replications_requested,outputs,condition_probability,paired_complete_replications,paths_completed,paths_requested,work_used,wall_seconds
+0,F,case-0/F/decision-0,fixed-1,ok,,"[""start:A"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""remaining_commitments""]",1,6,12,16,512,0.22528659899944614
+0,A,case-0/A/decision-0,q1,ok,,"[""start:A"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""job_completion_times"", ""event_trace""]",1,6,12,16,512,0.16134251399944333

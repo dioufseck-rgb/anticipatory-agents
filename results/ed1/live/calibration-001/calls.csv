@@ -1,0 +1,5 @@
+call_id,arm,role,status,input_tokens,cached_input_tokens,output_tokens_including_reasoning,known_usd,unknown_usage_reserved_usd,provider_seconds,input_payload_bytes,max_output_tokens
+case-0/D/decision-0/select,D,selector,rejected,,,,,0.0810675,5.235534593000011,933,4096
+case-0/F/decision-0/select,F,selector,rejected,,,,,0.1043575,0.3584142299996529,10249,4096
+case-0/A/decision-0/design-1,A,designer,completed,1407,0,199,0.0065025,0,5.518658422000954,2910,2048
+case-0/A/decision-0/select,A,selector,rejected,,,,,0.4536325,0.5736516020006093,149959,4096

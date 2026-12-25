@@ -1,0 +1,4 @@
+case,arm,status,error,realized_cost,initial_expected_optimum,sum_action_regret_along_realized_path,nontrivial_decisions_attempted,selected_decisions,model_transitions,native_model_calls,api_submissions,known_usd,reserved_usd,provider_seconds
+0,D,failed,provider_rejected,,6.248999999999999,0,1,0,0,0,1,0,0.0810675,5.235534593000011
+0,F,failed,provider_rejected,,6.248999999999999,0,1,0,512,367,1,0,0.1043575,0.3584142299996529
+0,A,failed,provider_rejected,,6.248999999999999,0,1,0,512,367,2,0.0065025,0.4536325,6.092310024001563

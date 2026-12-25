@@ -46,3 +46,8 @@ htmlcov/
 *.tar.gz
 *.tgz
 
+
+# Detailed ED1 evidence is retained privately, not uploaded to the repository.
+/results/ed1/live/**/visible_records.json.gz
+/results/ed1/live/**/source_snapshot.json.gz
+/results/ed1/live/**/schedule.png

@@ -1,0 +1,20 @@
+case,arm,decision_id,query_id,status,error,roots,conditions,horizon,replications_requested,outputs,condition_probability,paired_complete_replications,paths_completed,paths_requested,work_used,wall_seconds
+0,F,case-0/F/decision-0,fixed-1,ok,,"[""start:B"", ""start:C"", ""start:D"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""remaining_commitments""]",1,3,12,32,512,0.4000543860001926
+0,F,case-0/F/decision-1,fixed-1,ok,,"[""start:B"", ""start:C"", ""start:E"", ""wait"", ""start:A""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""remaining_commitments""]",1,2,14,40,512,0.1666430119994402
+0,F,case-0/F/decision-2,fixed-1,ok,,"[""inspect:D"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""remaining_commitments""]",1,7,15,16,512,0.359655226000541
+0,F,case-0/F/decision-3,fixed-1,ok,,"[""wait"", ""start:B"", ""start:C"", ""start:E""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""remaining_commitments""]",1,4,17,32,512,0.18970046000049479
+0,F,case-0/F/decision-4,fixed-1,ok,,"[""inspect:A"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""remaining_commitments""]",1,8,16,16,400,0.10649988800014398
+0,F,case-0/F/decision-5,fixed-1,ok,,"[""wait"", ""start:B"", ""start:C""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""remaining_commitments""]",1,8,24,24,444,0.2760359789999711
+0,F,case-0/F/decision-6,fixed-1,ok,,"[""inspect:E"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""remaining_commitments""]",1,8,16,16,263,0.14037938299952657
+0,F,case-0/F/decision-7,fixed-1,ok,,"[""wait"", ""start:B""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""remaining_commitments""]",1,8,16,16,200,0.125219917999857
+0,F,case-0/F/decision-8,fixed-1,ok,,"[""inspect:C"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""remaining_commitments""]",1,8,16,16,141,0.11951468600000226
+0,A,case-0/A/decision-0,q1,ok,,"[""start:B"", ""start:C"", ""start:D"", ""wait""]",[],"{""kind"": ""completion""}",4,"[""cost"", ""job_completion_times""]",1,3,12,16,512,0.18533881700022903
+0,A,case-0/A/decision-1,q1,ok,,"[""start:A"", ""start:B"", ""start:C"", ""start:E"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""job_completion_times"", ""event_trace""]",1,2,14,40,512,0.20390127500013477
+0,A,case-0/A/decision-2,q1,ok,,"[""inspect:D"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""job_completion_times""]",1,7,15,16,512,0.22623667199968622
+0,A,case-0/A/decision-3,q1,ok,,"[""start:B"", ""start:C"", ""start:E"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""job_completion_times"", ""event_trace""]",1,4,17,32,512,0.28838506000010966
+0,A,case-0/A/decision-4,q1,rejected,duplicate_or_contradictory_condition,"[""inspect:A"", ""wait""]","[{""first_inspection"": ""pass"", ""job"": ""A""}, {""first_inspection"": ""fail"", ""job"": ""A""}]","{""kind"": ""completion""}",8,"[""cost"", ""job_completion_times"", ""event_trace"", ""remaining_commitments""]",,0,0,0,,
+0,A,case-0/A/decision-4,q2,ok,,"[""inspect:A"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""job_completion_times"", ""event_trace"", ""remaining_commitments""]",1,8,16,16,400,0.26766193399998883
+0,A,case-0/A/decision-5,q1,ok,,"[""start:B"", ""start:C"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""job_completion_times"", ""remaining_commitments""]",1,8,24,24,444,0.14581100899977173
+0,A,case-0/A/decision-6,q1,ok,,"[""inspect:E"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""job_completion_times"", ""event_trace""]",1,8,16,16,263,0.09861413500038907
+0,A,case-0/A/decision-7,q1,ok,,"[""start:B"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""job_completion_times"", ""remaining_commitments""]",1,8,16,16,200,0.18893878600010794
+0,A,case-0/A/decision-8,q1,ok,,"[""inspect:C"", ""wait""]",[],"{""kind"": ""completion""}",8,"[""cost"", ""job_completion_times""]",1,8,16,16,141,0.05408010299925081

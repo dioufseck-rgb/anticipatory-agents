@@ -7,8 +7,11 @@ replications. Future dispatch follows the declared `fixed_rule_v1`.
 
 The current delivery includes an offline-qualified service, a bounded designer,
 a common selector, a sequential D/F/A runner and a journaled OpenAI adapter.
-The complete loop has been exercised with scripted responses. No live ED1 LLM
-experiment has yet been run, and the adapter's network behavior is unqualified.
+The complete loop has now run live on one corrected calibration case after a
+request-contract failure in the first attempt. All three corrected episodes
+completed. The twelve-case development set is frozen and running; comparative
+conclusions await its results. See the [live calibration report](../../results/ed1/live/calibration-002/REPORT.md)
+and [pre-run development freeze](../../results/ed1/live/development_freeze.json).
 See [the protocol](../../ED1_EXPERIMENT_DESIGN.md) and
 [the model-layer report](../../results/ed1/offline/REPORT.md) plus
 [the integration report](../../results/ed1/integration/REPORT.md).

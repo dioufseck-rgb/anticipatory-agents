@@ -1,6 +1,6 @@
 # ED1: Designing experiments for an anticipatory agent
 
-24 December 2026. Draft protocol v0.1 with an offline implementation addendum. Proposed engineering defaults; not preregistered and no live ED1 evaluation.
+24 December 2026. Development protocol v0.1, with live calibration and source-freeze records. Not preregistered confirmation.
 
 Implementation update: the native query service, fixed continuation adapter,
 shared work/round limits and balanced fixed experiments are implemented in
@@ -8,9 +8,12 @@ shared work/round limits and balanced fixed experiments are implemented in
 See the [model-layer qualification](results/ed1/offline/REPORT.md) and
 [closed-loop integration report](results/ed1/integration/REPORT.md). The bounded
 designer, common selector, native sequential runner and journaled OpenAI adapter
-are now implemented and exercised with scripted responses. The live LLM study
-has not run; model/SDK compatibility and experiment-design competence remain
-unmeasured.
+are implemented and exercised with scripted responses. Corrected live calibration
+completed all three episodes after the first attempt exposed a JSON-input defect.
+The [calibration report](results/ed1/live/calibration-002/REPORT.md) separates
+working request construction from evidence of experiment-design competence.
+The twelve-case development set is [frozen](results/ed1/live/development_freeze.json)
+and running with the corrected source.
 
 ## 1. Research question and scope
 
@@ -191,7 +194,7 @@ A successful design study needs improved decisions under a constrained model bud
 
 If F already captures the useful information cheaply, narrow the claim or move to a setting with a justified investigation constraint. Do not manufacture a win by weakening F after seeing results.
 
-No live-run spending ceiling has been set for ED1 in this change. The earlier $50 authorization applied to the completed Use pilot and is not silently reused.
+The user separately authorized ED1 calibration up to $10 and development up to $40, $50 combined. This is recorded in `studies/experiment_design_ed1/approved_stages.json`. Confirmation and robustness remain outside that authorization.
 
 ## 12. Failure handling and evidence
 
@@ -209,8 +212,9 @@ Build: replace the supplied model with an independently constructed model while 
 
 Maintain: introduce parameter drift and then a missing structural prerequisite. Test whether the agent designs a discriminating experiment, distinguishes noise from misspecification, and admits a repair while preserving active commitments.
 
-Status: executable query layer, fixed procedure and closed-loop orchestration
-qualified offline. No live ED1 LLM calls, LLM-designed experiments or operational
-superiority are claimed.
-The offline cases and conditional example are development diagnostics, not
-preregistered or confirmatory evidence.
+Status: the executable query layer, fixed procedure and closed-loop orchestration
+passed offline checks and corrected live calibration. Live LLM-designed requests,
+validation feedback, stopping and action selection have been observed. No
+operational superiority or model-building/maintenance result is established.
+Offline and calibration cases are development diagnostics, not preregistered
+or confirmatory evidence.

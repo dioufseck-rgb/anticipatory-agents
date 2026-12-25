@@ -1,0 +1,110 @@
+{
+  "arms": {
+    "A": {
+      "accepted_queries": 1,
+      "api_submissions": 2,
+      "assigned": 1,
+      "designer_submissions": 1,
+      "explicit_design_stops": 0,
+      "initial_expected_optimum_sum_completed_only": 0,
+      "known_usd": 0.0065025,
+      "mean_realized_cost_completed_only": null,
+      "median_provider_seconds_per_submission": 3.0461550120007814,
+      "model_transitions": 512,
+      "model_wall_seconds": 0.16134251399944333,
+      "optimal_choices_all_valid": 0,
+      "provider_seconds": 6.092310024001563,
+      "rejected_queries": 0,
+      "scored_valid_choices": 0,
+      "status_counts": {
+        "failed": 1
+      },
+      "sum_action_regret_completed_only": 0,
+      "unknown_usage_reserved_usd": 0.4536325
+    },
+    "D": {
+      "accepted_queries": 0,
+      "api_submissions": 1,
+      "assigned": 1,
+      "designer_submissions": 0,
+      "explicit_design_stops": 0,
+      "initial_expected_optimum_sum_completed_only": 0,
+      "known_usd": 0,
+      "mean_realized_cost_completed_only": null,
+      "median_provider_seconds_per_submission": 5.235534593000011,
+      "model_transitions": 0,
+      "model_wall_seconds": 0,
+      "optimal_choices_all_valid": 0,
+      "provider_seconds": 5.235534593000011,
+      "rejected_queries": 0,
+      "scored_valid_choices": 0,
+      "status_counts": {
+        "failed": 1
+      },
+      "sum_action_regret_completed_only": 0,
+      "unknown_usage_reserved_usd": 0.0810675
+    },
+    "F": {
+      "accepted_queries": 1,
+      "api_submissions": 1,
+      "assigned": 1,
+      "designer_submissions": 0,
+      "explicit_design_stops": 0,
+      "initial_expected_optimum_sum_completed_only": 0,
+      "known_usd": 0,
+      "mean_realized_cost_completed_only": null,
+      "median_provider_seconds_per_submission": 0.3584142299996529,
+      "model_transitions": 512,
+      "model_wall_seconds": 0.22528659899944614,
+      "optimal_choices_all_valid": 0,
+      "provider_seconds": 0.3584142299996529,
+      "rejected_queries": 0,
+      "scored_valid_choices": 0,
+      "status_counts": {
+        "failed": 1
+      },
+      "sum_action_regret_completed_only": 0,
+      "unknown_usage_reserved_usd": 0.1043575
+    }
+  },
+  "comparisons": [
+    {
+      "comparison": "F_minus_D",
+      "complete_paired_cases": 0,
+      "mean_realized_difference": null,
+      "realized_cost_differences": [],
+      "wins_ties_losses": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "comparison": "A_minus_D",
+      "complete_paired_cases": 0,
+      "mean_realized_difference": null,
+      "realized_cost_differences": [],
+      "wins_ties_losses": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "comparison": "A_minus_F",
+      "complete_paired_cases": 0,
+      "mean_realized_difference": null,
+      "realized_cost_differences": [],
+      "wins_ties_losses": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "complete_paired_cases": [],
+  "evidence_archive_sha256": "a837ee9a2ca43db52e6cef0bf2515a96a329634c138203df7740f65ebbd03cc0",
+  "note": "Development/calibration evidence, not confirmation. Realized cost uses one shared world per case; action regret uses private optimal continuation at visited states, not exact whole-policy expected cost.",
+  "prompt_version": "ed1-controller-v1",
+  "run": "live-calibration-001"
+}
