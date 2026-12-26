@@ -1,0 +1,44 @@
+{
+  "accepted_decisions": 2,
+  "all_checks_passed": true,
+  "assignments": 4,
+  "behavior_review_blinded": false,
+  "checks": {
+    "approval_matches_plan": true,
+    "failures_retained": true,
+    "four_original_assignments_retained": true,
+    "frozen_sources_packets_assignments": true,
+    "no_api_credential_pattern_in_retained_records": true,
+    "no_unresolved_usage": true,
+    "provider_usage_complete": true,
+    "scores_reproduce": true,
+    "summary_cost_matches": true,
+    "token_pricing_matches_journals": true,
+    "token_totals_match": true,
+    "within_approved_cap": true,
+    "zero_code_execution_receipts": true
+  },
+  "code_calls": 0,
+  "date": "2026-12-25",
+  "decision_elapsed_seconds_mean": 36.708749129499665,
+  "decision_elapsed_seconds_range": [
+    23.144888761999027,
+    56.838536121998914
+  ],
+  "decision_elapsed_seconds_total": 146.83499651799866,
+  "failed_decisions": 2,
+  "forty_runs_linear_cost_projection_usd": 2.0219,
+  "forty_runs_linear_seconds_projection": 1468.3499651799866,
+  "invoice_reconciled": false,
+  "optimal_valid_decisions": 2,
+  "projection_limit": "Four confounded single-turn trials. All observed failed-call charges are included; no successful multi-turn/code exchange was observed or priced. Not a budget guarantee.",
+  "schema": "depot0-live-pricing-audit-v1",
+  "scope_limit": "Pricing and interface qualification only; no treatment effect or general construction claim.",
+  "source_summary_sha256": "f5284cbec18e6908d40313be80b7d0f870dcda5bd7470a2707e4ef3988971727",
+  "tokens": {
+    "cached_input": 0,
+    "input": 12038,
+    "output": 11473
+  },
+  "usage_derived_usd": 0.20219
+}

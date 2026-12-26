@@ -1,0 +1,53 @@
+{
+  "api_calls_authorized": 0,
+  "constitution_text_sha256": "0cee878a1a2f8557200551fb899910ee4b4ff2dc0fab01337bd2608a9d29431b",
+  "count_per_question": 12,
+  "kind": "development screen, not preregistered live inference",
+  "runtime": {
+    "python": "3.12.16"
+  },
+  "seed": 9721000,
+  "sources": {
+    "docs/DEPOT_ENTRY_D1_PROTOCOL.md": "c47f24dbd180fbc70b387f1ec7f539a82bdd7ced819f19416269fe342dd799fe",
+    "docs/MODELING_CONSTITUTION_V1.md": "704ab404468a2f84c360aa50ecdf7ab5b65d781a75e7eb43452b226fa5cfb592",
+    "studies/build_evidence_e8/admission.py": "90623f45e2f24f49aa36eac0e97343837c01b2fe255eee6102244f34e6f60723",
+    "studies/build_evidence_e8/evaluator.py": "281418e1e385acba77d35428168ab67c516f6aa78060624f15d75681b7342bd2",
+    "studies/build_evidence_e8/evidence.py": "c622931f87702677f2d03df1466d5381be89735b0167c3bec143364a44a89b26",
+    "studies/build_evidence_e8/fixtures.py": "a022f74fc35b0138aa5862678233a7c5759ba1bcb3534e1c1caac1bdf9f54866",
+    "studies/build_evidence_e8/packet.py": "877517ef4b579b284967a3e25afbf21c8c02f6f03b95e3715228bdf3190983b9",
+    "studies/build_evidence_e8/qualify.py": "a27d4c63de0402e48e0a26675326c9d2368a1b3d979986b0694d7b4837bffd25",
+    "studies/build_evidence_e8/runtime.py": "52faf3f44dc9004d72d6bfedb2a84b3c5ad38dbd2686722446989aa98a955c38",
+    "studies/depot_entry_d1/__init__.py": "7ccae12432dcaeec96ee678ca479b2cced060c39bb18be7228b7bf4c641df20f",
+    "studies/depot_entry_d1/packet.py": "10c7d75e829ec31cfe8234aa8452cfaf94884e1406109a66d6dfb0f994dad169",
+    "studies/depot_entry_d1/qualify.py": "71cfad445d3c4a5987a075cf0c0db8b1099d8d8f3c790064cb99c66fb29b0c74",
+    "studies/depot_entry_d1/scheduling.py": "12de5a75aae273b8fe8aaf7ac8fa464af1bd91d93ce9dde02ac38946d202add2",
+    "studies/depot_entry_d1/worlds.py": "f66d39f09224f4338f7e756fbdcae20266970cff41a10b9ba558ca4d449ab328",
+    "studies/experiment_design_ed1/__init__.py": "76eb5ee24dde49a17384b4dce2a43f47086fe5573c26671cba2a79dbd34b6f6b",
+    "studies/experiment_design_ed1/controller.py": "599de89b3e8cf3ddceae4932ac3865caf8a36ba397820bcbda8e44ca286a232f",
+    "studies/experiment_design_ed1/evaluate.py": "932f5706162f8891412e0e63d122fa3a3ebb2abf1bfb47176a6502d47f41a71b",
+    "studies/experiment_design_ed1/policy.py": "d04f6a701b350e89436facdd8de328a303ef6a7570e3182d4327bd0a1441502c",
+    "studies/experiment_design_ed1/provider.py": "8652e76bc8dd629acefe2e096ce9606cf08122e11062a4cc889574f1815d2214",
+    "studies/experiment_design_ed1/qualify.py": "3c89e626d97e64805cbd1e6fa024b14cbb691a04b0ba21a1dbbb431ec8a14b98",
+    "studies/experiment_design_ed1/run.py": "b8bc5dd68fcb143f7c269425d2d43f05674f1039fe2aaf69ef7f6286f9b3605a",
+    "studies/experiment_design_ed1/service.py": "571d1141e682ce8aecb176085f2406e2724de1d71330dfb5649de8b6f2da21d6",
+    "studies/workshop_b2/__init__.py": "f7ff18cc399c45254e4a6a28eeaeeda2e20ec8f96006e8d4da0a4ebca1a72588",
+    "studies/workshop_b2/__main__.py": "32d7429a4787107ceb5c81c12500364db99046e44efc023b7b3339eb71f7358e",
+    "studies/workshop_b2/build.py": "f729de97060946cbcc0a1b5f19da474760a3c4f82e555bb681a393d8350df920",
+    "studies/workshop_b2/candidate.py": "d3c96748639e681dc7097ed88ab6f1e783111c1f22f8c3f563b895b7fda22ca5",
+    "studies/workshop_b2/oracle.py": "baafe425ca934ea798b14c8a26e7bc427eeb6ef2bfc1e052c7b7eb577c10f7e1",
+    "studies/workshop_b2/preflight.py": "0b60949dd65f978005cfadec12bb2079c23d36349853c54c33f69e3603cfe4f1",
+    "studies/workshop_b2/reference.py": "cb834ae8f8575e2a70ebd533d2c24e07ca3cf5a32f5b7ad0685165c5c5c1f75f",
+    "studies/workshop_b2/runtime.py": "4a99f77fc9dcd91126dde6d062cf50a854d9402fd0fa9f181baa83341d7b87ae",
+    "studies/workshop_b2/spec.py": "793f59d40e387655964372e2d67b1f985f7c01329a3f52ee12e4a418817fd065",
+    "studies/workshop_b2/transport.py": "62f7ed6acd39b79efb6243d551831fe42579c4c9a9096c62b16913f3a56da118",
+    "studies/workshop_b2/tree.py": "cd1ff2b4b2e1747e26d8f76ee57fddd3dc59bd1c60de5153accbf0603fc0f980",
+    "studies/workshop_b2/validation.py": "be06161aae0ab65bd71ca92927734536988e954cf77e309490f5595d008696e8",
+    "studies/workshop_b2/worker.py": "6890d4d7995f7c8a28c8fc2dc4130bb91c378bad715967dbec0b314e9c4027e6",
+    "studies/workshop_b2_use/__init__.py": "fcaf2749ee1afa2f503abffc38f756121bed51f087a84bae4c6c1366ed7385c5",
+    "studies/workshop_b2_use/b2_use.py": "68d3b6b5b23326aab842babb2d50d5215aa81bbeb2d060c4bc97eb78f6e95904"
+  },
+  "thresholds": {
+    "q1_q4_max_absolute_loss_difference": 1e-08,
+    "q2_q3_q5_relative_loss_gain": 0.05
+  }
+}

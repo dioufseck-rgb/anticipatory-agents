@@ -1,0 +1,16 @@
+{
+  "cap_usd": 20,
+  "date": "2026-12-25",
+  "earlier_launch_status": "launch-status.json records an earlier missing-credential attempt, not current status.",
+  "failed_decisions": 2,
+  "finished_assignments": 4,
+  "generation_submissions": 4,
+  "known_usage_estimate_usd": 0.20219,
+  "live_output": "results/depot0/pricing-live-001",
+  "pilot_40_authorized": false,
+  "planned_assignments": 4,
+  "scope": "pricing_4",
+  "status": "completed_approved_pricing_scope",
+  "unresolved_reserved_usd": 0,
+  "valid_decisions": 2
+}

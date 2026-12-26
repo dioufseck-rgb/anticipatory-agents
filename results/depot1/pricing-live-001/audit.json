@@ -1,0 +1,171 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "completed_three": true,
+    "failures_retained": true,
+    "no_credential_in_artifacts": true,
+    "no_other_pilots": true,
+    "only_original_assignments": true,
+    "reservation_caps": true,
+    "scope_and_frozen_hashes": true,
+    "scores_match": true,
+    "separate_output_items": true,
+    "tool_scope": true,
+    "usage_pricing": true
+  },
+  "elapsed_seconds": 554.2795957089984,
+  "generation_submissions": 3,
+  "known_usage_usd": 0.7433375,
+  "rows": [
+    {
+      "api_usd": 0.2918875,
+      "elapsed_seconds": 232.31845583299946,
+      "evaluation": {
+        "business_cost_usd": {
+          "ci95": [
+            33697.32441165838,
+            34858.75108533607
+          ],
+          "mean": 34278.03774849723
+        },
+        "evidence_best_found_cost_usd": 20858.439778920474,
+        "gap_to_evidence_best_found_usd": {
+          "ci95": [
+            12972.197865458362,
+            13866.998073695144
+          ],
+          "mean": 13419.597969576753
+        },
+        "heldout_futures": 1024,
+        "scope": "Signed paired difference from frozen evidence-based best found, not an exact optimality gap."
+      },
+      "packet_id": "D319",
+      "plan": {
+        "quarters": [
+          {
+            "deferral_fraction": 0.5,
+            "technician_hours": 48
+          },
+          {
+            "deferral_fraction": 0.5,
+            "technician_hours": 48
+          },
+          {
+            "deferral_fraction": 0.5,
+            "technician_hours": 48
+          },
+          {
+            "deferral_fraction": 0.5,
+            "technician_hours": 48
+          }
+        ]
+      },
+      "run_id": "depot1-probe-000",
+      "schema_retries": 0,
+      "status": "completed"
+    },
+    {
+      "api_usd": 0.2522925,
+      "elapsed_seconds": 188.05992738299756,
+      "evaluation": {
+        "business_cost_usd": {
+          "ci95": [
+            25867.85721639687,
+            26781.80787013058
+          ],
+          "mean": 26324.832543263725
+        },
+        "evidence_best_found_cost_usd": 25476.842215828525,
+        "gap_to_evidence_best_found_usd": {
+          "ci95": [
+            697.3427980740094,
+            998.6378567963982
+          ],
+          "mean": 847.9903274352038
+        },
+        "heldout_futures": 1024,
+        "scope": "Signed paired difference from frozen evidence-based best found, not an exact optimality gap."
+      },
+      "packet_id": "D207",
+      "plan": {
+        "quarters": [
+          {
+            "deferral_fraction": 0.0,
+            "technician_hours": 60
+          },
+          {
+            "deferral_fraction": 0.0,
+            "technician_hours": 48
+          },
+          {
+            "deferral_fraction": 0.0,
+            "technician_hours": 48
+          },
+          {
+            "deferral_fraction": 0.0,
+            "technician_hours": 60
+          }
+        ]
+      },
+      "run_id": "depot1-probe-001",
+      "schema_retries": 0,
+      "status": "completed"
+    },
+    {
+      "api_usd": 0.1991575,
+      "elapsed_seconds": 133.90121249300137,
+      "evaluation": {
+        "business_cost_usd": {
+          "ci95": [
+            16008.435483208386,
+            16073.338885737065
+          ],
+          "mean": 16040.887184472725
+        },
+        "evidence_best_found_cost_usd": 11652.063813410014,
+        "gap_to_evidence_best_found_usd": {
+          "ci95": [
+            4366.096525866845,
+            4411.550216258583
+          ],
+          "mean": 4388.823371062714
+        },
+        "heldout_futures": 1024,
+        "scope": "Signed paired difference from frozen evidence-based best found, not an exact optimality gap."
+      },
+      "packet_id": "D101",
+      "plan": {
+        "quarters": [
+          {
+            "deferral_fraction": 0.5,
+            "technician_hours": 48
+          },
+          {
+            "deferral_fraction": 0.5,
+            "technician_hours": 48
+          },
+          {
+            "deferral_fraction": 0.5,
+            "technician_hours": 48
+          },
+          {
+            "deferral_fraction": 0.5,
+            "technician_hours": 48
+          }
+        ]
+      },
+      "run_id": "depot1-probe-002",
+      "schema_retries": 0,
+      "status": "completed"
+    }
+  ],
+  "schema_retries": 0,
+  "scope": "Three single-invocation development cases; no main comparison or code-tool qualification.",
+  "summary_sha256": "228d2c729e42f5f2e5b49f155f6647cff76812afaae84d2f32cead5be576792f",
+  "tokens": {
+    "cached_input": 0,
+    "input": 43175,
+    "output": 42360
+  },
+  "valid_decisions": 3
+}

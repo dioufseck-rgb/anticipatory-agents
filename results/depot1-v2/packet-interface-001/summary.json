@@ -1,0 +1,5 @@
+{
+  "status": "qualification_assertion_failed",
+  "paid_calls": 0,
+  "cause": "Scripted fixture used integer deferral 1; controller correctly canonicalized it to float 1.0. Echo text compared against noncanonical fixture. Actual decision completed; fixture fixed by applying the same public validator before serialization. Rerun in packet-interface-002."
+}

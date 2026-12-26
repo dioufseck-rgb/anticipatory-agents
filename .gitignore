@@ -57,3 +57,11 @@ htmlcov/
 # L1 offline/private run artifacts
 /runs/l1/
 .venv-l1/
+
+# Depot provider journals and live authorizations stay private until reviewed.
+/results/depot0/**/provider/
+/results/depot1/**/provider/
+/results/depot0/**/approval.json
+/results/depot1/**/approval.json
+/results/depot1-v2/**/provider/
+/results/depot1-v2/**/approval.json

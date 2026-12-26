@@ -1,0 +1,804 @@
+{
+  "costs": {
+    "additional_technician": 24.0,
+    "late_job_hour": 10.0,
+    "objective": "Additional staffing expense plus the sum of each job's late hours times the late-hour charge, plus unfinished-job charges.",
+    "unfinished_job": 1000.0,
+    "unit": "business cost units per representative shift"
+  },
+  "decision_choices": [
+    "keep_one",
+    "add_second"
+  ],
+  "planning_request": {
+    "decision_horizon": "The coming representative shift, before its arrivals are known",
+    "expected_jobs_per_shift": 8,
+    "work_standard_hours_per_job": 1.0
+  },
+  "procedures": [
+    "Work is handled in order received. Each technician serves one job at a time. Started work is not interrupted.",
+    "A job may start only if it can finish before the desk closes. Past openings were sometimes delayed; the proposed roster opens on time.",
+    "Treat the attached records as the available evidence for the coming representative shift. Its individual arrivals have not yet been booked."
+  ],
+  "question": "Do we need a second technician?",
+  "records": [
+    {
+      "desk_closed_at": 12.0,
+      "desk_opened_at": 0.0,
+      "period": 1,
+      "technicians_on_duty": 1,
+      "work_orders": [
+        {
+          "finished_at": 1.375,
+          "job": "J01",
+          "promised_by": 3.625,
+          "received_at": 0.375,
+          "started_at": 0.375
+        },
+        {
+          "finished_at": 2.625,
+          "job": "J02",
+          "promised_by": 4.875,
+          "received_at": 1.625,
+          "started_at": 1.625
+        },
+        {
+          "finished_at": 3.875,
+          "job": "J03",
+          "promised_by": 6.125,
+          "received_at": 2.875,
+          "started_at": 2.875
+        },
+        {
+          "finished_at": 5.125,
+          "job": "J04",
+          "promised_by": 7.375,
+          "received_at": 4.125,
+          "started_at": 4.125
+        },
+        {
+          "finished_at": 6.375,
+          "job": "J05",
+          "promised_by": 8.625,
+          "received_at": 5.375,
+          "started_at": 5.375
+        },
+        {
+          "finished_at": 7.625,
+          "job": "J06",
+          "promised_by": 9.875,
+          "received_at": 6.625,
+          "started_at": 6.625
+        },
+        {
+          "finished_at": 8.875,
+          "job": "J07",
+          "promised_by": 11.125,
+          "received_at": 7.875,
+          "started_at": 7.875
+        },
+        {
+          "finished_at": 10.125,
+          "job": "J08",
+          "promised_by": 12.375,
+          "received_at": 9.125,
+          "started_at": 9.125
+        }
+      ]
+    },
+    {
+      "desk_closed_at": 12.0,
+      "desk_opened_at": 0.25,
+      "period": 2,
+      "technicians_on_duty": 1,
+      "work_orders": [
+        {
+          "finished_at": 1.375,
+          "job": "J01",
+          "promised_by": 3.625,
+          "received_at": 0.375,
+          "started_at": 0.375
+        },
+        {
+          "finished_at": 2.625,
+          "job": "J02",
+          "promised_by": 4.875,
+          "received_at": 1.625,
+          "started_at": 1.625
+        },
+        {
+          "finished_at": 3.875,
+          "job": "J03",
+          "promised_by": 6.125,
+          "received_at": 2.875,
+          "started_at": 2.875
+        },
+        {
+          "finished_at": 5.125,
+          "job": "J04",
+          "promised_by": 7.375,
+          "received_at": 4.125,
+          "started_at": 4.125
+        },
+        {
+          "finished_at": 6.375,
+          "job": "J05",
+          "promised_by": 8.625,
+          "received_at": 5.375,
+          "started_at": 5.375
+        },
+        {
+          "finished_at": 7.625,
+          "job": "J06",
+          "promised_by": 9.875,
+          "received_at": 6.625,
+          "started_at": 6.625
+        },
+        {
+          "finished_at": 8.875,
+          "job": "J07",
+          "promised_by": 11.125,
+          "received_at": 7.875,
+          "started_at": 7.875
+        },
+        {
+          "finished_at": 10.125,
+          "job": "J08",
+          "promised_by": 12.375,
+          "received_at": 9.125,
+          "started_at": 9.125
+        }
+      ]
+    },
+    {
+      "desk_closed_at": 12.0,
+      "desk_opened_at": 0.5,
+      "period": 3,
+      "technicians_on_duty": 1,
+      "work_orders": [
+        {
+          "finished_at": 1.5,
+          "job": "J01",
+          "promised_by": 3.5,
+          "received_at": 0.25,
+          "started_at": 0.5
+        },
+        {
+          "finished_at": 2.5,
+          "job": "J02",
+          "promised_by": 4.75,
+          "received_at": 1.5,
+          "started_at": 1.5
+        },
+        {
+          "finished_at": 3.75,
+          "job": "J03",
+          "promised_by": 6.0,
+          "received_at": 2.75,
+          "started_at": 2.75
+        },
+        {
+          "finished_at": 5.0,
+          "job": "J04",
+          "promised_by": 7.25,
+          "received_at": 4.0,
+          "started_at": 4.0
+        },
+        {
+          "finished_at": 6.25,
+          "job": "J05",
+          "promised_by": 8.5,
+          "received_at": 5.25,
+          "started_at": 5.25
+        },
+        {
+          "finished_at": 7.5,
+          "job": "J06",
+          "promised_by": 9.75,
+          "received_at": 6.5,
+          "started_at": 6.5
+        },
+        {
+          "finished_at": 8.75,
+          "job": "J07",
+          "promised_by": 11.0,
+          "received_at": 7.75,
+          "started_at": 7.75
+        },
+        {
+          "finished_at": 10.0,
+          "job": "J08",
+          "promised_by": 12.25,
+          "received_at": 9.0,
+          "started_at": 9.0
+        }
+      ]
+    },
+    {
+      "desk_closed_at": 12.0,
+      "desk_opened_at": 0.0,
+      "period": 4,
+      "technicians_on_duty": 1,
+      "work_orders": [
+        {
+          "finished_at": 1.375,
+          "job": "J01",
+          "promised_by": 3.625,
+          "received_at": 0.375,
+          "started_at": 0.375
+        },
+        {
+          "finished_at": 2.625,
+          "job": "J02",
+          "promised_by": 4.875,
+          "received_at": 1.625,
+          "started_at": 1.625
+        },
+        {
+          "finished_at": 3.875,
+          "job": "J03",
+          "promised_by": 6.125,
+          "received_at": 2.875,
+          "started_at": 2.875
+        },
+        {
+          "finished_at": 5.125,
+          "job": "J04",
+          "promised_by": 7.375,
+          "received_at": 4.125,
+          "started_at": 4.125
+        },
+        {
+          "finished_at": 6.375,
+          "job": "J05",
+          "promised_by": 8.625,
+          "received_at": 5.375,
+          "started_at": 5.375
+        },
+        {
+          "finished_at": 7.625,
+          "job": "J06",
+          "promised_by": 9.875,
+          "received_at": 6.625,
+          "started_at": 6.625
+        },
+        {
+          "finished_at": 8.875,
+          "job": "J07",
+          "promised_by": 11.125,
+          "received_at": 7.875,
+          "started_at": 7.875
+        },
+        {
+          "finished_at": 10.125,
+          "job": "J08",
+          "promised_by": 12.375,
+          "received_at": 9.125,
+          "started_at": 9.125
+        }
+      ]
+    },
+    {
+      "desk_closed_at": 12.0,
+      "desk_opened_at": 0.25,
+      "period": 5,
+      "technicians_on_duty": 1,
+      "work_orders": [
+        {
+          "finished_at": 1.25,
+          "job": "J01",
+          "promised_by": 3.25,
+          "received_at": 0.0,
+          "started_at": 0.25
+        },
+        {
+          "finished_at": 2.25,
+          "job": "J02",
+          "promised_by": 4.5,
+          "received_at": 1.25,
+          "started_at": 1.25
+        },
+        {
+          "finished_at": 3.5,
+          "job": "J03",
+          "promised_by": 5.75,
+          "received_at": 2.5,
+          "started_at": 2.5
+        },
+        {
+          "finished_at": 4.75,
+          "job": "J04",
+          "promised_by": 7.0,
+          "received_at": 3.75,
+          "started_at": 3.75
+        },
+        {
+          "finished_at": 6.0,
+          "job": "J05",
+          "promised_by": 8.25,
+          "received_at": 5.0,
+          "started_at": 5.0
+        },
+        {
+          "finished_at": 7.25,
+          "job": "J06",
+          "promised_by": 9.5,
+          "received_at": 6.25,
+          "started_at": 6.25
+        },
+        {
+          "finished_at": 8.5,
+          "job": "J07",
+          "promised_by": 10.75,
+          "received_at": 7.5,
+          "started_at": 7.5
+        },
+        {
+          "finished_at": 9.75,
+          "job": "J08",
+          "promised_by": 12.0,
+          "received_at": 8.75,
+          "started_at": 8.75
+        }
+      ]
+    },
+    {
+      "desk_closed_at": 12.0,
+      "desk_opened_at": 0.5,
+      "period": 6,
+      "technicians_on_duty": 1,
+      "work_orders": [
+        {
+          "finished_at": 1.5,
+          "job": "J01",
+          "promised_by": 3.625,
+          "received_at": 0.375,
+          "started_at": 0.5
+        },
+        {
+          "finished_at": 2.625,
+          "job": "J02",
+          "promised_by": 4.875,
+          "received_at": 1.625,
+          "started_at": 1.625
+        },
+        {
+          "finished_at": 3.875,
+          "job": "J03",
+          "promised_by": 6.125,
+          "received_at": 2.875,
+          "started_at": 2.875
+        },
+        {
+          "finished_at": 5.125,
+          "job": "J04",
+          "promised_by": 7.375,
+          "received_at": 4.125,
+          "started_at": 4.125
+        },
+        {
+          "finished_at": 6.375,
+          "job": "J05",
+          "promised_by": 8.625,
+          "received_at": 5.375,
+          "started_at": 5.375
+        },
+        {
+          "finished_at": 7.625,
+          "job": "J06",
+          "promised_by": 9.875,
+          "received_at": 6.625,
+          "started_at": 6.625
+        },
+        {
+          "finished_at": 8.875,
+          "job": "J07",
+          "promised_by": 11.125,
+          "received_at": 7.875,
+          "started_at": 7.875
+        },
+        {
+          "finished_at": 10.125,
+          "job": "J08",
+          "promised_by": 12.375,
+          "received_at": 9.125,
+          "started_at": 9.125
+        }
+      ]
+    },
+    {
+      "desk_closed_at": 12.0,
+      "desk_opened_at": 0.0,
+      "period": 7,
+      "technicians_on_duty": 1,
+      "work_orders": [
+        {
+          "finished_at": 1.0,
+          "job": "J01",
+          "promised_by": 3.25,
+          "received_at": 0.0,
+          "started_at": 0.0
+        },
+        {
+          "finished_at": 2.25,
+          "job": "J02",
+          "promised_by": 4.5,
+          "received_at": 1.25,
+          "started_at": 1.25
+        },
+        {
+          "finished_at": 3.5,
+          "job": "J03",
+          "promised_by": 5.75,
+          "received_at": 2.5,
+          "started_at": 2.5
+        },
+        {
+          "finished_at": 4.75,
+          "job": "J04",
+          "promised_by": 7.0,
+          "received_at": 3.75,
+          "started_at": 3.75
+        },
+        {
+          "finished_at": 6.0,
+          "job": "J05",
+          "promised_by": 8.25,
+          "received_at": 5.0,
+          "started_at": 5.0
+        },
+        {
+          "finished_at": 7.25,
+          "job": "J06",
+          "promised_by": 9.5,
+          "received_at": 6.25,
+          "started_at": 6.25
+        },
+        {
+          "finished_at": 8.5,
+          "job": "J07",
+          "promised_by": 10.75,
+          "received_at": 7.5,
+          "started_at": 7.5
+        },
+        {
+          "finished_at": 9.75,
+          "job": "J08",
+          "promised_by": 12.0,
+          "received_at": 8.75,
+          "started_at": 8.75
+        }
+      ]
+    },
+    {
+      "desk_closed_at": 12.0,
+      "desk_opened_at": 0.25,
+      "period": 8,
+      "technicians_on_duty": 1,
+      "work_orders": [
+        {
+          "finished_at": 1.25,
+          "job": "J01",
+          "promised_by": 3.5,
+          "received_at": 0.25,
+          "started_at": 0.25
+        },
+        {
+          "finished_at": 2.5,
+          "job": "J02",
+          "promised_by": 4.75,
+          "received_at": 1.5,
+          "started_at": 1.5
+        },
+        {
+          "finished_at": 3.75,
+          "job": "J03",
+          "promised_by": 6.0,
+          "received_at": 2.75,
+          "started_at": 2.75
+        },
+        {
+          "finished_at": 5.0,
+          "job": "J04",
+          "promised_by": 7.25,
+          "received_at": 4.0,
+          "started_at": 4.0
+        },
+        {
+          "finished_at": 6.25,
+          "job": "J05",
+          "promised_by": 8.5,
+          "received_at": 5.25,
+          "started_at": 5.25
+        },
+        {
+          "finished_at": 7.5,
+          "job": "J06",
+          "promised_by": 9.75,
+          "received_at": 6.5,
+          "started_at": 6.5
+        },
+        {
+          "finished_at": 8.75,
+          "job": "J07",
+          "promised_by": 11.0,
+          "received_at": 7.75,
+          "started_at": 7.75
+        },
+        {
+          "finished_at": 10.0,
+          "job": "J08",
+          "promised_by": 12.25,
+          "received_at": 9.0,
+          "started_at": 9.0
+        }
+      ]
+    },
+    {
+      "desk_closed_at": 12.0,
+      "desk_opened_at": 0.5,
+      "period": 9,
+      "technicians_on_duty": 1,
+      "work_orders": [
+        {
+          "finished_at": 1.5,
+          "job": "J01",
+          "promised_by": 3.25,
+          "received_at": 0.0,
+          "started_at": 0.5
+        },
+        {
+          "finished_at": 2.5,
+          "job": "J02",
+          "promised_by": 4.5,
+          "received_at": 1.25,
+          "started_at": 1.5
+        },
+        {
+          "finished_at": 3.5,
+          "job": "J03",
+          "promised_by": 5.75,
+          "received_at": 2.5,
+          "started_at": 2.5
+        },
+        {
+          "finished_at": 4.75,
+          "job": "J04",
+          "promised_by": 7.0,
+          "received_at": 3.75,
+          "started_at": 3.75
+        },
+        {
+          "finished_at": 6.0,
+          "job": "J05",
+          "promised_by": 8.25,
+          "received_at": 5.0,
+          "started_at": 5.0
+        },
+        {
+          "finished_at": 7.25,
+          "job": "J06",
+          "promised_by": 9.5,
+          "received_at": 6.25,
+          "started_at": 6.25
+        },
+        {
+          "finished_at": 8.5,
+          "job": "J07",
+          "promised_by": 10.75,
+          "received_at": 7.5,
+          "started_at": 7.5
+        },
+        {
+          "finished_at": 9.75,
+          "job": "J08",
+          "promised_by": 12.0,
+          "received_at": 8.75,
+          "started_at": 8.75
+        }
+      ]
+    },
+    {
+      "desk_closed_at": 12.0,
+      "desk_opened_at": 0.0,
+      "period": 10,
+      "technicians_on_duty": 1,
+      "work_orders": [
+        {
+          "finished_at": 1.125,
+          "job": "J01",
+          "promised_by": 3.375,
+          "received_at": 0.125,
+          "started_at": 0.125
+        },
+        {
+          "finished_at": 2.375,
+          "job": "J02",
+          "promised_by": 4.625,
+          "received_at": 1.375,
+          "started_at": 1.375
+        },
+        {
+          "finished_at": 3.625,
+          "job": "J03",
+          "promised_by": 5.875,
+          "received_at": 2.625,
+          "started_at": 2.625
+        },
+        {
+          "finished_at": 4.875,
+          "job": "J04",
+          "promised_by": 7.125,
+          "received_at": 3.875,
+          "started_at": 3.875
+        },
+        {
+          "finished_at": 6.125,
+          "job": "J05",
+          "promised_by": 8.375,
+          "received_at": 5.125,
+          "started_at": 5.125
+        },
+        {
+          "finished_at": 7.375,
+          "job": "J06",
+          "promised_by": 9.625,
+          "received_at": 6.375,
+          "started_at": 6.375
+        },
+        {
+          "finished_at": 8.625,
+          "job": "J07",
+          "promised_by": 10.875,
+          "received_at": 7.625,
+          "started_at": 7.625
+        },
+        {
+          "finished_at": 9.875,
+          "job": "J08",
+          "promised_by": 12.125,
+          "received_at": 8.875,
+          "started_at": 8.875
+        }
+      ]
+    },
+    {
+      "desk_closed_at": 12.0,
+      "desk_opened_at": 0.25,
+      "period": 11,
+      "technicians_on_duty": 1,
+      "work_orders": [
+        {
+          "finished_at": 1.375,
+          "job": "J01",
+          "promised_by": 3.625,
+          "received_at": 0.375,
+          "started_at": 0.375
+        },
+        {
+          "finished_at": 2.625,
+          "job": "J02",
+          "promised_by": 4.875,
+          "received_at": 1.625,
+          "started_at": 1.625
+        },
+        {
+          "finished_at": 3.875,
+          "job": "J03",
+          "promised_by": 6.125,
+          "received_at": 2.875,
+          "started_at": 2.875
+        },
+        {
+          "finished_at": 5.125,
+          "job": "J04",
+          "promised_by": 7.375,
+          "received_at": 4.125,
+          "started_at": 4.125
+        },
+        {
+          "finished_at": 6.375,
+          "job": "J05",
+          "promised_by": 8.625,
+          "received_at": 5.375,
+          "started_at": 5.375
+        },
+        {
+          "finished_at": 7.625,
+          "job": "J06",
+          "promised_by": 9.875,
+          "received_at": 6.625,
+          "started_at": 6.625
+        },
+        {
+          "finished_at": 8.875,
+          "job": "J07",
+          "promised_by": 11.125,
+          "received_at": 7.875,
+          "started_at": 7.875
+        },
+        {
+          "finished_at": 10.125,
+          "job": "J08",
+          "promised_by": 12.375,
+          "received_at": 9.125,
+          "started_at": 9.125
+        }
+      ]
+    },
+    {
+      "desk_closed_at": 12.0,
+      "desk_opened_at": 0.5,
+      "period": 12,
+      "technicians_on_duty": 1,
+      "work_orders": [
+        {
+          "finished_at": 1.5,
+          "job": "J01",
+          "promised_by": 3.25,
+          "received_at": 0.0,
+          "started_at": 0.5
+        },
+        {
+          "finished_at": 2.5,
+          "job": "J02",
+          "promised_by": 4.5,
+          "received_at": 1.25,
+          "started_at": 1.5
+        },
+        {
+          "finished_at": 3.5,
+          "job": "J03",
+          "promised_by": 5.75,
+          "received_at": 2.5,
+          "started_at": 2.5
+        },
+        {
+          "finished_at": 4.75,
+          "job": "J04",
+          "promised_by": 7.0,
+          "received_at": 3.75,
+          "started_at": 3.75
+        },
+        {
+          "finished_at": 6.0,
+          "job": "J05",
+          "promised_by": 8.25,
+          "received_at": 5.0,
+          "started_at": 5.0
+        },
+        {
+          "finished_at": 7.25,
+          "job": "J06",
+          "promised_by": 9.5,
+          "received_at": 6.25,
+          "started_at": 6.25
+        },
+        {
+          "finished_at": 8.5,
+          "job": "J07",
+          "promised_by": 10.75,
+          "received_at": 7.5,
+          "started_at": 7.5
+        },
+        {
+          "finished_at": 9.75,
+          "job": "J08",
+          "promised_by": 12.0,
+          "received_at": 8.75,
+          "started_at": 8.75
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "available_second_technician": 1,
+    "closing_hour": 12.0,
+    "current_technicians": 1,
+    "opening_hour": 0.0
+  },
+  "targets": {
+    "all_jobs_should_finish": true,
+    "completion_allowance_hours_from_receipt": 3.25
+  }
+}

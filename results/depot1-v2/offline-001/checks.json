@@ -1,0 +1,30 @@
+{
+  "V201": {
+    "dp_forward_error": 0.0,
+    "max_vector_scalar_error": 0.0,
+    "same_observed_prefix_same_next_action": true,
+    "scalar_transition_checks": 160,
+    "vector_path_checks": 40
+  },
+  "V202": {
+    "dp_forward_error": 0.0,
+    "max_vector_scalar_error": 0.0,
+    "same_observed_prefix_same_next_action": true,
+    "scalar_transition_checks": 160,
+    "vector_path_checks": 40
+  },
+  "V203": {
+    "dp_forward_error": 0.0,
+    "max_vector_scalar_error": 0.0,
+    "same_observed_prefix_same_next_action": true,
+    "scalar_transition_checks": 160,
+    "vector_path_checks": 40
+  },
+  "V204": {
+    "dp_forward_error": 0.0,
+    "max_vector_scalar_error": 0.0,
+    "same_observed_prefix_same_next_action": true,
+    "scalar_transition_checks": 160,
+    "vector_path_checks": 40
+  }
+}

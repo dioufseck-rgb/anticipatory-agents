@@ -1,0 +1,26 @@
+{
+  "caps_usd": {
+    "per_run": 5,
+    "total": 15
+  },
+  "credential_storage": "Credential passed to client in process memory only; excluded from project artifacts.",
+  "date": "2026-12-25",
+  "deadline": "900 seconds per assignment, remaining time clips SDK request/retrieval timeouts.",
+  "documentation_checked": [
+    "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "https://developers.openai.com/api/docs/guides/function-calling"
+  ],
+  "frozen_plan_sha256": "d98de0ac254ee68035bae19b868e8f4698ca6f8170bf6e5aa81ab72be36e8c49",
+  "live_adapter_sha256": "eab791a9b33d60dbb06842507a5e04983063c55b39a4329e63b387dd17c5655b",
+  "model": "gpt-5.4-2026-03-05",
+  "native_interface_tests": 31,
+  "offline_launch_tests": 5,
+  "reasoning": "high",
+  "retry_policy": "One schema-only retry within six generations; zero SDK HTTP retries; no uncertain POST replay.",
+  "scope": "three original reasoning-only pricing assignments; no replacements",
+  "sdk_version": "3.76.1",
+  "status": "passed_before_first_generation",
+  "tool_scope": [
+    "submit_plan"
+  ]
+}

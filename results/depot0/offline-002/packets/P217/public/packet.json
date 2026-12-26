@@ -1,0 +1,227 @@
+{
+  "costs": {
+    "month_end_open_work_unit": 0.05,
+    "new_corrective_work_unit": 1.0,
+    "objective": "Sum purchased capacity expense, month-end open-work charges and new corrective-work charges for twelve months, then add the year-end open-work charge.",
+    "purchased_capacity_unit": 2.0,
+    "unit": "business cost units over twelve months",
+    "year_end_open_work_unit": 0.5
+  },
+  "decision_choices": [
+    "retain_plan",
+    "defer_quarter"
+  ],
+  "planning_request": {
+    "decision_horizon": "Twelve months",
+    "opening_work": 1.0,
+    "scheduled_work_by_month": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ]
+  },
+  "procedures": [
+    "Unfinished work stays in the register. Scheduled and corrective work added during a month are recorded separately.",
+    "Choose between retaining the annual plan and cancelling purchased capacity in months 1, 2 and 3. Months 4 through 12 are unchanged; no catch-up capacity is purchased.",
+    "Available monthly capacity is used on open work. The records describe completed earlier programmes; the current register below starts a new programme."
+  ],
+  "question": "Can we defer this maintenance for a quarter?",
+  "records": [
+    {
+      "capacity_purchased": 10.0,
+      "closing_work": 9.2,
+      "corrective_work_added": 1.2,
+      "opening_work": 8.0,
+      "period": 1,
+      "programme": "W01",
+      "scheduled_work_added": 10.0,
+      "work_finished": 10.0
+    },
+    {
+      "capacity_purchased": 6.0,
+      "closing_work": 14.579999999999998,
+      "corrective_work_added": 1.38,
+      "opening_work": 9.2,
+      "period": 2,
+      "programme": "W01",
+      "scheduled_work_added": 10.0,
+      "work_finished": 6.0
+    },
+    {
+      "capacity_purchased": 8.0,
+      "closing_work": 18.767,
+      "corrective_work_added": 2.187,
+      "opening_work": 14.579999999999998,
+      "period": 3,
+      "programme": "W01",
+      "scheduled_work_added": 10.0,
+      "work_finished": 8.0
+    },
+    {
+      "capacity_purchased": 14.0,
+      "closing_work": 17.58205,
+      "corrective_work_added": 2.81505,
+      "opening_work": 18.767,
+      "period": 4,
+      "programme": "W01",
+      "scheduled_work_added": 10.0,
+      "work_finished": 14.0
+    },
+    {
+      "capacity_purchased": 16.0,
+      "closing_work": 14.219357499999997,
+      "corrective_work_added": 2.6373075,
+      "opening_work": 17.58205,
+      "period": 5,
+      "programme": "W01",
+      "scheduled_work_added": 10.0,
+      "work_finished": 16.0
+    },
+    {
+      "capacity_purchased": 12.0,
+      "closing_work": 14.352261124999998,
+      "corrective_work_added": 2.1329036249999995,
+      "opening_work": 14.219357499999997,
+      "period": 6,
+      "programme": "W01",
+      "scheduled_work_added": 10.0,
+      "work_finished": 12.0
+    },
+    {
+      "capacity_purchased": 10.0,
+      "closing_work": 13.8,
+      "corrective_work_added": 1.7999999999999998,
+      "opening_work": 12.0,
+      "period": 7,
+      "programme": "W02",
+      "scheduled_work_added": 10.0,
+      "work_finished": 10.0
+    },
+    {
+      "capacity_purchased": 6.0,
+      "closing_work": 19.87,
+      "corrective_work_added": 2.07,
+      "opening_work": 13.8,
+      "period": 8,
+      "programme": "W02",
+      "scheduled_work_added": 10.0,
+      "work_finished": 6.0
+    },
+    {
+      "capacity_purchased": 8.0,
+      "closing_work": 24.850500000000004,
+      "corrective_work_added": 2.9805,
+      "opening_work": 19.87,
+      "period": 9,
+      "programme": "W02",
+      "scheduled_work_added": 10.0,
+      "work_finished": 8.0
+    },
+    {
+      "capacity_purchased": 14.0,
+      "closing_work": 24.578075000000005,
+      "corrective_work_added": 3.7275750000000003,
+      "opening_work": 24.850500000000004,
+      "period": 10,
+      "programme": "W02",
+      "scheduled_work_added": 10.0,
+      "work_finished": 14.0
+    },
+    {
+      "capacity_purchased": 16.0,
+      "closing_work": 22.264786250000007,
+      "corrective_work_added": 3.6867112500000006,
+      "opening_work": 24.578075000000005,
+      "period": 11,
+      "programme": "W02",
+      "scheduled_work_added": 10.0,
+      "work_finished": 16.0
+    },
+    {
+      "capacity_purchased": 12.0,
+      "closing_work": 23.604504187500005,
+      "corrective_work_added": 3.339717937500001,
+      "opening_work": 22.264786250000007,
+      "period": 12,
+      "programme": "W02",
+      "scheduled_work_added": 10.0,
+      "work_finished": 12.0
+    },
+    {
+      "capacity_purchased": 10.0,
+      "closing_work": 4.6,
+      "corrective_work_added": 0.6,
+      "opening_work": 4.0,
+      "period": 13,
+      "programme": "W03",
+      "scheduled_work_added": 10.0,
+      "work_finished": 10.0
+    },
+    {
+      "capacity_purchased": 6.0,
+      "closing_work": 9.29,
+      "corrective_work_added": 0.69,
+      "opening_work": 4.6,
+      "period": 14,
+      "programme": "W03",
+      "scheduled_work_added": 10.0,
+      "work_finished": 6.0
+    },
+    {
+      "capacity_purchased": 8.0,
+      "closing_work": 12.683499999999999,
+      "corrective_work_added": 1.3934999999999997,
+      "opening_work": 9.29,
+      "period": 15,
+      "programme": "W03",
+      "scheduled_work_added": 10.0,
+      "work_finished": 8.0
+    },
+    {
+      "capacity_purchased": 14.0,
+      "closing_work": 10.586025,
+      "corrective_work_added": 1.9025249999999998,
+      "opening_work": 12.683499999999999,
+      "period": 16,
+      "programme": "W03",
+      "scheduled_work_added": 10.0,
+      "work_finished": 14.0
+    },
+    {
+      "capacity_purchased": 16.0,
+      "closing_work": 6.173928749999998,
+      "corrective_work_added": 1.58790375,
+      "opening_work": 10.586025,
+      "period": 17,
+      "programme": "W03",
+      "scheduled_work_added": 10.0,
+      "work_finished": 16.0
+    },
+    {
+      "capacity_purchased": 12.0,
+      "closing_work": 5.1000180624999985,
+      "corrective_work_added": 0.9260893124999997,
+      "opening_work": 6.173928749999998,
+      "period": 18,
+      "programme": "W03",
+      "scheduled_work_added": 10.0,
+      "work_finished": 12.0
+    }
+  ],
+  "resources": {
+    "monthly_purchased_capacity": 12.0
+  },
+  "targets": {
+    "assessment_month": 12,
+    "reporting_unit": "standard maintenance work package"
+  }
+}

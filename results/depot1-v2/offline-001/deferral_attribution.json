@@ -1,0 +1,30 @@
+{
+  "V201": {
+    "full_adaptive": 9360.0,
+    "adaptive_zero_deferral_only": 9360.0,
+    "incremental_value_of_deferral_choice": 0.0,
+    "forward_check_error": 0.0,
+    "scope": "Post-result diagnostic; only action set restricted, scenario parameters unchanged."
+  },
+  "V202": {
+    "full_adaptive": 12090.703125,
+    "adaptive_zero_deferral_only": 12090.703125,
+    "incremental_value_of_deferral_choice": 0.0,
+    "forward_check_error": 0.0,
+    "scope": "Post-result diagnostic; only action set restricted, scenario parameters unchanged."
+  },
+  "V203": {
+    "full_adaptive": 13661.443359375,
+    "adaptive_zero_deferral_only": 13662.708984375,
+    "incremental_value_of_deferral_choice": 1.265625,
+    "forward_check_error": 0.0,
+    "scope": "Post-result diagnostic; only action set restricted, scenario parameters unchanged."
+  },
+  "V204": {
+    "full_adaptive": 9517.5,
+    "adaptive_zero_deferral_only": 9517.5,
+    "incremental_value_of_deferral_choice": 0.0,
+    "forward_check_error": 0.0,
+    "scope": "Post-result diagnostic; only action set restricted, scenario parameters unchanged."
+  }
+}

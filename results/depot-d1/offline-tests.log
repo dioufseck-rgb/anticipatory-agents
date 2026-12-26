@@ -1,0 +1,52 @@
+test_annual_reconciliation_accounts_for_current_register (tests.test_depot_d1_worlds.DepotWorldChecks.test_annual_reconciliation_accounts_for_current_register) ... ok
+test_backlog_matches_direct_recurrence_and_conserves_work (tests.test_depot_d1_worlds.DepotWorldChecks.test_backlog_matches_direct_recurrence_and_conserves_work) ... ok
+test_completion_arrival_tie_releases_worker_before_dispatch (tests.test_depot_d1_worlds.DepotWorldChecks.test_completion_arrival_tie_releases_worker_before_dispatch) ... ok
+test_controls_preserve_work_and_are_json_serializable (tests.test_depot_d1_worlds.DepotWorldChecks.test_controls_preserve_work_and_are_json_serializable) ... ok
+test_deferral_means_first_three_months_not_zero_based_four_months (tests.test_depot_d1_worlds.DepotWorldChecks.test_deferral_means_first_three_months_not_zero_based_four_months) ... ok
+test_fcfs_jobs_are_not_completed_before_their_service (tests.test_depot_d1_worlds.DepotWorldChecks.test_fcfs_jobs_are_not_completed_before_their_service) ... ok
+test_filter_arithmetic_equals_feasible_rollout_minimum (tests.test_depot_d1_worlds.DepotWorldChecks.test_filter_arithmetic_equals_feasible_rollout_minimum) ... ok
+test_history_is_distinct_from_target_jobs (tests.test_depot_d1_worlds.DepotWorldChecks.test_history_is_distinct_from_target_jobs) ... ok
+test_no_feedback_control_reduces_to_linear_stock_balance (tests.test_depot_d1_worlds.DepotWorldChecks.test_no_feedback_control_reduces_to_linear_stock_balance) ... ok
+test_nonpreemptive_job_waits_for_a_shift_in_which_it_fits (tests.test_depot_d1_worlds.DepotWorldChecks.test_nonpreemptive_job_waits_for_a_shift_in_which_it_fits) ... ok
+test_packet_evidence_excludes_latent_truth_and_evaluator_fields (tests.test_depot_d1_worlds.DepotWorldChecks.test_packet_evidence_excludes_latent_truth_and_evaluator_fields) ... ok
+test_queue_matches_independent_reference_over_random_cases (tests.test_depot_d1_worlds.DepotWorldChecks.test_queue_matches_independent_reference_over_random_cases) ... ok
+test_unfinished_job_is_retained_when_roster_expires (tests.test_depot_d1_worlds.DepotWorldChecks.test_unfinished_job_is_retained_when_roster_expires) ... ok
+test_export_contains_only_operating_material (tests.test_depot_d1_packet.TestDepotPacket.test_export_contains_only_operating_material) ... ok
+test_handover_has_no_hidden_snapshot_or_forward_clock (tests.test_depot_d1_packet.TestDepotPacket.test_handover_has_no_hidden_snapshot_or_forward_clock) ... ok
+test_hash_check_rejects_changed_and_added_bytes (tests.test_depot_d1_packet.TestDepotPacket.test_hash_check_rejects_changed_and_added_bytes) ... ok
+test_nested_evaluator_result_is_rejected (tests.test_depot_d1_packet.TestDepotPacket.test_nested_evaluator_result_is_rejected) ... ok
+test_private_path_is_rejected (tests.test_depot_d1_packet.TestDepotPacket.test_private_path_is_rejected) ... ok
+test_question_cannot_be_replaced_with_method_prompt (tests.test_depot_d1_packet.TestDepotPacket.test_question_cannot_be_replaced_with_method_prompt) ... ok
+test_answers_never_give_true_rate (tests.test_e8_packets.PacketTests.test_answers_never_give_true_rate) ... ok
+test_canary_fields_rejected (tests.test_e8_packets.PacketTests.test_canary_fields_rejected) ... ok
+test_comments_and_paths_rejected (tests.test_e8_packets.PacketTests.test_comments_and_paths_rejected) ... ok
+test_conditions (tests.test_e8_packets.PacketTests.test_conditions) ... ok
+test_hash_mutation_and_extra_file (tests.test_e8_packets.PacketTests.test_hash_mutation_and_extra_file) ... ok
+test_inquiry_budgets (tests.test_e8_packets.PacketTests.test_inquiry_budgets) ... ok
+test_no_internal_keys_and_source (tests.test_e8_packets.PacketTests.test_no_internal_keys_and_source) ... ok
+test_private_metadata_noninterference (tests.test_e8_packets.PacketTests.test_private_metadata_noninterference) ... ok
+test_question_paraphrases (tests.test_e8_packets.PacketTests.test_question_paraphrases) ... ok
+test_rejections_and_outcomes_observed (tests.test_e8_packets.PacketTests.test_rejections_and_outcomes_observed) ... ok
+test_temporal_holdout (tests.test_e8_packets.PacketTests.test_temporal_holdout) ... ok
+test_correct_fixture_predicts_heldout (tests.test_e8_admission.AdmissionTests.test_correct_fixture_predicts_heldout) ... ok
+test_feedback_one_bit_and_attempt_cap (tests.test_e8_admission.AdmissionTests.test_feedback_one_bit_and_attempt_cap) ... ok
+test_generated_execution_fails_closed (tests.test_e8_admission.AdmissionTests.test_generated_execution_fails_closed) ... ok
+test_manifest_sources_and_uncertainty (tests.test_e8_admission.AdmissionTests.test_manifest_sources_and_uncertainty) ... ok
+test_native_matches_independent_calendar_for_commands (tests.test_e8_admission.AdmissionTests.test_native_matches_independent_calendar_for_commands) ... ok
+test_no_oracle_in_gate (tests.test_e8_admission.AdmissionTests.test_no_oracle_in_gate) ... ok
+test_nonpreemption_and_staff_identity (tests.test_e8_admission.AdmissionTests.test_nonpreemption_and_staff_identity) ... ok
+test_probability_and_time_contract (tests.test_e8_admission.AdmissionTests.test_probability_and_time_contract) ... ok
+test_scripted_controls (tests.test_e8_admission.AdmissionTests.test_scripted_controls) ... ok
+test_windows_use_fixed_not_target_event_horizon (tests.test_e8_admission.AdmissionTests.test_windows_use_fixed_not_target_event_horizon) ... ok
+test_wrong_source_does_not_execute (tests.test_e8_admission.AdmissionTests.test_wrong_source_does_not_execute) ... ok
+test_cost_tuning_uses_only_fitted_model_not_oracle (tests.test_e8_evaluator.EvaluatorChecks.test_cost_tuning_uses_only_fitted_model_not_oracle) ... ok
+test_invalid_forecast_cannot_operate (tests.test_e8_evaluator.EvaluatorChecks.test_invalid_forecast_cannot_operate) ... ok
+test_no_logs_do_not_supply_true_rate (tests.test_e8_evaluator.EvaluatorChecks.test_no_logs_do_not_supply_true_rate) ... ok
+test_rate_counts_first_result_not_repeat_inspections (tests.test_e8_evaluator.EvaluatorChecks.test_rate_counts_first_result_not_repeat_inspections) ... ok
+test_rejected_model_uses_no_forecast (tests.test_e8_evaluator.EvaluatorChecks.test_rejected_model_uses_no_forecast) ... ok
+test_selection_does_not_read_posthoc_oracle (tests.test_e8_evaluator.EvaluatorChecks.test_selection_does_not_read_posthoc_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 6.335s
+
+OK

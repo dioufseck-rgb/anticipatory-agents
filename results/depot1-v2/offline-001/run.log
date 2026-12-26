@@ -1,0 +1,34 @@
+V201 constant 9360.0 quarterly 9360.0 adaptive 9360.0 packet adaptive 9360.0
+V202 constant 13531.7578125 quarterly 12294.161865234375 adaptive 12090.703125 packet adaptive 12090.703125
+V203 constant 14868.77197265625 quarterly 14146.188720703125 adaptive 13661.443359375 packet adaptive 13661.443359375
+V204 constant 9517.5 quarterly 9517.5 adaptive 9517.5 packet adaptive 9517.5
+{
+  "V201": {
+    "full_adaptive": 9360.0,
+    "adaptive_zero_deferral_only": 9360.0,
+    "incremental_value_of_deferral_choice": 0.0,
+    "forward_check_error": 0.0,
+    "scope": "Post-result diagnostic; only action set restricted, scenario parameters unchanged."
+  },
+  "V202": {
+    "full_adaptive": 12090.703125,
+    "adaptive_zero_deferral_only": 12090.703125,
+    "incremental_value_of_deferral_choice": 0.0,
+    "forward_check_error": 0.0,
+    "scope": "Post-result diagnostic; only action set restricted, scenario parameters unchanged."
+  },
+  "V203": {
+    "full_adaptive": 13661.443359375,
+    "adaptive_zero_deferral_only": 13662.708984375,
+    "incremental_value_of_deferral_choice": 1.265625,
+    "forward_check_error": 0.0,
+    "scope": "Post-result diagnostic; only action set restricted, scenario parameters unchanged."
+  },
+  "V204": {
+    "full_adaptive": 9517.5,
+    "adaptive_zero_deferral_only": 9517.5,
+    "incremental_value_of_deferral_choice": 0.0,
+    "forward_check_error": 0.0,
+    "scope": "Post-result diagnostic; only action set restricted, scenario parameters unchanged."
+  }
+}

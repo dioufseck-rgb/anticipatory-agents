@@ -1,0 +1,23 @@
+[
+  {
+    "bytes": 45861,
+    "packet_id": "D101",
+    "path": "results/depot1/offline-001/packets/D101.json",
+    "records_sha256": "71a1a073f99036846b9697d9d7a3cc1514e7a9b51c49b81372d05d31a2983ae9",
+    "sha256": "d8a693705ebfcac906c46421e7aece1763d979d2c47c40921a42822d2f5a5a2c"
+  },
+  {
+    "bytes": 74040,
+    "packet_id": "D207",
+    "path": "results/depot1/offline-001/packets/D207.json",
+    "records_sha256": "629ee74902958004f8a92e0f38117eba8ae71bde19f67d2f69b1323dc3a60359",
+    "sha256": "bfee37f6df3a1152e7dbe6add1eb4ab3e1b439bb8da387edd348657d90009170"
+  },
+  {
+    "bytes": 85379,
+    "packet_id": "D319",
+    "path": "results/depot1/offline-001/packets/D319.json",
+    "records_sha256": "70f8e78e4666f774789b5879d836a7312f9191e69b9b9813670d33d47368bb41",
+    "sha256": "32d1eb88d9ba520f54789a5d4bb038e0c9f5b2e1fc99ce8a7f1b67dc883d51e2"
+  }
+]

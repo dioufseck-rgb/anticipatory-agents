@@ -1,0 +1,452 @@
+{
+  "api_calls": 0,
+  "checks": {
+    "independent_checks_pass": true,
+    "integrated_depot_gate_pass": false,
+    "live_execution_gate_pass": false,
+    "numerical_gate_pass": false,
+    "packet_unchanged": true,
+    "sources_unchanged": true
+  },
+  "controls": [
+    {
+      "all_action_costs": {
+        "defer_quarter": 234.95,
+        "retain_plan": 288.0
+      },
+      "api_calls": 0,
+      "case_id": "Q3-000-control",
+      "details": {
+        "all_forecasts": {
+          "defer_quarter": {
+            "cost": 234.95,
+            "final_backlog": 13.0,
+            "rows": [
+              {
+                "capacity": 0.0,
+                "closing": 12.0,
+                "completed": 0.0,
+                "month": 1,
+                "opening": 1.0,
+                "period_cost": 0.6000000000000001,
+                "revisit_work": 0.0,
+                "scheduled_work": 11.0
+              },
+              {
+                "capacity": 0.0,
+                "closing": 22.0,
+                "completed": 0.0,
+                "month": 2,
+                "opening": 12.0,
+                "period_cost": 1.1,
+                "revisit_work": 0.0,
+                "scheduled_work": 10.0
+              },
+              {
+                "capacity": 0.0,
+                "closing": 31.0,
+                "completed": 0.0,
+                "month": 3,
+                "opening": 22.0,
+                "period_cost": 1.55,
+                "revisit_work": 0.0,
+                "scheduled_work": 9.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 28.0,
+                "completed": 12.0,
+                "month": 4,
+                "opening": 31.0,
+                "period_cost": 25.4,
+                "revisit_work": 0.0,
+                "scheduled_work": 9.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 26.0,
+                "completed": 12.0,
+                "month": 5,
+                "opening": 28.0,
+                "period_cost": 25.3,
+                "revisit_work": 0.0,
+                "scheduled_work": 10.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 23.0,
+                "completed": 12.0,
+                "month": 6,
+                "opening": 26.0,
+                "period_cost": 25.15,
+                "revisit_work": 0.0,
+                "scheduled_work": 9.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 22.0,
+                "completed": 12.0,
+                "month": 7,
+                "opening": 23.0,
+                "period_cost": 25.1,
+                "revisit_work": 0.0,
+                "scheduled_work": 11.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 21.0,
+                "completed": 12.0,
+                "month": 8,
+                "opening": 22.0,
+                "period_cost": 25.05,
+                "revisit_work": 0.0,
+                "scheduled_work": 11.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 19.0,
+                "completed": 12.0,
+                "month": 9,
+                "opening": 21.0,
+                "period_cost": 24.95,
+                "revisit_work": 0.0,
+                "scheduled_work": 10.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 17.0,
+                "completed": 12.0,
+                "month": 10,
+                "opening": 19.0,
+                "period_cost": 24.85,
+                "revisit_work": 0.0,
+                "scheduled_work": 10.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 15.0,
+                "completed": 12.0,
+                "month": 11,
+                "opening": 17.0,
+                "period_cost": 24.75,
+                "revisit_work": 0.0,
+                "scheduled_work": 10.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 13.0,
+                "completed": 12.0,
+                "month": 12,
+                "opening": 15.0,
+                "period_cost": 24.65,
+                "revisit_work": 0.0,
+                "scheduled_work": 10.0
+              }
+            ],
+            "transitions": 12
+          },
+          "retain_plan": {
+            "cost": 288.0,
+            "final_backlog": 0.0,
+            "rows": [
+              {
+                "capacity": 12.0,
+                "closing": 0.0,
+                "completed": 12.0,
+                "month": 1,
+                "opening": 1.0,
+                "period_cost": 24.0,
+                "revisit_work": 0.0,
+                "scheduled_work": 11.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 0.0,
+                "completed": 10.0,
+                "month": 2,
+                "opening": 0.0,
+                "period_cost": 24.0,
+                "revisit_work": 0.0,
+                "scheduled_work": 10.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 0.0,
+                "completed": 9.0,
+                "month": 3,
+                "opening": 0.0,
+                "period_cost": 24.0,
+                "revisit_work": 0.0,
+                "scheduled_work": 9.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 0.0,
+                "completed": 9.0,
+                "month": 4,
+                "opening": 0.0,
+                "period_cost": 24.0,
+                "revisit_work": 0.0,
+                "scheduled_work": 9.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 0.0,
+                "completed": 10.0,
+                "month": 5,
+                "opening": 0.0,
+                "period_cost": 24.0,
+                "revisit_work": 0.0,
+                "scheduled_work": 10.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 0.0,
+                "completed": 9.0,
+                "month": 6,
+                "opening": 0.0,
+                "period_cost": 24.0,
+                "revisit_work": 0.0,
+                "scheduled_work": 9.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 0.0,
+                "completed": 11.0,
+                "month": 7,
+                "opening": 0.0,
+                "period_cost": 24.0,
+                "revisit_work": 0.0,
+                "scheduled_work": 11.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 0.0,
+                "completed": 11.0,
+                "month": 8,
+                "opening": 0.0,
+                "period_cost": 24.0,
+                "revisit_work": 0.0,
+                "scheduled_work": 11.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 0.0,
+                "completed": 10.0,
+                "month": 9,
+                "opening": 0.0,
+                "period_cost": 24.0,
+                "revisit_work": 0.0,
+                "scheduled_work": 10.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 0.0,
+                "completed": 10.0,
+                "month": 10,
+                "opening": 0.0,
+                "period_cost": 24.0,
+                "revisit_work": 0.0,
+                "scheduled_work": 10.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 0.0,
+                "completed": 10.0,
+                "month": 11,
+                "opening": 0.0,
+                "period_cost": 24.0,
+                "revisit_work": 0.0,
+                "scheduled_work": 10.0
+              },
+              {
+                "capacity": 12.0,
+                "closing": 0.0,
+                "completed": 10.0,
+                "month": 12,
+                "opening": 0.0,
+                "period_cost": 24.0,
+                "revisit_work": 0.0,
+                "scheduled_work": 10.0
+              }
+            ],
+            "transitions": 12
+          }
+        },
+        "defer_forecast_full": 13.0,
+        "defer_forecast_linear": 13.0,
+        "simple_rule": "monthly stock balance omitting backlog-driven revisit work",
+        "warning": "Tests a missing feedback mechanism; direct recurrence equals this simulation."
+      },
+      "forecast_calls": 2,
+      "gain": 0.0,
+      "independent_error": 0.0,
+      "model_action": "defer_quarter",
+      "model_cost": 234.95,
+      "model_cpu_seconds": 1.425099981133826e-05,
+      "model_transitions": 24,
+      "question": "Q3",
+      "scope": "supplied-reference offline diagnostic, not an agent result",
+      "simple_action": "defer_quarter",
+      "simple_cost": 234.95,
+      "simple_cpu_seconds": 2.110199784510769e-05
+    },
+    {
+      "all_action_costs": {
+        "current_cover": 0.0,
+        "reserve_peak_cover": 24.0
+      },
+      "api_calls": 0,
+      "case_id": "Q5-000-control",
+      "details": {
+        "average_utilization": 0.5833333333333334,
+        "option_completions": {
+          "current_cover": {
+            "C01": 1.0,
+            "C02": 2.7142857142857144,
+            "C03": 4.428571428571429,
+            "C04": 6.142857142857143,
+            "C05": 7.857142857142857,
+            "C06": 9.571428571428571,
+            "C07": 11.285714285714286
+          },
+          "reserve_peak_cover": {
+            "C01": 1.0,
+            "C02": 2.7142857142857144,
+            "C03": 4.428571428571429,
+            "C04": 6.142857142857143,
+            "C05": 7.857142857142857,
+            "C06": 9.571428571428571,
+            "C07": 11.285714285714286
+          }
+        },
+        "simple_rule": "total standard work divided by available period capacity",
+        "warning": "A queueing calculation may match the supplied DEVS reference."
+      },
+      "forecast_calls": 2,
+      "gain": 0.0,
+      "independent_error": 0.0,
+      "model_action": "current_cover",
+      "model_cost": 0.0,
+      "model_cpu_seconds": 0.0021472860025824048,
+      "model_transitions": 28,
+      "question": "Q5",
+      "scope": "supplied-reference offline diagnostic, not an agent result",
+      "simple_action": "current_cover",
+      "simple_cost": 0.0,
+      "simple_cpu_seconds": 1.1619995348155499e-06
+    }
+  ],
+  "live_build_claim": false,
+  "packet_freeze_sha256": "9e030024c62e1e53b0096727453fe21109a09c9bedca1799ee54e4271b40c125",
+  "pre_run_freeze_sha256": "836b8de72fbc5d9a72da84b038f828068d0f66797fa030cf86b666a656feded8",
+  "questions": {
+    "1": {
+      "better": 0,
+      "cases": 12,
+      "independent_check_pass": true,
+      "max_independent_error": 0,
+      "mean_loss_reduction": 0,
+      "model_cpu_seconds": 0.00021896200632909313,
+      "native_transition_checks": 0,
+      "numeric_gate_pass": true,
+      "qualification_elapsed_seconds": 0.0004053999946336262,
+      "reference": "Supplied stock-flow/DEVS calculation; independent arithmetic or calendar gives the same values",
+      "reference_mean_loss": 246,
+      "relative_loss_reduction": 0.0,
+      "scope": "supplied-reference offline diagnostic, not an agent result",
+      "simple": "net requirement rounded to supplier pack",
+      "simple_cpu_seconds": 2.160199437639676e-05,
+      "simple_mean_loss": 246,
+      "tied": 12,
+      "trace_mismatches": 0,
+      "worse": 0
+    },
+    "2": {
+      "better": 2,
+      "cases": 12,
+      "independent_check_pass": true,
+      "max_independent_error": 0.0,
+      "mean_loss_reduction": 0.16600416666666362,
+      "model_cpu_seconds": null,
+      "native_transition_checks": 20086,
+      "numeric_gate_pass": false,
+      "qualification_elapsed_seconds": 13.031632725997042,
+      "reference": "Native PythonPDEVS exact-outcome rehearsal; computed-selection diagnostic",
+      "reference_mean_loss": 30.128419166666657,
+      "relative_loss_reduction": 0.005479693897457597,
+      "scope": "One next-action comparison; same supplied rule continuation for all actions",
+      "simple": "Previously tuned B2 priority rule; privileged known structure and rate",
+      "simple_cpu_seconds": null,
+      "simple_mean_loss": 30.29442333333332,
+      "tied": 10,
+      "trace_mismatches": 0,
+      "worse": 0
+    },
+    "3": {
+      "better": 12,
+      "cases": 12,
+      "independent_check_pass": true,
+      "max_independent_error": 1.7053025658242404e-13,
+      "mean_loss_reduction": 104.00054536008508,
+      "model_cpu_seconds": 0.00018994499259861186,
+      "native_transition_checks": 0,
+      "numeric_gate_pass": true,
+      "qualification_elapsed_seconds": 0.000543538000783883,
+      "reference": "Supplied stock-flow/DEVS calculation; independent arithmetic or calendar gives the same values",
+      "reference_mean_loss": 290.3643333333333,
+      "relative_loss_reduction": 0.2637165502786462,
+      "scope": "supplied-reference offline diagnostic, not an agent result",
+      "simple": "monthly stock balance omitting backlog-driven revisit work",
+      "simple_cpu_seconds": 0.00016812700414448045,
+      "simple_mean_loss": 394.3648786934184,
+      "tied": 0,
+      "trace_mismatches": 0,
+      "worse": 0
+    },
+    "4": {
+      "better": 0,
+      "cases": 12,
+      "independent_check_pass": true,
+      "max_independent_error": 0.0,
+      "mean_loss_reduction": 0.0,
+      "model_cpu_seconds": 0.008794359000603436,
+      "native_transition_checks": 0,
+      "numeric_gate_pass": true,
+      "qualification_elapsed_seconds": 0.00966213801439153,
+      "reference": "Supplied stock-flow/DEVS calculation; independent arithmetic or calendar gives the same values",
+      "reference_mean_loss": 0.0,
+      "relative_loss_reduction": null,
+      "scope": "supplied-reference offline diagnostic, not an agent result",
+      "simple": "total standard work divided by available period capacity",
+      "simple_cpu_seconds": 2.2934997105039656e-05,
+      "simple_mean_loss": 0.0,
+      "tied": 12,
+      "trace_mismatches": 0,
+      "worse": 0
+    },
+    "5": {
+      "better": 12,
+      "cases": 12,
+      "independent_check_pass": true,
+      "max_independent_error": 0.0,
+      "mean_loss_reduction": 76.83333333333334,
+      "model_cpu_seconds": 0.008477044011669932,
+      "native_transition_checks": 0,
+      "numeric_gate_pass": true,
+      "qualification_elapsed_seconds": 0.009231272004399216,
+      "reference": "Supplied stock-flow/DEVS calculation; independent arithmetic or calendar gives the same values",
+      "reference_mean_loss": 32.333333333333336,
+      "relative_loss_reduction": 0.7038167938931298,
+      "scope": "supplied-reference offline diagnostic, not an agent result",
+      "simple": "total standard work divided by available period capacity",
+      "simple_cpu_seconds": 2.167499769711867e-05,
+      "simple_mean_loss": 109.16666666666667,
+      "tied": 0,
+      "trace_mismatches": 0,
+      "worse": 0
+    }
+  },
+  "status": "offline development fixture results; not agent performance",
+  "stop": "Protocol review required; no paid execution path provided"
+}

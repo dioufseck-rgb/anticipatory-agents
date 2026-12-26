@@ -1,0 +1,18 @@
+{
+  "future_queue_information": "Individual future arrivals and hidden scenario probabilities are not exported",
+  "heldout_role": "Evidence qualification only; never feedback to the decision agent",
+  "historical_policies": "Queue: one technician with on-time, quarter-hour and half-hour delayed opening in fixed rotation; maintenance: fixed six-month capacity programme",
+  "method_labels_not_exported": true,
+  "pair_ids": [
+    [
+      "P104",
+      "P308"
+    ],
+    [
+      "P217",
+      "P429"
+    ]
+  ],
+  "scope": "Four synthetic development problems; repeated LLM runs are not independent environments",
+  "seed": 8100
+}

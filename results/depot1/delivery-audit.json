@@ -1,0 +1,21 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "all_9_scripted_interface_cycles_passed": true,
+    "all_packet_freezes_match": true,
+    "depot0_47_files_unchanged": true,
+    "fallback_suboptimal_all_three": true,
+    "no_paid_calls": true,
+    "probe_not_authorized": true,
+    "three_constant_plan_ties": true
+  },
+  "date": "2026-12-25",
+  "independent_metric_checks": 756,
+  "maximum_independent_error": 7.275957614183426e-11,
+  "numpy": "2.3.5",
+  "paid_calls": 0,
+  "plan_sha256": "d98de0ac254ee68035bae19b868e8f4698ca6f8170bf6e5aa81ab72be36e8c49",
+  "python": "3.12.16",
+  "test_suite": "101 tests passed in results/depot1/all-offline-tests.log",
+  "world_formalism": "event/calendar plus quarterly stocks; not DEVS"
+}

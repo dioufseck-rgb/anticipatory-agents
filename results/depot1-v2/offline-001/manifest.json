@@ -1,0 +1,195 @@
+{
+  "configurations": {
+    "V201": {
+      "absence": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "delay": 35.0,
+      "due": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "duration": [
+        3,
+        6
+      ],
+      "feedback_unit": 6,
+      "initial_maintenance": 0,
+      "initial_repairs": 0,
+      "label": "easy_slack",
+      "labor": 65.0,
+      "open_maintenance": 18.0,
+      "overtime_limit": 24,
+      "p_failure": 0.1,
+      "p_high_count": 0.5,
+      "p_long": 0.5,
+      "packet_id": "V201",
+      "regular_hours": 48,
+      "spread": 1,
+      "terminal_maintenance": 110.0,
+      "terminal_repair": 240.0
+    },
+    "V202": {
+      "absence": [
+        0,
+        12,
+        0,
+        0
+      ],
+      "counts": [
+        2,
+        7,
+        3,
+        6
+      ],
+      "delay": 35.0,
+      "due": [
+        12,
+        12,
+        12,
+        18
+      ],
+      "duration": [
+        3,
+        6
+      ],
+      "feedback_unit": 6,
+      "initial_maintenance": 6,
+      "initial_repairs": 0,
+      "label": "seasonal_absence",
+      "labor": 65.0,
+      "open_maintenance": 18.0,
+      "overtime_limit": 24,
+      "p_failure": 0.25,
+      "p_high_count": 0.5,
+      "p_long": 0.5,
+      "packet_id": "V202",
+      "regular_hours": 48,
+      "spread": 1,
+      "terminal_maintenance": 110.0,
+      "terminal_repair": 240.0
+    },
+    "V203": {
+      "absence": [
+        0,
+        0,
+        12,
+        0
+      ],
+      "counts": [
+        3,
+        5,
+        7,
+        3
+      ],
+      "delay": 35.0,
+      "due": [
+        12,
+        18,
+        12,
+        18
+      ],
+      "duration": [
+        3,
+        6
+      ],
+      "feedback_unit": 6,
+      "initial_maintenance": 6,
+      "initial_repairs": 0,
+      "label": "variable_feedback",
+      "labor": 65.0,
+      "open_maintenance": 18.0,
+      "overtime_limit": 24,
+      "p_failure": 0.5,
+      "p_high_count": 0.5,
+      "p_long": 0.5,
+      "packet_id": "V203",
+      "regular_hours": 48,
+      "spread": 3,
+      "terminal_maintenance": 110.0,
+      "terminal_repair": 240.0
+    },
+    "V204": {
+      "absence": [
+        0,
+        12,
+        0,
+        0
+      ],
+      "counts": [
+        2,
+        7,
+        3,
+        6
+      ],
+      "delay": 35.0,
+      "due": [
+        12,
+        12,
+        12,
+        18
+      ],
+      "duration": [
+        3,
+        6
+      ],
+      "feedback_unit": 6,
+      "initial_maintenance": 6,
+      "initial_repairs": 0,
+      "label": "deterministic_seasonal",
+      "labor": 65.0,
+      "open_maintenance": 18.0,
+      "overtime_limit": 24,
+      "p_failure": 0,
+      "p_high_count": 0.5,
+      "p_long": 0,
+      "packet_id": "V204",
+      "regular_hours": 48,
+      "spread": 0,
+      "terminal_maintenance": 110.0,
+      "terminal_repair": 240.0
+    }
+  },
+  "elapsed_seconds": 17.697765111923218,
+  "method": "Exact finite-law development comparison; no sampling error for expectations; fitting uncertainty not propagated.",
+  "packets": {
+    "V201": {
+      "packet_sha256": "3d513f102b6e6c5a7236f7ece25c51bb80b7c288fd24705780eed3ab1067edfa",
+      "records": 48,
+      "seed": 82000
+    },
+    "V202": {
+      "packet_sha256": "f4c2eb955fa6fda19b4d775fe16a5f81543f91d84e114aff37a70dbda9598889",
+      "records": 48,
+      "seed": 82001
+    },
+    "V203": {
+      "packet_sha256": "e585f70d131956d998fa23bd5626b58c065587ae28efffd662f44e2d37fec579",
+      "records": 48,
+      "seed": 82002
+    },
+    "V204": {
+      "packet_sha256": "52eb8f636587d1038ccbd0c26c64535811ec72e414061a598ac1aae94762e915",
+      "records": 48,
+      "seed": 82003
+    }
+  },
+  "paid_calls": 0,
+  "source_sha256": {
+    "studies/depot1_v2/diagnostics.py": "4a35f41c349df062af2ffca3a89608c568b50e0d603dcf3c0f35d9d384821652",
+    "studies/depot1_v2/offline.py": "4f2f2b4dd0f0e512965ee8840ace90bdfd0e3f5a0f1ac0caf6f4b5085b5020c2",
+    "studies/depot1_v2/packets.py": "a45c6f70f2e098e61dcb3217080757fbc05da0a582f3f927632dc7a8035c52d8",
+    "studies/depot1_v2/worlds.py": "dc530d39044d2b786ee5c2bcc8d7334c09d3105a980d0a034f0987b0861c8700"
+  }
+}

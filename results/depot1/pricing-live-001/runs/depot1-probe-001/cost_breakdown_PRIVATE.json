@@ -1,0 +1,27 @@
+{
+  "backlog_cost": {
+    "difference": 172.97419960320332,
+    "reference": 382.5106867872464,
+    "submitted": 555.4848863904497
+  },
+  "cost": {
+    "difference": 847.9903274352038,
+    "reference": 25476.842215828525,
+    "submitted": 26324.832543263725
+  },
+  "delay_cost": {
+    "difference": 1779.1089894537613,
+    "reference": 8075.236930986075,
+    "submitted": 9854.345920439837
+  },
+  "labor_cost": {
+    "difference": -1560.0,
+    "reference": 15600.0,
+    "submitted": 14040.0
+  },
+  "terminal_cost": {
+    "difference": 455.9071383782392,
+    "reference": 1419.0945980552008,
+    "submitted": 1875.00173643344
+  }
+}

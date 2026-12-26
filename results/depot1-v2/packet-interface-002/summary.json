@@ -1,0 +1,173 @@
+{
+  "cycles": [
+    {
+      "canonical_worker_packet_sha256": "f81a17602b970fd32b585de782a9dae546181aa7a55efa7d31a99cd26357e2f6",
+      "code_calls": 1,
+      "confirmation_attempts": 1,
+      "frozen_packet_file_sha256": "3d513f102b6e6c5a7236f7ece25c51bb80b7c288fd24705780eed3ab1067edfa",
+      "generations": 3,
+      "initial_and_final_retained": true,
+      "live_generation_submissions": 0,
+      "run_id": "V201-control",
+      "schema_rationale_first_at_transport": true,
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "f81a17602b970fd32b585de782a9dae546181aa7a55efa7d31a99cd26357e2f6",
+      "code_calls": 1,
+      "confirmation_attempts": 1,
+      "frozen_packet_file_sha256": "3d513f102b6e6c5a7236f7ece25c51bb80b7c288fd24705780eed3ab1067edfa",
+      "generations": 3,
+      "initial_and_final_retained": true,
+      "live_generation_submissions": 0,
+      "run_id": "V201-constitution",
+      "schema_rationale_first_at_transport": true,
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "f81a17602b970fd32b585de782a9dae546181aa7a55efa7d31a99cd26357e2f6",
+      "code_calls": 0,
+      "confirmation_attempts": 1,
+      "frozen_packet_file_sha256": "3d513f102b6e6c5a7236f7ece25c51bb80b7c288fd24705780eed3ab1067edfa",
+      "generations": 2,
+      "initial_and_final_retained": true,
+      "live_generation_submissions": 0,
+      "run_id": "V201-reasoning_only",
+      "schema_rationale_first_at_transport": true,
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "4d5d7260f8cb6f1f5c928a38e8718ae378fe36f21c8b23dd4c97018b98f1932c",
+      "code_calls": 1,
+      "confirmation_attempts": 1,
+      "frozen_packet_file_sha256": "f4c2eb955fa6fda19b4d775fe16a5f81543f91d84e114aff37a70dbda9598889",
+      "generations": 3,
+      "initial_and_final_retained": true,
+      "live_generation_submissions": 0,
+      "run_id": "V202-control",
+      "schema_rationale_first_at_transport": true,
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "4d5d7260f8cb6f1f5c928a38e8718ae378fe36f21c8b23dd4c97018b98f1932c",
+      "code_calls": 1,
+      "confirmation_attempts": 1,
+      "frozen_packet_file_sha256": "f4c2eb955fa6fda19b4d775fe16a5f81543f91d84e114aff37a70dbda9598889",
+      "generations": 3,
+      "initial_and_final_retained": true,
+      "live_generation_submissions": 0,
+      "run_id": "V202-constitution",
+      "schema_rationale_first_at_transport": true,
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "4d5d7260f8cb6f1f5c928a38e8718ae378fe36f21c8b23dd4c97018b98f1932c",
+      "code_calls": 0,
+      "confirmation_attempts": 1,
+      "frozen_packet_file_sha256": "f4c2eb955fa6fda19b4d775fe16a5f81543f91d84e114aff37a70dbda9598889",
+      "generations": 2,
+      "initial_and_final_retained": true,
+      "live_generation_submissions": 0,
+      "run_id": "V202-reasoning_only",
+      "schema_rationale_first_at_transport": true,
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "4abfec00524dc5576ebfc09b3c7cd906c17390d2d5bf8eee2a78b5257b0a901e",
+      "code_calls": 1,
+      "confirmation_attempts": 1,
+      "frozen_packet_file_sha256": "e585f70d131956d998fa23bd5626b58c065587ae28efffd662f44e2d37fec579",
+      "generations": 3,
+      "initial_and_final_retained": true,
+      "live_generation_submissions": 0,
+      "run_id": "V203-control",
+      "schema_rationale_first_at_transport": true,
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "4abfec00524dc5576ebfc09b3c7cd906c17390d2d5bf8eee2a78b5257b0a901e",
+      "code_calls": 1,
+      "confirmation_attempts": 1,
+      "frozen_packet_file_sha256": "e585f70d131956d998fa23bd5626b58c065587ae28efffd662f44e2d37fec579",
+      "generations": 3,
+      "initial_and_final_retained": true,
+      "live_generation_submissions": 0,
+      "run_id": "V203-constitution",
+      "schema_rationale_first_at_transport": true,
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "4abfec00524dc5576ebfc09b3c7cd906c17390d2d5bf8eee2a78b5257b0a901e",
+      "code_calls": 0,
+      "confirmation_attempts": 1,
+      "frozen_packet_file_sha256": "e585f70d131956d998fa23bd5626b58c065587ae28efffd662f44e2d37fec579",
+      "generations": 2,
+      "initial_and_final_retained": true,
+      "live_generation_submissions": 0,
+      "run_id": "V203-reasoning_only",
+      "schema_rationale_first_at_transport": true,
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "048f6b11950df8e262b8a91644ba33a714bac9562d8f07a4dce6c6c0a9e850de",
+      "code_calls": 1,
+      "confirmation_attempts": 1,
+      "frozen_packet_file_sha256": "52eb8f636587d1038ccbd0c26c64535811ec72e414061a598ac1aae94762e915",
+      "generations": 3,
+      "initial_and_final_retained": true,
+      "live_generation_submissions": 0,
+      "run_id": "V204-control",
+      "schema_rationale_first_at_transport": true,
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "048f6b11950df8e262b8a91644ba33a714bac9562d8f07a4dce6c6c0a9e850de",
+      "code_calls": 1,
+      "confirmation_attempts": 1,
+      "frozen_packet_file_sha256": "52eb8f636587d1038ccbd0c26c64535811ec72e414061a598ac1aae94762e915",
+      "generations": 3,
+      "initial_and_final_retained": true,
+      "live_generation_submissions": 0,
+      "run_id": "V204-constitution",
+      "schema_rationale_first_at_transport": true,
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "048f6b11950df8e262b8a91644ba33a714bac9562d8f07a4dce6c6c0a9e850de",
+      "code_calls": 0,
+      "confirmation_attempts": 1,
+      "frozen_packet_file_sha256": "52eb8f636587d1038ccbd0c26c64535811ec72e414061a598ac1aae94762e915",
+      "generations": 2,
+      "initial_and_final_retained": true,
+      "live_generation_submissions": 0,
+      "run_id": "V204-reasoning_only",
+      "schema_rationale_first_at_transport": true,
+      "status": "completed"
+    }
+  ],
+  "hash_encodings": "Frozen hash covers exact file bytes; worker/decision hash covers json.dumps(packet, sort_keys=True) bytes. Decoded contents agree; hashes are not interchangeable.",
+  "paid_calls": 0,
+  "scripted_not_llm_evidence": true,
+  "status": "passed",
+  "worker_preflight": {
+    "checks": {
+      "arithmetic": true,
+      "devices_readonly": true,
+      "environment_minimal": true,
+      "host_paths_absent": true,
+      "local_write": true,
+      "network_denied": true,
+      "packet_read": true,
+      "packet_readonly": true,
+      "root_readonly": true,
+      "subprocess_denied": true
+    },
+    "languages": [
+      "Python 3.13 standard library"
+    ],
+    "limitation": "Namespaces and default-deny seccomp are functional boundaries; no claim of immunity to kernel defects.",
+    "passed": true,
+    "profile": "bubblewrap-minimal-python-seccomp-v1",
+    "status": "ok"
+  }
+}

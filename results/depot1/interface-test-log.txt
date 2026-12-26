@@ -1,0 +1,13 @@
+Depot1 native interface offline unit qualification
+
+Command: python -m unittest discover -s tests -p test_depot1_interface.py -v
+Observed result: Ran 31 tests in 0.472s; OK.
+Paid calls: 0.
+OpenAI SDK installed: no.
+Real CodeSession worker: used for full native cycle, access-denial checks, code error and timeout.
+Qualification: offline request/execution/result plumbing only; not live-qualified and not LLM behavioral evidence.
+
+Tested source SHA-256:
+12b7c95066651f44203a1c59bca065c7553d59bc06080bb5c2f343b910a27559  studies/depot1/interface.py
+9c6d6c47dd2eb3244f6f55500cbf815b7b562dadf4ad3ecd2f576a1192891cf2  studies/depot1/provider.py
+529379fcb3c9b8b185ff9f8af900d726ca4e690cf0c8488d5badcc7ccab22b76  tests/test_depot1_interface.py

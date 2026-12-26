@@ -1,0 +1,2227 @@
+{
+  "authority": {
+    "deferral_fraction_options": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "quarters": 4,
+    "technician_hours_options": [
+      36,
+      48,
+      60
+    ]
+  },
+  "current_plan": {
+    "quarters": [
+      {
+        "deferral_fraction": 0.5,
+        "technician_hours": 48
+      },
+      {
+        "deferral_fraction": 0.5,
+        "technician_hours": 48
+      },
+      {
+        "deferral_fraction": 0.5,
+        "technician_hours": 48
+      },
+      {
+        "deferral_fraction": 0.5,
+        "technician_hours": 48
+      }
+    ]
+  },
+  "goals": {
+    "backlog_definition": "Charge the unfinished maintenance hours in each quarter-end register.",
+    "backlog_dollars_per_hour_quarter": 18.0,
+    "currency": "USD (synthetic operating account)",
+    "delay_definition": "Each repair accrues train waiting cost from receipt to completion, including service time, measured on the operating-window clock. At year end, stop this charge for unfinished jobs and add the remaining-work charge.",
+    "delay_dollars_per_hour": 30.0,
+    "labor_dollars_per_hour": 65.0,
+    "objective": "Minimize expected total cost over the four quarters.",
+    "terminal_maintenance_dollars_per_hour": 110.0,
+    "terminal_repair_dollars_per_hour": 240.0
+  },
+  "manager_request": "Set our technician cover and maintenance deferrals for each of the next four quarters. Keep the total annual operating cost down while accounting for trains waiting for repairs and the unfinished work we would hand to next year. Submit all four quarterly decisions now.",
+  "operating_specification": {
+    "clock": "Times are maintenance-window operating hours; each programme starts at zero. The four quarters end at 60, 120, 180 and 240. They are not elapsed calendar hours.",
+    "commitment": "All four decisions are committed before the first quarter starts.",
+    "cover": "The quarter total is divided equally among twelve weekly windows. The technician is present from the start of each five-hour window.",
+    "fleet_units": 12,
+    "maintenance": "At the quarter start, add the scheduled maintenance hours to the opening unfinished maintenance. The nondeferred fraction is booked in twelve equal weekly blocks. Uncompleted work remains in the maintenance register.",
+    "opening_maintenance_hours": 6.0,
+    "opening_repair_hours": 0.0,
+    "operating_window_hours_per_week": 5,
+    "planning_horizon_quarters": 4,
+    "records": "Each historical programme has its own recorded opening register. Cover and deferral followed a rotating budget programme. Unfinished repair orders have no final recorded work duration. The supervisor reports that overdue maintenance can lead to additional corrective orders; the size of that effect is not known.",
+    "scheduled_maintenance_hours_each_quarter": 18.0,
+    "technicians": 1,
+    "weeks_per_quarter": 12,
+    "work_order_rule": "At a window opening the technician first works on repairs already waiting, then the booked maintenance block that fits in the remaining cover, then newly received repairs in arrival order. New arrivals do not interrupt a booked block. Unfinished repairs resume at the next window. Corrective and ordinary repairs use the same technician."
+  },
+  "packet_id": "D207",
+  "records": [
+    {
+      "closing_maintenance_hours": 11.375,
+      "closing_repair_orders": 2,
+      "corrective_jobs": 0,
+      "deferral_fraction": 0.5,
+      "maintenance_completed_hours": 9.625,
+      "opening_maintenance_hours": 3.0,
+      "ordinary_jobs": 7,
+      "programme": "Y01",
+      "quarter": 1,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 36,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 2.6192606739867776,
+          "received_at": 1.8315777095121133,
+          "recorded_work_hours": 0.7876829644746642,
+          "started_at": 1.8315777095121133,
+          "work_order": "R0001"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 15.057493619306682,
+          "received_at": 11.40203076879658,
+          "recorded_work_hours": 1.655462850510101,
+          "started_at": 11.40203076879658,
+          "work_order": "R0002"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 32.41253918339439,
+          "received_at": 30.04152695998986,
+          "recorded_work_hours": 1.5375391833943897,
+          "started_at": 30.875,
+          "work_order": "R0003"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 35.99366785720896,
+          "received_at": 30.3539829605536,
+          "recorded_work_hours": 1.5811286738145724,
+          "started_at": 32.41253918339439,
+          "work_order": "R0004"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 51.988973213244805,
+          "received_at": 50.06957815219295,
+          "recorded_work_hours": 1.1139732132448013,
+          "started_at": 50.875,
+          "work_order": "R0005"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 60.11440599445696,
+          "received_at": 50.86632635952985,
+          "recorded_work_hours": 4.125432781212152,
+          "started_at": 51.988973213244805,
+          "work_order": "R0006"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 66.58569289252692,
+          "received_at": 50.924174778648734,
+          "recorded_work_hours": 5.471286898069969,
+          "started_at": 60.11440599445696,
+          "work_order": "R0007"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 10.607795818481362,
+      "closing_repair_orders": 0,
+      "corrective_jobs": 0,
+      "deferral_fraction": 0.0,
+      "maintenance_completed_hours": 18.767204181518636,
+      "opening_maintenance_hours": 11.375,
+      "ordinary_jobs": 6,
+      "programme": "Y01",
+      "quarter": 2,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 48,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 73.26541984671151,
+          "received_at": 66.88636197052021,
+          "recorded_work_hours": 3.2654198467115085,
+          "started_at": 70,
+          "work_order": "R0008"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 77.76927787973393,
+          "received_at": 68.77475017463908,
+          "recorded_work_hours": 3.503858033022427,
+          "started_at": 73.26541984671151,
+          "work_order": "R0009"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 81.60861566766916,
+          "received_at": 70.70469933856648,
+          "recorded_work_hours": 2.8393377879352166,
+          "started_at": 77.76927787973393,
+          "work_order": "R0010"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 85.1913495579134,
+          "received_at": 79.67967527805988,
+          "recorded_work_hours": 2.5827338902442367,
+          "started_at": 81.60861566766916,
+          "work_order": "R0011"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 97.33460292595444,
+          "received_at": 90.56693848403266,
+          "recorded_work_hours": 3.8866862592877727,
+          "started_at": 92.44791666666667,
+          "work_order": "R0012"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 115.69962174656237,
+          "received_at": 112.76349138679146,
+          "recorded_work_hours": 1.936130359770914,
+          "started_at": 112.76349138679146,
+          "work_order": "R0013"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 15.495889401677399,
+      "closing_repair_orders": 4,
+      "corrective_jobs": 1,
+      "deferral_fraction": 0.5,
+      "maintenance_completed_hours": 13.11190641680396,
+      "opening_maintenance_hours": 10.607795818481362,
+      "ordinary_jobs": 8,
+      "programme": "Y01",
+      "quarter": 3,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 60,
+      "work_orders": [
+        {
+          "category": "corrective",
+          "finished_at": 148.36777575883178,
+          "received_at": 147.26551218737927,
+          "recorded_work_hours": 1.1022635714525038,
+          "started_at": 147.26551218737927,
+          "work_order": "R0014"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 154.5079955270638,
+          "received_at": 152.70549083746937,
+          "recorded_work_hours": 1.8025046895944394,
+          "started_at": 152.70549083746937,
+          "work_order": "R0015"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 159.40060626077633,
+          "received_at": 156.8634745628653,
+          "recorded_work_hours": 2.537131697911049,
+          "started_at": 156.8634745628653,
+          "work_order": "R0016"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 172.14584782742966,
+          "received_at": 170.33242291494125,
+          "recorded_work_hours": 0.9538563349929406,
+          "started_at": 171.19199149243673,
+          "work_order": "R0017"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 174.36371685703662,
+          "received_at": 170.40118648538206,
+          "recorded_work_hours": 2.2178690296069528,
+          "started_at": 172.14584782742966,
+          "work_order": "R0018"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 187.90165472963872,
+          "received_at": 170.4664951280973,
+          "recorded_work_hours": 12.53793787260211,
+          "started_at": 174.36371685703662,
+          "work_order": "R0019"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 190.57399042970954,
+          "received_at": 170.69702299832556,
+          "recorded_work_hours": 1.6723357000708312,
+          "started_at": 187.90165472963872,
+          "work_order": "R0020"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 201.65170726592854,
+          "received_at": 170.74119693071967,
+          "recorded_work_hours": 9.077716836219,
+          "started_at": 190.57399042970954,
+          "work_order": "R0021"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 202.7282845354165,
+          "received_at": 170.9582267010269,
+          "recorded_work_hours": 1.0765772694879459,
+          "started_at": 201.65170726592854,
+          "work_order": "R0022"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 33.4958894016774,
+      "closing_repair_orders": 0,
+      "corrective_jobs": 4,
+      "deferral_fraction": 1.0,
+      "maintenance_completed_hours": 0.0,
+      "opening_maintenance_hours": 15.495889401677399,
+      "ordinary_jobs": 4,
+      "programme": "Y01",
+      "quarter": 4,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 48,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 206.2240336820037,
+          "received_at": 190.1787963155179,
+          "recorded_work_hours": 2.4957491465872073,
+          "started_at": 202.7282845354165,
+          "work_order": "R0023"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 220.54399268728278,
+          "received_at": 190.64636092132457,
+          "recorded_work_hours": 11.319959005279076,
+          "started_at": 206.2240336820037,
+          "work_order": "R0024"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 221.90977604440968,
+          "received_at": 190.79025553370093,
+          "recorded_work_hours": 1.3657833571268947,
+          "started_at": 220.54399268728278,
+          "work_order": "R0025"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 228.0560096691211,
+          "received_at": 208.48478524144275,
+          "recorded_work_hours": 5.146233624711413,
+          "started_at": 221.90977604440968,
+          "work_order": "R0026"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 231.83476615018753,
+          "received_at": 213.33527205421805,
+          "recorded_work_hours": 2.7787564810664267,
+          "started_at": 228.0560096691211,
+          "work_order": "R0027"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 232.9815378636574,
+          "received_at": 217.35880694383306,
+          "recorded_work_hours": 1.1467717134698483,
+          "started_at": 231.83476615018753,
+          "work_order": "R0028"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 235.3583730821065,
+          "received_at": 233.0838029020676,
+          "recorded_work_hours": 1.2745701800389317,
+          "started_at": 233.0838029020676,
+          "work_order": "R0029"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 236.46363743403205,
+          "received_at": 234.1816643907698,
+          "recorded_work_hours": 1.1052643519255319,
+          "started_at": 235.3583730821065,
+          "work_order": "R0030"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 10.0,
+      "closing_repair_orders": 8,
+      "corrective_jobs": 5,
+      "deferral_fraction": 0.0,
+      "maintenance_completed_hours": 20.0,
+      "opening_maintenance_hours": 12.0,
+      "ordinary_jobs": 7,
+      "programme": "Y02",
+      "quarter": 1,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 48,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 25.74513431536115,
+          "received_at": 24.639695906016463,
+          "recorded_work_hours": 0.7451343153611482,
+          "started_at": 25,
+          "work_order": "R0001"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 50.1457604062215,
+          "received_at": 37.60613883084243,
+          "recorded_work_hours": 9.539621575379062,
+          "started_at": 37.60613883084243,
+          "work_order": "R0002"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 51.31273649935207,
+          "received_at": 39.66132210627569,
+          "recorded_work_hours": 1.1669760931305697,
+          "started_at": 50.1457604062215,
+          "work_order": "R0003"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 52.61881583162767,
+          "received_at": 40.062953457247225,
+          "recorded_work_hours": 1.306079332275598,
+          "started_at": 51.31273649935207,
+          "work_order": "R0004"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 60.01116777345317,
+          "received_at": 40.16260681153157,
+          "recorded_work_hours": 5.392351941825497,
+          "started_at": 52.61881583162767,
+          "work_order": "R0005"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 61.29362920553268,
+          "received_at": 40.58283615384407,
+          "recorded_work_hours": 1.2824614320795136,
+          "started_at": 60.01116777345317,
+          "work_order": "R0006"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 65.16061605795137,
+          "received_at": 40.85584735391815,
+          "recorded_work_hours": 3.866986852418688,
+          "started_at": 61.29362920553268,
+          "work_order": "R0007"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 69.63704092211715,
+          "received_at": 40.8643712699075,
+          "recorded_work_hours": 4.4764248641657804,
+          "started_at": 65.16061605795137,
+          "work_order": "R0008"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 71.2612431798292,
+          "received_at": 42.66076699595753,
+          "recorded_work_hours": 1.6242022577120383,
+          "started_at": 69.63704092211715,
+          "work_order": "R0009"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 71.88481550202437,
+          "received_at": 51.512203278282584,
+          "recorded_work_hours": 0.6235723221951736,
+          "started_at": 71.2612431798292,
+          "work_order": "R0010"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 72.26686365381674,
+          "received_at": 52.784071062177624,
+          "recorded_work_hours": 0.38204815179237134,
+          "started_at": 71.88481550202437,
+          "work_order": "R0011"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 73.0259972100693,
+          "received_at": 55.93945963610176,
+          "recorded_work_hours": 0.7591335562525582,
+          "started_at": 72.26686365381674,
+          "work_order": "R0012"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 18.666666666666657,
+      "closing_repair_orders": 0,
+      "corrective_jobs": 1,
+      "deferral_fraction": 0.5,
+      "maintenance_completed_hours": 9.333333333333334,
+      "opening_maintenance_hours": 10.0,
+      "ordinary_jobs": 6,
+      "programme": "Y02",
+      "quarter": 2,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 60,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 74.60157610150846,
+          "received_at": 65.05699941452133,
+          "recorded_work_hours": 1.5755788914391535,
+          "started_at": 73.0259972100693,
+          "work_order": "R0013"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 75.93497459255786,
+          "received_at": 65.27850943410354,
+          "recorded_work_hours": 1.3333984910494039,
+          "started_at": 74.60157610150846,
+          "work_order": "R0014"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 76.65096150040218,
+          "received_at": 65.33761285911558,
+          "recorded_work_hours": 0.7159869078443155,
+          "started_at": 75.93497459255786,
+          "work_order": "R0015"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 78.2572469476782,
+          "received_at": 65.56195151778633,
+          "recorded_work_hours": 1.6062854472760257,
+          "started_at": 76.65096150040218,
+          "work_order": "R0016"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 80.39370100032957,
+          "received_at": 65.74090836872266,
+          "recorded_work_hours": 2.1364540526513807,
+          "started_at": 78.2572469476782,
+          "work_order": "R0017"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 108.4919215071656,
+          "received_at": 105.22445555193647,
+          "recorded_work_hours": 2.3252548404989337,
+          "started_at": 106.16666666666667,
+          "work_order": "R0018"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 111.39387874229837,
+          "received_at": 107.27337065422515,
+          "recorded_work_hours": 2.9019572351327625,
+          "started_at": 108.4919215071656,
+          "work_order": "R0019"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 36.66666666666666,
+      "closing_repair_orders": 1,
+      "corrective_jobs": 1,
+      "deferral_fraction": 1.0,
+      "maintenance_completed_hours": 0.0,
+      "opening_maintenance_hours": 18.666666666666657,
+      "ordinary_jobs": 8,
+      "programme": "Y02",
+      "quarter": 3,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 48,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 140.63691044650062,
+          "received_at": 139.24536288796506,
+          "recorded_work_hours": 0.6369104465006304,
+          "started_at": 140,
+          "work_order": "R0020"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 141.46037259032803,
+          "received_at": 139.29242751678245,
+          "recorded_work_hours": 0.8234621438274026,
+          "started_at": 140.63691044650062,
+          "work_order": "R0021"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 146.68928668656707,
+          "received_at": 140.25190415870512,
+          "recorded_work_hours": 4.2289140962390475,
+          "started_at": 141.46037259032803,
+          "work_order": "R0022"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 148.2413012537233,
+          "received_at": 145.54270146111003,
+          "recorded_work_hours": 1.5520145671562224,
+          "started_at": 146.68928668656707,
+          "work_order": "R0023"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 163.2175015412465,
+          "received_at": 162.61801596926034,
+          "recorded_work_hours": 0.5994855719861405,
+          "started_at": 162.61801596926034,
+          "work_order": "R0024"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 171.26347229291545,
+          "received_at": 170.2050358823858,
+          "recorded_work_hours": 1.0584364105296569,
+          "started_at": 170.2050358823858,
+          "work_order": "R0025"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 175.1261221031969,
+          "received_at": 170.52097534161192,
+          "recorded_work_hours": 2.8626498102814604,
+          "started_at": 171.26347229291545,
+          "work_order": "R0026"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 178.73552630520322,
+          "received_at": 170.6889485142309,
+          "recorded_work_hours": 3.6094042020063055,
+          "started_at": 175.1261221031969,
+          "work_order": "R0027"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 190.44374136752887,
+          "received_at": 174.16328206678148,
+          "recorded_work_hours": 6.70821506232564,
+          "started_at": 178.73552630520322,
+          "work_order": "R0028"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 40.25774347751465,
+      "closing_repair_orders": 4,
+      "corrective_jobs": 5,
+      "deferral_fraction": 0.0,
+      "maintenance_completed_hours": 14.408923189152006,
+      "opening_maintenance_hours": 36.66666666666666,
+      "ordinary_jobs": 7,
+      "programme": "Y02",
+      "quarter": 4,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 36,
+      "work_orders": [
+        {
+          "category": "corrective",
+          "finished_at": 191.68863526734356,
+          "received_at": 181.7013650398597,
+          "recorded_work_hours": 1.2448938998146724,
+          "started_at": 190.44374136752887,
+          "work_order": "R0029"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 200.5097225526329,
+          "received_at": 198.7760736257045,
+          "recorded_work_hours": 0.5097225526328838,
+          "started_at": 200,
+          "work_order": "R0030"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 211.39271899087154,
+          "received_at": 205.2819039160939,
+          "recorded_work_hours": 1.3927189908715363,
+          "started_at": 210,
+          "work_order": "R0031"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 221.76494417990324,
+          "received_at": 215.15841650311583,
+          "recorded_work_hours": 1.7649441799032255,
+          "started_at": 220,
+          "work_order": "R0032"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 227.45437069810532,
+          "received_at": 215.1802183194421,
+          "recorded_work_hours": 3.6894265182020765,
+          "started_at": 221.76494417990324,
+          "work_order": "R0033"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 232.25910751148817,
+          "received_at": 215.31454839046518,
+          "recorded_work_hours": 2.8047368133828403,
+          "started_at": 227.45437069810532,
+          "work_order": "R0034"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 235.6798021944842,
+          "received_at": 215.46863229840716,
+          "recorded_work_hours": 1.4206946829960367,
+          "started_at": 232.25910751148817,
+          "work_order": "R0035"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 236.3604704471302,
+          "received_at": 215.63849774584503,
+          "recorded_work_hours": 0.6806682526460144,
+          "started_at": 235.6798021944842,
+          "work_order": "R0036"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": null,
+          "received_at": 215.85577848349436,
+          "recorded_work_hours": null,
+          "started_at": 236.3604704471302,
+          "work_order": "R0037"
+        },
+        {
+          "category": "corrective",
+          "finished_at": null,
+          "received_at": 224.3438717688225,
+          "recorded_work_hours": null,
+          "started_at": null,
+          "work_order": "R0038"
+        },
+        {
+          "category": "corrective",
+          "finished_at": null,
+          "received_at": 226.40935932463407,
+          "recorded_work_hours": null,
+          "started_at": null,
+          "work_order": "R0039"
+        },
+        {
+          "category": "corrective",
+          "finished_at": null,
+          "received_at": 228.8729414264199,
+          "recorded_work_hours": null,
+          "started_at": null,
+          "work_order": "R0040"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 25.612151362108705,
+      "closing_repair_orders": 0,
+      "corrective_jobs": 2,
+      "deferral_fraction": 0.5,
+      "maintenance_completed_hours": 16.387848637891295,
+      "opening_maintenance_hours": 24.0,
+      "ordinary_jobs": 10,
+      "programme": "Y03",
+      "quarter": 1,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 60,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 2.5591368991382506,
+          "received_at": 0.0056482370261129455,
+          "recorded_work_hours": 0.8091368991382508,
+          "started_at": 1.75,
+          "work_order": "R0001"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 5.87542811536629,
+          "received_at": 0.2262289614735864,
+          "recorded_work_hours": 3.31629121622804,
+          "started_at": 2.5591368991382506,
+          "work_order": "R0002"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 8.885535216863978,
+          "received_at": 0.37779703568335576,
+          "recorded_work_hours": 3.010107101497689,
+          "started_at": 5.87542811536629,
+          "work_order": "R0003"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 16.813535114983853,
+          "received_at": 0.5572639484569742,
+          "recorded_work_hours": 7.927999898119875,
+          "started_at": 8.885535216863978,
+          "work_order": "R0004"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 18.121742201237012,
+          "received_at": 0.5587302352357895,
+          "recorded_work_hours": 1.3082070862531572,
+          "started_at": 16.813535114983853,
+          "work_order": "R0005"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 18.80481129866749,
+          "received_at": 0.6108276432898371,
+          "recorded_work_hours": 0.6830690974304809,
+          "started_at": 18.121742201237012,
+          "work_order": "R0006"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 19.246531316841363,
+          "received_at": 0.7810741891554155,
+          "recorded_work_hours": 0.44172001817387285,
+          "started_at": 18.80481129866749,
+          "work_order": "R0007"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 34.52895437500045,
+          "received_at": 30.98811225637845,
+          "recorded_work_hours": 2.778954375000455,
+          "started_at": 31.75,
+          "work_order": "R0008"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 35.84987611680042,
+          "received_at": 31.756187658303,
+          "recorded_work_hours": 1.320921741799961,
+          "started_at": 34.52895437500045,
+          "work_order": "R0009"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 38.36562004526734,
+          "received_at": 31.902544522198742,
+          "recorded_work_hours": 2.5157439284669274,
+          "started_at": 35.84987611680042,
+          "work_order": "R0010"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 51.921679481570365,
+          "received_at": 45.53537839883444,
+          "recorded_work_hours": 5.171679481570362,
+          "started_at": 46.75,
+          "work_order": "R0011"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 56.72742436760996,
+          "received_at": 54.3816184560727,
+          "recorded_work_hours": 2.345805911537264,
+          "started_at": 54.3816184560727,
+          "work_order": "R0012"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 43.612151362108705,
+      "closing_repair_orders": 0,
+      "corrective_jobs": 0,
+      "deferral_fraction": 1.0,
+      "maintenance_completed_hours": 0.0,
+      "opening_maintenance_hours": 25.612151362108705,
+      "ordinary_jobs": 5,
+      "programme": "Y03",
+      "quarter": 2,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 48,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 98.25745732832023,
+          "received_at": 95.00922935225984,
+          "recorded_work_hours": 3.248227976060389,
+          "started_at": 95.00922935225984,
+          "work_order": "R0013"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 101.13259988584801,
+          "received_at": 95.19365275078546,
+          "recorded_work_hours": 1.8751425575277783,
+          "started_at": 98.25745732832023,
+          "work_order": "R0014"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 105.81258730940203,
+          "received_at": 95.40154259983191,
+          "recorded_work_hours": 3.6799874235540315,
+          "started_at": 101.13259988584801,
+          "work_order": "R0015"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 107.18594167714846,
+          "received_at": 95.54137077326617,
+          "recorded_work_hours": 1.3733543677464304,
+          "started_at": 105.81258730940203,
+          "work_order": "R0016"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 110.62900022760486,
+          "received_at": 95.96752173266037,
+          "recorded_work_hours": 2.4430585504563944,
+          "started_at": 107.18594167714846,
+          "work_order": "R0017"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 50.42501185854604,
+      "closing_repair_orders": 2,
+      "corrective_jobs": 2,
+      "deferral_fraction": 0.0,
+      "maintenance_completed_hours": 11.187139503562662,
+      "opening_maintenance_hours": 43.612151362108705,
+      "ordinary_jobs": 9,
+      "programme": "Y03",
+      "quarter": 3,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 36,
+      "work_orders": [
+        {
+          "category": "corrective",
+          "finished_at": 135.81286049643734,
+          "received_at": 134.29863099249206,
+          "recorded_work_hours": 0.8128604964373349,
+          "started_at": 135,
+          "work_order": "R0018"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 141.40801298687444,
+          "received_at": 135.18482017038187,
+          "recorded_work_hours": 1.40801298687445,
+          "started_at": 140,
+          "work_order": "R0019"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 142.3756556664624,
+          "received_at": 135.28107785693174,
+          "recorded_work_hours": 0.9676426795879575,
+          "started_at": 141.40801298687444,
+          "work_order": "R0020"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 145.62285717562844,
+          "received_at": 135.88801952672776,
+          "recorded_work_hours": 1.2472015091660593,
+          "started_at": 142.3756556664624,
+          "work_order": "R0021"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 146.64105544746627,
+          "received_at": 135.96632518937358,
+          "recorded_work_hours": 1.018198271837818,
+          "started_at": 145.62285717562844,
+          "work_order": "R0022"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 151.65850694192767,
+          "received_at": 139.7541241610135,
+          "recorded_work_hours": 3.0174514944614055,
+          "started_at": 146.64105544746627,
+          "work_order": "R0023"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 161.7112063295044,
+          "received_at": 147.6700013898239,
+          "recorded_work_hours": 6.052699387576712,
+          "started_at": 151.65850694192767,
+          "work_order": "R0024"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 165.85431241441472,
+          "received_at": 156.67602320811966,
+          "recorded_work_hours": 2.143106084910332,
+          "started_at": 161.7112063295044,
+          "work_order": "R0025"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 171.75708397096167,
+          "received_at": 158.50451231084634,
+          "recorded_work_hours": 3.9027715565469476,
+          "started_at": 165.85431241441472,
+          "work_order": "R0026"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 183.72004791918573,
+          "received_at": 166.15964955306208,
+          "recorded_work_hours": 7.962963948224046,
+          "started_at": 171.75708397096167,
+          "work_order": "R0027"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 188.6271399313578,
+          "received_at": 170.67944839448734,
+          "recorded_work_hours": 4.907092012172064,
+          "started_at": 183.72004791918573,
+          "work_order": "R0028"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 54.14738206769496,
+      "closing_repair_orders": 1,
+      "corrective_jobs": 4,
+      "deferral_fraction": 0.0,
+      "maintenance_completed_hours": 14.27762979085108,
+      "opening_maintenance_hours": 50.42501185854604,
+      "ordinary_jobs": 11,
+      "programme": "Y03",
+      "quarter": 4,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 60,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 192.03077793656806,
+          "received_at": 180.00587729677358,
+          "recorded_work_hours": 3.4036380052102677,
+          "started_at": 188.6271399313578,
+          "work_order": "R0029"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 193.07995988634917,
+          "received_at": 180.17199182497063,
+          "recorded_work_hours": 1.0491819497811272,
+          "started_at": 192.03077793656806,
+          "work_order": "R0030"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 197.60893495083755,
+          "received_at": 180.33010421804127,
+          "recorded_work_hours": 4.52897506448837,
+          "started_at": 193.07995988634917,
+          "work_order": "R0031"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 208.88745941975455,
+          "received_at": 180.50495913052293,
+          "recorded_work_hours": 11.278524468916997,
+          "started_at": 197.60893495083755,
+          "work_order": "R0032"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 210.273744034047,
+          "received_at": 180.58029407718504,
+          "recorded_work_hours": 1.3862846142924712,
+          "started_at": 208.88745941975455,
+          "work_order": "R0033"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 210.79325211748446,
+          "received_at": 180.6886383428354,
+          "recorded_work_hours": 0.5195080834374431,
+          "started_at": 210.273744034047,
+          "work_order": "R0034"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 211.30974386908926,
+          "received_at": 180.7908062390989,
+          "recorded_work_hours": 0.5164917516048066,
+          "started_at": 210.79325211748446,
+          "work_order": "R0035"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 212.1892417773348,
+          "received_at": 189.7415179255046,
+          "recorded_work_hours": 0.879497908245539,
+          "started_at": 211.30974386908926,
+          "work_order": "R0036"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 214.4835384622473,
+          "received_at": 201.0028534690582,
+          "recorded_work_hours": 2.2942966849125104,
+          "started_at": 212.1892417773348,
+          "work_order": "R0037"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 218.55389694852207,
+          "received_at": 203.52078327390444,
+          "recorded_work_hours": 4.0703584862747695,
+          "started_at": 214.4835384622473,
+          "work_order": "R0038"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 219.0414326062307,
+          "received_at": 204.60846368630342,
+          "recorded_work_hours": 0.487535657708629,
+          "started_at": 218.55389694852207,
+          "work_order": "R0039"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 226.67859297797975,
+          "received_at": 224.32877282905235,
+          "recorded_work_hours": 1.678592977979739,
+          "started_at": 225,
+          "work_order": "R0040"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 232.90221475197126,
+          "received_at": 227.8188242864154,
+          "recorded_work_hours": 2.9022147519712473,
+          "started_at": 230,
+          "work_order": "R0041"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 237.10012987296722,
+          "received_at": 234.41802917378095,
+          "recorded_work_hours": 2.100129872967219,
+          "started_at": 235,
+          "work_order": "R0042"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": null,
+          "received_at": 239.11328413471395,
+          "recorded_work_hours": null,
+          "started_at": null,
+          "work_order": "R0043"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 24.0,
+      "closing_repair_orders": 0,
+      "corrective_jobs": 0,
+      "deferral_fraction": 1.0,
+      "maintenance_completed_hours": 0.0,
+      "opening_maintenance_hours": 6.0,
+      "ordinary_jobs": 6,
+      "programme": "Y04",
+      "quarter": 1,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 48,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 18.503544082690134,
+          "received_at": 15.42044853380552,
+          "recorded_work_hours": 3.0830955488846135,
+          "started_at": 15.42044853380552,
+          "work_order": "R0001"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 21.1867067826334,
+          "received_at": 15.860940632444988,
+          "recorded_work_hours": 1.6831626999432687,
+          "started_at": 18.503544082690134,
+          "work_order": "R0002"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 31.344893375597614,
+          "received_at": 15.951131086624285,
+          "recorded_work_hours": 8.158186592964213,
+          "started_at": 21.1867067826334,
+          "work_order": "R0003"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 38.945734414299295,
+          "received_at": 31.7297332688525,
+          "recorded_work_hours": 6.2160011454468,
+          "started_at": 31.7297332688525,
+          "work_order": "R0004"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 42.000704767484166,
+          "received_at": 37.67170324178524,
+          "recorded_work_hours": 2.054970353184873,
+          "started_at": 38.945734414299295,
+          "work_order": "R0005"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 47.35981554450073,
+          "received_at": 44.53058661284611,
+          "recorded_work_hours": 2.3598155445007243,
+          "started_at": 45,
+          "work_order": "R0006"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 16.716524426063287,
+      "closing_repair_orders": 7,
+      "corrective_jobs": 5,
+      "deferral_fraction": 0.0,
+      "maintenance_completed_hours": 25.283475573936713,
+      "opening_maintenance_hours": 24.0,
+      "ordinary_jobs": 6,
+      "programme": "Y04",
+      "quarter": 2,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 36,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 95.32444301565275,
+          "received_at": 87.28660004312869,
+          "recorded_work_hours": 3.3244430156527436,
+          "started_at": 90,
+          "work_order": "R0007"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 102.49838837138807,
+          "received_at": 97.81995494907602,
+          "recorded_work_hours": 2.4983883713880672,
+          "started_at": 100,
+          "work_order": "R0008"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 105.26681447423137,
+          "received_at": 98.41033351946606,
+          "recorded_work_hours": 0.7684261028432893,
+          "started_at": 102.49838837138807,
+          "work_order": "R0009"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 106.39208141041054,
+          "received_at": 103.48092088149929,
+          "recorded_work_hours": 1.1252669361791794,
+          "started_at": 105.26681447423137,
+          "work_order": "R0010"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 128.24222204850946,
+          "received_at": 113.75317216584607,
+          "recorded_work_hours": 11.242222048509463,
+          "started_at": 115,
+          "work_order": "R0011"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 129.2942062310989,
+          "received_at": 115.00230219026423,
+          "recorded_work_hours": 1.0519841825894372,
+          "started_at": 128.24222204850946,
+          "work_order": "R0012"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 136.63089006113978,
+          "received_at": 115.05270367169493,
+          "recorded_work_hours": 7.336683830040881,
+          "started_at": 129.2942062310989,
+          "work_order": "R0013"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 140.55653203999518,
+          "received_at": 115.28667705622925,
+          "recorded_work_hours": 3.925641978855409,
+          "started_at": 136.63089006113978,
+          "work_order": "R0014"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 141.64611776841429,
+          "received_at": 115.66334774113483,
+          "recorded_work_hours": 1.0895857284191028,
+          "started_at": 140.55653203999518,
+          "work_order": "R0015"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 146.04033280030967,
+          "received_at": 115.90319195764843,
+          "recorded_work_hours": 4.394215031895389,
+          "started_at": 141.64611776841429,
+          "work_order": "R0016"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 147.5949706559101,
+          "received_at": 116.71161573605582,
+          "recorded_work_hours": 1.5546378556004299,
+          "started_at": 146.04033280030967,
+          "work_order": "R0017"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 27.544485080325764,
+      "closing_repair_orders": 0,
+      "corrective_jobs": 2,
+      "deferral_fraction": 0.0,
+      "maintenance_completed_hours": 7.172039345737524,
+      "opening_maintenance_hours": 16.716524426063287,
+      "ordinary_jobs": 6,
+      "programme": "Y04",
+      "quarter": 3,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 60,
+      "work_orders": [
+        {
+          "category": "corrective",
+          "finished_at": 150.735490245763,
+          "received_at": 127.59410207418873,
+          "recorded_work_hours": 3.140519589852925,
+          "started_at": 147.5949706559101,
+          "work_order": "R0018"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 153.61404805860636,
+          "received_at": 130.73448309966187,
+          "recorded_work_hours": 2.8785578128433515,
+          "started_at": 150.735490245763,
+          "work_order": "R0019"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 158.22311985452413,
+          "received_at": 150.17388232933033,
+          "recorded_work_hours": 3.223119854524116,
+          "started_at": 155,
+          "work_order": "R0020"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 162.19142212551162,
+          "received_at": 150.47823010732657,
+          "recorded_work_hours": 3.968302270987506,
+          "started_at": 158.22311985452413,
+          "work_order": "R0021"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 163.802209959538,
+          "received_at": 150.84521497385106,
+          "recorded_work_hours": 1.6107878340263933,
+          "started_at": 162.19142212551162,
+          "work_order": "R0022"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 167.84996493070722,
+          "received_at": 150.95281549688528,
+          "recorded_work_hours": 4.047754971169203,
+          "started_at": 163.802209959538,
+          "work_order": "R0023"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 168.34717646325063,
+          "received_at": 150.9934797814438,
+          "recorded_work_hours": 0.49721153254341294,
+          "started_at": 167.84996493070722,
+          "work_order": "R0024"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 170.4133538046766,
+          "received_at": 162.65400039758623,
+          "recorded_work_hours": 2.066177341425966,
+          "started_at": 168.34717646325063,
+          "work_order": "R0025"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 34.45185241753806,
+      "closing_repair_orders": 7,
+      "corrective_jobs": 2,
+      "deferral_fraction": 0.5,
+      "maintenance_completed_hours": 11.092632662787683,
+      "opening_maintenance_hours": 27.544485080325764,
+      "ordinary_jobs": 11,
+      "programme": "Y04",
+      "quarter": 4,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 36,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 202.4055024494439,
+          "received_at": 199.079502928728,
+          "recorded_work_hours": 2.4055024494438872,
+          "started_at": 200,
+          "work_order": "R0026"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 205.78743621809522,
+          "received_at": 202.49868457450452,
+          "recorded_work_hours": 0.7874362180952336,
+          "started_at": 205,
+          "work_order": "R0027"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 211.99029927950295,
+          "received_at": 204.75742283703727,
+          "recorded_work_hours": 4.202863061407727,
+          "started_at": 205.78743621809522,
+          "work_order": "R0028"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 230.22661516272808,
+          "received_at": 216.027421583851,
+          "recorded_work_hours": 7.328928284381151,
+          "started_at": 216.89768687834692,
+          "work_order": "R0029"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 231.0381302093973,
+          "received_at": 220.06304321588826,
+          "recorded_work_hours": 0.8115150466692229,
+          "started_at": 230.22661516272808,
+          "work_order": "R0030"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 236.8100476904646,
+          "received_at": 225.3893304421532,
+          "recorded_work_hours": 3.771917481067269,
+          "started_at": 231.0381302093973,
+          "work_order": "R0031"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": null,
+          "received_at": 226.80470241437501,
+          "recorded_work_hours": null,
+          "started_at": 236.8100476904646,
+          "work_order": "R0032"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": null,
+          "received_at": 235.0179860912923,
+          "recorded_work_hours": null,
+          "started_at": null,
+          "work_order": "R0033"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": null,
+          "received_at": 235.02777208137985,
+          "recorded_work_hours": null,
+          "started_at": null,
+          "work_order": "R0034"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": null,
+          "received_at": 235.3107336240442,
+          "recorded_work_hours": null,
+          "started_at": null,
+          "work_order": "R0035"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": null,
+          "received_at": 235.48695365500961,
+          "recorded_work_hours": null,
+          "started_at": null,
+          "work_order": "R0036"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": null,
+          "received_at": 235.96031429958407,
+          "recorded_work_hours": null,
+          "started_at": null,
+          "work_order": "R0037"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": null,
+          "received_at": 235.96084015471072,
+          "recorded_work_hours": null,
+          "started_at": null,
+          "work_order": "R0038"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 10.325847651979696,
+      "closing_repair_orders": 4,
+      "corrective_jobs": 0,
+      "deferral_fraction": 0.0,
+      "maintenance_completed_hours": 10.674152348020304,
+      "opening_maintenance_hours": 3.0,
+      "ordinary_jobs": 9,
+      "programme": "Y05",
+      "quarter": 1,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 36,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 7.824431632343124,
+          "received_at": 3.077337147200292,
+          "recorded_work_hours": 2.824431632343124,
+          "started_at": 5,
+          "work_order": "R0001"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 16.251416019636572,
+          "received_at": 10.347038377823704,
+          "recorded_work_hours": 2.501416019636572,
+          "started_at": 11.75,
+          "work_order": "R0002"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 45.58784132359493,
+          "received_at": 30.82133311873813,
+          "recorded_work_hours": 7.83784132359493,
+          "started_at": 31.75,
+          "work_order": "R0003"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 55.476949270196855,
+          "received_at": 40.33738944208459,
+          "recorded_work_hours": 5.889107946601923,
+          "started_at": 45.58784132359493,
+          "work_order": "R0004"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 57.44273904092065,
+          "received_at": 40.42575916438143,
+          "recorded_work_hours": 1.9657897707237966,
+          "started_at": 55.476949270196855,
+          "work_order": "R0005"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 66.04745215121856,
+          "received_at": 40.51940991393281,
+          "recorded_work_hours": 6.604713110297912,
+          "started_at": 57.44273904092065,
+          "work_order": "R0006"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 67.89634284687911,
+          "received_at": 40.92776236332926,
+          "recorded_work_hours": 1.8488906956605484,
+          "started_at": 66.04745215121856,
+          "work_order": "R0007"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 69.32332541396215,
+          "received_at": 40.933242741334034,
+          "recorded_work_hours": 1.4269825670830478,
+          "started_at": 67.89634284687911,
+          "work_order": "R0008"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 70.63013934347987,
+          "received_at": 58.01930974730665,
+          "recorded_work_hours": 1.30681392951771,
+          "started_at": 69.32332541396215,
+          "work_order": "R0009"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 8.113619843545006,
+      "closing_repair_orders": 0,
+      "corrective_jobs": 1,
+      "deferral_fraction": 0.0,
+      "maintenance_completed_hours": 20.212227808434687,
+      "opening_maintenance_hours": 10.325847651979696,
+      "ordinary_jobs": 4,
+      "programme": "Y05",
+      "quarter": 2,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 60,
+      "work_orders": [
+        {
+          "category": "corrective",
+          "finished_at": 104.75689116176513,
+          "received_at": 98.21354371742116,
+          "recorded_work_hours": 6.5433474443439605,
+          "started_at": 98.21354371742116,
+          "work_order": "R0010"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 110.47001990227115,
+          "received_at": 105.12757762999365,
+          "recorded_work_hours": 3.109532597939503,
+          "started_at": 107.36048730433164,
+          "work_order": "R0011"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 111.35556433864517,
+          "received_at": 105.22072282121772,
+          "recorded_work_hours": 0.8855444363740198,
+          "started_at": 110.47001990227115,
+          "work_order": "R0012"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 113.91477946445332,
+          "received_at": 105.26258620673232,
+          "recorded_work_hours": 2.559215125808148,
+          "started_at": 111.35556433864517,
+          "work_order": "R0013"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 118.91206265750465,
+          "received_at": 116.90593042692068,
+          "recorded_work_hours": 1.5515753531730025,
+          "started_at": 117.36048730433164,
+          "work_order": "R0014"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 17.669431613857544,
+      "closing_repair_orders": 4,
+      "corrective_jobs": 2,
+      "deferral_fraction": 0.5,
+      "maintenance_completed_hours": 8.444188229687464,
+      "opening_maintenance_hours": 8.113619843545006,
+      "ordinary_jobs": 7,
+      "programme": "Y05",
+      "quarter": 3,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 36,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 145.90274882204244,
+          "received_at": 144.81959186314663,
+          "recorded_work_hours": 0.9027488220424397,
+          "started_at": 145,
+          "work_order": "R0015"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 157.17228422467983,
+          "received_at": 150.1372768490818,
+          "recorded_work_hours": 4.084216731198772,
+          "started_at": 151.08806749348105,
+          "work_order": "R0016"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 162.45835296867426,
+          "received_at": 155.10382571901496,
+          "recorded_work_hours": 2.4583529686742707,
+          "started_at": 160,
+          "work_order": "R0017"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 170.1204768750692,
+          "received_at": 157.79945377440328,
+          "recorded_work_hours": 3.6621239063949247,
+          "started_at": 162.45835296867426,
+          "work_order": "R0018"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 175.53076650426,
+          "received_at": 158.54127366126875,
+          "recorded_work_hours": 3.4102896291907974,
+          "started_at": 170.1204768750692,
+          "work_order": "R0019"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 180.56915874853127,
+          "received_at": 159.205913743579,
+          "recorded_work_hours": 3.0383922442712668,
+          "started_at": 175.53076650426,
+          "work_order": "R0020"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 181.11420341696683,
+          "received_at": 160.3785137842336,
+          "recorded_work_hours": 0.5450446684355794,
+          "started_at": 180.56915874853127,
+          "work_order": "R0021"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 187.4444743781939,
+          "received_at": 160.92392309251426,
+          "recorded_work_hours": 5.33027096122705,
+          "started_at": 181.11420341696683,
+          "work_order": "R0022"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 188.42428346826904,
+          "received_at": 177.86343262780855,
+          "recorded_work_hours": 0.9798090900751557,
+          "started_at": 187.4444743781939,
+          "work_order": "R0023"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 12.74010850957773,
+      "closing_repair_orders": 1,
+      "corrective_jobs": 2,
+      "deferral_fraction": 0.0,
+      "maintenance_completed_hours": 22.92932310427981,
+      "opening_maintenance_hours": 17.669431613857544,
+      "ordinary_jobs": 6,
+      "programme": "Y05",
+      "quarter": 4,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 48,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 200.40843205035665,
+          "received_at": 199.24436981838065,
+          "recorded_work_hours": 0.4084320503566561,
+          "started_at": 200,
+          "work_order": "R0024"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 208.0133043162635,
+          "received_at": 201.42132536877654,
+          "recorded_work_hours": 3.632419631418716,
+          "started_at": 203.38088468484477,
+          "work_order": "R0025"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 215.64322494768018,
+          "received_at": 210.69778228928115,
+          "recorded_work_hours": 1.670772313192071,
+          "started_at": 212.97245263448812,
+          "work_order": "R0026"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 218.1246244102198,
+          "received_at": 210.95304372036907,
+          "recorded_work_hours": 2.481399462539615,
+          "started_at": 215.64322494768018,
+          "work_order": "R0027"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 221.2269709881986,
+          "received_at": 216.1210031579966,
+          "recorded_work_hours": 1.2269709881985986,
+          "started_at": 220,
+          "work_order": "R0028"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 230.592569028903,
+          "received_at": 221.04294742213767,
+          "recorded_work_hours": 4.592569028902998,
+          "started_at": 225,
+          "work_order": "R0029"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 236.1437568852099,
+          "received_at": 232.56977957648067,
+          "recorded_work_hours": 1.5787352218187796,
+          "started_at": 233.56502166339112,
+          "work_order": "R0030"
+        },
+        {
+          "category": "corrective",
+          "finished_at": null,
+          "received_at": 237.387428041033,
+          "recorded_work_hours": null,
+          "started_at": null,
+          "work_order": "R0031"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 10.664627000422797,
+      "closing_repair_orders": 0,
+      "corrective_jobs": 0,
+      "deferral_fraction": 0.0,
+      "maintenance_completed_hours": 19.335372999577203,
+      "opening_maintenance_hours": 12.0,
+      "ordinary_jobs": 11,
+      "programme": "Y06",
+      "quarter": 1,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 60,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 11.638970616726917,
+          "received_at": 9.299689092663545,
+          "recorded_work_hours": 2.3392815240633715,
+          "started_at": 9.299689092663545,
+          "work_order": "R0001"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 17.512649560128523,
+          "received_at": 13.632388190270513,
+          "recorded_work_hours": 3.3736789434016057,
+          "started_at": 14.138970616726917,
+          "work_order": "R0002"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 35.19514288321302,
+          "received_at": 20.147341376248598,
+          "recorded_work_hours": 12.69514288321302,
+          "started_at": 22.5,
+          "work_order": "R0003"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 37.047723133506025,
+          "received_at": 20.168486775163185,
+          "recorded_work_hours": 1.8525802502930053,
+          "started_at": 35.19514288321302,
+          "work_order": "R0004"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 38.53962731340264,
+          "received_at": 20.36326187133202,
+          "recorded_work_hours": 1.491904179896617,
+          "started_at": 37.047723133506025,
+          "work_order": "R0005"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 39.08775559322338,
+          "received_at": 20.51523511778093,
+          "recorded_work_hours": 0.5481282798207348,
+          "started_at": 38.53962731340264,
+          "work_order": "R0006"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 41.642450340472465,
+          "received_at": 20.65253868094414,
+          "recorded_work_hours": 2.5546947472490835,
+          "started_at": 39.08775559322338,
+          "work_order": "R0007"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 46.2144133274002,
+          "received_at": 20.959917656137616,
+          "recorded_work_hours": 4.571962986927734,
+          "started_at": 41.642450340472465,
+          "work_order": "R0008"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 46.76853379831508,
+          "received_at": 31.91707984652981,
+          "recorded_work_hours": 0.5541204709148781,
+          "started_at": 46.2144133274002,
+          "work_order": "R0009"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 47.33907857950712,
+          "received_at": 37.20850443878784,
+          "recorded_work_hours": 0.5705447811920307,
+          "started_at": 46.76853379831508,
+          "work_order": "R0010"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 53.151977440294274,
+          "received_at": 46.99787533657989,
+          "recorded_work_hours": 3.312898860787158,
+          "started_at": 49.83907857950712,
+          "work_order": "R0011"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 18.886799441683937,
+      "closing_repair_orders": 5,
+      "corrective_jobs": 3,
+      "deferral_fraction": 0.5,
+      "maintenance_completed_hours": 9.777827558738867,
+      "opening_maintenance_hours": 10.664627000422797,
+      "ordinary_jobs": 7,
+      "programme": "Y06",
+      "quarter": 2,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 36,
+      "work_orders": [
+        {
+          "category": "corrective",
+          "finished_at": 66.8148198588842,
+          "received_at": 62.41634032450781,
+          "recorded_work_hours": 2.3984795343764036,
+          "started_at": 62.41634032450781,
+          "work_order": "R0012"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 72.76786879083357,
+          "received_at": 65.29921493481217,
+          "recorded_work_hours": 2.7678687908335693,
+          "started_at": 70,
+          "work_order": "R0013"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 81.35543408916134,
+          "received_at": 80.3612066910504,
+          "recorded_work_hours": 0.16107463081038526,
+          "started_at": 81.19435945835095,
+          "work_order": "R0014"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 90.27887026435391,
+          "received_at": 84.79750126167909,
+          "recorded_work_hours": 3.2788702643539196,
+          "started_at": 85,
+          "work_order": "R0015"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 92.60826128430482,
+          "received_at": 91.25148311381373,
+          "recorded_work_hours": 1.1350315615999522,
+          "started_at": 91.47322972270486,
+          "work_order": "R0016"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 133.17285993433103,
+          "received_at": 105.41992031483933,
+          "recorded_work_hours": 18.97850047598008,
+          "started_at": 106.19435945835095,
+          "work_order": "R0017"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 137.01668028623163,
+          "received_at": 105.46274583588698,
+          "recorded_work_hours": 2.843820351900595,
+          "started_at": 133.17285993433103,
+          "work_order": "R0018"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 138.38001387951027,
+          "received_at": 105.55304310634875,
+          "recorded_work_hours": 1.3633335932786406,
+          "started_at": 137.01668028623163,
+          "work_order": "R0019"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 186.3371233938211,
+          "received_at": 105.75611694870796,
+          "recorded_work_hours": 38.95710951431082,
+          "started_at": 138.38001387951027,
+          "work_order": "R0020"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 187.7156039545074,
+          "received_at": 105.98428123878489,
+          "recorded_work_hours": 1.3784805606863235,
+          "started_at": 186.3371233938211,
+          "work_order": "R0021"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 36.886799441683934,
+      "closing_repair_orders": 13,
+      "corrective_jobs": 2,
+      "deferral_fraction": 0.0,
+      "maintenance_completed_hours": 0.0,
+      "opening_maintenance_hours": 18.886799441683937,
+      "ordinary_jobs": 9,
+      "programme": "Y06",
+      "quarter": 3,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 48,
+      "work_orders": [
+        {
+          "category": "ordinary",
+          "finished_at": 189.21196382781199,
+          "received_at": 143.31774640640424,
+          "recorded_work_hours": 1.4963598733045913,
+          "started_at": 187.7156039545074,
+          "work_order": "R0022"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 190.06001459453597,
+          "received_at": 157.53170116542535,
+          "recorded_work_hours": 0.8480507667239757,
+          "started_at": 189.21196382781199,
+          "work_order": "R0023"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 195.36397527095767,
+          "received_at": 161.39938272325398,
+          "recorded_work_hours": 5.30396067642171,
+          "started_at": 190.06001459453597,
+          "work_order": "R0024"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 196.77932640067996,
+          "received_at": 162.69530349750036,
+          "recorded_work_hours": 1.4153511297223031,
+          "started_at": 195.36397527095767,
+          "work_order": "R0025"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 199.55135336659706,
+          "received_at": 166.0777404707507,
+          "recorded_work_hours": 2.772026965917097,
+          "started_at": 196.77932640067996,
+          "work_order": "R0026"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 200.7688480850267,
+          "received_at": 170.01976724003816,
+          "recorded_work_hours": 1.2174947184296205,
+          "started_at": 199.55135336659706,
+          "work_order": "R0027"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 203.34244430906477,
+          "received_at": 170.25853605804255,
+          "recorded_work_hours": 2.5735962240380896,
+          "started_at": 200.7688480850267,
+          "work_order": "R0028"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 207.32638432276775,
+          "received_at": 170.82217266887366,
+          "recorded_work_hours": 3.983940013702984,
+          "started_at": 203.34244430906477,
+          "work_order": "R0029"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 209.8197928408157,
+          "received_at": 171.74261419237234,
+          "recorded_work_hours": 2.4934085180479495,
+          "started_at": 207.32638432276775,
+          "work_order": "R0030"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 211.74029823898007,
+          "received_at": 178.1322553996642,
+          "recorded_work_hours": 1.9205053981643727,
+          "started_at": 209.8197928408157,
+          "work_order": "R0031"
+        },
+        {
+          "category": "corrective",
+          "finished_at": 212.69080642640574,
+          "received_at": 178.2346771124212,
+          "recorded_work_hours": 0.950508187425657,
+          "started_at": 211.74029823898007,
+          "work_order": "R0032"
+        }
+      ]
+    },
+    {
+      "closing_maintenance_hours": 54.886799441683934,
+      "closing_repair_orders": 3,
+      "corrective_jobs": 3,
+      "deferral_fraction": 0.5,
+      "maintenance_completed_hours": 0.0,
+      "opening_maintenance_hours": 36.886799441683934,
+      "ordinary_jobs": 8,
+      "programme": "Y06",
+      "quarter": 4,
+      "scheduled_maintenance_hours": 18.0,
+      "technician_hours": 60,
+      "work_orders": [
+        {
+          "category": "corrective",
+          "finished_at": 213.02761426625094,
+          "received_at": 195.31490912094938,
+          "recorded_work_hours": 0.33680783984519796,
+          "started_at": 212.69080642640574,
+          "work_order": "R0033"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 217.89264801723786,
+          "received_at": 205.18738863722743,
+          "recorded_work_hours": 4.865033750986933,
+          "started_at": 213.02761426625094,
+          "work_order": "R0034"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 218.59027468150288,
+          "received_at": 205.22762350863275,
+          "recorded_work_hours": 0.6976266642650147,
+          "started_at": 217.89264801723786,
+          "work_order": "R0035"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 220.02627190632137,
+          "received_at": 205.44473450271528,
+          "recorded_work_hours": 1.435997224818491,
+          "started_at": 218.59027468150288,
+          "work_order": "R0036"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 229.0454586073953,
+          "received_at": 205.4734045162972,
+          "recorded_work_hours": 9.01918670107391,
+          "started_at": 220.02627190632137,
+          "work_order": "R0037"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 229.74094799221666,
+          "received_at": 205.50070018962853,
+          "recorded_work_hours": 0.6954893848213594,
+          "started_at": 229.0454586073953,
+          "work_order": "R0038"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 238.6756187900864,
+          "received_at": 205.81244587701855,
+          "recorded_work_hours": 8.93467079786973,
+          "started_at": 229.74094799221666,
+          "work_order": "R0039"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": 239.31358922049665,
+          "received_at": 212.8489325112281,
+          "recorded_work_hours": 0.6379704304102567,
+          "started_at": 238.6756187900864,
+          "work_order": "R0040"
+        },
+        {
+          "category": "corrective",
+          "finished_at": null,
+          "received_at": 224.75925022794945,
+          "recorded_work_hours": null,
+          "started_at": 239.31358922049665,
+          "work_order": "R0041"
+        },
+        {
+          "category": "ordinary",
+          "finished_at": null,
+          "received_at": 234.96314952291226,
+          "recorded_work_hours": null,
+          "started_at": null,
+          "work_order": "R0042"
+        },
+        {
+          "category": "corrective",
+          "finished_at": null,
+          "received_at": 237.1117601752652,
+          "recorded_work_hours": null,
+          "started_at": null,
+          "work_order": "R0043"
+        }
+      ]
+    }
+  ],
+  "records_sha256": "629ee74902958004f8a92e0f38117eba8ae71bde19f67d2f69b1323dc3a60359"
+}

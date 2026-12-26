@@ -1,0 +1,110 @@
+{
+  "cycles": [
+    {
+      "canonical_worker_packet_sha256": "92ba27cb3c2f2448e30ad68d2e1879d8e6c0fa9674462e63a21a15190c9ba9ca",
+      "code_calls": 1,
+      "frozen_packet_file_sha256": "d8a693705ebfcac906c46421e7aece1763d979d2c47c40921a42822d2f5a5a2c",
+      "generations": 2,
+      "live_generation_submissions": 0,
+      "run_id": "D101-control",
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "92ba27cb3c2f2448e30ad68d2e1879d8e6c0fa9674462e63a21a15190c9ba9ca",
+      "code_calls": 1,
+      "frozen_packet_file_sha256": "d8a693705ebfcac906c46421e7aece1763d979d2c47c40921a42822d2f5a5a2c",
+      "generations": 2,
+      "live_generation_submissions": 0,
+      "run_id": "D101-constitution",
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "92ba27cb3c2f2448e30ad68d2e1879d8e6c0fa9674462e63a21a15190c9ba9ca",
+      "code_calls": 0,
+      "frozen_packet_file_sha256": "d8a693705ebfcac906c46421e7aece1763d979d2c47c40921a42822d2f5a5a2c",
+      "generations": 1,
+      "live_generation_submissions": 0,
+      "run_id": "D101-reasoning_only",
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "98d228c994ce0d33264b313eebd39b2cdbb1396026f1f5a1d2d892fb2921bfbe",
+      "code_calls": 1,
+      "frozen_packet_file_sha256": "bfee37f6df3a1152e7dbe6add1eb4ab3e1b439bb8da387edd348657d90009170",
+      "generations": 2,
+      "live_generation_submissions": 0,
+      "run_id": "D207-control",
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "98d228c994ce0d33264b313eebd39b2cdbb1396026f1f5a1d2d892fb2921bfbe",
+      "code_calls": 1,
+      "frozen_packet_file_sha256": "bfee37f6df3a1152e7dbe6add1eb4ab3e1b439bb8da387edd348657d90009170",
+      "generations": 2,
+      "live_generation_submissions": 0,
+      "run_id": "D207-constitution",
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "98d228c994ce0d33264b313eebd39b2cdbb1396026f1f5a1d2d892fb2921bfbe",
+      "code_calls": 0,
+      "frozen_packet_file_sha256": "bfee37f6df3a1152e7dbe6add1eb4ab3e1b439bb8da387edd348657d90009170",
+      "generations": 1,
+      "live_generation_submissions": 0,
+      "run_id": "D207-reasoning_only",
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "4d41d57cf11a17e8a214a5f0a8e2c2f1cb1d6a9097d1650bcd86cacd376be570",
+      "code_calls": 1,
+      "frozen_packet_file_sha256": "32d1eb88d9ba520f54789a5d4bb038e0c9f5b2e1fc99ce8a7f1b67dc883d51e2",
+      "generations": 2,
+      "live_generation_submissions": 0,
+      "run_id": "D319-control",
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "4d41d57cf11a17e8a214a5f0a8e2c2f1cb1d6a9097d1650bcd86cacd376be570",
+      "code_calls": 1,
+      "frozen_packet_file_sha256": "32d1eb88d9ba520f54789a5d4bb038e0c9f5b2e1fc99ce8a7f1b67dc883d51e2",
+      "generations": 2,
+      "live_generation_submissions": 0,
+      "run_id": "D319-constitution",
+      "status": "completed"
+    },
+    {
+      "canonical_worker_packet_sha256": "4d41d57cf11a17e8a214a5f0a8e2c2f1cb1d6a9097d1650bcd86cacd376be570",
+      "code_calls": 0,
+      "frozen_packet_file_sha256": "32d1eb88d9ba520f54789a5d4bb038e0c9f5b2e1fc99ce8a7f1b67dc883d51e2",
+      "generations": 1,
+      "live_generation_submissions": 0,
+      "run_id": "D319-reasoning_only",
+      "status": "completed"
+    }
+  ],
+  "hash_encodings": "Frozen file hash covers exact pretty JSON bytes; worker/decision hash covers json.dumps(packet, sort_keys=True) bytes. Contents are identical after JSON decoding; hashes are not interchangeable.",
+  "paid_calls": 0,
+  "scripted_not_llm_evidence": true,
+  "status": "passed",
+  "worker_preflight": {
+    "checks": {
+      "arithmetic": true,
+      "devices_readonly": true,
+      "environment_minimal": true,
+      "host_paths_absent": true,
+      "local_write": true,
+      "network_denied": true,
+      "packet_read": true,
+      "packet_readonly": true,
+      "root_readonly": true,
+      "subprocess_denied": true
+    },
+    "languages": [
+      "Python 3.13 standard library"
+    ],
+    "limitation": "Namespaces and default-deny seccomp are functional boundaries; no claim of immunity to kernel defects.",
+    "passed": true,
+    "profile": "bubblewrap-minimal-python-seccomp-v1",
+    "status": "ok"
+  }
+}

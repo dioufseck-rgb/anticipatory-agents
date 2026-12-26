@@ -1,0 +1,9 @@
+{
+  "status": "HOLD",
+  "paid_calls_authorized": false,
+  "remaining_depot1_probe_runs": 12,
+  "depot0_40_run_pilot": "not authorized",
+  "e8_paid_pilot": "not authorized",
+  "reason": "Offline diagnosis, interface revision, redesign and comparison before review.",
+  "preservation_commit": "e3279a1"
+}

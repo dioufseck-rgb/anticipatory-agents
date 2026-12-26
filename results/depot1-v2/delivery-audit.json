@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "paid_calls": 0,
+  "remaining_probe_runs_held": 12,
+  "old_files_unchanged": 96,
+  "combined_tests_passed": 84,
+  "actual_packet_scripted_cycles": 12,
+  "world_source_hashes_verified": 4,
+  "packet_hashes_verified": 4,
+  "comparators_ordered_correctly": true,
+  "fallback_suboptimal_all_four": true,
+  "provider_journals_and_credentials_excluded": true,
+  "unrelated_staged_paths_preserved": 108,
+  "stopped_after_step": 5,
+  "scope": "Offline development, scripted interface validation, exact finite-law references; no LLM behavior or model-building result."
+}
