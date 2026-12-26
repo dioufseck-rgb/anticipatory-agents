@@ -1,0 +1,738 @@
+{
+  "label": "post-hoc guard-only comparison on reused seeds; not independent efficacy evidence",
+  "source_receipt_hashes": {
+    "evaluation-001/summary.json": "8e97edc9d123a05411071c51a7d31813e3054541a8c1e689978c91554ba404f1",
+    "guard-ablation-no_change-001/summary.json": "ccb0fdcccf7161ffdae6803a960553b3142a5146de7ef6335fcc80a7e4076fc5",
+    "guard-ablation-workload-001/summary.json": "f78c3277af4162295b0f41187986fd07ce409fedf27235fb17177eb0babd9b9d",
+    "guard-ablation-capacity-001/summary.json": "e89457ec01b7f1c5a32070064d7fe8403927ee92c81112b1efc6f5b72bbe5ef8",
+    "guard-ablation-failure-001/summary.json": "24d4b5f7668c47843f21decbda1993f3d04c1a1c578b283007d2585af0051338",
+    "guard-ablation-new_type-001/summary.json": "befb461be45b0c966b531392b4e5ccccafc0d0036db32475ef9e41fe2f09fe7a"
+  },
+  "tables": {
+    "no_change": {
+      "rule_guarded": {
+        "n": 8,
+        "failure_count": 0,
+        "mean_accrued_cost_or_bound": 397847.0070391874,
+        "mean_is_lower_bound": false,
+        "contrasts": {
+          "fixed": {
+            "guarded_minus_comparator": {
+              "mean": -9624.831033812552,
+              "low": -17127.92111380471,
+              "high": -750.0841074737464,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 407471.83807299996,
+            "comparator_failure_count": 0
+          },
+          "planner_correct": {
+            "guarded_minus_comparator": {
+              "mean": 6442.372667112453,
+              "low": 370.51735784995253,
+              "high": 12892.718042565875,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 391404.634372075,
+            "comparator_failure_count": 0
+          },
+          "planner_fitted": {
+            "guarded_minus_comparator": {
+              "mean": 6259.24005363747,
+              "low": 664.1212304873989,
+              "high": 12402.729884460958,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 391587.76698554994,
+            "comparator_failure_count": 0
+          },
+          "planner_repaired": {
+            "guarded_minus_comparator": {
+              "mean": 5000.128741387489,
+              "low": -1179.1248162509426,
+              "high": 11948.076832862147,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 392846.87829779997,
+            "comparator_failure_count": 0
+          }
+        },
+        "unguarded_reference": {
+          "n": 8,
+          "unguarded_failures": 0,
+          "guarded_failures": 0,
+          "unguarded_mean_cost_or_lower_bound": 398308.02486133744,
+          "unguarded_mean_is_lower_bound": false,
+          "guarded_mean_cost_or_lower_bound": 397847.0070391874,
+          "guarded_mean_is_lower_bound": false,
+          "complete_pair_saving": {
+            "mean": 461.01782215001003,
+            "low": -1024.9876073624619,
+            "high": 2408.041073812492,
+            "n": 8
+          },
+          "all_attempt_mean_saving_or_lower_bound": 461.01782215001003,
+          "all_attempt_saving_is_lower_bound": false,
+          "native_weeks": 832
+        }
+      },
+      "refitted_rule_guarded": {
+        "n": 8,
+        "failure_count": 0,
+        "mean_accrued_cost_or_bound": 396988.94998112496,
+        "mean_is_lower_bound": false,
+        "contrasts": {
+          "fixed": {
+            "guarded_minus_comparator": {
+              "mean": -10482.888091874993,
+              "low": -16104.415438038428,
+              "high": -4348.3811414481725,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 407471.83807299996,
+            "comparator_failure_count": 0
+          },
+          "planner_correct": {
+            "guarded_minus_comparator": {
+              "mean": 5584.315609050012,
+              "low": 995.8676446750469,
+              "high": 10223.247529737433,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 391404.634372075,
+            "comparator_failure_count": 0
+          },
+          "planner_fitted": {
+            "guarded_minus_comparator": {
+              "mean": 5401.182995575029,
+              "low": 1613.300623053635,
+              "high": 9530.542282765315,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 391587.76698554994,
+            "comparator_failure_count": 0
+          },
+          "planner_repaired": {
+            "guarded_minus_comparator": {
+              "mean": 4142.071683325048,
+              "low": 165.96417569937995,
+              "high": 8704.255247050096,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 392846.87829779997,
+            "comparator_failure_count": 0
+          }
+        },
+        "unguarded_reference": {
+          "n": 8,
+          "unguarded_failures": 0,
+          "guarded_failures": 0,
+          "unguarded_mean_cost_or_lower_bound": 398248.6491036375,
+          "unguarded_mean_is_lower_bound": false,
+          "guarded_mean_cost_or_lower_bound": 396988.94998112496,
+          "guarded_mean_is_lower_bound": false,
+          "complete_pair_saving": {
+            "mean": 1259.6991225125093,
+            "low": -1024.9876073624619,
+            "high": 4804.08497489999,
+            "n": 8
+          },
+          "all_attempt_mean_saving_or_lower_bound": 1259.6991225125093,
+          "all_attempt_saving_is_lower_bound": false,
+          "native_weeks": 832
+        }
+      }
+    },
+    "workload": {
+      "rule_guarded": {
+        "n": 8,
+        "failure_count": 0,
+        "mean_accrued_cost_or_bound": 491214.05455547496,
+        "mean_is_lower_bound": false,
+        "contrasts": {
+          "fixed": {
+            "guarded_minus_comparator": {
+              "mean": 9342.262483474886,
+              "low": 1404.304338549926,
+              "high": 18874.99149279585,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 481871.7920720001,
+            "comparator_failure_count": 0
+          },
+          "planner_correct": {
+            "guarded_minus_comparator": {
+              "mean": 30359.600419262475,
+              "low": 20485.11490898292,
+              "high": 41240.56532874982,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 460854.4541362125,
+            "comparator_failure_count": 0
+          },
+          "planner_fitted": {
+            "guarded_minus_comparator": {
+              "mean": 10529.834234462513,
+              "low": 4293.30216339534,
+              "high": 17603.168943295725,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 480684.2203210124,
+            "comparator_failure_count": 0
+          },
+          "planner_repaired": {
+            "guarded_minus_comparator": {
+              "mean": 23184.071404312548,
+              "low": 15900.730308188418,
+              "high": 31055.88596216101,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 468029.9831511624,
+            "comparator_failure_count": 0
+          }
+        },
+        "unguarded_reference": {
+          "n": 8,
+          "unguarded_failures": 0,
+          "guarded_failures": 0,
+          "unguarded_mean_cost_or_lower_bound": 6663948.528415697,
+          "unguarded_mean_is_lower_bound": false,
+          "guarded_mean_cost_or_lower_bound": 491214.05455547496,
+          "guarded_mean_is_lower_bound": false,
+          "complete_pair_saving": {
+            "mean": 6172734.473860221,
+            "low": -5410.032000454617,
+            "high": 15345197.529601602,
+            "n": 8
+          },
+          "all_attempt_mean_saving_or_lower_bound": 6172734.473860221,
+          "all_attempt_saving_is_lower_bound": false,
+          "native_weeks": 832
+        }
+      },
+      "refitted_rule_guarded": {
+        "n": 8,
+        "failure_count": 0,
+        "mean_accrued_cost_or_bound": 477922.9518556375,
+        "mean_is_lower_bound": false,
+        "contrasts": {
+          "fixed": {
+            "guarded_minus_comparator": {
+              "mean": -3948.8402163625797,
+              "low": -8429.90783984567,
+              "high": 512.8860864082833,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 481871.7920720001,
+            "comparator_failure_count": 0
+          },
+          "planner_correct": {
+            "guarded_minus_comparator": {
+              "mean": 17068.49771942501,
+              "low": 12469.227242120367,
+              "high": 20732.955655769703,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 460854.4541362125,
+            "comparator_failure_count": 0
+          },
+          "planner_fitted": {
+            "guarded_minus_comparator": {
+              "mean": -2761.268465374953,
+              "low": -10471.430129926828,
+              "high": 4040.425550001671,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 480684.2203210124,
+            "comparator_failure_count": 0
+          },
+          "planner_repaired": {
+            "guarded_minus_comparator": {
+              "mean": 9892.968704475083,
+              "low": 4729.0041708869885,
+              "high": 15520.316513801668,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 468029.9831511624,
+            "comparator_failure_count": 0
+          }
+        },
+        "unguarded_reference": {
+          "n": 8,
+          "unguarded_failures": 0,
+          "guarded_failures": 0,
+          "unguarded_mean_cost_or_lower_bound": 6656575.984829985,
+          "unguarded_mean_is_lower_bound": false,
+          "guarded_mean_cost_or_lower_bound": 477922.9518556375,
+          "guarded_mean_is_lower_bound": false,
+          "complete_pair_saving": {
+            "mean": 6178653.0329743475,
+            "low": -3212.4910634208613,
+            "high": 15358801.727348298,
+            "n": 8
+          },
+          "all_attempt_mean_saving_or_lower_bound": 6178653.0329743475,
+          "all_attempt_saving_is_lower_bound": false,
+          "native_weeks": 832
+        }
+      }
+    },
+    "capacity": {
+      "rule_guarded": {
+        "n": 8,
+        "failure_count": 0,
+        "mean_accrued_cost_or_bound": 591888.3697921251,
+        "mean_is_lower_bound": false,
+        "contrasts": {
+          "fixed": {
+            "guarded_minus_comparator": {
+              "mean": 18321.63655212494,
+              "low": 6848.688916583685,
+              "high": 28883.917083589033,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 573566.7332400002,
+            "comparator_failure_count": 0
+          },
+          "planner_correct": {
+            "guarded_minus_comparator": {
+              "mean": 45230.6485028375,
+              "low": 25907.43055182499,
+              "high": 57858.65489758537,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 546657.7212892876,
+            "comparator_failure_count": 0
+          },
+          "planner_fitted": {
+            "guarded_minus_comparator": {
+              "mean": 13410.467262675062,
+              "low": 7531.622883061569,
+              "high": 18912.263932880094,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 578477.90252945,
+            "comparator_failure_count": 0
+          },
+          "planner_repaired": {
+            "guarded_minus_comparator": {
+              "mean": 41091.45452077497,
+              "low": 36220.47328570241,
+              "high": 46145.17301202553,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 550796.9152713501,
+            "comparator_failure_count": 0
+          }
+        },
+        "unguarded_reference": {
+          "n": 8,
+          "unguarded_failures": 1,
+          "guarded_failures": 0,
+          "unguarded_mean_cost_or_lower_bound": 23522117.427210607,
+          "unguarded_mean_is_lower_bound": true,
+          "guarded_mean_cost_or_lower_bound": 591888.3697921251,
+          "guarded_mean_is_lower_bound": false,
+          "complete_pair_saving": {
+            "mean": 18143065.665355783,
+            "low": 6647573.492590333,
+            "high": 30911931.864608124,
+            "n": 7
+          },
+          "all_attempt_mean_saving_or_lower_bound": 22930229.057418484,
+          "all_attempt_saving_is_lower_bound": true,
+          "native_weeks": 832
+        }
+      },
+      "refitted_rule_guarded": {
+        "n": 8,
+        "failure_count": 0,
+        "mean_accrued_cost_or_bound": 571708.4830630001,
+        "mean_is_lower_bound": false,
+        "contrasts": {
+          "fixed": {
+            "guarded_minus_comparator": {
+              "mean": -1858.2501770000163,
+              "low": -12556.915072073312,
+              "high": 9037.424518724969,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 573566.7332400002,
+            "comparator_failure_count": 0
+          },
+          "planner_correct": {
+            "guarded_minus_comparator": {
+              "mean": 25050.761773712547,
+              "low": 8568.537470619991,
+              "high": 39094.955612772836,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 546657.7212892876,
+            "comparator_failure_count": 0
+          },
+          "planner_fitted": {
+            "guarded_minus_comparator": {
+              "mean": -6769.419466449894,
+              "low": -14364.650118099842,
+              "high": 498.6736839370636,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 578477.90252945,
+            "comparator_failure_count": 0
+          },
+          "planner_repaired": {
+            "guarded_minus_comparator": {
+              "mean": 20911.567791650014,
+              "low": 11820.96838675041,
+              "high": 29994.596436830267,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 550796.9152713501,
+            "comparator_failure_count": 0
+          }
+        },
+        "unguarded_reference": {
+          "n": 8,
+          "unguarded_failures": 1,
+          "guarded_failures": 0,
+          "unguarded_mean_cost_or_lower_bound": 22996213.329168715,
+          "unguarded_mean_is_lower_bound": true,
+          "guarded_mean_cost_or_lower_bound": 571708.4830630001,
+          "guarded_mean_is_lower_bound": false,
+          "complete_pair_saving": {
+            "mean": 17569660.38255671,
+            "low": 5000730.766776785,
+            "high": 30654773.799734686,
+            "n": 7
+          },
+          "all_attempt_mean_saving_or_lower_bound": 22424504.846105717,
+          "all_attempt_saving_is_lower_bound": true,
+          "native_weeks": 832
+        }
+      }
+    },
+    "failure": {
+      "rule_guarded": {
+        "n": 8,
+        "failure_count": 0,
+        "mean_accrued_cost_or_bound": 401137.7193496874,
+        "mean_is_lower_bound": false,
+        "contrasts": {
+          "fixed": {
+            "guarded_minus_comparator": {
+              "mean": -6334.11872331256,
+              "low": -13730.044588776525,
+              "high": 2978.960821091469,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 407471.83807299996,
+            "comparator_failure_count": 0
+          },
+          "planner_correct": {
+            "guarded_minus_comparator": {
+              "mean": 5512.5633627000425,
+              "low": 198.4019214000291,
+              "high": 12263.24017071228,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 395625.1559869874,
+            "comparator_failure_count": 0
+          },
+          "planner_fitted": {
+            "guarded_minus_comparator": {
+              "mean": 4884.8749967499825,
+              "low": -1802.4394957603174,
+              "high": 11680.928653456258,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 396252.8443529374,
+            "comparator_failure_count": 0
+          },
+          "planner_repaired": {
+            "guarded_minus_comparator": {
+              "mean": 3953.7575364999866,
+              "low": -3076.026494785022,
+              "high": 11374.609098062487,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 397183.9618131874,
+            "comparator_failure_count": 0
+          }
+        },
+        "unguarded_reference": {
+          "n": 8,
+          "unguarded_failures": 0,
+          "guarded_failures": 0,
+          "unguarded_mean_cost_or_lower_bound": 402995.2196380249,
+          "unguarded_mean_is_lower_bound": false,
+          "guarded_mean_cost_or_lower_bound": 401137.7193496874,
+          "guarded_mean_is_lower_bound": false,
+          "complete_pair_saving": {
+            "mean": 1857.5002883374982,
+            "low": 0.0,
+            "high": 4517.680934612508,
+            "n": 8
+          },
+          "all_attempt_mean_saving_or_lower_bound": 1857.5002883374982,
+          "all_attempt_saving_is_lower_bound": false,
+          "native_weeks": 832
+        }
+      },
+      "refitted_rule_guarded": {
+        "n": 8,
+        "failure_count": 0,
+        "mean_accrued_cost_or_bound": 400033.574357625,
+        "mean_is_lower_bound": false,
+        "contrasts": {
+          "fixed": {
+            "guarded_minus_comparator": {
+              "mean": -7438.263715375011,
+              "low": -12538.999251609417,
+              "high": -968.1971709973376,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 407471.83807299996,
+            "comparator_failure_count": 0
+          },
+          "planner_correct": {
+            "guarded_minus_comparator": {
+              "mean": 4408.418370637592,
+              "low": 1508.1044432288877,
+              "high": 7610.683713485136,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 395625.1559869874,
+            "comparator_failure_count": 0
+          },
+          "planner_fitted": {
+            "guarded_minus_comparator": {
+              "mean": 3780.7300046875316,
+              "low": -1046.3051545649596,
+              "high": 8513.804208052577,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 396252.8443529374,
+            "comparator_failure_count": 0
+          },
+          "planner_repaired": {
+            "guarded_minus_comparator": {
+              "mean": 2849.6125444375357,
+              "low": -1986.9000621875457,
+              "high": 7847.31939847504,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 397183.9618131874,
+            "comparator_failure_count": 0
+          }
+        },
+        "unguarded_reference": {
+          "n": 8,
+          "unguarded_failures": 0,
+          "guarded_failures": 0,
+          "unguarded_mean_cost_or_lower_bound": 402608.2549833249,
+          "unguarded_mean_is_lower_bound": false,
+          "guarded_mean_cost_or_lower_bound": 400033.574357625,
+          "guarded_mean_is_lower_bound": false,
+          "complete_pair_saving": {
+            "mean": 2574.6806256999844,
+            "low": 0.0,
+            "high": 6182.6802187999565,
+            "n": 8
+          },
+          "all_attempt_mean_saving_or_lower_bound": 2574.6806256999844,
+          "all_attempt_saving_is_lower_bound": false,
+          "native_weeks": 832
+        }
+      }
+    },
+    "new_type": {
+      "rule_guarded": {
+        "n": 8,
+        "failure_count": 0,
+        "mean_accrued_cost_or_bound": 549596.4511339625,
+        "mean_is_lower_bound": false,
+        "contrasts": {
+          "fixed": {
+            "guarded_minus_comparator": {
+              "mean": 11052.560085962337,
+              "low": 1561.3407448167284,
+              "high": 23041.5421385547,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 538543.8910480002,
+            "comparator_failure_count": 0
+          },
+          "planner_correct": {
+            "guarded_minus_comparator": {
+              "mean": 33832.67846778754,
+              "low": 21385.960372900507,
+              "high": 48544.782160042145,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 515763.7726661749,
+            "comparator_failure_count": 0
+          },
+          "planner_fitted": {
+            "guarded_minus_comparator": {
+              "mean": 12951.294377549952,
+              "low": 5413.110388029932,
+              "high": 20617.961617258352,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 536645.1567564126,
+            "comparator_failure_count": 0
+          },
+          "planner_repaired": {
+            "guarded_minus_comparator": {
+              "mean": 10673.61960088749,
+              "low": 1957.0889270498956,
+              "high": 20061.716335659134,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 538922.8315330751,
+            "comparator_failure_count": 0
+          }
+        },
+        "unguarded_reference": {
+          "n": 8,
+          "unguarded_failures": 1,
+          "guarded_failures": 0,
+          "unguarded_mean_cost_or_lower_bound": 37027729.58171596,
+          "unguarded_mean_is_lower_bound": true,
+          "guarded_mean_cost_or_lower_bound": 549596.4511339625,
+          "guarded_mean_is_lower_bound": false,
+          "complete_pair_saving": {
+            "mean": 33213598.835251264,
+            "low": 19508364.009710472,
+            "high": 45699952.62389431,
+            "n": 7
+          },
+          "all_attempt_mean_saving_or_lower_bound": 36478133.13058199,
+          "all_attempt_saving_is_lower_bound": true,
+          "native_weeks": 832
+        }
+      },
+      "refitted_rule_guarded": {
+        "n": 8,
+        "failure_count": 0,
+        "mean_accrued_cost_or_bound": 541999.78708395,
+        "mean_is_lower_bound": false,
+        "contrasts": {
+          "fixed": {
+            "guarded_minus_comparator": {
+              "mean": 3455.8960359498524,
+              "low": -6883.511713356338,
+              "high": 16550.804016464503,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 538543.8910480002,
+            "comparator_failure_count": 0
+          },
+          "planner_correct": {
+            "guarded_minus_comparator": {
+              "mean": 26236.014417775055,
+              "low": 13616.258639254629,
+              "high": 42628.675213320494,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 515763.7726661749,
+            "comparator_failure_count": 0
+          },
+          "planner_fitted": {
+            "guarded_minus_comparator": {
+              "mean": 5354.630327537467,
+              "low": -1431.8878768840564,
+              "high": 13475.792657374826,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 536645.1567564126,
+            "comparator_failure_count": 0
+          },
+          "planner_repaired": {
+            "guarded_minus_comparator": {
+              "mean": 3076.9555508750054,
+              "low": -9448.932292020028,
+              "high": 13626.69763858468,
+              "n": 8
+            },
+            "incomplete_pair_count": 0,
+            "comparator_mean_accrued_cost_or_bound": 538922.8315330751,
+            "comparator_failure_count": 0
+          }
+        },
+        "unguarded_reference": {
+          "n": 8,
+          "unguarded_failures": 1,
+          "guarded_failures": 0,
+          "unguarded_mean_cost_or_lower_bound": 36688492.462840565,
+          "unguarded_mean_is_lower_bound": true,
+          "guarded_mean_cost_or_lower_bound": 541999.78708395,
+          "guarded_mean_is_lower_bound": false,
+          "complete_pair_saving": {
+            "mean": 33218457.169155497,
+            "low": 19510298.474143267,
+            "high": 45707332.642711446,
+            "n": 7
+          },
+          "all_attempt_mean_saving_or_lower_bound": 36146492.67575662,
+          "all_attempt_saving_is_lower_bound": true,
+          "native_weeks": 832
+        }
+      }
+    }
+  },
+  "additional_native_weeks": 8320,
+  "additional_episodes": 80,
+  "new_independent_exogenous_seeds": 0,
+  "paid_calls": 0,
+  "llm_calls": 0,
+  "contrast_sign": "positive guarded minus comparator means guarded rule costs more",
+  "limits": [
+    "rule coefficients and hours are unchanged by guard application",
+    "all conditions reuse the same eight exogenous evaluation seeds",
+    "contrasts condition on complete pairs; failure-inclusive costs remain separately labeled",
+    "correct planner receives privileged current law, guarded rules use public-evidence estimates",
+    "fitted planner and guarded once-tuned rule share the initial fit, but differ in action selection",
+    "repair schedules differ for repaired planner and refitted rule",
+    "bootstrap intervals are descriptive post-hoc comparisons without multiplicity adjustment"
+  ]
+}

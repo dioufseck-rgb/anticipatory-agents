@@ -1,0 +1,27 @@
+{
+  "seed": 780004,
+  "arm": "wrong_guarded",
+  "setting": {
+    "futures": 128,
+    "horizon": 8,
+    "weeks": 104,
+    "max_open_jobs": 2000,
+    "max_episode_seconds": 1200.0
+  },
+  "status": "complete",
+  "complete_weeks": 104,
+  "business_cost": 390824.61444070004,
+  "forecast_weeks": 107520,
+  "lead_decisions": 13,
+  "conditional_checks": 91,
+  "conditional_mismatches": 36,
+  "decision_wall_seconds": 0.42608449699855555,
+  "decision_cpu_seconds": 0.425797596999967,
+  "paid_calls": 0,
+  "elapsed_wall_seconds": 0.5939739850000478,
+  "elapsed_cpu_seconds": 0.5937571979999987,
+  "end_jobs": 0,
+  "end_work": 0,
+  "cost_is_lower_bound": false,
+  "forecast_count_scope": "Completed lead choices; any interrupted internal forecast work is not measured"
+}

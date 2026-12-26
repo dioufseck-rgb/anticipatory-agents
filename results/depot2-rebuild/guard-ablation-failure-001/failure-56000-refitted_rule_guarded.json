@@ -1,0 +1,98 @@
+{
+  "seed": 56000,
+  "condition": "failure",
+  "cost": 397291.6835235001,
+  "completed_weeks": 104,
+  "failure": null,
+  "cost_is_lower_bound": false,
+  "end_jobs": 2,
+  "end_work": 8.0,
+  "wall_seconds": 0.15761749900002542,
+  "cpu_seconds": 0.15762640099999992,
+  "cost_components": {
+    "labor": 273840.0,
+    "delay": 122651.68352350009,
+    "incident": 800.0
+  },
+  "final_state": {
+    "week": 104,
+    "jobs": [
+      {
+        "id": 100103001,
+        "kind": "repair",
+        "job_type": "ordinary",
+        "release": 17407.944428,
+        "due": 17431.944428,
+        "work": 2.0,
+        "remaining": 2.0,
+        "start": null,
+        "last_failure_week": -1
+      },
+      {
+        "id": 100103000,
+        "kind": "repair",
+        "job_type": "ordinary",
+        "release": 17425.971549,
+        "due": 17449.971549,
+        "work": 6.0,
+        "remaining": 6.0,
+        "start": null,
+        "last_failure_week": -1
+      }
+    ],
+    "active": null,
+    "cost": 397291.6835235001
+  },
+  "arm": "refitted_rule_guarded",
+  "primary_original": {
+    "seed": 56000,
+    "condition": "failure",
+    "cost": 397291.6835235001,
+    "completed_weeks": 104,
+    "failure": null,
+    "cost_is_lower_bound": false,
+    "end_jobs": 2,
+    "end_work": 8.0,
+    "wall_seconds": 0.15238805799981492,
+    "cpu_seconds": 0.15239665600000762,
+    "cost_components": {
+      "labor": 273840.0,
+      "delay": 122651.68352350009,
+      "incident": 800.0
+    },
+    "final_state": {
+      "week": 104,
+      "jobs": [
+        {
+          "id": 100103001,
+          "kind": "repair",
+          "job_type": "ordinary",
+          "release": 17407.944428,
+          "due": 17431.944428,
+          "work": 2.0,
+          "remaining": 2.0,
+          "start": null,
+          "last_failure_week": -1
+        },
+        {
+          "id": 100103000,
+          "kind": "repair",
+          "job_type": "ordinary",
+          "release": 17425.971549,
+          "due": 17449.971549,
+          "work": 6.0,
+          "remaining": 6.0,
+          "start": null,
+          "last_failure_week": -1
+        }
+      ],
+      "active": null,
+      "cost": 397291.6835235001
+    },
+    "arm": "refitted_rule"
+  },
+  "unguarded_minus_guarded": {
+    "value": 0.0,
+    "is_lower_bound": false
+  }
+}

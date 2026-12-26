@@ -1,0 +1,776 @@
+{
+  "status": "passed",
+  "scope": "Every guard-only trajectory; physical invariants and exact quota-only intervention; no new simulation",
+  "episodes": 80,
+  "archived_native_weeks": 8320,
+  "quota_overrides": 306,
+  "proposed_hours_changed": 0,
+  "coefficient_changes": 0,
+  "overrides_without_opening_pm": 0,
+  "failures": 0,
+  "groups": {
+    "no_change/refitted_rule_guarded": {
+      "episodes": 8,
+      "weeks": 832,
+      "opening_pm_weeks": 75,
+      "quota_overrides": 3,
+      "failures": 0
+    },
+    "no_change/rule_guarded": {
+      "episodes": 8,
+      "weeks": 832,
+      "opening_pm_weeks": 74,
+      "quota_overrides": 3,
+      "failures": 0
+    },
+    "workload/refitted_rule_guarded": {
+      "episodes": 8,
+      "weeks": 832,
+      "opening_pm_weeks": 120,
+      "quota_overrides": 22,
+      "failures": 0
+    },
+    "workload/rule_guarded": {
+      "episodes": 8,
+      "weeks": 832,
+      "opening_pm_weeks": 131,
+      "quota_overrides": 28,
+      "failures": 0
+    },
+    "capacity/refitted_rule_guarded": {
+      "episodes": 8,
+      "weeks": 832,
+      "opening_pm_weeks": 152,
+      "quota_overrides": 45,
+      "failures": 0
+    },
+    "capacity/rule_guarded": {
+      "episodes": 8,
+      "weeks": 832,
+      "opening_pm_weeks": 172,
+      "quota_overrides": 55,
+      "failures": 0
+    },
+    "failure/refitted_rule_guarded": {
+      "episodes": 8,
+      "weeks": 832,
+      "opening_pm_weeks": 75,
+      "quota_overrides": 3,
+      "failures": 0
+    },
+    "failure/rule_guarded": {
+      "episodes": 8,
+      "weeks": 832,
+      "opening_pm_weeks": 74,
+      "quota_overrides": 3,
+      "failures": 0
+    },
+    "new_type/refitted_rule_guarded": {
+      "episodes": 8,
+      "weeks": 832,
+      "opening_pm_weeks": 168,
+      "quota_overrides": 69,
+      "failures": 0
+    },
+    "new_type/rule_guarded": {
+      "episodes": 8,
+      "weeks": 832,
+      "opening_pm_weeks": 174,
+      "quota_overrides": 75,
+      "failures": 0
+    }
+  },
+  "paths": [
+    {
+      "condition": "no_change",
+      "seed": 56000,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56000,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56001,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56001,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56002,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56002,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56003,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 2,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56003,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 2,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56004,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 1,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56004,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 1,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56005,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56005,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56006,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56006,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56007,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56007,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56000,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 2,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56000,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 3,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56001,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 4,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56001,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 4,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56002,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 1,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56002,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 3,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56003,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 4,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56003,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 5,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56004,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 7,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56004,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 7,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56005,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 1,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56005,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 2,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56006,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 1,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56006,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 2,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56007,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 2,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56007,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 2,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56000,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 5,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56000,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 6,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56001,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 9,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56001,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 11,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56002,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 3,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56002,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 2,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56003,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 6,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56003,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 10,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56004,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 8,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56004,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 10,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56005,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 2,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56005,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 3,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56006,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 5,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56006,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 6,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56007,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 7,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56007,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 7,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56000,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56000,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56001,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56001,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56002,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56002,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56003,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 2,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56003,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 2,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56004,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 1,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56004,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 1,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56005,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56005,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56006,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56006,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56007,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56007,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 0,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 5,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 6,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 13,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 14,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 6,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 7,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 9,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 11,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 8,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 7,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 4,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 5,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 7,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 8,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "refitted_rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 17,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "rule_guarded",
+      "weeks": 104,
+      "quota_overrides": 17,
+      "failure": null
+    }
+  ],
+  "source_hashes_by_condition": {
+    "no_change": {
+      "world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+      "independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+      "planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14",
+      "baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+      "novelty.py": "8e9bb5da4a37a2c6e0731f576e7bbc9e0b0b75c616c9fc2b7f029739f1056b8d",
+      "experiment.py": "3a1209c95457d9f51d9c73b7669cd6a615c2cd82d34843c82f98a6ebb47fbe64",
+      "guard_ablation.py": "8308dff346c5f9ce582c306ffec9e21966edb5d51f6a4c6959883749f8aba89f"
+    },
+    "workload": {
+      "world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+      "independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+      "planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14",
+      "baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+      "novelty.py": "8e9bb5da4a37a2c6e0731f576e7bbc9e0b0b75c616c9fc2b7f029739f1056b8d",
+      "experiment.py": "3a1209c95457d9f51d9c73b7669cd6a615c2cd82d34843c82f98a6ebb47fbe64",
+      "guard_ablation.py": "8308dff346c5f9ce582c306ffec9e21966edb5d51f6a4c6959883749f8aba89f"
+    },
+    "capacity": {
+      "world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+      "independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+      "planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14",
+      "baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+      "novelty.py": "8e9bb5da4a37a2c6e0731f576e7bbc9e0b0b75c616c9fc2b7f029739f1056b8d",
+      "experiment.py": "3a1209c95457d9f51d9c73b7669cd6a615c2cd82d34843c82f98a6ebb47fbe64",
+      "guard_ablation.py": "8308dff346c5f9ce582c306ffec9e21966edb5d51f6a4c6959883749f8aba89f"
+    },
+    "failure": {
+      "world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+      "independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+      "planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14",
+      "baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+      "novelty.py": "8e9bb5da4a37a2c6e0731f576e7bbc9e0b0b75c616c9fc2b7f029739f1056b8d",
+      "experiment.py": "3a1209c95457d9f51d9c73b7669cd6a615c2cd82d34843c82f98a6ebb47fbe64",
+      "guard_ablation.py": "8308dff346c5f9ce582c306ffec9e21966edb5d51f6a4c6959883749f8aba89f"
+    },
+    "new_type": {
+      "world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+      "independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+      "planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14",
+      "baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+      "novelty.py": "8e9bb5da4a37a2c6e0731f576e7bbc9e0b0b75c616c9fc2b7f029739f1056b8d",
+      "experiment.py": "3a1209c95457d9f51d9c73b7669cd6a615c2cd82d34843c82f98a6ebb47fbe64",
+      "guard_ablation.py": "8308dff346c5f9ce582c306ffec9e21966edb5d51f6a4c6959883749f8aba89f"
+    }
+  },
+  "audit_script_sha256": "4b73813d4815993c817f093f3baf4c3f9846e35f10e197526d480e6c6bb8b424",
+  "physical_auditor_sha256": "f47ef17f6bd062830effc9101c3f2794ec6b74b4f8b7cb99c8f9efc711034596",
+  "wall_seconds": 2.4328303550000783,
+  "paid_calls": 0
+}

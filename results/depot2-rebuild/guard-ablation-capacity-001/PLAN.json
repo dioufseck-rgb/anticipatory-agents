@@ -1,0 +1,55 @@
+{
+  "label": "post-hoc safeguard ablation on reused evaluation seeds",
+  "source_hashes": {
+    "world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+    "independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+    "planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14",
+    "baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+    "novelty.py": "8e9bb5da4a37a2c6e0731f576e7bbc9e0b0b75c616c9fc2b7f029739f1056b8d",
+    "experiment.py": "3a1209c95457d9f51d9c73b7669cd6a615c2cd82d34843c82f98a6ebb47fbe64",
+    "guard_ablation.py": "8308dff346c5f9ce582c306ffec9e21966edb5d51f6a4c6959883749f8aba89f"
+  },
+  "conditions": [
+    "capacity"
+  ],
+  "seeds": [
+    56000,
+    56001,
+    56002,
+    56003,
+    56004,
+    56005,
+    56006,
+    56007
+  ],
+  "weeks": 104,
+  "arms": [
+    "rule_guarded",
+    "refitted_rule_guarded"
+  ],
+  "rule_params": [
+    0.9,
+    4.0,
+    16.0
+  ],
+  "initial_model": {
+    "arrival_rate": 4.423076923076923,
+    "productivity": 1.0063661675661129,
+    "productivity_cv": 0.16295408532345185,
+    "failure_rate": 0.00968812209688122,
+    "failure_extra": 0.0,
+    "new_type_share": 0.0,
+    "ordinary_work_mean": 4.021739130434782,
+    "new_work_mean": 4.021739130434782,
+    "seasonality": [
+      0.75,
+      1.0,
+      1.25,
+      1.0
+    ]
+  },
+  "intervention": "force quota4 when opening PM backlog exists, exactly legal_candidates(state, True); retain proposed hours and coefficients",
+  "retuning": false,
+  "extra_operating_experience_counted": true,
+  "paid_calls": 0
+}

@@ -1,0 +1,178 @@
+{
+  "source_hashes": {
+    "world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+    "independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+    "planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14",
+    "baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+    "novelty.py": "8e9bb5da4a37a2c6e0731f576e7bbc9e0b0b75c616c9fc2b7f029739f1056b8d",
+    "experiment.py": "3a1209c95457d9f51d9c73b7669cd6a615c2cd82d34843c82f98a6ebb47fbe64"
+  },
+  "seeds": [
+    53000,
+    53001,
+    53002,
+    53003
+  ],
+  "conditions": [
+    "no_change",
+    "workload",
+    "capacity",
+    "failure"
+  ],
+  "weeks": 104,
+  "matrix": [
+    {
+      "futures": 2,
+      "horizon": 2,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 2,
+      "horizon": 2,
+      "continuation": "rule"
+    },
+    {
+      "futures": 2,
+      "horizon": 4,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 2,
+      "horizon": 4,
+      "continuation": "rule"
+    },
+    {
+      "futures": 2,
+      "horizon": 8,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 2,
+      "horizon": 8,
+      "continuation": "rule"
+    },
+    {
+      "futures": 8,
+      "horizon": 2,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 8,
+      "horizon": 2,
+      "continuation": "rule"
+    },
+    {
+      "futures": 8,
+      "horizon": 4,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 8,
+      "horizon": 4,
+      "continuation": "rule"
+    },
+    {
+      "futures": 8,
+      "horizon": 8,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 8,
+      "horizon": 8,
+      "continuation": "rule"
+    },
+    {
+      "futures": 32,
+      "horizon": 2,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 32,
+      "horizon": 2,
+      "continuation": "rule"
+    },
+    {
+      "futures": 32,
+      "horizon": 4,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 32,
+      "horizon": 4,
+      "continuation": "rule"
+    },
+    {
+      "futures": 32,
+      "horizon": 8,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 32,
+      "horizon": 8,
+      "continuation": "rule"
+    },
+    {
+      "futures": 64,
+      "horizon": 2,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 64,
+      "horizon": 2,
+      "continuation": "rule"
+    },
+    {
+      "futures": 64,
+      "horizon": 4,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 64,
+      "horizon": 4,
+      "continuation": "rule"
+    },
+    {
+      "futures": 64,
+      "horizon": 8,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 64,
+      "horizon": 8,
+      "continuation": "rule"
+    },
+    {
+      "futures": 128,
+      "horizon": 2,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 128,
+      "horizon": 2,
+      "continuation": "rule"
+    },
+    {
+      "futures": 128,
+      "horizon": 4,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 128,
+      "horizon": 4,
+      "continuation": "rule"
+    },
+    {
+      "futures": 128,
+      "horizon": 8,
+      "continuation": "heuristic"
+    },
+    {
+      "futures": 128,
+      "horizon": 8,
+      "continuation": "rule"
+    }
+  ],
+  "selection": "mean accrued cost; exact ties lower forecast weeks then index",
+  "future_seed_base": 930000,
+  "paid_calls": 0
+}

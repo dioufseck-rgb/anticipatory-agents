@@ -1,0 +1,40 @@
+{
+  "week": 104,
+  "jobs": [
+    {
+      "id": 100103002,
+      "kind": "repair",
+      "job_type": "ordinary",
+      "release": 17414.805978,
+      "due": 17438.805978,
+      "work": 6.0,
+      "remaining": 6.0,
+      "start": null,
+      "last_failure_week": -1
+    },
+    {
+      "id": 100103004,
+      "kind": "repair",
+      "job_type": "ordinary",
+      "release": 17421.086952,
+      "due": 17445.086952,
+      "work": 6.0,
+      "remaining": 6.0,
+      "start": null,
+      "last_failure_week": -1
+    },
+    {
+      "id": 100103001,
+      "kind": "repair",
+      "job_type": "ordinary",
+      "release": 17438.138103,
+      "due": 17462.138103,
+      "work": 4.0,
+      "remaining": 4.0,
+      "start": null,
+      "last_failure_week": -1
+    }
+  ],
+  "active": null,
+  "cost": 415933.88862389984
+}

@@ -1,0 +1,1981 @@
+{
+  "label": "post-hoc descriptive trajectory mechanism audit; no new simulation",
+  "condition": "capacity",
+  "seed": 56000,
+  "rows": {
+    "fixed": {
+      "summary_sha256": "12b3634064859baddb371a2a303352e3ee2b18487778dd54df92af5bb3e397ee",
+      "trace_sha256": "9651d46cf8a59131efb2703346fc1a6f91632b8dc8bef744d08f0184d791d8ff",
+      "cost_or_lower_bound": 547686.6649280002,
+      "is_lower_bound": false,
+      "failure": null,
+      "completed_weeks": 104,
+      "first_post_change_zero_quota_week": null,
+      "post_change_zero_quota_weeks": 0,
+      "longest_post_change_zero_quota_run": 0,
+      "pm_completions_from_week49": 110,
+      "corrective_arrivals_from_week49": 0,
+      "checkpoints": [
+        {
+          "week": 47,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 10.592862788218689,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 2,
+          "accrued_cost": 185655.01063999993,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 48,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 5.127511322321505,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 6,
+          "accrued_cost": 190135.76515199995,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 49,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 25.144032992172768,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 8,
+          "accrued_cost": 200683.57315199997,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 50,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 29.15556660996385,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 13,
+          "accrued_cost": 213443.59930399997,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 51,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 61.513011808339996,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 11,
+          "accrued_cost": 231318.79688799998,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 52,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 48.195987504047814,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 10,
+          "accrued_cost": 246639.802632,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 55,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 40.23206818682111,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 7,
+          "accrued_cost": 294883.206944,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 56,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 20.274314167735174,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 1,
+          "accrued_cost": 302987.055384,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 60,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 2.9595487316271747,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 0,
+          "accrued_cost": 318538.897488,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 70,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 6.793290471862309,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 2,
+          "accrued_cost": 369676.3549359999,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 80,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 9.172379237634113,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 1,
+          "accrued_cost": 416916.198688,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 90,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 4.0,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 3,
+          "accrued_cost": 471331.75948800007,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 96,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 5.658592398326451,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 1,
+          "accrued_cost": 501888.5144320001,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 103,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 9.76457932031821,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 1,
+          "accrued_cost": 547686.6649280002,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        }
+      ],
+      "repair_events": [],
+      "retunings": []
+    },
+    "rule": {
+      "summary_sha256": "edb89de1e641718cc75cb16e1a1b56f788aa34be946ca893c476f4ec5cd86d93",
+      "trace_sha256": "ab28edeab1c74dbb0e1b32e9f0d382415d6bed5486aab6d075bd7670c4f5b707",
+      "cost_or_lower_bound": 57013654.827371195,
+      "is_lower_bound": true,
+      "failure": "job_count_cap",
+      "completed_weeks": 97,
+      "first_post_change_zero_quota_week": 49,
+      "post_change_zero_quota_weeks": 48,
+      "longest_post_change_zero_quota_run": 48,
+      "pm_completions_from_week49": 0,
+      "corrective_arrivals_from_week49": 2124,
+      "checkpoints": [
+        {
+          "week": 47,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 12.357223398548989,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 0,
+          "end_jobs": 2,
+          "accrued_cost": 182011.95638240004,
+          "corrective_arrivals": 0,
+          "pm_exposure": 2.5
+        },
+        {
+          "week": 48,
+          "action": [
+            32,
+            2
+          ],
+          "opening_non_pm_work": 5.127511322321505,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 0,
+          "end_jobs": 7,
+          "accrued_cost": 185701.29251840006,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 49,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 32.0,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 2,
+          "end_jobs": 9,
+          "accrued_cost": 195555.8796144001,
+          "corrective_arrivals": 0,
+          "pm_exposure": 4.0
+        },
+        {
+          "week": 50,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 24.011532977134554,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 4,
+          "end_jobs": 14,
+          "accrued_cost": 203482.7291984001,
+          "corrective_arrivals": 0,
+          "pm_exposure": 81.0
+        },
+        {
+          "week": 51,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 44.36897745362859,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 6,
+          "end_jobs": 11,
+          "accrued_cost": 214228.3408624001,
+          "corrective_arrivals": 0,
+          "pm_exposure": 256.0
+        },
+        {
+          "week": 52,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 19.05195359147718,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 8,
+          "end_jobs": 15,
+          "accrued_cost": 225951.0017864001,
+          "corrective_arrivals": 6,
+          "pm_exposure": 172.5
+        },
+        {
+          "week": 55,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 43.08803592303784,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 14,
+          "end_jobs": 26,
+          "accrued_cost": 282844.7597504001,
+          "corrective_arrivals": 8,
+          "pm_exposure": 977.5
+        },
+        {
+          "week": 56,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 43.13028518989692,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 16,
+          "end_jobs": 28,
+          "accrued_cost": 310167.7359424002,
+          "corrective_arrivals": 8,
+          "pm_exposure": 1258.5
+        },
+        {
+          "week": 60,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 166.89248977992784,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 24,
+          "end_jobs": 78,
+          "accrued_cost": 579715.4315864001,
+          "corrective_arrivals": 20,
+          "pm_exposure": 1896.5
+        },
+        {
+          "week": 70,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 1143.569868940952,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 44,
+          "end_jobs": 365,
+          "accrued_cost": 4068516.161670437,
+          "corrective_arrivals": 39,
+          "pm_exposure": 4852.0
+        },
+        {
+          "week": 80,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 2899.407711582649,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 64,
+          "end_jobs": 837,
+          "accrued_cost": 14882621.614322558,
+          "corrective_arrivals": 57,
+          "pm_exposure": 9301.5
+        },
+        {
+          "week": 90,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 5420.624452544297,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 84,
+          "end_jobs": 1516,
+          "accrued_cost": 36799026.84681067,
+          "corrective_arrivals": 80,
+          "pm_exposure": 15274.0
+        },
+        {
+          "week": 96,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 7352.370454343815,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 96,
+          "end_jobs": 2021,
+          "accrued_cost": 57013654.827371195,
+          "corrective_arrivals": 91,
+          "pm_exposure": 20291.5
+        }
+      ],
+      "repair_events": [],
+      "retunings": []
+    },
+    "refitted_rule": {
+      "summary_sha256": "a3d41243a6fa294fc13a68e2e67ae9e8ebe212f9cbf55f1924f4557e343145cc",
+      "trace_sha256": "b6eea991e2140f69678fbac054cc03cf646345ef6afcc3ae8e3e71303f2fc7e9",
+      "cost_or_lower_bound": 56968875.70952727,
+      "is_lower_bound": true,
+      "failure": "job_count_cap",
+      "completed_weeks": 97,
+      "first_post_change_zero_quota_week": 49,
+      "post_change_zero_quota_weeks": 48,
+      "longest_post_change_zero_quota_run": 48,
+      "pm_completions_from_week49": 0,
+      "corrective_arrivals_from_week49": 2124,
+      "checkpoints": [
+        {
+          "week": 47,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 12.357223398548989,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 0,
+          "end_jobs": 2,
+          "accrued_cost": 182457.57674240004,
+          "corrective_arrivals": 0,
+          "pm_exposure": 2.5
+        },
+        {
+          "week": 48,
+          "action": [
+            40,
+            2
+          ],
+          "opening_non_pm_work": 5.127511322321505,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 0,
+          "end_jobs": 6,
+          "accrued_cost": 186218.33125440005,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 49,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 30.0,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 2,
+          "end_jobs": 8,
+          "accrued_cost": 195456.99620640007,
+          "corrective_arrivals": 0,
+          "pm_exposure": 4.0
+        },
+        {
+          "week": 50,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 22.011532743453195,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 4,
+          "end_jobs": 13,
+          "accrued_cost": 202874.0146864001,
+          "corrective_arrivals": 0,
+          "pm_exposure": 81.0
+        },
+        {
+          "week": 51,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 42.36897777256981,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 6,
+          "end_jobs": 11,
+          "accrued_cost": 213351.2879904001,
+          "corrective_arrivals": 0,
+          "pm_exposure": 256.0
+        },
+        {
+          "week": 52,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 17.051953748398176,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 8,
+          "end_jobs": 14,
+          "accrued_cost": 224251.29705440011,
+          "corrective_arrivals": 6,
+          "pm_exposure": 172.5
+        },
+        {
+          "week": 55,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 41.088037073401836,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 14,
+          "end_jobs": 25,
+          "accrued_cost": 278779.53840240015,
+          "corrective_arrivals": 8,
+          "pm_exposure": 977.5
+        },
+        {
+          "week": 56,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 41.13028649074986,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 16,
+          "end_jobs": 27,
+          "accrued_cost": 305018.5578144003,
+          "corrective_arrivals": 8,
+          "pm_exposure": 1258.5
+        },
+        {
+          "week": 60,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 164.89249178922955,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 24,
+          "end_jobs": 77,
+          "accrued_cost": 570522.4264984005,
+          "corrective_arrivals": 20,
+          "pm_exposure": 1896.5
+        },
+        {
+          "week": 70,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 1141.5698716096242,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 44,
+          "end_jobs": 364,
+          "accrued_cost": 4048929.2615424423,
+          "corrective_arrivals": 39,
+          "pm_exposure": 4852.0
+        },
+        {
+          "week": 80,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 2897.4077126178236,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 64,
+          "end_jobs": 836,
+          "accrued_cost": 14853306.406914428,
+          "corrective_arrivals": 57,
+          "pm_exposure": 9301.5
+        },
+        {
+          "week": 90,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 5418.624451815649,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 84,
+          "end_jobs": 1516,
+          "accrued_cost": 36760511.03427136,
+          "corrective_arrivals": 80,
+          "pm_exposure": 15274.0
+        },
+        {
+          "week": 96,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 7350.37045341321,
+          "rule_params": [
+            0.9,
+            4.0,
+            16.0
+          ],
+          "end_pm_jobs": 96,
+          "end_jobs": 2020,
+          "accrued_cost": 56968875.70952727,
+          "corrective_arrivals": 91,
+          "pm_exposure": 20291.5
+        }
+      ],
+      "repair_events": [],
+      "retunings": []
+    },
+    "planner_correct": {
+      "summary_sha256": "2e7bd9548b302055a2ca32edb2edc482da0b72c315fb46d55b5ddcfc5371d3f4",
+      "trace_sha256": "e15d7c115a2c26c7a7169f31f9de9e2a023c38bac18d43772772d22cbd221f42",
+      "cost_or_lower_bound": 514863.77632060007,
+      "is_lower_bound": false,
+      "failure": null,
+      "completed_weeks": 104,
+      "first_post_change_zero_quota_week": 49,
+      "post_change_zero_quota_weeks": 10,
+      "longest_post_change_zero_quota_run": 1,
+      "pm_completions_from_week49": 110,
+      "corrective_arrivals_from_week49": 3,
+      "checkpoints": [
+        {
+          "week": 47,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 6.0,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 2,
+          "accrued_cost": 181203.36759439998,
+          "corrective_arrivals": 0,
+          "pm_exposure": 2.5
+        },
+        {
+          "week": 48,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 5.127511322321505,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 6,
+          "accrued_cost": 185684.1221064,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 49,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 25.144032992172768,
+          "rule_params": null,
+          "end_pm_jobs": 2,
+          "end_jobs": 6,
+          "accrued_cost": 193072.73174639998,
+          "corrective_arrivals": 0,
+          "pm_exposure": 4.0
+        },
+        {
+          "week": 50,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 17.15556660996385,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 13,
+          "accrued_cost": 203045.97182469998,
+          "corrective_arrivals": 0,
+          "pm_exposure": 8.5
+        },
+        {
+          "week": 51,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 61.513011808339996,
+          "rule_params": null,
+          "end_pm_jobs": 2,
+          "end_jobs": 11,
+          "accrued_cost": 218517.52501669998,
+          "corrective_arrivals": 0,
+          "pm_exposure": 4.0
+        },
+        {
+          "week": 52,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 36.195987660967326,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 10,
+          "accrued_cost": 232775.46976429995,
+          "corrective_arrivals": 0,
+          "pm_exposure": 2.5
+        },
+        {
+          "week": 55,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 40.232069344164955,
+          "rule_params": null,
+          "end_pm_jobs": 2,
+          "end_jobs": 5,
+          "accrued_cost": 270808.3296826,
+          "corrective_arrivals": 0,
+          "pm_exposure": 4.0
+        },
+        {
+          "week": 56,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 8.274316769439462,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 1,
+          "accrued_cost": 276735.412471,
+          "corrective_arrivals": 0,
+          "pm_exposure": 8.5
+        },
+        {
+          "week": 60,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 2.9595487316271747,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 0,
+          "accrued_cost": 292287.25463899993,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 70,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 6.793290471862309,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 2,
+          "accrued_cost": 340884.9740568999,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 80,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 9.172379237634113,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 1,
+          "accrued_cost": 388124.8178089,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 90,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 4.0,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 3,
+          "accrued_cost": 436911.6898989,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 96,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 5.658592398326451,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 1,
+          "accrued_cost": 467468.44484290003,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 103,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 8.042787641441091,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 6,
+          "accrued_cost": 514863.77632060007,
+          "corrective_arrivals": 1,
+          "pm_exposure": 5.0
+        }
+      ],
+      "repair_events": [],
+      "retunings": []
+    },
+    "planner_fitted": {
+      "summary_sha256": "369f16ea982a57c121d25c907a7c91defeb220508d1de708c2995057f3a2212a",
+      "trace_sha256": "cb6d40ce98bf2b25c551085ae162163af82382fd87d7a74903226005358a0569",
+      "cost_or_lower_bound": 570638.4436034998,
+      "is_lower_bound": false,
+      "failure": null,
+      "completed_weeks": 104,
+      "first_post_change_zero_quota_week": 49,
+      "post_change_zero_quota_weeks": 18,
+      "longest_post_change_zero_quota_run": 1,
+      "pm_completions_from_week49": 110,
+      "corrective_arrivals_from_week49": 5,
+      "checkpoints": [
+        {
+          "week": 47,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 6.0,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 2,
+          "accrued_cost": 181533.32699479998,
+          "corrective_arrivals": 0,
+          "pm_exposure": 2.5
+        },
+        {
+          "week": 48,
+          "action": [
+            40,
+            4
+          ],
+          "opening_non_pm_work": 5.127511322321505,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 6,
+          "accrued_cost": 185294.0815068,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 49,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 30.0,
+          "rule_params": null,
+          "end_pm_jobs": 2,
+          "end_jobs": 8,
+          "accrued_cost": 194532.74645880001,
+          "corrective_arrivals": 0,
+          "pm_exposure": 4.0
+        },
+        {
+          "week": 50,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 22.011532743453195,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 14,
+          "accrued_cost": 206649.53688990002,
+          "corrective_arrivals": 0,
+          "pm_exposure": 8.5
+        },
+        {
+          "week": 51,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 66.3689777725698,
+          "rule_params": null,
+          "end_pm_jobs": 2,
+          "end_jobs": 11,
+          "accrued_cost": 223263.75029790003,
+          "corrective_arrivals": 0,
+          "pm_exposure": 4.0
+        },
+        {
+          "week": 52,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 41.051954253661194,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 12,
+          "accrued_cost": 239770.85551150003,
+          "corrective_arrivals": 1,
+          "pm_exposure": 8.5
+        },
+        {
+          "week": 55,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 49.088034765694005,
+          "rule_params": null,
+          "end_pm_jobs": 2,
+          "end_jobs": 7,
+          "accrued_cost": 287180.70293080003,
+          "corrective_arrivals": 0,
+          "pm_exposure": 4.0
+        },
+        {
+          "week": 56,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 17.13028212015023,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 3,
+          "accrued_cost": 295850.11841560004,
+          "corrective_arrivals": 0,
+          "pm_exposure": 8.5
+        },
+        {
+          "week": 60,
+          "action": [
+            40,
+            4
+          ],
+          "opening_non_pm_work": 2.9595487316271747,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 0,
+          "accrued_cost": 316009.5152396,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 70,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 18.0,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 5,
+          "accrued_cost": 378049.4972249999,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 80,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 15.586189502093823,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 1,
+          "accrued_cost": 433818.7555031999,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 90,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 4.0,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 3,
+          "accrued_cost": 478536.29833629983,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 96,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 5.658591154035154,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 4,
+          "accrued_cost": 511873.82859889977,
+          "corrective_arrivals": 0,
+          "pm_exposure": 8.5
+        },
+        {
+          "week": 103,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 13.672326480531805,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 7,
+          "accrued_cost": 570638.4436034998,
+          "corrective_arrivals": 1,
+          "pm_exposure": 5.0
+        }
+      ],
+      "repair_events": [],
+      "retunings": []
+    },
+    "planner_repaired": {
+      "summary_sha256": "a920648db5844b09afed42b954bd616ecca747f92f87eb2bcf098eb9e816168b",
+      "trace_sha256": "4885e82a1fc89dd917bc1f9e28571bff42483b4b91e8b97a2a1ae0b9b3d8c984",
+      "cost_or_lower_bound": 538586.0369212001,
+      "is_lower_bound": false,
+      "failure": null,
+      "completed_weeks": 104,
+      "first_post_change_zero_quota_week": 49,
+      "post_change_zero_quota_weeks": 10,
+      "longest_post_change_zero_quota_run": 1,
+      "pm_completions_from_week49": 110,
+      "corrective_arrivals_from_week49": 4,
+      "checkpoints": [
+        {
+          "week": 47,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 6.0,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 2,
+          "accrued_cost": 181533.32699479998,
+          "corrective_arrivals": 0,
+          "pm_exposure": 2.5
+        },
+        {
+          "week": 48,
+          "action": [
+            40,
+            4
+          ],
+          "opening_non_pm_work": 5.127511322321505,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 6,
+          "accrued_cost": 185294.0815068,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 49,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 30.0,
+          "rule_params": null,
+          "end_pm_jobs": 2,
+          "end_jobs": 8,
+          "accrued_cost": 194532.74645880001,
+          "corrective_arrivals": 0,
+          "pm_exposure": 4.0
+        },
+        {
+          "week": 50,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 22.011532743453195,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 14,
+          "accrued_cost": 206649.53688990002,
+          "corrective_arrivals": 0,
+          "pm_exposure": 8.5
+        },
+        {
+          "week": 51,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 66.3689777725698,
+          "rule_params": null,
+          "end_pm_jobs": 2,
+          "end_jobs": 11,
+          "accrued_cost": 223263.75029790003,
+          "corrective_arrivals": 0,
+          "pm_exposure": 4.0
+        },
+        {
+          "week": 52,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 41.051954253661194,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 12,
+          "accrued_cost": 239770.85551150003,
+          "corrective_arrivals": 1,
+          "pm_exposure": 8.5
+        },
+        {
+          "week": 55,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 49.088034765694005,
+          "rule_params": null,
+          "end_pm_jobs": 2,
+          "end_jobs": 7,
+          "accrued_cost": 287180.70293080003,
+          "corrective_arrivals": 0,
+          "pm_exposure": 4.0
+        },
+        {
+          "week": 56,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 17.13028212015023,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 3,
+          "accrued_cost": 295850.11841560004,
+          "corrective_arrivals": 0,
+          "pm_exposure": 8.5
+        },
+        {
+          "week": 60,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 2.9595487316271747,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 0,
+          "accrued_cost": 316729.5152396,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 70,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 6.793290471862309,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 2,
+          "accrued_cost": 365327.23465749994,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 80,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 9.172379237634113,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 1,
+          "accrued_cost": 412567.07840950007,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 90,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 4.0,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 3,
+          "accrued_cost": 461353.95049950003,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 96,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 5.658592398326451,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 1,
+          "accrued_cost": 491190.7054435001,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 103,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 8.042787641441091,
+          "rule_params": null,
+          "end_pm_jobs": 0,
+          "end_jobs": 6,
+          "accrued_cost": 538586.0369212001,
+          "corrective_arrivals": 1,
+          "pm_exposure": 5.0
+        }
+      ],
+      "repair_events": [
+        {
+          "week": 53,
+          "reasons": [
+            "arrival_residual"
+          ],
+          "productivity": 0.9367599258832016,
+          "failure_rate": 0.018432469780200987
+        },
+        {
+          "week": 61,
+          "reasons": [
+            "productivity_residual"
+          ],
+          "productivity": 0.8084350822507911,
+          "failure_rate": 0.016096916454774474
+        },
+        {
+          "week": 69,
+          "reasons": [
+            "productivity_residual"
+          ],
+          "productivity": 0.750941664227817,
+          "failure_rate": 0.020761153831140952
+        }
+      ],
+      "retunings": []
+    },
+    "model_rule_frozen": {
+      "summary_sha256": "df12cd7489d1d9b4c699db220ee883ecfc27da12a1196e36bcdd35c446ae881a",
+      "trace_sha256": "a1e28c48d4d62c08129c421e6f4643fa7b88f7116b4360796a8769e171ce06c8",
+      "cost_or_lower_bound": 56964319.86854246,
+      "is_lower_bound": true,
+      "failure": "job_count_cap",
+      "completed_weeks": 97,
+      "first_post_change_zero_quota_week": 49,
+      "post_change_zero_quota_weeks": 48,
+      "longest_post_change_zero_quota_run": 48,
+      "pm_completions_from_week49": 0,
+      "corrective_arrivals_from_week49": 2124,
+      "checkpoints": [
+        {
+          "week": 47,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 6.0,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 0,
+          "end_jobs": 2,
+          "accrued_cost": 177901.73575759996,
+          "corrective_arrivals": 0,
+          "pm_exposure": 2.5
+        },
+        {
+          "week": 48,
+          "action": [
+            40,
+            2
+          ],
+          "opening_non_pm_work": 5.127511322321505,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 0,
+          "end_jobs": 6,
+          "accrued_cost": 181662.49026959998,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 49,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 30.0,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 2,
+          "end_jobs": 8,
+          "accrued_cost": 190901.1552216,
+          "corrective_arrivals": 0,
+          "pm_exposure": 4.0
+        },
+        {
+          "week": 50,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 22.011532743453195,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 4,
+          "end_jobs": 13,
+          "accrued_cost": 198318.17370160003,
+          "corrective_arrivals": 0,
+          "pm_exposure": 81.0
+        },
+        {
+          "week": 51,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 42.36897777256981,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 6,
+          "end_jobs": 11,
+          "accrued_cost": 208795.44700560003,
+          "corrective_arrivals": 0,
+          "pm_exposure": 256.0
+        },
+        {
+          "week": 52,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 17.051953748398176,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 8,
+          "end_jobs": 14,
+          "accrued_cost": 219695.45606960004,
+          "corrective_arrivals": 6,
+          "pm_exposure": 172.5
+        },
+        {
+          "week": 55,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 41.088037073401836,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 14,
+          "end_jobs": 25,
+          "accrued_cost": 274223.6974176001,
+          "corrective_arrivals": 8,
+          "pm_exposure": 977.5
+        },
+        {
+          "week": 56,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 41.13028649074986,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 16,
+          "end_jobs": 27,
+          "accrued_cost": 300462.7168296002,
+          "corrective_arrivals": 8,
+          "pm_exposure": 1258.5
+        },
+        {
+          "week": 60,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 164.89249178922955,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 24,
+          "end_jobs": 77,
+          "accrued_cost": 565966.5855136004,
+          "corrective_arrivals": 20,
+          "pm_exposure": 1896.5
+        },
+        {
+          "week": 70,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 1141.5698716096242,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 44,
+          "end_jobs": 364,
+          "accrued_cost": 4044373.4205576424,
+          "corrective_arrivals": 39,
+          "pm_exposure": 4852.0
+        },
+        {
+          "week": 80,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 2897.4077126178236,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 64,
+          "end_jobs": 836,
+          "accrued_cost": 14848750.565929625,
+          "corrective_arrivals": 57,
+          "pm_exposure": 9301.5
+        },
+        {
+          "week": 90,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 5418.624451815649,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 84,
+          "end_jobs": 1516,
+          "accrued_cost": 36755955.19328655,
+          "corrective_arrivals": 80,
+          "pm_exposure": 15274.0
+        },
+        {
+          "week": 96,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 7350.37045341321,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 96,
+          "end_jobs": 2020,
+          "accrued_cost": 56964319.86854246,
+          "corrective_arrivals": 91,
+          "pm_exposure": 20291.5
+        }
+      ],
+      "repair_events": [],
+      "retunings": []
+    },
+    "model_rule_repaired": {
+      "summary_sha256": "6a786de36bfd1777ad0b3b2ae8272e7a1a8013dd9ad5969ab52ad7dfe4bd4494",
+      "trace_sha256": "85eb96ea08dc4e0372b8c2d60b28b13f59db7dbc59e7d812af50c52cc1ce04ea",
+      "cost_or_lower_bound": 56964319.86854246,
+      "is_lower_bound": true,
+      "failure": "job_count_cap",
+      "completed_weeks": 97,
+      "first_post_change_zero_quota_week": 49,
+      "post_change_zero_quota_weeks": 48,
+      "longest_post_change_zero_quota_run": 48,
+      "pm_completions_from_week49": 0,
+      "corrective_arrivals_from_week49": 2124,
+      "checkpoints": [
+        {
+          "week": 47,
+          "action": [
+            48,
+            4
+          ],
+          "opening_non_pm_work": 6.0,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 0,
+          "end_jobs": 2,
+          "accrued_cost": 177901.73575759996,
+          "corrective_arrivals": 0,
+          "pm_exposure": 2.5
+        },
+        {
+          "week": 48,
+          "action": [
+            40,
+            2
+          ],
+          "opening_non_pm_work": 5.127511322321505,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 0,
+          "end_jobs": 6,
+          "accrued_cost": 181662.49026959998,
+          "corrective_arrivals": 0,
+          "pm_exposure": 0.0
+        },
+        {
+          "week": 49,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 30.0,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 2,
+          "end_jobs": 8,
+          "accrued_cost": 190901.1552216,
+          "corrective_arrivals": 0,
+          "pm_exposure": 4.0
+        },
+        {
+          "week": 50,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 22.011532743453195,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 4,
+          "end_jobs": 13,
+          "accrued_cost": 198318.17370160003,
+          "corrective_arrivals": 0,
+          "pm_exposure": 81.0
+        },
+        {
+          "week": 51,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 42.36897777256981,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 6,
+          "end_jobs": 11,
+          "accrued_cost": 208795.44700560003,
+          "corrective_arrivals": 0,
+          "pm_exposure": 256.0
+        },
+        {
+          "week": 52,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 17.051953748398176,
+          "rule_params": [
+            1.2,
+            0.0,
+            16.0
+          ],
+          "end_pm_jobs": 8,
+          "end_jobs": 14,
+          "accrued_cost": 219695.45606960004,
+          "corrective_arrivals": 6,
+          "pm_exposure": 172.5
+        },
+        {
+          "week": 55,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 41.088037073401836,
+          "rule_params": [
+            0.9,
+            0.0,
+            8.0
+          ],
+          "end_pm_jobs": 14,
+          "end_jobs": 25,
+          "accrued_cost": 274223.6974176001,
+          "corrective_arrivals": 8,
+          "pm_exposure": 977.5
+        },
+        {
+          "week": 56,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 41.13028649074986,
+          "rule_params": [
+            0.9,
+            0.0,
+            8.0
+          ],
+          "end_pm_jobs": 16,
+          "end_jobs": 27,
+          "accrued_cost": 300462.7168296002,
+          "corrective_arrivals": 8,
+          "pm_exposure": 1258.5
+        },
+        {
+          "week": 60,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 164.89249178922955,
+          "rule_params": [
+            0.9,
+            0.0,
+            8.0
+          ],
+          "end_pm_jobs": 24,
+          "end_jobs": 77,
+          "accrued_cost": 565966.5855136004,
+          "corrective_arrivals": 20,
+          "pm_exposure": 1896.5
+        },
+        {
+          "week": 70,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 1141.5698716096242,
+          "rule_params": [
+            0.9,
+            0.0,
+            8.0
+          ],
+          "end_pm_jobs": 44,
+          "end_jobs": 364,
+          "accrued_cost": 4044373.4205576424,
+          "corrective_arrivals": 39,
+          "pm_exposure": 4852.0
+        },
+        {
+          "week": 80,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 2897.4077126178236,
+          "rule_params": [
+            0.9,
+            0.0,
+            8.0
+          ],
+          "end_pm_jobs": 64,
+          "end_jobs": 836,
+          "accrued_cost": 14848750.565929625,
+          "corrective_arrivals": 57,
+          "pm_exposure": 9301.5
+        },
+        {
+          "week": 90,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 5418.624451815649,
+          "rule_params": [
+            0.9,
+            0.0,
+            8.0
+          ],
+          "end_pm_jobs": 84,
+          "end_jobs": 1516,
+          "accrued_cost": 36755955.19328655,
+          "corrective_arrivals": 80,
+          "pm_exposure": 15274.0
+        },
+        {
+          "week": 96,
+          "action": [
+            48,
+            0
+          ],
+          "opening_non_pm_work": 7350.37045341321,
+          "rule_params": [
+            0.9,
+            0.0,
+            8.0
+          ],
+          "end_pm_jobs": 96,
+          "end_jobs": 2020,
+          "accrued_cost": 56964319.86854246,
+          "corrective_arrivals": 91,
+          "pm_exposure": 20291.5
+        }
+      ],
+      "repair_events": [
+        {
+          "week": 53,
+          "reasons": [
+            "arrival_residual"
+          ],
+          "productivity": 0.9379649937660473,
+          "failure_rate": 0.01076410385769119
+        },
+        {
+          "week": 61,
+          "reasons": [
+            "productivity_residual"
+          ],
+          "productivity": 0.8098185992923972,
+          "failure_rate": 0.008772209778044677
+        },
+        {
+          "week": 72,
+          "reasons": [
+            "productivity_residual"
+          ],
+          "productivity": 0.7505283994581884,
+          "failure_rate": 0.008906950518692995
+        },
+        {
+          "week": 80,
+          "reasons": [
+            "failure_residual"
+          ],
+          "productivity": 0.7543878687967445,
+          "failure_rate": 0.007991970092970369
+        },
+        {
+          "week": 88,
+          "reasons": [
+            "failure_residual"
+          ],
+          "productivity": 0.7934718789676876,
+          "failure_rate": 0.006904216488413935
+        },
+        {
+          "week": 96,
+          "reasons": [
+            "failure_residual"
+          ],
+          "productivity": 0.7686882427805146,
+          "failure_rate": 0.006048540152746551
+        }
+      ],
+      "retunings": [
+        {
+          "week": 54,
+          "params": [
+            0.9,
+            0.0,
+            8.0
+          ]
+        },
+        {
+          "week": 62,
+          "params": [
+            0.9,
+            0.0,
+            8.0
+          ]
+        },
+        {
+          "week": 73,
+          "params": [
+            0.9,
+            0.0,
+            8.0
+          ]
+        },
+        {
+          "week": 81,
+          "params": [
+            0.9,
+            0.0,
+            8.0
+          ]
+        },
+        {
+          "week": 89,
+          "params": [
+            0.9,
+            0.0,
+            8.0
+          ]
+        }
+      ]
+    }
+  },
+  "paid_calls": 0,
+  "interpretation": "Sustained zero preventive quota permits overdue PM accumulation and corrective work, keeping non-PM backlog above the rule's deferral threshold. The planner's supplied guard limits this mechanism; planning benefit requires comparison with guarded rules.",
+  "limits": "One deliberately examined failed stream; temporal trace evidence is not a population frequency or standalone causal effect estimate."
+}

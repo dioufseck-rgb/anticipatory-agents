@@ -1,0 +1,52 @@
+{
+  "seed": 56005,
+  "condition": "failure",
+  "cost": 383053.8124243999,
+  "completed_weeks": 104,
+  "failure": null,
+  "cost_is_lower_bound": false,
+  "end_jobs": 0,
+  "end_work": 0,
+  "wall_seconds": 0.15580473799991523,
+  "cpu_seconds": 0.15581182699999996,
+  "cost_components": {
+    "labor": 263280.0,
+    "delay": 119373.81242439996,
+    "incident": 400.0
+  },
+  "final_state": {
+    "week": 104,
+    "jobs": [],
+    "active": null,
+    "cost": 383053.8124243999
+  },
+  "arm": "refitted_rule_guarded",
+  "primary_original": {
+    "seed": 56005,
+    "condition": "failure",
+    "cost": 383053.8124243999,
+    "completed_weeks": 104,
+    "failure": null,
+    "cost_is_lower_bound": false,
+    "end_jobs": 0,
+    "end_work": 0,
+    "wall_seconds": 0.1452698429998236,
+    "cpu_seconds": 0.14526765100004013,
+    "cost_components": {
+      "labor": 263280.0,
+      "delay": 119373.81242439996,
+      "incident": 400.0
+    },
+    "final_state": {
+      "week": 104,
+      "jobs": [],
+      "active": null,
+      "cost": 383053.8124243999
+    },
+    "arm": "refitted_rule"
+  },
+  "unguarded_minus_guarded": {
+    "value": 0.0,
+    "is_lower_bound": false
+  }
+}

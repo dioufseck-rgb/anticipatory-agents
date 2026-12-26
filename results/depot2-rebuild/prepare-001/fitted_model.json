@@ -1,0 +1,16 @@
+{
+  "arrival_rate": 4.423076923076923,
+  "productivity": 1.0063661675661129,
+  "productivity_cv": 0.16295408532345185,
+  "failure_rate": 0.00968812209688122,
+  "failure_extra": 0.0,
+  "new_type_share": 0.0,
+  "ordinary_work_mean": 4.021739130434782,
+  "new_work_mean": 4.021739130434782,
+  "seasonality": [
+    0.75,
+    1.0,
+    1.25,
+    1.0
+  ]
+}

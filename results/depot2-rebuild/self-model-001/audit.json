@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "attempted_episodes": 32,
+  "replayed_actual_weeks": 3328,
+  "conditional_behavior_checks": 2912,
+  "failures": [],
+  "native_reference_tolerance": {
+    "absolute": 1e-05,
+    "relative": 1e-11
+  },
+  "paid_calls": 0,
+  "source_snapshots_verified": true
+}
