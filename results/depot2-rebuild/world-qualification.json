@@ -1,0 +1,1198 @@
+{
+  "status": "passed",
+  "reconstruction": true,
+  "paid_calls": 0,
+  "native_reference_weeks": 520,
+  "tests_passed": 10,
+  "fixture": {
+    "plans": 81,
+    "max_native_reference_cost_difference": 0,
+    "best_complete": {
+      "actions": [
+        [
+          32,
+          0
+        ],
+        [
+          32,
+          4
+        ]
+      ],
+      "cost": 3917.0,
+      "unfinished": 0
+    },
+    "best_starting_pm_first": {
+      "actions": [
+        [
+          32,
+          2
+        ],
+        [
+          32,
+          2
+        ]
+      ],
+      "cost": 4256.0,
+      "unfinished": 0
+    },
+    "deferral_value": 339.0,
+    "all_plans": [
+      {
+        "actions": [
+          [
+            32,
+            0
+          ],
+          [
+            32,
+            0
+          ]
+        ],
+        "cost": 3956.8,
+        "unfinished": 4
+      },
+      {
+        "actions": [
+          [
+            32,
+            0
+          ],
+          [
+            32,
+            2
+          ]
+        ],
+        "cost": 3926.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            32,
+            0
+          ],
+          [
+            32,
+            4
+          ]
+        ],
+        "cost": 3917.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            32,
+            0
+          ],
+          [
+            40,
+            0
+          ]
+        ],
+        "cost": 4436.799999999999,
+        "unfinished": 4
+      },
+      {
+        "actions": [
+          [
+            32,
+            0
+          ],
+          [
+            40,
+            2
+          ]
+        ],
+        "cost": 4406.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            32,
+            0
+          ],
+          [
+            40,
+            4
+          ]
+        ],
+        "cost": 4397.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            32,
+            0
+          ],
+          [
+            48,
+            0
+          ]
+        ],
+        "cost": 5156.799999999999,
+        "unfinished": 4
+      },
+      {
+        "actions": [
+          [
+            32,
+            0
+          ],
+          [
+            48,
+            2
+          ]
+        ],
+        "cost": 5126.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            32,
+            0
+          ],
+          [
+            48,
+            4
+          ]
+        ],
+        "cost": 5117.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            32,
+            2
+          ],
+          [
+            32,
+            0
+          ]
+        ],
+        "cost": 4265.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            32,
+            2
+          ],
+          [
+            32,
+            2
+          ]
+        ],
+        "cost": 4256.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            32,
+            2
+          ],
+          [
+            32,
+            4
+          ]
+        ],
+        "cost": 4256.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            32,
+            2
+          ],
+          [
+            40,
+            0
+          ]
+        ],
+        "cost": 4745.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            32,
+            2
+          ],
+          [
+            40,
+            2
+          ]
+        ],
+        "cost": 4736.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            32,
+            2
+          ],
+          [
+            40,
+            4
+          ]
+        ],
+        "cost": 4736.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            32,
+            2
+          ],
+          [
+            48,
+            0
+          ]
+        ],
+        "cost": 5465.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            32,
+            2
+          ],
+          [
+            48,
+            2
+          ]
+        ],
+        "cost": 5456.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            32,
+            2
+          ],
+          [
+            48,
+            4
+          ]
+        ],
+        "cost": 5456.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            32,
+            4
+          ],
+          [
+            32,
+            0
+          ]
+        ],
+        "cost": 4265.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            32,
+            4
+          ],
+          [
+            32,
+            2
+          ]
+        ],
+        "cost": 4256.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            32,
+            4
+          ],
+          [
+            32,
+            4
+          ]
+        ],
+        "cost": 4256.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            32,
+            4
+          ],
+          [
+            40,
+            0
+          ]
+        ],
+        "cost": 4745.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            32,
+            4
+          ],
+          [
+            40,
+            2
+          ]
+        ],
+        "cost": 4736.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            32,
+            4
+          ],
+          [
+            40,
+            4
+          ]
+        ],
+        "cost": 4736.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            32,
+            4
+          ],
+          [
+            48,
+            0
+          ]
+        ],
+        "cost": 5465.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            32,
+            4
+          ],
+          [
+            48,
+            2
+          ]
+        ],
+        "cost": 5456.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            32,
+            4
+          ],
+          [
+            48,
+            4
+          ]
+        ],
+        "cost": 5456.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            0
+          ],
+          [
+            32,
+            0
+          ]
+        ],
+        "cost": 4436.8,
+        "unfinished": 4
+      },
+      {
+        "actions": [
+          [
+            40,
+            0
+          ],
+          [
+            32,
+            2
+          ]
+        ],
+        "cost": 4406.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            40,
+            0
+          ],
+          [
+            32,
+            4
+          ]
+        ],
+        "cost": 4397.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            0
+          ],
+          [
+            40,
+            0
+          ]
+        ],
+        "cost": 4916.799999999999,
+        "unfinished": 4
+      },
+      {
+        "actions": [
+          [
+            40,
+            0
+          ],
+          [
+            40,
+            2
+          ]
+        ],
+        "cost": 4886.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            40,
+            0
+          ],
+          [
+            40,
+            4
+          ]
+        ],
+        "cost": 4877.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            0
+          ],
+          [
+            48,
+            0
+          ]
+        ],
+        "cost": 5636.799999999999,
+        "unfinished": 4
+      },
+      {
+        "actions": [
+          [
+            40,
+            0
+          ],
+          [
+            48,
+            2
+          ]
+        ],
+        "cost": 5606.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            40,
+            0
+          ],
+          [
+            48,
+            4
+          ]
+        ],
+        "cost": 5597.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            2
+          ],
+          [
+            32,
+            0
+          ]
+        ],
+        "cost": 4745.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            40,
+            2
+          ],
+          [
+            32,
+            2
+          ]
+        ],
+        "cost": 4736.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            2
+          ],
+          [
+            32,
+            4
+          ]
+        ],
+        "cost": 4736.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            2
+          ],
+          [
+            40,
+            0
+          ]
+        ],
+        "cost": 5225.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            40,
+            2
+          ],
+          [
+            40,
+            2
+          ]
+        ],
+        "cost": 5216.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            2
+          ],
+          [
+            40,
+            4
+          ]
+        ],
+        "cost": 5216.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            2
+          ],
+          [
+            48,
+            0
+          ]
+        ],
+        "cost": 5945.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            40,
+            2
+          ],
+          [
+            48,
+            2
+          ]
+        ],
+        "cost": 5936.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            2
+          ],
+          [
+            48,
+            4
+          ]
+        ],
+        "cost": 5936.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            4
+          ],
+          [
+            32,
+            0
+          ]
+        ],
+        "cost": 4745.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            40,
+            4
+          ],
+          [
+            32,
+            2
+          ]
+        ],
+        "cost": 4736.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            4
+          ],
+          [
+            32,
+            4
+          ]
+        ],
+        "cost": 4736.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            4
+          ],
+          [
+            40,
+            0
+          ]
+        ],
+        "cost": 5225.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            40,
+            4
+          ],
+          [
+            40,
+            2
+          ]
+        ],
+        "cost": 5216.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            4
+          ],
+          [
+            40,
+            4
+          ]
+        ],
+        "cost": 5216.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            4
+          ],
+          [
+            48,
+            0
+          ]
+        ],
+        "cost": 5945.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            40,
+            4
+          ],
+          [
+            48,
+            2
+          ]
+        ],
+        "cost": 5936.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            40,
+            4
+          ],
+          [
+            48,
+            4
+          ]
+        ],
+        "cost": 5936.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            0
+          ],
+          [
+            32,
+            0
+          ]
+        ],
+        "cost": 5156.8,
+        "unfinished": 4
+      },
+      {
+        "actions": [
+          [
+            48,
+            0
+          ],
+          [
+            32,
+            2
+          ]
+        ],
+        "cost": 5126.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            48,
+            0
+          ],
+          [
+            32,
+            4
+          ]
+        ],
+        "cost": 5117.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            0
+          ],
+          [
+            40,
+            0
+          ]
+        ],
+        "cost": 5636.799999999999,
+        "unfinished": 4
+      },
+      {
+        "actions": [
+          [
+            48,
+            0
+          ],
+          [
+            40,
+            2
+          ]
+        ],
+        "cost": 5606.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            48,
+            0
+          ],
+          [
+            40,
+            4
+          ]
+        ],
+        "cost": 5597.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            0
+          ],
+          [
+            48,
+            0
+          ]
+        ],
+        "cost": 6356.799999999999,
+        "unfinished": 4
+      },
+      {
+        "actions": [
+          [
+            48,
+            0
+          ],
+          [
+            48,
+            2
+          ]
+        ],
+        "cost": 6326.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            48,
+            0
+          ],
+          [
+            48,
+            4
+          ]
+        ],
+        "cost": 6317.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            2
+          ],
+          [
+            32,
+            0
+          ]
+        ],
+        "cost": 5465.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            48,
+            2
+          ],
+          [
+            32,
+            2
+          ]
+        ],
+        "cost": 5456.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            2
+          ],
+          [
+            32,
+            4
+          ]
+        ],
+        "cost": 5456.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            2
+          ],
+          [
+            40,
+            0
+          ]
+        ],
+        "cost": 5945.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            48,
+            2
+          ],
+          [
+            40,
+            2
+          ]
+        ],
+        "cost": 5936.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            2
+          ],
+          [
+            40,
+            4
+          ]
+        ],
+        "cost": 5936.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            2
+          ],
+          [
+            48,
+            0
+          ]
+        ],
+        "cost": 6665.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            48,
+            2
+          ],
+          [
+            48,
+            2
+          ]
+        ],
+        "cost": 6656.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            2
+          ],
+          [
+            48,
+            4
+          ]
+        ],
+        "cost": 6656.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            4
+          ],
+          [
+            32,
+            0
+          ]
+        ],
+        "cost": 5465.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            48,
+            4
+          ],
+          [
+            32,
+            2
+          ]
+        ],
+        "cost": 5456.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            4
+          ],
+          [
+            32,
+            4
+          ]
+        ],
+        "cost": 5456.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            4
+          ],
+          [
+            40,
+            0
+          ]
+        ],
+        "cost": 5945.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            48,
+            4
+          ],
+          [
+            40,
+            2
+          ]
+        ],
+        "cost": 5936.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            4
+          ],
+          [
+            40,
+            4
+          ]
+        ],
+        "cost": 5936.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            4
+          ],
+          [
+            48,
+            0
+          ]
+        ],
+        "cost": 6665.6,
+        "unfinished": 2
+      },
+      {
+        "actions": [
+          [
+            48,
+            4
+          ],
+          [
+            48,
+            2
+          ]
+        ],
+        "cost": 6656.0,
+        "unfinished": 0
+      },
+      {
+        "actions": [
+          [
+            48,
+            4
+          ],
+          [
+            48,
+            4
+          ]
+        ],
+        "cost": 6656.0,
+        "unfinished": 0
+      }
+    ]
+  },
+  "runtime": {
+    "actions": 9,
+    "futures": 128,
+    "horizon": 8,
+    "forecast_weeks": 9216,
+    "warm_seconds": [
+      0.033624977000044964,
+      0.03258512200000041,
+      0.03359881699998368
+    ],
+    "note": "Warm Numba compilation excluded; elapsed time is host-specific."
+  },
+  "stream_diagnostic": {
+    "n": 10000,
+    "mean": 0.5012007474433667,
+    "variance": 0.08390554268155313,
+    "cross_channel_correlation": 0.006820962511011752
+  },
+  "source_hashes": {
+    "studies/depot2_rebuild/world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+    "studies/depot2_rebuild/independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e"
+  }
+}
