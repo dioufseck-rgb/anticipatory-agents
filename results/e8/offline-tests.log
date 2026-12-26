@@ -1,0 +1,33 @@
+test_answers_never_give_true_rate (tests.test_e8_packets.PacketTests.test_answers_never_give_true_rate) ... ok
+test_canary_fields_rejected (tests.test_e8_packets.PacketTests.test_canary_fields_rejected) ... ok
+test_comments_and_paths_rejected (tests.test_e8_packets.PacketTests.test_comments_and_paths_rejected) ... ok
+test_conditions (tests.test_e8_packets.PacketTests.test_conditions) ... ok
+test_hash_mutation_and_extra_file (tests.test_e8_packets.PacketTests.test_hash_mutation_and_extra_file) ... ok
+test_inquiry_budgets (tests.test_e8_packets.PacketTests.test_inquiry_budgets) ... ok
+test_no_internal_keys_and_source (tests.test_e8_packets.PacketTests.test_no_internal_keys_and_source) ... ok
+test_private_metadata_noninterference (tests.test_e8_packets.PacketTests.test_private_metadata_noninterference) ... ok
+test_question_paraphrases (tests.test_e8_packets.PacketTests.test_question_paraphrases) ... ok
+test_rejections_and_outcomes_observed (tests.test_e8_packets.PacketTests.test_rejections_and_outcomes_observed) ... ok
+test_temporal_holdout (tests.test_e8_packets.PacketTests.test_temporal_holdout) ... ok
+test_correct_fixture_predicts_heldout (tests.test_e8_admission.AdmissionTests.test_correct_fixture_predicts_heldout) ... ok
+test_feedback_one_bit_and_attempt_cap (tests.test_e8_admission.AdmissionTests.test_feedback_one_bit_and_attempt_cap) ... ok
+test_generated_execution_fails_closed (tests.test_e8_admission.AdmissionTests.test_generated_execution_fails_closed) ... ok
+test_manifest_sources_and_uncertainty (tests.test_e8_admission.AdmissionTests.test_manifest_sources_and_uncertainty) ... ok
+test_native_matches_independent_calendar_for_commands (tests.test_e8_admission.AdmissionTests.test_native_matches_independent_calendar_for_commands) ... ok
+test_no_oracle_in_gate (tests.test_e8_admission.AdmissionTests.test_no_oracle_in_gate) ... ok
+test_nonpreemption_and_staff_identity (tests.test_e8_admission.AdmissionTests.test_nonpreemption_and_staff_identity) ... ok
+test_probability_and_time_contract (tests.test_e8_admission.AdmissionTests.test_probability_and_time_contract) ... ok
+test_scripted_controls (tests.test_e8_admission.AdmissionTests.test_scripted_controls) ... ok
+test_windows_use_fixed_not_target_event_horizon (tests.test_e8_admission.AdmissionTests.test_windows_use_fixed_not_target_event_horizon) ... ok
+test_wrong_source_does_not_execute (tests.test_e8_admission.AdmissionTests.test_wrong_source_does_not_execute) ... ok
+test_cost_tuning_uses_only_fitted_model_not_oracle (tests.test_e8_evaluator.EvaluatorChecks.test_cost_tuning_uses_only_fitted_model_not_oracle) ... ok
+test_invalid_forecast_cannot_operate (tests.test_e8_evaluator.EvaluatorChecks.test_invalid_forecast_cannot_operate) ... ok
+test_no_logs_do_not_supply_true_rate (tests.test_e8_evaluator.EvaluatorChecks.test_no_logs_do_not_supply_true_rate) ... ok
+test_rate_counts_first_result_not_repeat_inspections (tests.test_e8_evaluator.EvaluatorChecks.test_rate_counts_first_result_not_repeat_inspections) ... ok
+test_rejected_model_uses_no_forecast (tests.test_e8_evaluator.EvaluatorChecks.test_rejected_model_uses_no_forecast) ... ok
+test_selection_does_not_read_posthoc_oracle (tests.test_e8_evaluator.EvaluatorChecks.test_selection_does_not_read_posthoc_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 7.077s
+
+OK

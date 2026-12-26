@@ -1,0 +1,38 @@
+def forecast(request):
+    """Return possible observable futures for an operational request.
+
+    request keys:
+      context: resources and job_sheets provided by the operator
+      history: already observed, timestamped records
+      commands: proposed {at, verb, machine, job?} records
+      until: last forecast time
+      seed: reproducible model sampling stream identifier
+
+    Return {"scenarios": [{"probability": number, "events": [records],
+                           "completions": {job_identifier: timestamp}}]}.
+    Probabilities must sum to one. Times are numeric minutes. Model state,
+    mechanisms, legal-action checks and parameter choices are yours to define.
+    The seed is unrelated to the real operation's future outcomes.
+    """
+    raise NotImplementedError("model not implemented")
+
+# Submit model.py together with model_manifest.json. Its generic schema is:
+# {
+#   "origin": "llm_built",
+#   "source_sha256": "SHA-256 of the submitted model.py bytes",
+#   "parameters": [
+#     {"name": string, "estimate": number, "interval": [lower, upper],
+#      "coverage": number_between_zero_and_one, "sources": [source_identifier]}
+#   ],
+#   "assumptions": [
+#     {"statement": string,
+#      "status": "documented" | "observed" | "inferred" | "unknown",
+#      "sources": [source_identifier]}
+#   ],
+#   "conflicts": [{"statement": string, "sources": [source_identifier]}]
+# }
+# Choose parameter names and model structure from the operating evidence.
+# List conflicts even when you cannot resolve them. Use evidence filenames and
+# operation/record references as source identifiers; include question/trial
+# receipt identifiers when applicable. Do not invent supporting sources.
+# Interval coverage expresses your uncertainty, not a validation guarantee.

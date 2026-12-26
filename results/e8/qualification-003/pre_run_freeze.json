@@ -1,0 +1,21 @@
+{
+  "source_sha256": {
+    "studies/build_evidence_e8/admission.py": "90623f45e2f24f49aa36eac0e97343837c01b2fe255eee6102244f34e6f60723",
+    "studies/build_evidence_e8/evaluator.py": "281418e1e385acba77d35428168ab67c516f6aa78060624f15d75681b7342bd2",
+    "studies/build_evidence_e8/evidence.py": "c622931f87702677f2d03df1466d5381be89735b0167c3bec143364a44a89b26",
+    "studies/build_evidence_e8/fixtures.py": "a022f74fc35b0138aa5862678233a7c5759ba1bcb3534e1c1caac1bdf9f54866",
+    "studies/build_evidence_e8/packet.py": "877517ef4b579b284967a3e25afbf21c8c02f6f03b95e3715228bdf3190983b9",
+    "studies/build_evidence_e8/public_interface.py.txt": "d7daeccc57339de837546bf9b9fa3810282aa6902bb9f22ccb3299737bf17eae",
+    "studies/build_evidence_e8/qualify.py": "a27d4c63de0402e48e0a26675326c9d2368a1b3d979986b0694d7b4837bffd25",
+    "studies/build_evidence_e8/runtime.py": "52faf3f44dc9004d72d6bfedb2a84b3c5ad38dbd2686722446989aa98a955c38"
+  },
+  "packet_freeze_sha256": "2cdac5c9518087eb1351fba0132bce89410a8ed924edbc4d81b94f001bc6532c",
+  "thresholds": {
+    "max_zero_support_fraction": 0.0,
+    "max_mean_log_loss": 0.35,
+    "max_mean_brier": 0.25,
+    "minimum_windows": 12,
+    "max_attempts": 3
+  },
+  "api_calls": 0
+}

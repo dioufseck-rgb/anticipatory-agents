@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "packet_hashes": true,
+    "correct_model_admitted": true,
+    "missing_and_invented_rejected": true,
+    "headroom_each_omission": true,
+    "native_reference_matches_calendar": true,
+    "correct_logs_supported": true,
+    "sources_unchanged": true
+  },
+  "passed": true,
+  "api_calls": 0,
+  "live_build_claim": false
+}
