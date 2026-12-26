@@ -1,0 +1,25 @@
+{
+  "live": true,
+  "arm": "control",
+  "condition": "none",
+  "seed": 1,
+  "weeks": 12,
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "cap_usd": 5.0,
+  "world": "STAND-IN, engineering evidence only",
+  "sources": {
+    "depot_agent/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "depot_agent/episode.py": "bc51fff013438a2a540c1ee498f049bdd9cf15eb2c1bb048089d7c5154a10c25",
+    "depot_agent/evidence.py": "f944c44995a99a2a26e869e03d22e9ca6c55bd3bc57552df7856de38f141848e",
+    "depot_agent/launch.py": "3b41aa954e418ac60e8b61ea5dd431a89295297dd0513a99aa824bc54ce59c78",
+    "depot_agent/llm.py": "c02fb2648b0771b68e889b20738d108ccb1911bc63002d6f8d4bf0d0b9dfdfab",
+    "depot_agent/reference_agent.py": "cf7af24a5ed06936fd966327b440fc5ff948bbf019dee8baa44f1f0244fb4b30",
+    "depot_agent/references.py": "9b9eb951e2f71783bce19cc9d3fb45fe1fcef2defcd0798776f55a5777680404",
+    "depot_agent/run.py": "aa3403ec75f5b80a5a5b064ad3f40240759d45acbe4378814df5e32abf93e1e5",
+    "depot_agent/standin_depot.py": "77ca48cc4da4c73b366398431a51ce40dfe9e5c5dcd9802de6c0d7a69fa08b9f",
+    "depot0/sandbox.py": "1f11a80ea249afc198e67f01276e410eb8dd71a85d11a1255fe345160551d303",
+    "depot0/worker_bootstrap.py": "fc99df19df883e091761a0662dbda9dadd186ac2d544da67ef951564e6024171"
+  },
+  "commit": "df28fd6493fda2165ea88301ed01def3bfe69860"
+}
