@@ -13,6 +13,8 @@ jobs:
   run:
     runs-on: ubuntu-24.04
     timeout-minutes: 340
+    outputs:
+      stored: ${{ steps.store.outcome }}
     steps:
       - uses: actions/checkout@v4
       - name: Install the isolated worker
@@ -45,8 +47,26 @@ jobs:
                       raise SystemExit('Credential scan failed; artifact storage blocked.')
           PY
       - uses: actions/upload-artifact@v4
+        id: store
         if: always() && steps.audit.outcome == 'success'
         with:
           name: depot-agent-${{ github.run_id }}-${{ github.run_attempt }}
           path: runs/depot/live/
           retention-days: 90
+  save:
+    # Separate job: the one that runs agent code never has write access.
+    needs: run
+    if: always() && needs.run.outputs.stored == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: depot-agent
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: depot-agent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/run
+      - run: bash studies/depot_agent/save_run.sh /tmp/run ${{ github.run_id }}

@@ -1,0 +1,28 @@
+name: Save past depot agent runs
+# Copies already finished runs into the repository. Makes no API calls.
+on:
+  push:
+    branches: ['depot-agent']
+    paths: ['.github/workflows/depot-agent-save-past.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  save:
+    runs-on: ubuntu-24.04
+    strategy:
+      max-parallel: 1
+      matrix:
+        run: ['51990208368', '52007170610']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: depot-agent
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: depot-agent-${{ matrix.run }}-1
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: /tmp/run
+      - run: bash studies/depot_agent/save_run.sh /tmp/run ${{ matrix.run }}

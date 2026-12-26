@@ -54,7 +54,8 @@ Add the key under Settings > Secrets and variables > Actions, named
 `ANTHROPIC_API_KEY`. Then set `approved` to `true` in
 `experiments/depot_agent_launch.json` on the `depot-agent` branch. That commit
 starts one run. The repository is public, so logs and saved transcripts are too.
-The workflow has not yet run on GitHub.
+Each run's settings, result and full
+transcript are committed to `results/depot-agent/<run id>/`.
 
 Not covered: the world clock does not run while the agent thinks, and the live
 clients have been tested only against a local imitation of each API.
