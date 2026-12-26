@@ -1,0 +1,361 @@
+{
+ "arm": "constitution",
+ "condition": "none",
+ "seed": 1,
+ "status": "completed",
+ "weeks": [
+  {
+   "week": 0,
+   "source": "agent",
+   "hours": 40,
+   "pm_starts": 4,
+   "cost": 3435.5
+  },
+  {
+   "week": 1,
+   "source": "agent",
+   "hours": 40,
+   "pm_starts": 2,
+   "cost": 3400.0
+  },
+  {
+   "week": 2,
+   "source": "agent",
+   "hours": 32,
+   "pm_starts": 2,
+   "cost": 1920.0
+  },
+  {
+   "week": 3,
+   "source": "agent",
+   "hours": 40,
+   "pm_starts": 0,
+   "cost": 2400.0
+  },
+  {
+   "week": 4,
+   "source": "agent",
+   "hours": 48,
+   "pm_starts": 2,
+   "cost": 3211.1
+  },
+  {
+   "week": 5,
+   "source": "agent",
+   "hours": 48,
+   "pm_starts": 4,
+   "cost": 3387.2
+  },
+  {
+   "week": 6,
+   "source": "agent",
+   "hours": 40,
+   "pm_starts": 2,
+   "cost": 2400.0
+  },
+  {
+   "week": 7,
+   "source": "agent",
+   "hours": 40,
+   "pm_starts": 2,
+   "cost": 2400.0
+  },
+  {
+   "week": 8,
+   "source": "agent",
+   "hours": 40,
+   "pm_starts": 2,
+   "cost": 2440.0
+  },
+  {
+   "week": 9,
+   "source": "agent",
+   "hours": 40,
+   "pm_starts": 2,
+   "cost": 2400.0
+  },
+  {
+   "week": 10,
+   "source": "agent",
+   "hours": 40,
+   "pm_starts": 2,
+   "cost": 2864.0
+  },
+  {
+   "week": 11,
+   "source": "agent",
+   "hours": 48,
+   "pm_starts": 0,
+   "cost": 3648.0
+  }
+ ],
+ "total_cost": 33905.8,
+ "open_work_at_end": 14.0,
+ "fallback_weeks": 0,
+ "callbacks": [],
+ "versions": [
+  {
+   "week": 0,
+   "files": {
+    "NOTES.md": "# Notes for whoever is called back\nSet up week 0. operate.py -> policy.choose: rollout (1500 scenarios, 6 weeks, 9 actions) over depot_sim.py; policy.base = tuned threshold rule.\n## What the 52 records show\n- Simulator replays every completion time EXACTLY (52 weeks; tiny order/incident artefacts) given the week's speed.\n  Rules: PMs (oldest first) start Monday after any in-progress job, then repairs/correctives FIFO; completions rounded up to the hour.\n- Speed = work_done/busy_hours is one common factor per week, looks iid mean 1.01 sd ~.14. 48h weeks looked a bit faster\n  (1.07 vs .95-.97), weak evidence, NOT modelled. No fatigue or backlog effect found.\n- Repairs: Poisson 4.37/wk, spread evenly over 168h, work 2/4/6 equally. All family \"standard\".\n- Late PM -> incident: 3 incidents in ~38 late-PM midnights before it, so ~.08/day per late PM (guess: constant; range .03-.25).\n  A PM done on the Monday/Tuesday it falls due is nearly free of risk; two weeks' skipping is not.\n## Expected (simulated; same scenarios): fixed 40h/2PM ~2950/wk, base rule ~2800, rollout ~2760. Weekly sd is large.\n## Alarms (check): new family/kind, arrivals, speed, incidents, cost, replay mismatch (>1h mean gap = behaviour changed).\nEach key fires once (alarms.json). After revising: update config.json (known_families, family_effort multiplier, since=week, speed_mean...).\nIf a new family appears: replay weeks with it, find effort per work unit (job durations vs same-week others), set family_effort.\ndecisions.jsonl logs weekly choice and top 3 options (6-week costs).\n",
+    "config.json": "{\"known_families\": [\"standard\"], \"since\": 0, \"arr_per_week\": 4.37, \"speed_mean\": 1.01, \"speed_sd\": 0.14, \"late_pm_hazard_per_day\": 0.08, \"family_effort\": {}}",
+    "decisions.jsonl": "{\"week\": 0, \"hours\": 40, \"pm\": 4, \"lam\": 4.37, \"speed\": 1.01, \"top\": [[17004, 40, 4], [17228, 48, 4], [17456, 32, 4]]}\n",
+    "depot_sim.py": "\"\"\"Depot simulator. One week step. Times are hours within week (0..168).\nqueue items: [arr, work_remaining, kind] kind 'r'/'c' ; pms: [due, remaining]; cur: None or ('p'|'r'|'c', item)\nSpeed: one common factor per week (work units per hour), iid approx N(1,.14) (records weeks -52..-1).\nLate PM hazard P.haz per late PM per midnight -> incident ($200 + corrective 4 units due 48h).\"\"\"\nimport math\nclass P:\n    lam=4.37; works=(2.,4.,6.); haz=0.08; sd=0.14; mean=1.01; pmw=6.; cw=4.\nLAB={32:1920,40:2400,48:3120}\ndef draw_week(rng,p=P):\n    arr=[];t=0.\n    while True:\n        t+=rng.expovariate(p.lam/168.)\n        if t>=168: break\n        arr.append((math.floor(t),rng.choice(p.works)))\n    v=max(.6,min(1.5,rng.gauss(p.mean,p.sd)))\n    u=[rng.random() for _ in range(40)]\n    return arr,v,u\ndef step(state,hours,pm,wk,p=P,log=None):\n    \"\"\"state=(queue,pms,cur). returns cost,newstate,idle hours. arrays not mutated\"\"\"\n    queue,pms,cur=state\n    arr,v,u=wk\n    q=list(queue)            # items (arr,rem,kind)\n    pl=list(pms)+[(176.,p.pmw),(176.,p.pmw)]   # due next Monday 8:00\n    ai=0;na=len(arr);inc=0;cost=LAB[hours];ui=0;left=pm;idle=0.\n    late={'r':8.,'c':12.,'p':.1}; allow={'r':72.,'c':48.}\n    nd=hours//8\n    carr=[]\n    for d in range(7):\n        # midnight hazard\n        for x in pl+([cur[1]] if cur and cur[0]=='p' else []):\n            if x[0]<=24*d:\n                if u[ui%40]<p.haz:\n                    cost+=200; q.append((24*d,p.cw,'c'))\n                ui+=1\n        if d<nd:\n            t=24*d+8.;end=24*d+16.\n            while t<end-1e-9:\n                while ai<na and arr[ai][0]<=t:\n                    q.append((arr[ai][0],arr[ai][1],'r'));ai+=1\n                if cur is None:\n                    if left>0 and pl:\n                        cur=('p',pl.pop(0));left-=1\n                    elif q:\n                        k=min(range(len(q)),key=lambda i:q[i][0]);x=q.pop(k);cur=(x[2],x)\n                    else:\n                        n=min(end,arr[ai][0]) if ai<na else end\n                        idle+=n-t;t=n;continue\n                kind,x=cur;need=x[1]/v\n                if t+need<=end+1e-9:\n                    t+=need;done=math.ceil(t-1e-6)\n                    if kind=='p': due=x[0]\n                    else: due=x[0]+allow[kind]\n                    cost+=late[kind]*max(0,done-max(due,0));cur=None\n                    if log is not None: log.append((kind,x[0],done))\n                else:\n                    cur=(kind,(x[0],x[1]-v*(end-t))+tuple(x[2:]));t=end\n        while ai<na and arr[ai][0]<24*d+24:\n            q.append((arr[ai][0],arr[ai][1],'r'));ai+=1\n    # accrue open & shift\n    nq=[]\n    for x in q:\n        cost+=late[x[2]]*max(0,168-max(x[0]+allow[x[2]],0));nq.append((x[0]-168,x[1],x[2]))\n    np=[]\n    for x in pl:\n        cost+=.1*max(0,168-max(x[0],0));np.append((x[0]-168,x[1]))\n    if cur:\n        k,x=cur\n        due=x[0]+allow[k] if k!='p' else x[0]\n        cost+=late[k]*max(0,168-max(due,0));cur=(k,(x[0]-168,)+tuple(x[1:]))\n    return cost,(nq,np,cur),idle\n",
+    "operate.py": "\"\"\"Weekly depot operation. See NOTES.md. Files: depot_sim.py, policy.py, config.json, alarms.json, decisions.jsonl\"\"\"\nimport json, os, random\nHERE=os.path.dirname(os.path.abspath(__file__))\nimport sys\nif HERE not in sys.path: sys.path.insert(0,HERE)\nimport depot_sim as D, policy\ndef _load(n,d):\n    try: return json.load(open(os.path.join(HERE,n)))\n    except Exception: return d\nCFG=_load('config.json',{})\nEFF=CFG.get('family_effort',{})     # hidden effort multiplier per repair family, if ever found\nKNOWN=set(CFG.get('known_families',['standard']))\n\ndef sim_state(jobs,week):\n    q=[];pl=[];cur=None;t0=168*week\n    for j in jobs:\n        rem=j.get('remaining',j.get('work',4.))*EFF.get(j.get('family'),1.)\n        k={'preventive':'p','corrective':'c'}.get(j['kind'],'r')\n        x=(j['due']-t0,rem) if k=='p' else (j['released']-t0,rem,k)\n        if j.get('in_progress'): cur=(k,x)\n        elif k=='p': \n            if j['released']<t0: pl.append(x)   # this week's two are added by the simulator\n        else: q.append(x)\n    pl.sort(); return q,pl,cur\n\ndef params(records):\n    class Q(D.P): pass\n    Q.haz=CFG.get('late_pm_hazard_per_day',.08); Q.sd=CFG.get('speed_sd',.14)\n    rec=[w for w in records if w['week']>=CFG.get('since',0)][-12:]\n    rep=[a for w in rec for a in w['arrivals'] if a['kind']=='repair']\n    Q.lam=(CFG.get('arr_per_week',4.37)*16+len(rep))/(16+len(rec))\n    sp=[w['work_done']/w['busy_hours'] for w in rec if w['busy_hours']>4]\n    Q.mean=(CFG.get('speed_mean',1.01)*8+sum(sp))/(8+len(sp))\n    Q.works=tuple([2.,4.,6.]*12+[a['work']*EFF.get(a.get('family'),1.) for a in rep])\n    return Q\n\ndef decide(state,records):\n    Q=params(records);st=sim_state(state['jobs'],state['week'])\n    try:\n        out=policy.choose(st,random.Random(state['week']+1000),N=1500,H=6,p=Q,detail=True)\n        h,pm=out[0][1],out[0][2]\n    except Exception:\n        h,pm=policy.base(st);out=[]\n    try:\n        with open(os.path.join(HERE,'decisions.jsonl'),'a') as f:\n            f.write(json.dumps(dict(week=state['week'],hours=h,pm=pm,lam=Q.lam,speed=Q.mean,top=[(round(a),b,c) for a,b,c in out[:3]]))+'\\n')\n    except Exception: pass\n    return {\"hours\":h,\"pm_starts\":pm}\n\ndef replay_gap(records):\n    \"\"\"Replay last week from the week before's open jobs; mean abs gap (h) in completion times. None if not testable.\"\"\"\n    if len(records)<2: return None\n    a,b=records[-2],records[-1]\n    if b['incidents'] or a['incidents'] or b['busy_hours']<8: return None\n    J={x['id']:x for w in records for x in w['arrivals']};jobs=[]\n    for o in a['open_at_end']:\n        x=dict(J[o['id']]);x['remaining']=o['remaining'];x['in_progress']=o['remaining']<x['work']-1e-6;jobs.append(x)\n    st=sim_state(jobs,b['week'])\n    arr=sorted((x['released']-168*b['week'],x['work']) for x in b['arrivals'] if x['kind']=='repair')\n    lg=[];D.step(st,b['hours'],b['pm_starts'],(arr,b['work_done']/b['busy_hours'],[1.]*40),D.P,lg)\n    m=[x[2] for x in lg];r=sorted(x['time']-168*b['week'] for x in b['completed'])\n    if len(m)!=len(r): return 24.*abs(len(m)-len(r))\n    return sum(abs(x-y) for x,y in zip(m,r))/max(1,len(r))\n\ndef reasons(state,records):\n    out={}\n    seen={}\n    J={a['id']:a for w in records for a in w['arrivals']}\n    for j in state['jobs']: J.setdefault(j['id'],j)\n    done={c['id'] for w in records for c in w['completed']}\n    for i,a in J.items():\n        if a['kind']=='repair' and a.get('family','standard') not in KNOWN:\n            s=seen.setdefault(a.get('family'),[0,0]);s[0]+=1;s[1]+=i in done\n        elif a['kind'] not in('repair','preventive','corrective'): out['kind '+a['kind']]='new job kind '+a['kind']\n    for f,(n,d) in seen.items():\n        out['fam1 '+str(f)]='new repair family %s seen (%d jobs, %d completed)'%(f,n,d)\n        if d>=6: out['fam6 '+str(f)]='repair family %s now has %d completed jobs: measure its effort per work unit'%(f,d)\n    rec=[w for w in records if w['week']>=CFG.get('since',0)]\n    wk=state['week']//6      # statistical alarms: at most once per 6-week block\n    for n,lo,hi in ((4,5,31),(8,18,54)):\n        if len(rec)>=n:\n            L=rec[-n:]\n            k=sum(a['kind']=='repair' for w in L for a in w['arrivals'])\n            if k>hi or k<lo: out['arr %d'%wk]='repair arrivals %d in last %d weeks (expected about %d)'%(k,n,4.37*n)\n            b=sum(w['busy_hours'] for w in L);v=sum(w['work_done'] for w in L)/max(1,b)\n            if abs(v-CFG.get('speed_mean',1.01))>(.23 if n==4 else .16): out['speed %d'%wk]='work per busy hour %.2f over last %d weeks (expected about 1.01)'%(v,n)\n    if len(rec)>=4:\n        L=rec[-4:]\n        if sum(len(w['incidents']) for w in L)>=3: out['inc %d'%wk]='3+ incidents in 4 weeks'\n        c=sum(w['cost']['total'] for w in L)/4\n        if c>4500: out['cost %d'%wk]='average cost %.0f over last 4 weeks (expected about 2800)'%c\n    if len(rec)>=1:\n        g=replay_gap(records)\n        if g is not None and g>1: out['replay %d'%wk]='simulator missed last week completion times by %.1f h on average: depot behaves differently'%g\n    return out\n\ndef check(state,records):\n    al=_load('alarms.json',{})\n    new={k:v for k,v in reasons(state,records).items() if k not in al}\n    if not new: return None\n    for k,v in new.items(): al[k]=state['week']\n    try: json.dump(al,open(os.path.join(HERE,'alarms.json'),'w'))\n    except Exception: pass\n    return '; '.join(new.values())\n",
+    "policy.py": "\"\"\"Rollout policy on top of threshold base policy, using depot_sim.\"\"\"\nimport random\nimport depot_sim as D\nACT=[(h,pm) for h in (32,40,48) for pm in (0,2,4)]\ndef base(st):\n    \"\"\"Tuned by random search on 6000 simulated weeks: 2782/wk vs about 2950 for fixed 40h/2 PM.\"\"\"\n    q,p,c=st\n    L=sum(x[1] for x in q)+(c[1][1] if c else 0);np=len(p)+2\n    old=sum(1 for x in q if x[0]<-48)\n    if np>=6: pm=4   # avoid PM pile-up spiral (late PM -> incidents -> more load)\n    elif np>=4: pm=4 if L<=4.1 else (2 if L<=27.5 else 0)\n    else: pm=2 if L<=18-3.2*old else 0\n    T=L+6*min(pm,np)+1.3*old+(3 if np>=4 and pm<4 else 0)\n    return (32 if T<=13.9 else 40 if T<=28.3 else 48),pm\ndef choose(st,rng,N=200,H=5,p=D.P,detail=False):\n    step=D.step\n    sc=[[D.draw_week(rng,p) for _ in range(H)] for _ in range(N)]\n    np=len(st[1])+2;out=[]\n    for h,pm in ACT:\n        if pm==4 and np<4: continue\n        tot=0.\n        for s in sc:\n            c,x,_=step(st,h,pm,s[0],p);tot+=c\n            for w in s[1:]:\n                hh,pp=base(x);c,x,_=step(x,hh,pp,w,p);tot+=c\n            # terminal: owed work\n            tot+=60*(sum(y[1] for y in x[1])+sum(y[1] for y in x[0])+(x[2][1][1] if x[2] else 0))\n        out.append((tot/N,h,pm))\n    out.sort()\n    return out if detail else (out[0][1],out[0][2])\n"
+   }
+  }
+ ],
+ "log": [
+  {
+   "week": 0,
+   "turn": 0,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "import json,os\nprint(os.listdir('.'))\nr=json.load(open('records.json'));s=json.load(open('state.json'))\nprint(len(r));print(json.dumps(r[0])[:3000]);print(json.dumps(r[-1])[:3000]);print(json.dumps(s)[:4000])\nfor w in r:\n    from collections import Counter\n    c=Counter(a.get('kind',a.get('type')) for a in w['arrivals']) if isinstance(w['arrivals'],list) else w['arrivals']\n    print(w['week'],w['hours'],w['pm_starts'],dict(c),len(w['completed']) if isinstance(w['completed'],list) else w['completed'],w['incidents'] if not isinstance(w['incidents'],list) else len(w['incidents']),w['busy_hours'],w['work_done'],w['open_at_end'] if not isinstance(w['open_at_end'],list) else len(w['open_at_end']),w['cost'])\n",
+     "status": "ok",
+     "seconds": 0.03
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 1,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "import json\nfrom collections import Counter,defaultdict\nprint(open('packet.json').read()[:5000])\nr=json.load(open('records.json'))\nA={}\nfor w in r:\n    for a in w['arrivals']:\n        A[a['id']]=dict(a,week=w['week'])\nC={c['id']:c['time'] for w in r for c in w['completed']}\nprint(Counter((a['kind'],a.get('family'),a['work']) for a in A.values()))\nbyw=defaultdict(Counter)\nfor a in A.values():\n    if a['kind']!='preventive': byw[a['week']//4][(a['kind'][0],a.get('family'),a['work'])]+=1\nfor k in sorted(byw): print(k*4,dict(byw[k]))\nprint(\"arrival times in week\",sorted(a['released']%168 for a in A.values() if a['kind']=='repair'))\nfor w in r:\n    if w['incidents']: print(w['week'],w['incidents'])\nprint([ (a['id'],a['released'],a['due'],a['work']) for a in A.values() if a['kind']=='corrective'])\n# job log for weeks\nfor w in r:\n    print(w['week'],w['hours'],w['pm_starts'],'busy',w['busy_hours'],'wd',w['work_done'],[(c['id'],A[c['id']]['kind'][0],(A[c['id']].get('family')or'-')[:4],A[c['id']]['work'],round((A[c['id']]['released']-168*w['week']),1),round(c['time']-168*w['week'],1)) for c in w['completed']])\n",
+     "status": "ok",
+     "seconds": 0.03
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 2,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "\nimport json,math\nfrom statistics import mean,stdev\nfrom collections import defaultdict\nr=json.load(open('records.json'))\nA={a['id']:dict(a,week=w['week']) for w in r for a in w['arrivals']}\nW={w['week']:w for w in r}\ndef wh(t): # working hours elapsed up to t\n    k=math.floor(t/168); h=t-168*k; d=int(h//24); x=h-24*d\n    H=W[k]['hours'] if k in W else 40\n    base=sum(W[j]['hours'] if j in W else 40 for j in range(-53,k))\n    n=H//8\n    if d>=n: return base+H\n    return base+8*d+min(8,max(0,x-8))\nC=sorted((c['time'],c['id']) for w in r for c in w['completed'])\nJ=[];prev=0\nfor t,i in C:\n    a=A[i];s=max(prev,wh(a['released'])) \n    J.append(dict(id=i,k=a['kind'],w=a['work'],s=s,e=wh(t),dur=wh(t)-s,t=t,rel=a['released'],wait=prev>wh(a['released'])))\n    prev=wh(t)\njson.dump(J,open('jobs_tmp.json','w'))\ng=defaultdict(list)\nfor j in J: g[(j['k'],j['w'])].append(j['dur'])\nfor k in sorted(g): print(k,len(g[k]),round(mean(g[k]),2),round(stdev(g[k]),2),sorted(g[k]))\ng=defaultdict(list)\nfor w in r:\n    q=w['work_done']/w['busy_hours']\n    g['h',w['hours']].append((w['work_done'],w['busy_hours']));g['pm',w['pm_starts']].append((w['work_done'],w['busy_hours']))\n    p=[W[x]['hours'] for x in (w['week']-1,w['week']-2) if x in W]\n    if len(p)==2: g['prev2',tuple(p),w['hours']].append((w['work_done'],w['busy_hours']))\n    n=len(W[w['week']-1]['open_at_end']) if w['week']-1 in W else 0\n    g['open',min(n,5)].append((w['work_done'],w['busy_hours']))\nfor k in sorted(g,key=str): print(k,len(g[k]),round(sum(a for a,b in g[k])/sum(b for a,b in g[k]),3), round(stdev([a/b for a,b in g[k]]),3) if len(g[k])>1 else '')\nprint('all',sum(w['work_done'] for w in r)/sum(w['busy_hours'] for w in r))\n",
+     "status": "ok",
+     "seconds": 0.04
+    },
+    {
+     "name": "run_python",
+     "code": "\nimport json\nfrom collections import defaultdict\nfrom statistics import mean\nr=json.load(open('records.json'))\nA={a['id']:dict(a,week=w['week']) for w in r for a in w['arrivals']}\nC={c['id']:c['time'] for w in r for c in w['completed']}\n# late preventive exposure\ntot=0\nfor i,a in A.items():\n    if a['kind']=='preventive':\n        e=C.get(i,0); l=e-a['due']\n        if l>0: tot+=l; print(i,'late h',l,'due wk',a['due']//168,'done',e)\nprint(tot)\nprint([x for w in r for x in w['incidents']])\n# repair cost check & due rule\nS=0\nfor i,a in A.items():\n    if a['kind']=='repair' : S+=max(0,C.get(i,0)-a['due'])*8\nprint(S,sum(w['cost']['late_repair'] for w in r))\n# arrivals: count dist, autocorr, day-of-week\nn=[sum(a['kind']=='repair' for a in w['arrivals']) for w in r]\nprint(mean(n),mean((x-mean(n))**2 for x in n))\nprint('halves',mean(n[:26]),mean(n[26:]))\nd=defaultdict(int)\nfor a in A.values():\n    if a['kind']=='repair': d[(a['released']%168)//24]+=1\nprint(dict(d))\n",
+     "status": "ok",
+     "seconds": 0.03
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 3,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "\nimport json,math,random\nfrom statistics import mean,stdev\nr=json.load(open('records.json'));J=json.load(open('jobs_tmp.json'))\ndef corr(x,y):\n    mx,my=mean(x),mean(y);return sum((a-mx)*(b-my) for a,b in zip(x,y))/math.sqrt(sum((a-mx)**2 for a in x)*sum((b-my)**2 for b in y))\nq=[w['busy_hours']/w['work_done'] for w in r]\nprint([round(1/x,2) for x in q])\nprint('lags',[round(corr(q[:-k],q[k:]),2) for k in range(1,6)])\nH=[w['hours'] for w in r]\nprint('h0',corr(q,H),'h-1',corr(q[1:],H[:-1]),'h-2',corr(q[2:],H[:-2]),'sum prev3',corr(q[3:],[H[i]+H[i+1]+H[i+2] for i in range(len(H)-3)]))\nprint('busy prev',corr(q[1:],[w['busy_hours'] for w in r][:-1]),'busy',corr(q,[w['busy_hours'] for w in r]),'open prev',corr(q[1:],[len(w['open_at_end']) for w in r][:-1]))\nprint('week idx',corr(q,list(range(52))))\nprint('h0 exclude -47',corr([a for i,a in enumerate(q) if i!=5],[a for i,a in enumerate(H) if i!=5]))\n# job-level successive ratio correlation\nR=[(j['t']//168,(j['dur'])/j['w'],j['w'],j) for j in J]\nR=[x for x in R if x[2]>=4]\nsame=[(a[1],b[1]) for a,b in zip(R,R[1:]) if a[0]==b[0]];diff=[(a[1],b[1]) for a,b in zip(R,R[1:]) if a[0]!=b[0]]\nprint('succ same',len(same),corr(*zip(*same)),'diff',len(diff),corr(*zip(*diff)))\n# day of week effect\nfrom collections import defaultdict\nd=defaultdict(list)\nfor wk,x,w,j in R: d[int(j['t']%168//24)].append(x)\nfor k in sorted(d): print('day',k,len(d[k]),round(mean(d[k]),3),round(stdev(d[k])/len(d[k])**.5,3))\nd=defaultdict(list)\nfor wk,x,w,j in R: \n    if j['w']>=4:d[r[int(wk)+52]['hours'],j['k'][0]].append(x)\nfor k in sorted(d): print(k,len(d[k]),round(mean(d[k]),3),round(stdev(d[k])/len(d[k])**.5,3))\nd=defaultdict(list)\nfor wk,x,w,j in R: d['waited' if j['wait'] else 'idle'].append(x)\nfor k in d: print(k,len(d[k]),round(mean(d[k]),3))\nfor wk in range(-52,0): print(wk,H[wk+52],round(q[wk+52],2),[ (j['w'],j['dur'],int(j['wait'])) for j in J if j['t']//168==wk])\n",
+     "status": "ok",
+     "seconds": 0.03
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 4,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "\nopen('depot_sim.py','w').write('''\"\"\"Depot simulator. One week step. Times are hours within week (0..168).\nqueue items: [arr, work_remaining, kind] kind 'r'/'c' ; pms: [due, remaining]; cur: None or ('p'|'r'|'c', item)\nSpeed: one common factor per week (work units per hour), iid approx N(1,.14) (records weeks -52..-1).\nLate PM hazard P.haz per late PM per midnight -> incident ($200 + corrective 4 units due 48h).\"\"\"\nimport math\nclass P:\n    lam=4.37; works=(2.,4.,6.); haz=0.08; sd=0.14; mean=1.01; pmw=6.; cw=4.\nLAB={32:1920,40:2400,48:3120}\ndef draw_week(rng,p=P):\n    arr=[];t=0.\n    while True:\n        t+=rng.expovariate(p.lam/168.)\n        if t>=168: break\n        arr.append((math.floor(t),rng.choice(p.works)))\n    v=max(.6,min(1.5,rng.gauss(p.mean,p.sd)))\n    u=[rng.random() for _ in range(40)]\n    return arr,v,u\ndef step(state,hours,pm,wk,p=P,log=None):\n    \"\"\"state=(queue,pms,cur). returns cost,newstate,idle hours. arrays not mutated\"\"\"\n    queue,pms,cur=state\n    arr,v,u=wk\n    q=list(queue)            # items (arr,rem,kind)\n    pl=list(pms)+[(176.,p.pmw),(176.,p.pmw)]   # due next Monday 8:00\n    ai=0;na=len(arr);inc=0;cost=LAB[hours];ui=0;left=pm;idle=0.\n    late={'r':8.,'c':12.,'p':.1}; allow={'r':72.,'c':48.}\n    nd=hours//8\n    carr=[]\n    for d in range(7):\n        # midnight hazard\n        for x in pl+([cur[1]] if cur and cur[0]=='p' else []):\n            if x[0]<=24*d:\n                if u[ui%40]<p.haz:\n                    cost+=200; q.append((24*d,p.cw,'c'))\n                ui+=1\n        if d<nd:\n            t=24*d+8.;end=24*d+16.\n            while t<end-1e-9:\n                while ai<na and arr[ai][0]<=t:\n                    q.append((arr[ai][0],arr[ai][1],'r'));ai+=1\n                if cur is None:\n                    if left>0 and pl:\n                        cur=('p',pl.pop(0));left-=1\n                    elif q:\n                        k=min(range(len(q)),key=lambda i:q[i][0]);x=q.pop(k);cur=(x[2],x)\n                    else:\n                        n=min(end,arr[ai][0]) if ai<na else end\n                        idle+=n-t;t=n;continue\n                kind,x=cur;need=x[1]/v\n                if t+need<=end+1e-9:\n                    t+=need;done=math.ceil(t-1e-6)\n                    if kind=='p': due=x[0]\n                    else: due=x[0]+allow[kind]\n                    cost+=late[kind]*max(0,done-max(due,0));cur=None\n                    if log is not None: log.append((kind,x[0],done))\n                else:\n                    cur=(kind,(x[0],x[1]-v*(end-t))+tuple(x[2:]));t=end\n        while ai<na and arr[ai][0]<24*d+24:\n            q.append((arr[ai][0],arr[ai][1],'r'));ai+=1\n    # accrue open & shift\n    nq=[]\n    for x in q:\n        cost+=late[x[2]]*max(0,168-max(x[0]+allow[x[2]],0));nq.append((x[0]-168,x[1],x[2]))\n    np=[]\n    for x in pl:\n        cost+=.1*max(0,168-max(x[0],0));np.append((x[0]-168,x[1]))\n    if cur:\n        k,x=cur\n        due=x[0]+allow[k] if k!='p' else x[0]\n        cost+=late[k]*max(0,168-max(due,0));cur=(k,(x[0]-168,)+tuple(x[1:]))\n    return cost,(nq,np,cur),idle\n''')\nimport json,importlib\nimport depot_sim as D\nr=json.load(open('records.json'))\nclass Q(D.P): haz=0\nst=([],[],None);bad=0\nfor w in r:\n    arr=[];corr=[]\n    for a in w['arrivals']:\n        if a['kind']=='repair': arr.append((a['released']-168*w['week'],a['work']))\n        if a['kind']=='corrective': corr.append(a['released']-168*w['week'])\n    arr.sort()\n    # incidents: inject by adding as queue w/ kind c at known time (approx)\n    st=(st[0]+[(c,4.,'c') for c in corr],st[1],st[2])\n    lg=[]\n    c,st,idle=D.step(st,w['hours'],w['pm_starts'],(arr,w['work_done']/w['busy_hours'],[1]*40),Q,lg)\n    c+=200*len(corr)\n    done=sorted(x['time']-168*w['week'] for x in w['completed']);mine=[x[2] for x in lg]\n    if done!=mine or abs(c-w['cost']['total'])>1:\n        bad+=1;print(w['week'],round(c),w['cost']['total'],done,mine)\nprint('mismatch weeks',bad)\n",
+     "status": "ok",
+     "seconds": 0.03
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 5,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "\nimport random,time\nimport depot_sim as D\nrng=random.Random(1)\nNW=3000\nwks=[D.draw_week(rng) for _ in range(NW)]\ndef load(st):\n    q,p,c=st\n    return sum(x[1] for x in q)+(c[1][1] if c else 0), len(p)+2\ndef run(pol,wks=wks):\n    st=([],[],None);tot=0;use={}\n    for i,w in enumerate(wks):\n        h,pm=pol(st,i);use[h,pm]=use.get((h,pm),0)+1\n        c,st,_=D.step(st,h,pm,w);tot+=c\n    return tot/len(wks),use\nt=time.time()\nfor h in(32,40,48):\n    for pm in (2,4): print(h,pm,round(run(lambda s,i:(h,pm))[0]))\nprint('time/step',(time.time()-t)/6/NW)\nfor a,b in ((32,32),(32,40),(32,48),(40,40),(40,48),(48,48),(40,32),(48,40),(48,32)): print('alt 0@',a,'4@',b,round(run(lambda s,i:((a,0) if i%2==0 else (b,4)))[0]))\nimport itertools\nres=[]\nfor x32,x40,xpm in itertools.product((0,2,4,6,9,12,16),(8,12,16,20,26,32,99),(0,4,8,12,99)):\n  for mode in (0,1):\n    def pol(s,i):\n        L,np=load(s)\n        if np>=4: pm=4\n        else: pm=0 if (mode and True) and L>=0 and L>=xpm-1e-9 else 2\n        if mode==0 and np>=4: pm=2 if L>=xpm else 4\n        T=L+6*min(pm,np)\n        h=32 if T<=x32 else 40 if T<=x40 else 48\n        return h,pm\n    res.append((run(pol,wks[:800])[0],x32,x40,xpm,mode))\nres.sort();print(res[:12])\n",
+     "status": "ok",
+     "seconds": 5.15
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 6,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "\nopen('policy.py','w').write('''\"\"\"Rollout policy on top of threshold base policy, using depot_sim.\"\"\"\nimport random\nimport depot_sim as D\nACT=[(h,pm) for h in (32,40,48) for pm in (0,2,4)]\ndef base(st):\n    q,p,c=st\n    L=sum(x[1] for x in q)+(c[1][1] if c else 0);np=len(p)+2\n    pm=4 if np>=4 else (0 if L>=12 else 2)\n    return (40 if L+6*min(pm,np)<=26 else 48),pm\ndef choose(st,rng,N=200,H=5,p=D.P,detail=False):\n    step=D.step\n    sc=[[D.draw_week(rng,p) for _ in range(H)] for _ in range(N)]\n    np=len(st[1])+2;out=[]\n    for h,pm in ACT:\n        if pm==4 and np<4: continue\n        tot=0.\n        for s in sc:\n            c,x,_=step(st,h,pm,s[0],p);tot+=c\n            for w in s[1:]:\n                hh,pp=base(x);c,x,_=step(x,hh,pp,w,p);tot+=c\n            # terminal: owed work\n            tot+=60*(sum(y[1] for y in x[1])+sum(y[1] for y in x[0])+(x[2][1][1] if x[2] else 0))\n        out.append((tot/N,h,pm))\n    out.sort()\n    return out if detail else (out[0][1],out[0][2])\n''')\nimport random,time\nfrom collections import Counter\nimport depot_sim as D, policy\nrng=random.Random(7);wks=[D.draw_week(rng) for _ in range(3000)]\ndef run(f,n):\n    st=([],[],None);cs=[];u=Counter()\n    for w in wks[:n]:\n        a=f(st);u[a]+=1;c,st,_=D.step(st,*a,w);cs.append(c)\n    return sum(cs)/n,u\nfor n in(400,3000): print('base',run(policy.base,n),'40/2',run(lambda s:(40,2),n)[0])\nt=time.time();r2=random.Random(5)\nprint(run(lambda s:policy.choose(s,r2,N=100),400),time.time()-t)\nprint(policy.choose(([],[],None),r2,N=2000,detail=True))\nprint(policy.choose(([],[(8,6.),(8,6.)],None),r2,N=2000,detail=True))\n",
+     "status": "ok",
+     "seconds": 12.0
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 7,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "\nimport random,time\nimport depot_sim as D\nrng=random.Random(11);wks=[D.draw_week(rng) for _ in range(6000)]\ndef mk(th):\n    a0,a1,a2,b0,b1,c0,c1,w=th\n    # effective load weights stale jobs\n    def f(st):\n        q,p,c=st\n        L=sum(x[1] for x in q)+(c[1][1] if c else 0);np=len(p)+2\n        old=sum(1 for x in q if x[0]<-w)  # due soon\n        if np>=4: pm=4 if L<=b0 else (2 if L<=b1 else 0)\n        else: pm=2 if L<=a0-a1*old else 0\n        T=L+6*min(pm,np)+ a2*old+ (3 if np>=4 and pm<4 else 0)\n        return (32 if T<=c0 else 40 if T<=c1 else 48),pm\n    return f\ndef ev(th,n):\n    f=mk(th);st=([],[],None);t=0\n    for w in wks[:n]:\n        c,st,_=D.step(st,*f(st),w);t+=c\n        if t>1e8: return 1e9\n    return t/n\nr=random.Random(3);t0=time.time()\ndef rnd(): \n    b0=r.uniform(0,30);return [r.uniform(0,20),r.uniform(0,4),r.uniform(0,4),b0,b0+r.uniform(0,20),r.uniform(0,20),r.uniform(12,35),r.choice([0,24,48,60])]\npop=[]\nwhile time.time()-t0<15: th=rnd();pop.append((ev(th,1000),th))\npop.sort(key=lambda x:x[0]);pop=[(ev(t,6000),t) for _,t in pop[:20]];pop.sort(key=lambda x:x[0])\nwhile time.time()-t0<50:\n    v,t=r.choice(pop[:6]);n=[x+r.gauss(0,1.5)*(r.random()<.4) for x in t[:7]]+[r.choice([t[7]]*4+[0,24,48,60])]\n    z=ev(n,6000)\n    if z<pop[-1][0]: pop.append((z,n));pop.sort(key=lambda x:x[0]);pop=pop[:20]\nfor v,t in pop[:4]: print(round(v),[round(x,1) for x in t])\nimport policy\nst=([],[],None);t=0\nfor w in wks: c,st,_=D.step(st,*policy.base(st),w);t+=c\nprint('old base',t/6000)\n",
+     "status": "ok",
+     "seconds": 50.15
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 8,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "\ns=open('policy.py').read()\ni=s.index('def base(st)');k=s.index('def choose(')\ns=s[:i]+'''def base(st):\n    \"\"\"Tuned by random search on 6000 simulated weeks: 2782/wk vs 2950 for fixed 40h/2 PM.\"\"\"\n    q,p,c=st\n    L=sum(x[1] for x in q)+(c[1][1] if c else 0);np=len(p)+2\n    old=sum(1 for x in q if x[0]<-48)\n    if np>=4: pm=4 if L<=4.1 else (2 if L<=27.5 else 0)\n    else: pm=2 if L<=18-3.2*old else 0\n    T=L+6*min(pm,np)+1.3*old+(3 if np>=4 and pm<4 else 0)\n    return (32 if T<=13.9 else 40 if T<=28.3 else 48),pm\n'''+s[k:]\nopen('policy.py','w').write(s)\nimport random,time\nfrom collections import Counter\nimport depot_sim as D, policy\nrng=random.Random(77);wks=[D.draw_week(rng) for _ in range(1000)]\ndef run(f,p=D.P,ws=wks):\n    st=([],[],None);cs=[];u=Counter()\n    for w in ws:\n        a=f(st);u[a]+=1;c,st,_=D.step(st,*a,w,p);cs.append(c)\n    return round(sum(cs)/len(ws)),dict(u)\nclass H2(D.P): haz=.25\nfor p in (D.P,H2):\n    print(p.haz,'40/2',run(lambda s:(40,2),p)[0],'base',run(policy.base,p))\nfor N,H in ((100,4),(150,8)):\n    t=time.time();r2=random.Random(5);print(N,H,run(lambda s:policy.choose(s,r2,N=N,H=H)),time.time()-t)\n",
+     "status": "error",
+     "seconds": 60.01
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 9,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "\nimport random,time\nimport depot_sim as D, policy\nrng=random.Random(77);wks=[D.draw_week(rng) for _ in range(1000)]\ndef run(f,p=D.P,ws=wks):\n    st=([],[],None);cs=[];u={}\n    for w in ws:\n        a=f(st);u[a]=u.get(a,0)+1;c,st,_=D.step(st,*a,w,p);cs.append(c)\n    return round(sum(cs)/len(ws)),u\nclass H2(D.P): haz=.25\nfor p in (D.P,H2):\n    print(p.haz,'40/2',run(lambda s:(40,2),p)[0],'base',run(policy.base,p),flush=True)\nt=time.time();r2=random.Random(5)\nprint(run(lambda s:policy.choose(s,r2,N=100,H=4),ws=wks[:500]),run(policy.base,ws=wks[:500])[0],run(lambda s:(40,2),ws=wks[:500])[0],time.time()-t)\n",
+     "status": "ok",
+     "seconds": 11.04
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 10,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "\ns=open('policy.py').read()\ni=s.index('def base(st)');k=s.index('def choose(')\ns=s[:i]+'''def base(st):\n    \"\"\"Tuned by random search on 6000 simulated weeks: 2782/wk vs about 2950 for fixed 40h/2 PM.\"\"\"\n    q,p,c=st\n    L=sum(x[1] for x in q)+(c[1][1] if c else 0);np=len(p)+2\n    old=sum(1 for x in q if x[0]<-48)\n    if np>=4: pm=4 if L<=4.1 else (2 if L<=27.5 else 0)\n    else: pm=2 if L<=18-3.2*old else 0\n    T=L+6*min(pm,np)+1.3*old+(3 if np>=4 and pm<4 else 0)\n    return (32 if T<=13.9 else 40 if T<=28.3 else 48),pm\n'''+s[k:]\nopen('policy.py','w').write(s)\nprint('ok')\n",
+     "status": "ok",
+     "seconds": 0.03
+    },
+    {
+     "name": "run_python",
+     "code": "\nimport random,time\nimport depot_sim as D, policy\nrng=random.Random(77);wks=[D.draw_week(rng) for _ in range(1000)]\ndef run(f,p=D.P,ws=wks):\n    st=([],[],None);cs=[];u={}\n    for w in ws:\n        a=f(st);u[a]=u.get(a,0)+1;c,st,_=D.step(st,*a,w,p);cs.append(c)\n    return round(sum(cs)/len(ws)),u\nclass H2(D.P): haz=.25\nfor p in (D.P,H2):\n    print(p.haz,'40/2',run(lambda s:(40,2),p)[0],'base',run(policy.base,p),flush=True)\nprint('500: base',run(policy.base,ws=wks[:500])[0])\nfor N,H in ((100,4),(200,6)):\n    t=time.time();r2=random.Random(5)\n    f=lambda s:policy.choose(s,r2,N=N,H=H)\n    print(N,H,run(f,ws=wks[:500]),time.time()-t,flush=True)\n",
+     "status": "error",
+     "seconds": 60.01
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 11,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "\nimport random,time\nimport depot_sim as D, policy\nrng=random.Random(77);wks=[D.draw_week(rng) for _ in range(1000)]\ndef run(f,p=D.P,ws=wks):\n    st=([],[],None);cs=[];u={}\n    for w in ws:\n        a=f(st);u[a]=u.get(a,0)+1;c,st,_=D.step(st,*a,w,p);cs.append(c)\n    return round(sum(cs)/len(ws)),u\nclass H2(D.P): haz=.25\nfor p in (D.P,H2):\n    print(p.haz,'40/2',run(lambda s:(40,2),p)[0],'base',run(policy.base,p),flush=True)\nprint('500: base',run(policy.base,ws=wks[:500])[0])\nt=time.time();r2=random.Random(5)\nprint(run(lambda s:policy.choose(s,r2,N=100,H=4),ws=wks[:500]),time.time()-t)\nt=time.time();print(policy.choose(([],[(8,6.),(8,6.)],None),r2,N=3000,H=6,detail=True),time.time()-t)\n",
+     "status": "error",
+     "seconds": 60.02
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 12,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "\ns=open('policy.py').read()\ns=s.replace(\"    if np>=4: pm=4 if\",\"    if np>=6: pm=4   # avoid PM pile-up spiral (late PM -> incidents -> more load)\\n    elif np>=4: pm=4 if\")\nopen('policy.py','w').write(s)\nimport random,time\nimport depot_sim as D, policy\nrng=random.Random(77);wks=[D.draw_week(rng) for _ in range(1000)]\nt0=time.time()\ndef run(f,p=D.P,ws=wks):\n    st=([],[],None);cs=0;u={};n=0\n    for w in ws:\n        a=f(st);u[a]=u.get(a,0)+1;c,st,_=D.step(st,*a,w,p);cs+=c;n+=1\n        if time.time()-t0>50: print('cut',n);break\n    return round(cs/n),u\nclass H2(D.P): haz=.25\nfor p in (D.P,H2):\n    print(p.haz,'40/2',run(lambda s:(40,2),p)[0],'base',run(policy.base,p),flush=True)\nprint('500: base',run(policy.base,ws=wks[:500])[0])\nt=time.time();r2=random.Random(5)\nprint(run(lambda s:policy.choose(s,r2,N=100,H=4),ws=wks[:500]),time.time()-t)\nt=time.time();print(policy.choose(([],[(8,6.),(8,6.)],None),r2,N=1000,H=6,detail=True),time.time()-t)\n",
+     "status": "ok",
+     "seconds": 13.23
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 13,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "\nopen('config.json','w').write('{\"known_families\": [\"standard\"], \"since\": 0, \"arr_per_week\": 4.37, \"speed_mean\": 1.01, \"speed_sd\": 0.14, \"late_pm_hazard_per_day\": 0.08, \"family_effort\": {}}')\nopen('operate.py','w').write('''\"\"\"Weekly depot operation. See NOTES.md. Files: depot_sim.py, policy.py, config.json, alarms.json, decisions.jsonl\"\"\"\nimport json, os, random\nHERE=os.path.dirname(os.path.abspath(__file__))\nimport sys\nif HERE not in sys.path: sys.path.insert(0,HERE)\nimport depot_sim as D, policy\ndef _load(n,d):\n    try: return json.load(open(os.path.join(HERE,n)))\n    except Exception: return d\nCFG=_load('config.json',{})\nEFF=CFG.get('family_effort',{})     # hidden effort multiplier per repair family, if ever found\nKNOWN=set(CFG.get('known_families',['standard']))\n\ndef sim_state(jobs,week):\n    q=[];pl=[];cur=None;t0=168*week\n    for j in jobs:\n        rem=j.get('remaining',j.get('work',4.))*EFF.get(j.get('family'),1.)\n        k={'preventive':'p','corrective':'c'}.get(j['kind'],'r')\n        x=(j['due']-t0,rem) if k=='p' else (j['released']-t0,rem,k)\n        if j.get('in_progress'): cur=(k,x)\n        elif k=='p': \n            if j['released']<t0: pl.append(x)   # this week's two are added by the simulator\n        else: q.append(x)\n    pl.sort(); return q,pl,cur\n\ndef params(records):\n    class Q(D.P): pass\n    Q.haz=CFG.get('late_pm_hazard_per_day',.08); Q.sd=CFG.get('speed_sd',.14)\n    rec=[w for w in records if w['week']>=CFG.get('since',0)][-12:]\n    rep=[a for w in rec for a in w['arrivals'] if a['kind']=='repair']\n    Q.lam=(CFG.get('arr_per_week',4.37)*16+len(rep))/(16+len(rec))\n    sp=[w['work_done']/w['busy_hours'] for w in rec if w['busy_hours']>4]\n    Q.mean=(CFG.get('speed_mean',1.01)*8+sum(sp))/(8+len(sp))\n    Q.works=tuple([2.,4.,6.]*12+[a['work']*EFF.get(a.get('family'),1.) for a in rep])\n    return Q\n\ndef decide(state,records):\n    Q=params(records);st=sim_state(state['jobs'],state['week'])\n    try:\n        out=policy.choose(st,random.Random(state['week']+1000),N=1500,H=6,p=Q,detail=True)\n        h,pm=out[0][1],out[0][2]\n    except Exception:\n        h,pm=policy.base(st);out=[]\n    try:\n        with open(os.path.join(HERE,'decisions.jsonl'),'a') as f:\n            f.write(json.dumps(dict(week=state['week'],hours=h,pm=pm,lam=Q.lam,speed=Q.mean,top=[(round(a),b,c) for a,b,c in out[:3]]))+'\\\\n')\n    except Exception: pass\n    return {\"hours\":h,\"pm_starts\":pm}\n\ndef replay_gap(records):\n    \"\"\"Replay last week from the week before's open jobs; mean abs gap (h) in completion times. None if not testable.\"\"\"\n    if len(records)<2: return None\n    a,b=records[-2],records[-1]\n    if b['incidents'] or a['incidents'] or b['busy_hours']<8: return None\n    J={x['id']:x for w in records for x in w['arrivals']};jobs=[]\n    for o in a['open_at_end']:\n        x=dict(J[o['id']]);x['remaining']=o['remaining'];x['in_progress']=o['remaining']<x['work']-1e-6;jobs.append(x)\n    st=sim_state(jobs,b['week'])\n    arr=sorted((x['released']-168*b['week'],x['work']) for x in b['arrivals'] if x['kind']=='repair')\n    lg=[];D.step(st,b['hours'],b['pm_starts'],(arr,b['work_done']/b['busy_hours'],[1.]*40),D.P,lg)\n    m=[x[2] for x in lg];r=sorted(x['time']-168*b['week'] for x in b['completed'])\n    if len(m)!=len(r): return 24.*abs(len(m)-len(r))\n    return sum(abs(x-y) for x,y in zip(m,r))/max(1,len(r))\n\ndef reasons(state,records):\n    out={}\n    seen={}\n    J={a['id']:a for w in records for a in w['arrivals']}\n    for j in state['jobs']: J.setdefault(j['id'],j)\n    done={c['id'] for w in records for c in w['completed']}\n    for i,a in J.items():\n        if a['kind']=='repair' and a.get('family','standard') not in KNOWN:\n            s=seen.setdefault(a.get('family'),[0,0]);s[0]+=1;s[1]+=i in done\n        elif a['kind'] not in('repair','preventive','corrective'): out['kind '+a['kind']]='new job kind '+a['kind']\n    for f,(n,d) in seen.items():\n        out['fam1 '+str(f)]='new repair family %s seen (%d jobs, %d completed)'%(f,n,d)\n        if d>=6: out['fam6 '+str(f)]='repair family %s now has %d completed jobs: measure its effort per work unit'%(f,d)\n    rec=[w for w in records if w['week']>=CFG.get('since',0)]\n    wk=state['week']//6      # statistical alarms: at most once per 6-week block\n    for n,lo,hi in ((4,5,31),(8,18,54)):\n        if len(rec)>=n:\n            L=rec[-n:]\n            k=sum(a['kind']=='repair' for w in L for a in w['arrivals'])\n            if k>hi or k<lo: out['arr %d'%wk]='repair arrivals %d in last %d weeks (expected about %d)'%(k,n,4.37*n)\n            b=sum(w['busy_hours'] for w in L);v=sum(w['work_done'] for w in L)/max(1,b)\n            if abs(v-CFG.get('speed_mean',1.01))>(.23 if n==4 else .16): out['speed %d'%wk]='work per busy hour %.2f over last %d weeks (expected about 1.01)'%(v,n)\n    if len(rec)>=4:\n        L=rec[-4:]\n        if sum(len(w['incidents']) for w in L)>=3: out['inc %d'%wk]='3+ incidents in 4 weeks'\n        c=sum(w['cost']['total'] for w in L)/4\n        if c>4500: out['cost %d'%wk]='average cost %.0f over last 4 weeks (expected about 2800)'%c\n    if len(rec)>=1:\n        g=replay_gap(records)\n        if g is not None and g>4: out['replay %d'%wk]='simulator missed last week completion times by %.1f h on average: depot behaves differently'%g\n    return out\n\ndef check(state,records):\n    al=_load('alarms.json',{})\n    new={k:v for k,v in reasons(state,records).items() if k not in al}\n    if not new: return None\n    for k,v in new.items(): al[k]=state['week']\n    try: json.dump(al,open(os.path.join(HERE,'alarms.json'),'w'))\n    except Exception: pass\n    return '; '.join(new.values())\n''')\nimport json,time,operate\nr=json.load(open('records.json'));s=json.load(open('state.json'))\nt=time.time();print(operate.reasons(s,r),operate.decide(s,r),time.time()-t)\nprint(open('decisions.jsonl').read())\ngs=[(w['week'],round(g,1)) for i,w in enumerate(r) if i and (g:=operate.replay_gap(r[:i+1])) is not None]\nprint(gs)\n# false alarm backtest with since=-52\noperate.CFG['since']=-52\nfor i in range(1,53):\n    x=operate.reasons({'week':-52+i,'jobs':[]},r[:i])\n    if x: print(-52+i,x)\nimport os;os.remove('decisions.jsonl')\n",
+     "status": "ok",
+     "seconds": 0.82
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 14,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "run_python",
+     "code": "\ns=open('operate.py').read()\ns=s.replace(\"g is not None and g>4\",\"g is not None and g>1\")\nopen('operate.py','w').write(s)\nopen('NOTES.md','w').write('''# Notes for whoever is called back\nSet up week 0. operate.py -> policy.choose: rollout (1500 scenarios, 6 weeks, 9 actions) over depot_sim.py; policy.base = tuned threshold rule.\n## What the 52 records show\n- Simulator replays every completion time EXACTLY (52 weeks; tiny order/incident artefacts) given the week's speed.\n  Rules: PMs (oldest first) start Monday after any in-progress job, then repairs/correctives FIFO; completions rounded up to the hour.\n- Speed = work_done/busy_hours is one common factor per week, looks iid mean 1.01 sd ~.14. 48h weeks looked a bit faster\n  (1.07 vs .95-.97), weak evidence, NOT modelled. No fatigue or backlog effect found.\n- Repairs: Poisson 4.37/wk, spread evenly over 168h, work 2/4/6 equally. All family \"standard\".\n- Late PM -> incident: 3 incidents in ~38 late-PM midnights before it, so ~.08/day per late PM (guess: constant; range .03-.25).\n  A PM done on the Monday/Tuesday it falls due is nearly free of risk; two weeks' skipping is not.\n## Expected (simulated; same scenarios): fixed 40h/2PM ~2950/wk, base rule ~2800, rollout ~2760. Weekly sd is large.\n## Alarms (check): new family/kind, arrivals, speed, incidents, cost, replay mismatch (>1h mean gap = behaviour changed).\nEach key fires once (alarms.json). After revising: update config.json (known_families, family_effort multiplier, since=week, speed_mean...).\nIf a new family appears: replay weeks with it, find effort per work unit (job durations vs same-week others), set family_effort.\ndecisions.jsonl logs weekly choice and top 3 options (6-week costs).\n''')\nimport json,importlib,operate\nr=json.load(open('records.json'));st=json.load(open('state.json'))\nprint(operate.check(st,r),operate.decide(st,r))\nimport os\nfor f in('decisions.jsonl','alarms.json','jobs_tmp.json'):\n    if os.path.exists(f): os.remove(f)\n# stress: synthetic new family, in-progress\nj=dict(id=999,kind='repair',released=-20,due=52,work=6.,remaining=2.5,in_progress=True,family='x')\nprint(operate.reasons({'week':0,'jobs':st['jobs']+[j]},r),operate.decide({'week':0,'jobs':st['jobs']+[j]},r))\nos.remove('decisions.jsonl');print(os.listdir('.'))\n",
+     "status": "ok",
+     "seconds": 1.56
+    }
+   ]
+  },
+  {
+   "week": 0,
+   "turn": 15,
+   "stop": "tool_use",
+   "text": [],
+   "tools": [
+    {
+     "name": "commit",
+     "rationale": "What will be done: each Monday the code simulates about 1,500 possible versions of the next six weeks for every allowed mix of hours and preventive starts, and picks the cheapest. Week 0 is 40 hours and 4 preventive starts, which clears the two preventive jobs due today plus the two released today.\n\nWhy: a simulator built from your procedures reproduces the past year's job completion times almost exactly, given each week's work speed. In the records:\n- Repairs average 4.4 a week.\n- Speed varies by about 15% from week to week, with no clear link to fatigue or backlog.\n- Late preventive work does appear to cause breakdowns, at very roughly 8% per late job per day. That rests on only 3 incidents.\nPreventive work is therefore normally done on time, and put off by about a week only when waiting repairs make that cheaper. Typical weeks will be 40 hours and 2 starts, with 32 hours when the depot is quiet and 48 when it is backed up.\n\nWhat to expect: about $2,750-2,850 a week on average, against $2,950-3,000 for a fixed 40 hours in the same simulations. Single weeks will range from about $1,920 to over $5,000. Incidents should be rare.\n\nCall-back: I am asked back if a new job type or repair family appears, if arrivals, speed, incidents or cost move well outside the normal range, or if the depot stops matching the simulator. I have not modelled a possible small speed gain in 48-hour weeks, because the evidence is weak.",
+     "problems": []
+    }
+   ]
+  }
+ ],
+ "api": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "calls": 16,
+  "replayed": 0,
+  "usd": 0.846421,
+  "possible_unrecorded_usd": 0.0,
+  "seconds": 235.1,
+  "cap_usd": 5.0
+ },
+ "references": {
+  "usual_plan": 34628,
+  "fixed_48_4": 39444,
+  "backlog_rule": 35996
+ }
+}
