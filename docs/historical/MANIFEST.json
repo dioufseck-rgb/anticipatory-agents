@@ -1,0 +1,17 @@
+{
+  "source": "Saved Library exports; original implementation archives unavailable",
+  "files": {
+    "docs/historical/DEPOT2_FOLLOWUP_REVIEW_REPORT.pdf": {
+      "bytes": 108615,
+      "sha256": "c9663af9c5e7db06c083f160cbd85dbede08819dc13f8a2ca1af29d3d994ab95"
+    },
+    "docs/historical/DEPOT2_LIVE_PROTOCOL_DRAFT.pdf": {
+      "bytes": 102784,
+      "sha256": "3b5835b72c63b6fd7098844e19d9b4345c5be2bc5bb4a27ec4e34cbd49e4b2b5"
+    },
+    "docs/historical/DEPOT2_REVIEW_REPORT.md": {
+      "bytes": 17775,
+      "sha256": "be862da0230abddd0975a562bd4d2792cc67fe97fa0670c4107fb15e1355faba"
+    }
+  }
+}
