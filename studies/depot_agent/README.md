@@ -12,6 +12,8 @@ problem and never mentions simulation or models.
 | `native_depot.py` | The rebuilt native Depot-2 world, as the agents see it |
 | `direct.py` | The LLM decides every Monday, with no code tool |
 | `evaluate.py` | Runs saved agent code over many futures, free |
+| `informed.py` | Evaluator-only planner that is told the true law; works at any price |
+| `retest_plan.py`, `save_retest.sh` | Free re-test on GitHub |
 | `reference_agent.py` | Scripted agent for tests and conventional repair. Not an LLM. |
 | `references.py` | Evaluator-only comparison policies |
 
@@ -46,6 +48,7 @@ failure law also has no effect on any plan that keeps preventive work current.
 change. In an exploratory scan (8 streams), a planner given the true law saved about
 8% on average against fixed 48/4 and about 10% without a change. The conventional
 controllers have the original prices built in, so they are not run at this price.
+`informed.py` is that planner; it is included in every comparison.
 
 ## Offline check
 
@@ -57,6 +60,19 @@ python -m studies.depot_agent.evaluate runs/depot/s1/result.json --out runs/depo
 
 `evaluate.py` runs an agent's saved code over new futures in the isolated worker,
 without LLM calls. The direct agent has no saved code, so it cannot be re-tested free.
+
+### Free re-test on GitHub
+
+Change `experiments/depot_agent_retest.json` on the `depot-agent` branch. Each job runs
+one saved version of an agent's code on new futures, with no secrets and no LLM calls.
+Results are committed to `results/depot-agent/<run id>/retest-<id>/`. Summarize with
+`python -m studies.depot_agent.evaluate --summarize <that folder>`.
+
+An agent may limit its weekly computation by the clock, so its decisions can depend on
+the machine. Compare versions only when they ran on the same kind of runner.
+
+The informed planner is a reference, not a ceiling. On a single future its two-year cost
+moved by about 4% when only its own forecast seeds changed, so judge on many futures.
 
 ## Live run
 

@@ -1,0 +1,76 @@
+name: Depot agent free re-test
+# Runs saved agent code over new futures in the isolated worker.
+# No secrets are passed to any step, and nothing here calls an LLM.
+on:
+  push:
+    branches: ['depot-agent']
+    paths: ['experiments/depot_agent_retest.json']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      run: ${{ steps.plan.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          python3 studies/depot_agent/retest_plan.py >> "$GITHUB_OUTPUT"
+          python3 -c "import json; print('run=' + json.load(open('experiments/depot_agent_retest.json'))['run'])" >> "$GITHUB_OUTPUT"
+  test:
+    needs: plan
+    if: needs.plan.outputs.jobs != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    env:
+      RUN: ${{ matrix.run }}
+      VERSION: ${{ matrix.version }}
+      CONDITION: ${{ matrix.condition }}
+      FUTURES: ${{ matrix.futures }}
+      PROCESSES: ${{ matrix.processes }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the isolated worker
+        run: |
+          sudo add-apt-repository -y ppa:deadsnakes/ppa
+          sudo apt-get install -y -q bubblewrap libseccomp2 python3.13 python3.13-venv
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          /usr/bin/python3.13 -m venv /tmp/depot && /tmp/depot/bin/pip -q install -r requirements-depot-agent.txt
+      - name: Run saved code
+        run: |
+          /tmp/depot/bin/python -u -m studies.depot_agent.evaluate "results/depot-agent/$RUN/result.json" \
+            --version "$VERSION" --conditions "$CONDITION" --futures "$FUTURES" --processes "$PROCESSES" \
+            --out "retest/v$VERSION-$CONDITION-$FUTURES.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retest-${{ github.run_id }}-v${{ matrix.version }}-${{ matrix.condition }}-${{ matrix.futures }}
+          path: retest/
+          retention-days: 30
+  save:
+    # Separate job: the ones that run agent code never have write access.
+    needs: [plan, test]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.jobs != '0'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: depot-agent
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: retest-${{ github.run_id }}-*
+          merge-multiple: true
+          path: /tmp/retest
+      - env:
+          RUN: ${{ needs.plan.outputs.run }}
+        run: |
+          mkdir -p /tmp/retest
+          bash studies/depot_agent/save_retest.sh /tmp/retest "$RUN" ${{ github.run_id }}

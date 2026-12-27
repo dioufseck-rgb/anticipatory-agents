@@ -1,0 +1,8 @@
+{
+  "run": "52130824716",
+  "versions": [0, 1, 2],
+  "conditions": ["no_change", "workload", "capacity", "failure", "new_type"],
+  "first_future": 101,
+  "futures": 8,
+  "per_job": 2
+}

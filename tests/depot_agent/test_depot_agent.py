@@ -8,12 +8,13 @@ import unittest
 
 from studies.depot2_confirmatory import design
 from studies.depot2_rebuild import independent, world as native
-from studies.depot_agent import references
+from studies.depot_agent import references, retest_plan
 from studies.depot_agent.native_depot import CONDITIONS, HISTORY_SEEDS, LIVE_SEEDS, Depot
 from studies.depot_agent import direct
 from studies.depot_agent.episode import Folder, Settings, problems, run_episode
 from studies.depot_agent.evidence import CONSTITUTION, TOOLS, brief, system_prompt
-from studies.depot_agent.evaluate import one
+from studies.depot_agent.evaluate import one, summarize
+from studies.depot_agent.informed import FORECAST_SEEDS, InformedPlanner
 from studies.depot_agent.launch import FILE, arguments
 from studies.depot_agent.llm import BudgetExceeded, ProviderError, live_client
 from studies.depot_agent.reference_agent import ScriptedClient
@@ -79,8 +80,8 @@ class WorldTests(unittest.TestCase):
 
     def test_conventional_controllers_run_only_at_original_prices(self):
         found = references.compare(condition='capacity', seed=2, weeks=12)
-        self.assertEqual(set(found), {'usual_plan', 'fixed_48_4', 'model_rule', 'planner'})
-        self.assertEqual(set(references.policies('higher_labor')), {'usual_plan', 'fixed_48_4'})
+        self.assertEqual(set(found), {'usual_plan', 'fixed_48_4', 'informed_planner', 'model_rule', 'planner'})
+        self.assertEqual(set(references.policies('higher_labor', 'capacity')), {'usual_plan', 'fixed_48_4', 'informed_planner'})
 
 
 class EvidenceTests(unittest.TestCase):
@@ -148,12 +149,43 @@ class EpisodeTests(unittest.TestCase):
             self.assertTrue(problems(bad))
 
 
+class InformedPlannerTests(unittest.TestCase):
+    def test_price_changes_its_choices_and_forecast_seeds_are_its_own(self):
+        def plan(prices):
+            depot = Depot(prices); state, _ = depot.history(2); chooser, out = InformedPlanner('no_change'), []
+            for _ in range(8):
+                out.append(chooser(depot, state)); depot.live(state, out[-1], 'no_change', 3)
+            return out
+        cheap, dear = plan('original'), plan('higher_labor')
+        self.assertEqual(cheap, plan('original'))
+        self.assertGreater(sum(a['hours'] for a in cheap), sum(a['hours'] for a in dear))
+        self.assertGreater(FORECAST_SEEDS, LIVE_SEEDS + 50_000)
+
+
+class RetestPlanTests(unittest.TestCase):
+    def test_jobs_cover_the_request_and_bad_requests_are_refused(self):
+        self.assertEqual(retest_plan.CONDITIONS, CONDITIONS)
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d) / 'results/depot-agent/123'; folder.mkdir(parents=True)
+            (folder / 'result.json').write_text(json.dumps(dict(versions=[{}, {}])))
+            good = dict(run='123', versions=[0, 1], conditions=['capacity', 'no_change'], first_future=101, futures=5, per_job=2)
+            found = retest_plan.jobs(good, Path(d))
+            self.assertEqual(len(found), 12)
+            self.assertEqual([j['futures'] for j in found[:3]], ['101-102', '103-104', '105-105'])
+            for bad in (dict(run='12;3'), dict(run='../x'), dict(versions=[2]), dict(conditions=['other']), dict(first_future=1),
+                        dict(per_job=9), dict(futures=500, per_job=1), dict(versions=[]), dict(extra=1)):
+                with self.assertRaises((ValueError, OSError)):
+                    retest_plan.jobs({**good, **bad}, Path(d))
+
+
 class SavedCodeTests(unittest.TestCase):
     def test_saved_code_runs_without_a_model_and_ignores_call_backs(self):
         alarm = GOOD.replace('return None', "return 'look'")
-        row = one(({'operate.py': alarm}, 1, 'higher_labor', 'workload', 101, 5))
-        self.assertEqual((row['weeks'], row['fallback_weeks'], row['alerts'], row['status']), (5, 0, 5, 'completed'))
+        row = one(({'operate.py': alarm}, 1, 'higher_labor', 'workload', 101, 5, 0))
+        self.assertEqual((row['weeks'], row['fallback_weeks'], len(row['alerts']), row['status']), (5, 0, 5, 'completed'))
         self.assertAlmostEqual(row['cost'], row['references']['fixed_48_4'], delta=1)
+        line = summarize([row])['version 0, workload']
+        self.assertEqual((line['futures'], line['compared'], line['agent_cheaper_than_usual_plan']), (1, 1, int(row['cost'] < row['references']['usual_plan'])))
 
 
 class DirectTests(unittest.TestCase):
