@@ -6,32 +6,57 @@ problem and never mentions simulation or models.
 
 | File | Role |
 |---|---|
-| `evidence.py` | Manager's brief, tools and the two arms. They differ only by the modeling section of the constitution. |
+| `evidence.py` | Manager's brief, tools and two of the arms. They differ only by the modeling section of the constitution. |
 | `episode.py` | Takeover, weekly operation, call-backs, versions of the agent's files |
 | `llm.py` | Claude and GPT clients: spending cap, journal, resume |
-| `standin_depot.py` | **Stand-in world.** Replace with the native Depot-2 world. |
+| `native_depot.py` | The rebuilt native Depot-2 world, as the agents see it |
+| `direct.py` | The LLM decides every Monday, with no code tool |
+| `evaluate.py` | Runs saved agent code over many futures, free |
 | `reference_agent.py` | Scripted agent for tests and conventional repair. Not an LLM. |
 | `references.py` | Evaluator-only comparison policies |
 
 Each call-back starts a fresh conversation. Only the files the agent kept carry
 its understanding forward, so model reuse and repair are visible in those files.
 
+## The world
+
+The depot is the rebuilt native Depot-2 in `studies/depot2_rebuild`, imported
+unchanged. `native_depot.py` only translates it: it hides evaluator state, renames
+records, makes the takeover week 0 after 52 past weeks, and prices labor. Hidden
+changes start 48 weeks after the takeover, as in the confirmatory study. Its seed
+pools are new. `seed` fixes the past the agent studies and `future` what follows.
+
+Conventional comparisons are the confirmed model-tuned rule and rollout planner from
+`studies/depot2_confirmatory`, fitted to the same 52 weeks. Unlike the agents, they
+receive the depot's structure and the `pm_exposure` statistic.
+
+### Room for improvement
+
+At the original prices, always choosing 48 hours and 4 starts is close to the best
+plan. A rollout planner **given the true law, including the change**, saves only:
+
+| | No change | More work | Lower productivity | Failure law | New job type |
+|---|---:|---:|---:|---:|---:|
+| Saving against fixed 48/4 | 4.0% | 2.8% | 2.9% | 2.1% | 2.4% |
+
+(8 streams per condition; 128 futures, 8 weeks, preventive safeguard on.) The changed
+failure law also has no effect on any plan that keeps preventive work current.
+
+`--prices higher_labor` doubles both hourly rates ($120 and $180). The physics do not
+change. In an exploratory scan (8 streams), a planner given the true law saved about
+8% on average against fixed 48/4 and about 10% without a change. The conventional
+controllers have the original prices built in, so they are not run at this price.
+
 ## Offline check
 
-The scripted agent fits a model to the packet, tunes a backlog rule inside it, and
-refits after its check raises an alert. Mean 104-week cost, 12 streams (seeds 9000-9011):
+```bash
+python -m pip install -r requirements-depot-agent.txt
+python -m studies.depot_agent.run --scripted --condition capacity --out runs/depot/s1
+python -m studies.depot_agent.evaluate runs/depot/s1/result.json --out runs/depot/s1-test.json
+```
 
-| Hidden change | Repaired | Never repaired | Rule tuned on real trials | Always 48 h |
-|---|---:|---:|---:|---:|
-| None | $308,548 | $305,825 | $303,316 | $336,512 |
-| More work | $378,903 | $401,212 | $393,418 | $378,004 |
-| Lower productivity | $476,374 | $540,187 | $528,090 | $473,812 |
-| New job family | $445,286 | $461,848 | $457,354 | $443,351 |
-
-Repair pays after every change. **Always booking 48 hours does as well after a
-change** and costs 9% more without one. The stand-in world therefore has little
-room above generous staffing once a change has happened. These are engineering
-results for a world with guessed parameters.
+`evaluate.py` runs an agent's saved code over new futures in the isolated worker,
+without LLM calls. The direct agent has no saved code, so it cannot be re-tested free.
 
 ## Live run
 
@@ -41,7 +66,7 @@ a command, a file here or a chat.
 
 ```bash
 read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
-python -m studies.depot_agent.run --live --arm constitution --condition none \
+python -m studies.depot_agent.run --live --arm constitution --condition no_change \
     --weeks 12 --cap-usd 5 --out runs/depot/live-1
 ```
 
@@ -63,5 +88,5 @@ transcript are committed to `results/depot-agent/<run id>/`.
 notes, and no code tool (`direct.py`). It is the baseline for how such an agent would
 usually be built. If the cap is reached the run stops and reports the weeks completed.
 
-Not covered: the world clock does not run while the agent thinks, and the live
-clients have been tested only against a local imitation of each API.
+Not covered: the world clock does not run while the agent thinks, and the GPT client
+has been tested only against a local imitation of its API.

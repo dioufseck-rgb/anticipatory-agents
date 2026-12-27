@@ -6,6 +6,8 @@ It serves as an end-to-end test and as the conventional repair comparator.
 """
 import json
 
+from .native_depot import Depot
+
 MODEL = r'''
 import json, math, random
 SEASON_N = 4
@@ -40,8 +42,8 @@ def futures(P, week, horizon, n, seed):
         r = random.Random(seed * 1000 + k); weeks = []
         for w in range(week, week + horizon):
             s = w * 168
-            js = [[s + 8, s + 176, 1, 6.] for _ in range(2)] + [
-                [t, t + 72, 0, r.choice(P['works'])] for t in (s + 168 * r.random() for _ in range(poisson(r, P['arrivals'][w % 4])))]
+            js = [[s, s + 120, 1, 6.] for _ in range(2)] + [
+                [t, t + 24, 0, r.choice(P['works'])] for t in (s + 168 * r.random() for _ in range(poisson(r, P['arrivals'][w % 4])))]
             weeks.append((sorted(js), max(.3, r.gauss(P['productivity'], P['sd'])), [r.random() for _ in range(40)]))
         out.append(weeks)
     return out
@@ -50,15 +52,15 @@ def simulate(P, jobs, week, future, rule):
     for i, (arr, prod, u) in enumerate(future):
         s = (week + i) * 168; load = sum(j[3] for j in q)
         h = 48 if load > rule[1] else 40 if load > rule[0] else 32
-        cost += 60 * min(h, 40) + 90 * max(0, h - 40); quota = 4; k = 0; arr = [list(a) for a in arr]
+        cost += REGULAR * min(h, 40) + 1.5 * REGULAR * max(0, h - 40); quota = 4; k = 0; arr = [list(a) for a in arr]
         for d in range(7):
             now = s + 24 * d
             if d % 7 == 0:
                 for n, j in enumerate([x for x in q if x[2] == 1 and x[1] < now]):
                     if u[n % 40] < P['incident_per_late_week'] * min(1, (now - j[1]) / 168):
-                        cost += 200; q.append([now, now + 48, 2, 4.])
+                        cost += 200; q.append([now + 12, now + 24, 2, 4.])
             if d >= h // 8: continue
-            t, stop = now + 8., now + 16.
+            t, stop = now, now + 8.
             while t < stop - 1e-9:
                 while k < len(arr) and arr[k][0] <= t: q.append(arr[k]); k += 1
                 if active is None:
@@ -75,7 +77,7 @@ def simulate(P, jobs, week, future, rule):
                     q = [j for j in q if j is not active]; active = None
         q += arr[k:]
     end = (week + len(future)) * 168
-    return cost + sum((8, .1, 12)[j[2]] * max(0, end - j[1]) + 60 * j[3] for j in q)
+    return cost + sum((8, .1, 12)[j[2]] * max(0, end - j[1]) + REGULAR * j[3] for j in q)
 def tune(P, state, n=24, horizon=16):
     kinds = dict(repair=0, preventive=1, corrective=2)
     jobs = [[j['released'], j['due'], kinds[j['kind']], j['remaining']] for j in state['jobs']]
@@ -119,15 +121,16 @@ print(rule, round(forecast), {k: v for k, v in P.items() if k != 'works'})
 
 class ScriptedClient:
     """Same interface as ClaudeClient. repair=False never asks to be called back."""
-    def __init__(self, repair=True):
+    def __init__(self, repair=True, prices='original'):
         self.repair, self.calls = repair, 0
+        self.model = MODEL.replace('REGULAR', str(Depot(prices).regular))
 
     def complete(self, system, messages, tools):
         self.calls += 1
         turn = sum(m['role'] == 'assistant' for m in messages)
         first = 'taking over today' in messages[0]['content']
         operate = OPERATE if self.repair else OPERATE.split('def check')[0] + 'def check(state, records):\n    return None\n'
-        write = f"open('model.py','w').write({MODEL!r})\nopen('operate.py','w').write({operate!r})\n" if first else ''
+        write = f"open('model.py','w').write({self.model!r})\nopen('operate.py','w').write({operate!r})\n" if first else ''
         # Six recent weeks after an alert: short enough to exclude most old data.
         code = write + FIT.replace('RECENT', 'None' if first else '6')
         name, given = ('run_python', dict(code=code)) if turn == 0 else ('commit', dict(rationale='scripted test'))

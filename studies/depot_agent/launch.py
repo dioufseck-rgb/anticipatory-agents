@@ -8,7 +8,7 @@ from .llm import MODELS
 from .run import main
 
 FILE = Path(__file__).resolve().parents[2] / 'experiments/depot_agent_launch.json'
-FIELDS = {'approved', 'model', 'effort', 'arm', 'condition', 'seed', 'weeks', 'cap_usd'}
+FIELDS = {'approved', 'model', 'effort', 'arm', 'condition', 'prices', 'seed', 'future', 'weeks', 'cap_usd'}
 HIGHEST_CAP = 25.
 
 

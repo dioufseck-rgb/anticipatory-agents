@@ -2,9 +2,11 @@
   "approved": false,
   "model": "claude-opus-5-6",
   "effort": "high",
-  "arm": "direct",
-  "condition": "capacity",
+  "arm": "constitution",
+  "condition": "no_change",
+  "prices": "original",
   "seed": 1,
-  "weeks": 104,
-  "cap_usd": 10
+  "future": 1,
+  "weeks": 12,
+  "cap_usd": 5
 }

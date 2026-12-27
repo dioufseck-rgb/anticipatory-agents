@@ -8,9 +8,9 @@ import json
 from dataclasses import dataclass
 
 from studies.depot0.sandbox import CodeSession, Limits
-from . import standin_depot as world
+from .native_depot import CURRENT_PLAN, Depot, Overloaded, valid_action
 from .llm import BudgetExceeded
-from .evidence import BRIEF, TOOLS, system_prompt
+from .evidence import TOOLS, brief, system_prompt
 
 WORK = Limits(cpu_seconds=60, wall_seconds=90., memory_bytes=1024 ** 3, max_file_bytes=1_500_000,
               max_artifact_bytes=4_000_000, max_output_bytes=16_000_000, work_bytes=64 * 1024 ** 2,
@@ -68,18 +68,18 @@ class Folder:
 
 def problems(out):
     found = [out[k] for k in ('check_error', 'decide_error') if k in out]
-    if 'decide_error' not in out and not world.valid_action(out.get('decide')):
+    if 'decide_error' not in out and not valid_action(out.get('decide')):
         found.append('decide returned something not allowed: ' + json.dumps(out.get('decide'))[:200])
     if 'check_error' not in out and not (out.get('check') is None or isinstance(out['check'], str)):
         found.append('check must return None or text')
     return found
 
 
-def converse(client, arm, folder, state, records, reason, turns, limit, log):
+def converse(client, arm, folder, depot, state, records, reason, turns, limit, log):
     """Run one conversation. Returns True once a working operate.py is committed."""
     trial = Folder(); trial.files = dict(folder.files)
     names = sorted(trial.files)
-    opening = BRIEF + f'\n## Now\nIt is Monday of week {state["week"]}. {reason}\n' + \
+    opening = brief(depot) + f'\n## Now\nIt is Monday of week {state["week"]}. {reason}\n' + \
         ('Your files: ' + ', '.join(names) if names else 'Your folder has no files of your own yet.')
     messages = [dict(role='user', content=opening)]
     for turn in range(turns):
@@ -135,16 +135,22 @@ def converse(client, arm, folder, state, records, reason, turns, limit, log):
     return False
 
 
-def run_episode(client, arm, *, condition, seed, settings=Settings(), progress=None):
-    """Operate the depot. Scores and the hidden condition never reach the agent."""
-    state, records = world.history(seed)
+def run_episode(client, arm, *, condition, seed, future=None, prices='original', settings=Settings(), files=None, progress=None):
+    """Operate the depot. Scores and the hidden condition never reach the agent.
+
+    `seed` fixes the past the agent studied, `future` what happens next.
+    `files` starts from code saved in an earlier run and skips the takeover.
+    """
+    depot, future = Depot(prices), seed if future is None else future
+    state, records = depot.history(seed)
     folder, log, weeks, callbacks, versions = Folder(), [], [], [], []
+    folder.files = dict(files or {})
     status, budget_open, last_call = 'completed', True, -10 ** 6
 
     def call(reason, turns):
         nonlocal budget_open
         try:
-            ok = converse(client, arm, folder, world.public_state(state), records, reason, turns,
+            ok = converse(client, arm, folder, depot, depot.public_state(state), records, reason, turns,
                           settings.max_tool_chars, log)
         except BudgetExceeded as exc:
             budget_open, ok = False, False
@@ -153,25 +159,30 @@ def run_episode(client, arm, *, condition, seed, settings=Settings(), progress=N
             versions.append(dict(week=state['week'], files=dict(folder.files)))
         return ok
 
-    if not call('You are taking over today.', settings.takeover_turns):
+    if files is None and not call('You are taking over today.', settings.takeover_turns):
         status = 'takeover_failed'
     for week in range(settings.weeks):
-        out, used, source = {}, dict(world.CURRENT_PLAN), 'fallback'
+        out, used, source = {}, dict(CURRENT_PLAN), 'fallback'
         if 'operate.py' in folder.files:
-            out = folder.weekly(world.public_state(state), records)
+            out = folder.weekly(depot.public_state(state), records)
             found = problems(out)
             reason = ('Your weekly code failed: ' + '; '.join(found)) if found else \
                 ('Your check called you back: ' + out['check'][:2000]) if out.get('check') else None
             if reason and budget_open and len(callbacks) < settings.max_callbacks and week - last_call >= settings.callback_gap:
                 ok = call(reason, settings.callback_turns)
                 callbacks.append(dict(week=week, reason=reason, committed=ok)); last_call = week
-                out = folder.weekly(world.public_state(state), records)
+                out = folder.weekly(depot.public_state(state), records)
                 found = problems(out)
             elif reason:
                 callbacks.append(dict(week=week, reason=reason, committed=None))
-            if 'decide_error' not in out and world.valid_action(out.get('decide')):
+            if 'decide_error' not in out and valid_action(out.get('decide')):
                 used, source = out['decide'], 'agent'
-        record = world.step(state, used, world.law_at(condition, week), (seed, 'live'))
+        try:
+            record = depot.live(state, used, condition, future)
+        except Overloaded as exc:
+            status = 'overloaded'
+            log.append(dict(week=week, overloaded=str(exc)))
+            break
         records.append(record)
         weeks.append(dict(week=week, source=source, hours=used['hours'], pm_starts=used['pm_starts'],
                           cost=record['cost']['total']))
@@ -179,8 +190,8 @@ def run_episode(client, arm, *, condition, seed, settings=Settings(), progress=N
             progress(week, weeks, callbacks)
     if status == 'completed' and not budget_open:
         status = 'budget_reached'
-    return dict(arm=arm, condition=condition, seed=seed, status=status, weeks=weeks,
+    return dict(arm=arm, condition=condition, seed=seed, future=future, prices=prices, status=status, weeks=weeks,
                 total_cost=round(sum(w['cost'] for w in weeks), 2),
-                open_work_at_end=round(sum(j['remaining'] for j in state['jobs']), 2),
+                open_work_at_end=round(sum(j['remaining'] for j in state['native']['jobs']), 2),
                 fallback_weeks=sum(w['source'] == 'fallback' for w in weeks),
                 callbacks=callbacks, versions=versions, log=log, api=client.accounting())

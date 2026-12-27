@@ -1,7 +1,9 @@
 """What the agent is given: a manager's brief and operating records."""
-from .standin_depot import COSTS, CURRENT_PLAN, HOURS, PM_STARTS
+from .native_depot import CURRENT_PLAN, HOURS, PM_STARTS
 
-BRIEF = f"""# Running the maintenance depot
+
+def brief(depot):
+    return f"""# Running the maintenance depot
 
 You are taking over weekly planning at a maintenance depot. Nobody has written
 down how it behaves under pressure. You have its procedures, its costs and the
@@ -16,30 +18,34 @@ You will run the depot for the coming weeks. Keep total cost low over the
 whole period, including the consequences of work left waiting.
 
 ## What things cost
-- Booked hours: ${COSTS['regular_hour']} each up to 40 a week, ${COSTS['overtime_hour']} each above 40. Paid whether used or not.
-- Repairs past their due time: ${COSTS['late_repair_per_hour']} per job per clock hour until finished.
-- Corrective jobs past their due time: ${COSTS['late_corrective_per_hour']} per job per clock hour.
-- Preventive jobs past their due time: ${COSTS['late_preventive_per_hour']} per job per clock hour.
-- Each incident that creates a corrective job: ${COSTS['corrective_incident']}.
+- Booked hours: ${depot.regular} each up to 40 a week, ${depot.overtime} each above 40. Paid whether used or not.
+- Repairs past their due time: $8 per job per clock hour until finished.
+- Corrective jobs past their due time: $12 per job per clock hour.
+- Preventive jobs past their due time: $0.10 per job per clock hour.
+- Each incident that creates a corrective job: $200.
 
 ## Procedures
-- One technician works at a time, eight hours a day from Monday. 32, 40 and 48
-  hours mean four, five and six working days.
+- One technician works at a time, for the first eight hours of each working day.
+  32, 40 and 48 hours mean four, five and six working days, starting Monday.
 - A started job is finished before another begins, even across days and weeks.
-- Permitted preventive starts go first. Otherwise repairs and corrective jobs
-  are taken in order of arrival.
-- Two preventive jobs are released every Monday morning, due a week later.
-- Repairs are due 72 hours after they arrive. Corrective jobs are due after 48.
+- Permitted preventive starts go first, oldest first. Otherwise repairs and
+  corrective jobs are taken in order of arrival. A job already in progress does
+  not use up a start.
+- Two preventive jobs are released every Monday at the start of the week, due 120
+  hours later.
+- Repairs are due 24 hours after they arrive. Corrective jobs are due after 12.
 - Work not finished stays open.
 - Staff say that late preventive work leads to breakdowns. Nobody has measured it.
 - The usual plan is {CURRENT_PLAN['hours']} hours and {CURRENT_PLAN['pm_starts']} preventive starts.
 
 ## Files
-All times are hours; week n starts at hour 168*n. Weeks before you took over
-are negative.
+All times are hours; week n starts at hour 168*n, Monday at midnight. Weeks before
+you took over are negative.
 - `records.json`: one entry per completed week, oldest first, with fields week,
   hours, pm_starts, arrivals, completed, incidents, busy_hours, work_done,
-  open_at_end and cost. `work` is measured in standard work units.
+  open_at_end and cost. `work` is measured in standard work units. `family` is
+  the depot's own label for a kind of repair. `source` is the preventive job
+  behind an incident.
 - `state.json`: the current week and open jobs, with work remaining.
 """
 
