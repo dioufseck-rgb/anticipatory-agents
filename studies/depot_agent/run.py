@@ -19,6 +19,7 @@ import subprocess
 from studies.depot0.sandbox import preflight
 from . import references as ref, standin_depot as world
 from .llm import MODELS, live_client
+from .direct import run_direct
 from .episode import Settings, run_episode
 from .evidence import ARMS
 from .reference_agent import ScriptedClient
@@ -35,7 +36,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     kind = p.add_mutually_exclusive_group(required=True)
     kind.add_argument('--live', action='store_true'); kind.add_argument('--scripted', action='store_true')
-    p.add_argument('--arm', choices=ARMS, default='constitution')
+    p.add_argument('--arm', choices=(*ARMS, 'direct'), default='constitution')
     p.add_argument('--condition', choices=tuple(world.CONDITIONS), default='none')
     p.add_argument('--seed', type=int, default=1); p.add_argument('--weeks', type=int, default=104)
     p.add_argument('--model', choices=tuple(MODELS), default='claude-opus-5-6')
@@ -45,6 +46,8 @@ def main(argv=None):
     a = p.parse_args(argv)
     if a.live and not (a.cap_usd and a.cap_usd > 0):
         p.error('--live needs --cap-usd')
+    if a.scripted and a.arm == 'direct':
+        p.error('the direct agent has no scripted version')
     if not preflight()['passed']:
         raise SystemExit('The isolated worker is not available here (needs Linux, bubblewrap, /usr/bin/python3.13).')
     manifest = dict(live=a.live, arm=a.arm, condition=a.condition, seed=a.seed, weeks=a.weeks,
@@ -67,8 +70,11 @@ def main(argv=None):
         if (week + 1) % 13 == 0:
             print(f"week {week + 1}: ${sum(w['cost'] for w in weeks):,.0f}, call-backs {len(callbacks)}, "
                   f"API ${client.accounting()['usd']:.2f}", flush=True)
-    result = run_episode(client, a.arm, condition=a.condition, seed=a.seed, settings=Settings(weeks=a.weeks), progress=progress)
-    result['references'] = {k: round(ref.operate(f, condition=a.condition, seed=a.seed, weeks=a.weeks)) for k, f in dict(
+    if a.arm == 'direct':
+        result = run_direct(client, condition=a.condition, seed=a.seed, weeks=a.weeks, progress=progress)
+    else:
+        result = run_episode(client, a.arm, condition=a.condition, seed=a.seed, settings=Settings(weeks=a.weeks), progress=progress)
+    result['references'] = {k: round(ref.operate(f, condition=a.condition, seed=a.seed, weeks=len(result['weeks']))) for k, f in dict(
         usual_plan=ref.fixed(**world.CURRENT_PLAN), fixed_48_4=ref.fixed(48, 4), backlog_rule=ref.backlog_rule(-1, 12)).items()}
     (a.out / 'result.json').write_text(json.dumps(result, indent=1))
     print(json.dumps({k: result[k] for k in ('status', 'total_cost', 'references', 'fallback_weeks', 'callbacks', 'api')}, indent=1))

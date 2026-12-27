@@ -57,5 +57,11 @@ starts one run. The repository is public, so logs and saved transcripts are too.
 Each run's settings, result and full
 transcript are committed to `results/depot-agent/<run id>/`.
 
+### Direct agent
+
+`--arm direct` calls the LLM every Monday with all records, the open jobs and its own
+notes, and no code tool (`direct.py`). It is the baseline for how such an agent would
+usually be built. If the cap is reached the run stops and reports the weeks completed.
+
 Not covered: the world clock does not run while the agent thinks, and the live
 clients have been tested only against a local imitation of each API.

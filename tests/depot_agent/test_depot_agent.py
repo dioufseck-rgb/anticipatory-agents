@@ -6,6 +6,7 @@ import threading
 import unittest
 
 from studies.depot_agent import standin_depot as world
+from studies.depot_agent import direct
 from studies.depot_agent.episode import Folder, Settings, problems, run_episode
 from studies.depot_agent.evidence import BRIEF, CONSTITUTION, TOOLS, system_prompt
 from studies.depot_agent.launch import FILE, arguments
@@ -126,6 +127,43 @@ class EpisodeTests(unittest.TestCase):
         for bad in (dict(check=1, decide=dict(hours=40, pm_starts=4)), dict(check=None, decide=dict(hours=40)),
                     dict(check=None, decide=dict(hours=40, pm_starts=True)), dict(check=None, decide=[])):
             self.assertTrue(problems(bad))
+
+
+class DirectTests(unittest.TestCase):
+    def choice(self, hours=48, pm=2, notes='remember'):
+        return 'decide', dict(reason='x', hours=hours, pm_starts=pm, notes=notes)
+
+    def test_prompt_is_neutral_and_hides_the_condition(self):
+        state, records = world.history(1)
+        text = (direct.SYSTEM + direct.brief() + json.dumps(direct.TOOLS)).lower()
+        for word in ('simulat', 'model', 'forecast', 'optimi', 'scenario', '.json', 'capacity'):
+            self.assertNotIn(word, text)
+        sent = direct.request(world.public_state(state), records, '')[0]['content']
+        self.assertEqual(sum('cache_control' in b for b in sent), 1)
+        self.assertEqual(sent[0]['text'].count('"open_at_end"'), 52)
+
+    def test_decisions_and_notes_carry_over_and_records_grow(self):
+        client = Script(self.choice(), self.choice(32, 0, 'second'), self.choice())
+        r = direct.run_direct(client, condition='none', seed=1, weeks=3)
+        self.assertEqual([(w['hours'], w['pm_starts']) for w in r['weeks']], [(48, 2), (32, 0), (48, 2)])
+        self.assertIn('remember', client.seen[1]); self.assertNotIn('remember', client.seen[2])
+        a, b = (json.loads(x)[0]['content'] for x in client.seen[1:])
+        self.assertEqual([x['text'] for x in a[:-1]], [x['text'] for x in b[:len(a) - 1]])
+
+    def test_invalid_replies_are_retried_then_fall_back(self):
+        client = Script(self.choice(41), self.choice(), *[self.choice(48, 1)] * 3)
+        r = direct.run_direct(client, condition='none', seed=1, weeks=2)
+        self.assertEqual([w['source'] for w in r['weeks']], ['agent', 'fallback'])
+        self.assertEqual([e['attempts'] for e in r['log']], [2, 3])
+
+    def test_budget_stops_the_run(self):
+        class Poor(Script):
+            def complete(self, *a):
+                if len(self.seen) == 2:
+                    raise BudgetExceeded('cap')
+                return super().complete(*a)
+        r = direct.run_direct(Poor(*[self.choice()] * 5), condition='none', seed=1, weeks=5)
+        self.assertEqual((r['status'], len(r['weeks'])), ('budget_reached', 2))
 
 
 class Fake(BaseHTTPRequestHandler):
