@@ -19,4 +19,4 @@ combined with runs on the rebuilt Depot-2.** Later runs name their world in the 
 | 52156785824 | direct | lower productivity from week 48 | higher_labor | 1 / 1 | 104 | $10.26 |
 
 `retest-<id>` folders hold free re-tests of a run's saved code on other futures.
- compares the three.
+`SUMMARY.md` compares the three.
