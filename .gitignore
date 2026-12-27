@@ -169,3 +169,13 @@ htmlcov/
 /results/depot2-rebuild/guard-ablation-workload-001/workload-56004-rule_guarded.json
 /results/depot2-rebuild/prepare-002/preparation.json
 /results/depot2-rebuild/prepare-002/history_records.json
+
+# Confirmatory details are retained losslessly in the verified archive.
+/results/depot2-confirmatory/**/*.jsonl.gz
+/results/depot2-confirmatory/evaluation-*/*-114*-*.json
+/results/depot2-confirmatory/prepare-*/train-*.json
+/results/depot2-confirmatory/evaluation-001/attempts.json
+/results/depot2-confirmatory/evaluation-001/summary.json
+/results/depot2-confirmatory/prepare-001/history_records.json
+/results/depot2-confirmatory/prepare-001/preparation.json
+!/results/depot2-confirmatory/trace_archives/*.tar.gz

@@ -1,0 +1,62 @@
+{
+  "schema": "adequacy-freeze-v1",
+  "status": "PROTOCOL_FROZEN_NOT_EFFICACY_TESTED",
+  "date": "2026-12-26",
+  "scope": "Offline qualification only; no provider calls, no live agent experiment",
+  "source_hashes": {
+    "studies/model_adequacy/__init__.py": "4f2f9035628754eb00ef298cf8d1f37c4591be957c846c64deabed563baa2106",
+    "studies/model_adequacy/candidate_world.py": "9e4a575d1a1ef045d5fc58e25749350f177a27db2e2a3ca7bedc9c5ee9103c2d",
+    "studies/model_adequacy/contracts.py": "4a376bae83ac04c172c162d6666a28e7432f4f9262aba1c36e6258f9f50d0bdb",
+    "studies/model_adequacy/evaluator.py": "32ee399a6303444da210e37177b17b2d5053f3ae751f573580376044c534eead",
+    "studies/model_adequacy/freeze.py": "63a3e3af21f2eb45f8c21b54dd895e9d55029b1942424001f37c37b9d01c64ae",
+    "studies/model_adequacy/public_schema.py": "6544357663c0b9d0eef086afcb6e606a1a2556eb61029efc7a108975dd9ee092",
+    "studies/model_adequacy/qualification.py": "bf6ad0ed20ab39784e5b6b9e36cccc80ea2ad31be29018166469194d2d4a2852",
+    "studies/model_adequacy/rehearsal.py": "42c9b16ae3a5709a62d3ddf76a19e4b35fb003077be0e0d4ac1c54659f6ce051",
+    "studies/model_adequacy/runner.py": "d0985fad42c01b0511237762b2c8f7d01d536668ff6d9b61672aa540359626f2",
+    "tests/test_model_adequacy.py": "039d9867629231f99e49e97ebc7c15bd75ae1408a3aff9ec39c3a04d15ff7eb5",
+    "docs/MODEL_ADEQUACY_PROTOCOL_V1.md": "f04e84a8b7da0ce2f3bee6a0e16a8bc2b3da7c892053ececeea3976198158d25",
+    "studies/depot2_rebuild/world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+    "studies/depot2_rebuild/independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+    "studies/depot2_rebuild/baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+    "studies/depot2_rebuild/planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14"
+  },
+  "runtime": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "numba": "0.68.1",
+    "pypdevs": "2.4.2"
+  },
+  "private_schedule_commitment": "9c94cd0be0195aadf1107f8cea363406f8afdc54e08ea4e7d00da5830dd2b9f5",
+  "future_case_count": 96,
+  "paired_exogenous_seeds": 32,
+  "weeks_per_case": 104,
+  "capability_operations": [
+    "request_public_window",
+    "submit_proposal"
+  ],
+  "gate": {
+    "validation_records": 8,
+    "minimum_training_records": 12,
+    "minimum_validation_exposures": 24,
+    "minimum_validation_events": 3,
+    "minimum_logscore_improvement": 0.01,
+    "minimum_forecast_improvement": 0.01,
+    "action_value_tolerance": 1.0,
+    "decision_states": 2,
+    "decision_futures": 8,
+    "decision_horizon": 2
+  },
+  "planned_arms": [
+    "frozen_model",
+    "scheduled_linear_refit",
+    "scheduled_numeric_rebuild",
+    "bounded_model_maintenance_agent",
+    "scheduled_full_rebuild_agent"
+  ],
+  "planned_controls": "all controllers use the same safe action restriction; control policy held fixed for adequacy comparison",
+  "agent_stage_status": "NOT_IMPLEMENTED_NOT_AUTHORIZED",
+  "operational_blinding_only": true,
+  "private_schedule_location_disclosed_to_agent": false,
+  "paid_calls": 0,
+  "llm_calls": 0
+}

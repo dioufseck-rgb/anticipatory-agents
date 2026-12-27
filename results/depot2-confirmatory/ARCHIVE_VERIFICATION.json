@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "files": 2379,
+  "chunks": 56,
+  "verify_only": true,
+  "archive_file_bytes": 44820534,
+  "extra_include_round_trip_passed": true
+}

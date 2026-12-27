@@ -1,5 +1,7 @@
 # Anticipatory agents
 
+**Latest offline checkpoint (26 December 2026):** [matched-safeguard comparison and model-adequacy findings](docs/DEPOT2_CONFIRMATORY_RESEARCH_UPDATE.md), [confirmatory protocol](docs/DEPOT2_CONFIRMATORY_PROTOCOL.md), [frozen repair protocol](docs/MODEL_ADEQUACY_PROTOCOL_V1.md), and [independent review](docs/DEPOT2_CONFIRMATORY_REVIEW.md). The repair work is infrastructure qualification; its private evaluation pool remains unexecuted. No paid or live stage was started.
+
 **Situated-agent research execution:** [roadmap and current milestone](docs/SITUATED_RESEARCH_PLAN.md),
 [DEVS specification](docs/AGENT_DEVS_SPEC.md), and
 [offline architecture runners](studies/situated_agent/README.md).

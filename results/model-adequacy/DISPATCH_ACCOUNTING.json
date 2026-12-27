@@ -1,0 +1,54 @@
+{
+  "schema": "adequacy-dispatch-accounting-v1",
+  "scope": "All known adequacy subtask dispatches this session; unit tests are distinct from research evaluation.",
+  "frozen_rehearsal": {
+    "runs": 1,
+    "fixtures": 2,
+    "native_operating_weeks": 40,
+    "shadow_native_forecast_weeks": 256,
+    "qualification_native_weeks": 204,
+    "total_native_kernel_weeks": 500
+  },
+  "unfrozen_development_rehearsal": {
+    "runs": 1,
+    "fixtures": 2,
+    "native_operating_weeks": 40,
+    "shadow_native_forecast_weeks": 256,
+    "qualification_native_weeks": 204,
+    "total_native_kernel_weeks": 500,
+    "note": "Terminal-only development receipt; before final scalar gate and fixed-scale scoring refinements. Not an efficacy result."
+  },
+  "independent_review_tests": {
+    "runs": 4,
+    "test_counts": [
+      17,
+      18,
+      21,
+      22
+    ],
+    "native_world_kernel_weeks": 100,
+    "candidate_kernel_weeks": 1024,
+    "source": "independent reviewer dispatch accounting"
+  },
+  "implementation_tests": {
+    "runs": 1,
+    "test_counts": [
+      21
+    ],
+    "native_world_kernel_weeks": 25,
+    "candidate_kernel_weeks": 288,
+    "count_method": "successful suite structure: 20 trace weeks + 4 paired world weeks + 1 exposure week; 16 candidate semantic/equivalence weeks + 272 forecast weeks"
+  },
+  "environment_smoke": {
+    "native_world_kernel_weeks": 1
+  },
+  "failed_test_launches": {
+    "pytest_missing": 1,
+    "executed_tests": 0
+  },
+  "all_known_native_kernel_weeks": 2438,
+  "provider_calls": 0,
+  "paid_calls": 0,
+  "llm_calls": 0,
+  "private_evaluation_cases_executed": 0
+}

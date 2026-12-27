@@ -1,0 +1,144 @@
+{
+  "created_at_utc": "2026-12-27T01:40:55.137097+00:00",
+  "runtime": {
+    "python": "3.12.16",
+    "packages": {
+      "numpy": "2.3.5",
+      "numba": "0.68.1",
+      "PythonPDEVS": "not_available"
+    }
+  },
+  "status": "frozen_before_evaluation",
+  "source_hashes": {
+    "studies/depot2_rebuild/world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+    "studies/depot2_rebuild/independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+    "studies/depot2_rebuild/planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14",
+    "studies/depot2_rebuild/baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+    "studies/depot2_rebuild/novelty.py": "8e9bb5da4a37a2c6e0731f576e7bbc9e0b0b75c616c9fc2b7f029739f1056b8d",
+    "studies/depot2_rebuild/experiment.py": "3a1209c95457d9f51d9c73b7669cd6a615c2cd82d34843c82f98a6ebb47fbe64",
+    "studies/depot2_confirmatory/design.py": "77d9264165d32819ab38b8e959ab3d5975f9e0132a1182b5f052063424c506c9",
+    "studies/depot2_confirmatory/policies.py": "0869aea68e6bb3639829151c65a5fa545a92598e8d388aec6110b4de22b2b1e2",
+    "studies/depot2_confirmatory/experiment.py": "9b395644bb676b1ffb5423af68d7171d96a2e62143c212ad0410f564040dd3a0"
+  },
+  "design": {
+    "conditions": [
+      "no_change",
+      "workload",
+      "capacity",
+      "failure",
+      "new_type"
+    ],
+    "arms": [
+      "fixed",
+      "rule_real_frozen",
+      "rule_real_refit",
+      "rule_model_frozen",
+      "rule_model_refit",
+      "planner_frozen",
+      "planner_refit"
+    ],
+    "weeks": 104,
+    "trial_seeds": [
+      1120000,
+      1120001,
+      1120002,
+      1120003
+    ],
+    "synthetic_seeds": [
+      1130000,
+      1130001,
+      1130002,
+      1130003
+    ],
+    "evaluation_seeds": [
+      1140000,
+      1140001,
+      1140002,
+      1140003,
+      1140004,
+      1140005,
+      1140006,
+      1140007,
+      1140008,
+      1140009,
+      1140010,
+      1140011,
+      1140012,
+      1140013,
+      1140014,
+      1140015,
+      1140016,
+      1140017,
+      1140018,
+      1140019,
+      1140020,
+      1140021,
+      1140022,
+      1140023,
+      1140024,
+      1140025,
+      1140026,
+      1140027,
+      1140028,
+      1140029,
+      1140030,
+      1140031
+    ],
+    "forecast_seed_base": 1150000,
+    "retune_seeds": [
+      1160000,
+      1160001
+    ],
+    "retune_weeks": 26,
+    "qualification_seed": 1170000,
+    "bootstrap_seed": 1180000,
+    "bootstrap_draws": 10000,
+    "refit_interval": 8,
+    "refit_window": 16,
+    "prior_weeks": 8,
+    "planner_setting": {
+      "futures": 128,
+      "horizon": 8,
+      "continuation": "rule"
+    },
+    "max_open_jobs": 2000,
+    "max_episode_seconds": 1200.0,
+    "safeguard": "Every policy and simulated continuation uses quota four when opening PM work exists.",
+    "primary_contrasts": [
+      "planner_frozen minus rule_real_frozen",
+      "planner_refit minus rule_real_refit"
+    ],
+    "primary_estimand": "Average five conditions equally within seed; paired seeds are analysis units; 97.5% bootstrap interval for each of two primary contrasts (nominal Bonferroni family 95%).",
+    "primary_complete_case_rule": "Both arms must complete all five conditions for a seed to enter its primary contrast; all-attempt bounds and failures remain separate.",
+    "secondary_contrasts": [
+      "rule_model_frozen minus rule_real_frozen",
+      "rule_model_refit minus rule_real_refit",
+      "all per-condition comparisons"
+    ],
+    "secondary_inference": "Exploratory 95% paired-seed bootstrap intervals; no multiplicity adjustment.",
+    "information": "No true-law argument is delivered to any policy. Common initial fit; same refit procedure/schedule, own-policy later public records.",
+    "paid_calls": 0,
+    "llm_calls": 0
+  },
+  "input_hashes": {
+    "preparation.json": "bae9f1f886b12b4e72ef1fffe0b8d1050159c1f75d263bdda7bf40785f3a2faf",
+    "history_records.json": "bb20206b6d6a1ebdf85dc9456ba980252cfe911fa83c9a4ca3cf703b07ba6037"
+  },
+  "selected_fixed": [
+    48,
+    4
+  ],
+  "selected_real_rule": [
+    0.9,
+    4.0,
+    16.0
+  ],
+  "selected_model_rule": [
+    1.2,
+    0.0,
+    16.0
+  ],
+  "protocol_sha256": "dd60a645e10a7c36ce9f9f40e13c07d63af82bd294a9fdaf6a05b321d4a356f5",
+  "paid_calls": 0,
+  "llm_calls": 0
+}

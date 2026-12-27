@@ -10,9 +10,11 @@ import argparse,hashlib,json,tarfile
 def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def pack(root,limit=1500000):
+def pack(root,limit=1500000,extra_patterns=()):
     root=Path(root).resolve();store=root/'trace_archives';store.mkdir(exist_ok=False)
     files=set(root.rglob('*.jsonl.gz'))
+    for pattern in extra_patterns:
+        files.update(p for p in root.glob(pattern) if p.is_file() and 'trace_archives' not in p.parts)
     # Per-setting/per-episode detail is redundant with summaries but retained losslessly.
     files.update(root.glob('development-*/setting-*.json'))
     for directory in root.glob('evaluation-*'):
@@ -64,7 +66,7 @@ def unpack(root,verify_only=False):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('action',choices=('pack','unpack','verify'));p.add_argument('--root',default='results/depot2-rebuild')
-    a=p.parse_args()
+    p.add_argument('--include',action='append',default=[],help='Additional root-relative glob to archive losslessly');a=p.parse_args()
     if a.action=='pack':
-        m=pack(a.root);print(json.dumps({'files':len(m['files']),'chunks':len(m['chunks'])}))
+        m=pack(a.root,extra_patterns=a.include);print(json.dumps({'files':len(m['files']),'chunks':len(m['chunks'])}))
     else:print(json.dumps(unpack(a.root,a.action=='verify')))
