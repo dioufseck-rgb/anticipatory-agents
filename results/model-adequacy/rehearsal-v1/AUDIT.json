@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "source_freeze_verified": true,
+  "source_manifest_digest": "dd7ba3ae7f2ce2be09a46d280f8900d87feca2b3ce02ae477d1e646a8b3efd57",
+  "artifact_content_hashes_verified": true,
+  "frame_continuity_verified": true,
+  "ledgers_verified": true,
+  "private_schedule_read": false,
+  "fixtures": [
+    {
+      "fixture": "guarded_stationary_null",
+      "public_frames": 20,
+      "ledger_events": 21,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "counts": {
+        "llm_calls": 0,
+        "native_operating_weeks": 20,
+        "provider_calls": 0,
+        "qualification_native_weeks": 0,
+        "shadow_native_forecast_weeks": 128
+      }
+    },
+    {
+      "fixture": "deliberately_aged_pm_challenge",
+      "public_frames": 20,
+      "ledger_events": 21,
+      "status": "DEFER_ACTION_IRRELEVANT",
+      "counts": {
+        "llm_calls": 0,
+        "native_operating_weeks": 20,
+        "provider_calls": 0,
+        "qualification_native_weeks": 204,
+        "shadow_native_forecast_weeks": 128
+      }
+    }
+  ]
+}

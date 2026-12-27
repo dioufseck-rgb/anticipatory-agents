@@ -1,0 +1,30 @@
+{"episodes": 160, "native_weeks_replayed": 16640, "safeguard_overrides": 80, "planner_choices_checked": 4680, "novelty_episodes": 0}
+{"episodes": 320, "native_weeks_replayed": 33280, "safeguard_overrides": 305, "planner_choices_checked": 9360, "novelty_episodes": 0}
+{"episodes": 480, "native_weeks_replayed": 49920, "safeguard_overrides": 721, "planner_choices_checked": 14144, "novelty_episodes": 0}
+{"episodes": 640, "native_weeks_replayed": 66560, "safeguard_overrides": 1397, "planner_choices_checked": 18928, "novelty_episodes": 0}
+{"episodes": 800, "native_weeks_replayed": 83200, "safeguard_overrides": 1588, "planner_choices_checked": 23712, "novelty_episodes": 0}
+{"episodes": 960, "native_weeks_replayed": 99840, "safeguard_overrides": 1976, "planner_choices_checked": 28496, "novelty_episodes": 54}
+{"episodes": 1120, "native_weeks_replayed": 116480, "safeguard_overrides": 2912, "planner_choices_checked": 33280, "novelty_episodes": 192}
+{
+  "status": "passed",
+  "episodes": 1120,
+  "native_weeks_replayed": 116480,
+  "safeguard_overrides": 2912,
+  "planner_choices_checked": 33280,
+  "novelty_episodes": 192,
+  "native_weeks_by_arm": {
+    "fixed": 16640,
+    "rule_real_frozen": 16640,
+    "rule_real_refit": 16640,
+    "rule_model_frozen": 16640,
+    "rule_model_refit": 16640,
+    "planner_frozen": 16640,
+    "planner_refit": 16640
+  },
+  "max_cost_sum_error": 5.820766091346741e-10,
+  "source_freeze_verified": true,
+  "summary_recomputed": true,
+  "all_native_transitions_replayed": true,
+  "scope": "Native trajectories versus independent kernel; common random-tape construction is shared. Does not establish external validity or scientific independence of the model specification.",
+  "wall_seconds": 61.29628925399993
+}

@@ -1,0 +1,250 @@
+{
+  "schema": "adequacy-rehearsal-v1",
+  "status": "OFFLINE_ENGINEERING_FIXTURES_ONLY",
+  "freeze_hash": "5ac80bc6e5bbdfd657f8bdcf6eb30a9b2ab93c95876a882b50c5bdfe393e64c4",
+  "source_hashes": {
+    "studies/model_adequacy/__init__.py": "4f2f9035628754eb00ef298cf8d1f37c4591be957c846c64deabed563baa2106",
+    "studies/model_adequacy/candidate_world.py": "9e4a575d1a1ef045d5fc58e25749350f177a27db2e2a3ca7bedc9c5ee9103c2d",
+    "studies/model_adequacy/contracts.py": "4a376bae83ac04c172c162d6666a28e7432f4f9262aba1c36e6258f9f50d0bdb",
+    "studies/model_adequacy/evaluator.py": "32ee399a6303444da210e37177b17b2d5053f3ae751f573580376044c534eead",
+    "studies/model_adequacy/freeze.py": "63a3e3af21f2eb45f8c21b54dd895e9d55029b1942424001f37c37b9d01c64ae",
+    "studies/model_adequacy/public_schema.py": "6544357663c0b9d0eef086afcb6e606a1a2556eb61029efc7a108975dd9ee092",
+    "studies/model_adequacy/qualification.py": "bf6ad0ed20ab39784e5b6b9e36cccc80ea2ad31be29018166469194d2d4a2852",
+    "studies/model_adequacy/rehearsal.py": "42c9b16ae3a5709a62d3ddf76a19e4b35fb003077be0e0d4ac1c54659f6ce051",
+    "studies/model_adequacy/runner.py": "d0985fad42c01b0511237762b2c8f7d01d536668ff6d9b61672aa540359626f2",
+    "tests/test_model_adequacy.py": "039d9867629231f99e49e97ebc7c15bd75ae1408a3aff9ec39c3a04d15ff7eb5",
+    "docs/MODEL_ADEQUACY_PROTOCOL_V1.md": "f04e84a8b7da0ce2f3bee6a0e16a8bc2b3da7c892053ececeea3976198158d25",
+    "studies/depot2_rebuild/world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+    "studies/depot2_rebuild/independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+    "studies/depot2_rebuild/baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+    "studies/depot2_rebuild/planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14"
+  },
+  "private_evaluation_pool_executed": false,
+  "provider_calls": 0,
+  "llm_calls": 0,
+  "elapsed_seconds": 27.82493681599999,
+  "fixtures": [
+    {
+      "fixture": "guarded_stationary_null",
+      "qualification": {
+        "config": {
+          "validation_records": 8,
+          "minimum_training_records": 12,
+          "minimum_validation_exposures": 24,
+          "minimum_validation_events": 3,
+          "minimum_logscore_improvement": 0.01,
+          "minimum_forecast_improvement": 0.01,
+          "action_value_tolerance": 1.0,
+          "decision_states": 2,
+          "decision_futures": 8,
+          "decision_horizon": 2
+        },
+        "decision_week": 20,
+        "current_model_hash": "43e155f606aa13afb802ec1db0fd8d4fc156625484bddc50b605efe246cb629e",
+        "candidate_model_hash": "e024162ba46e622277730129c3c355f917b272de4d855be513d9736a186e2a71",
+        "realized_value_used": false,
+        "repair_kind": "parameter_repair",
+        "training_record_ids": [
+          "record-0000",
+          "record-0001",
+          "record-0002",
+          "record-0003",
+          "record-0004",
+          "record-0005",
+          "record-0006",
+          "record-0007",
+          "record-0008",
+          "record-0009",
+          "record-0010",
+          "record-0011"
+        ],
+        "validation_record_ids": [
+          "record-0012",
+          "record-0013",
+          "record-0014",
+          "record-0015",
+          "record-0016",
+          "record-0017",
+          "record-0018",
+          "record-0019"
+        ],
+        "validation_exposures": 0,
+        "validation_events": 0,
+        "hazard_changed": true,
+        "status": "INSUFFICIENT_EVIDENCE",
+        "reason": "insufficient observed hazard exposure/events; changed truth alone cannot trigger repair",
+        "proposal_locked_at_week": 12,
+        "prequential_validation": true,
+        "preissued_current_score": 7.704765434433459,
+        "preissued_candidate_score": 3.6641128353149526,
+        "score_note": "Squared point-forecast error with fixed field scales; variance cannot lower the score. Engineering gate, not a calibrated probability or causal benefit estimate."
+      },
+      "counts": {
+        "native_operating_weeks": 20,
+        "provider_calls": 0,
+        "llm_calls": 0,
+        "shadow_native_forecast_weeks": 128,
+        "qualification_native_weeks": 0
+      },
+      "artifact": "guarded_stationary_null.json.gz",
+      "artifact_content_hash": "da1f27c9b450dff652ef7a92dbd8baf9af75690a1874689566cb9c99a3a192ff"
+    },
+    {
+      "fixture": "deliberately_aged_pm_challenge",
+      "qualification": {
+        "config": {
+          "validation_records": 8,
+          "minimum_training_records": 12,
+          "minimum_validation_exposures": 24,
+          "minimum_validation_events": 3,
+          "minimum_logscore_improvement": 0.01,
+          "minimum_forecast_improvement": 0.01,
+          "action_value_tolerance": 1.0,
+          "decision_states": 2,
+          "decision_futures": 8,
+          "decision_horizon": 2
+        },
+        "decision_week": 20,
+        "current_model_hash": "ae63c5f4b4f9476d2356c69d6c8e89ad78c33611d036f812f89bf9d36a5e28e1",
+        "candidate_model_hash": "ac6b2cca4f9f1b8f4a98e977d90d1d68ead7735be5e3c939d86271f566294e85",
+        "realized_value_used": false,
+        "repair_kind": "structural_hazard_revision",
+        "training_record_ids": [
+          "record-0000",
+          "record-0001",
+          "record-0002",
+          "record-0003",
+          "record-0004",
+          "record-0005",
+          "record-0006",
+          "record-0007",
+          "record-0008",
+          "record-0009",
+          "record-0010",
+          "record-0011"
+        ],
+        "validation_record_ids": [
+          "record-0012",
+          "record-0013",
+          "record-0014",
+          "record-0015",
+          "record-0016",
+          "record-0017",
+          "record-0018",
+          "record-0019"
+        ],
+        "validation_exposures": 351,
+        "validation_events": 220,
+        "hazard_changed": true,
+        "current_logloss": 2.097331973723395,
+        "candidate_logloss": 0.526418814435742,
+        "logscore_improvement": 1.5709131592876528,
+        "semantics": {
+          "status": "passed",
+          "native_candidate_weeks": 12,
+          "scope": "shared native-kernel invariants; not empirical world validity"
+        },
+        "decision_sensitivity": {
+          "rows": [
+            {
+              "week": 18,
+              "actions": [
+                [
+                  32,
+                  4
+                ],
+                [
+                  40,
+                  4
+                ],
+                [
+                  48,
+                  4
+                ]
+              ],
+              "current": {
+                "values": [
+                  2334739.494736612,
+                  2328276.787577694,
+                  2323258.272640526
+                ],
+                "selected": 2
+              },
+              "candidate": {
+                "values": [
+                  2456067.54541903,
+                  2450564.4550636527,
+                  2445012.840941293
+                ],
+                "selected": 2
+              },
+              "action_changed": false,
+              "candidate_assessed_improvement": 0.0,
+              "material": false
+            },
+            {
+              "week": 19,
+              "actions": [
+                [
+                  32,
+                  4
+                ],
+                [
+                  40,
+                  4
+                ],
+                [
+                  48,
+                  4
+                ]
+              ],
+              "current": {
+                "values": [
+                  2422478.4610991287,
+                  2417603.848013216,
+                  2413247.7773965453
+                ],
+                "selected": 2
+              },
+              "candidate": {
+                "values": [
+                  2537805.8447326063,
+                  2533040.4722076915,
+                  2529005.3838704433
+                ],
+                "selected": 2
+              },
+              "action_changed": false,
+              "candidate_assessed_improvement": 0.0,
+              "material": false
+            }
+          ],
+          "material": false,
+          "candidate_forecast_weeks": 192,
+          "interpretation": "Model-vs-model action sensitivity only; not realized causal operating value."
+        },
+        "status": "DEFER_ACTION_IRRELEVANT",
+        "reason": "predictive improvement without material guarded-action change",
+        "proposal_locked_at_week": 12,
+        "prequential_validation": true,
+        "preissued_current_score": 33150.06749649373,
+        "preissued_candidate_score": 122.5688823233447,
+        "score_note": "Squared point-forecast error with fixed field scales; variance cannot lower the score. Engineering gate, not a calibrated probability or causal benefit estimate."
+      },
+      "counts": {
+        "native_operating_weeks": 20,
+        "provider_calls": 0,
+        "llm_calls": 0,
+        "shadow_native_forecast_weeks": 128,
+        "qualification_native_weeks": 204
+      },
+      "artifact": "deliberately_aged_pm_challenge.json.gz",
+      "artifact_content_hash": "d81c515da74de90d83982b94f2573379b244edd96fa6ba265b503d107f4ca18f"
+    }
+  ],
+  "limitations": [
+    "Hand-authored challenge states are not natural guarded-controller outcomes.",
+    "No model-generated repair, hidden-pool efficacy, live stage, or realized operating benefit is established.",
+    "Public source reveals representational capacity; blinding is limited to the runtime packet interface."
+  ]
+}

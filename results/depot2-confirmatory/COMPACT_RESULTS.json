@@ -1,0 +1,1122 @@
+{
+  "tables": {
+    "no_change": {
+      "fixed": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 410114.64090950007,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 4.5336678223830535,
+        "mean_wall_seconds": 0.7114981689687667,
+        "mean_cpu_seconds": 0.7226516822187513,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_real_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 401128.56480838126,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 8.630556932519578,
+        "mean_wall_seconds": 0.7769553127500117,
+        "mean_cpu_seconds": 0.7906563820312482,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_real_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 402003.47168365004,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 8.178278631364297,
+        "mean_wall_seconds": 0.8217603044062614,
+        "mean_cpu_seconds": 0.8332612344062532,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_model_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 399282.65963315626,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 6.381738824006341,
+        "mean_wall_seconds": 0.728976396343775,
+        "mean_cpu_seconds": 0.7413420272187519,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_model_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 402336.2331883344,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 6.759413583382546,
+        "mean_wall_seconds": 3.741957657656279,
+        "mean_cpu_seconds": 3.7334378481249977,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 359424
+      },
+      "planner_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 395343.8220101937,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 9.057156335111474,
+        "mean_wall_seconds": 14.403650031718755,
+        "mean_cpu_seconds": 14.369473343781248,
+        "forecast_weeks": 27574272,
+        "model_tuning_weeks": 0
+      },
+      "planner_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 395636.75153166876,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 9.359842518913055,
+        "mean_wall_seconds": 13.702281846656227,
+        "mean_cpu_seconds": 13.679076536031248,
+        "forecast_weeks": 27721728,
+        "model_tuning_weeks": 0
+      }
+    },
+    "workload": {
+      "fixed": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 497192.25104825,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 11.963031443597965,
+        "mean_wall_seconds": 0.8079878786562347,
+        "mean_cpu_seconds": 0.8059874672499951,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_real_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 500902.0145901062,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 17.968409601611114,
+        "mean_wall_seconds": 0.7810104824375088,
+        "mean_cpu_seconds": 0.7802291805625039,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_real_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 491909.4762636718,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 15.942674852730306,
+        "mean_wall_seconds": 0.8389159291875359,
+        "mean_cpu_seconds": 0.8366898973750008,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_model_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 484519.6115014468,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 15.442674852730306,
+        "mean_wall_seconds": 0.7001918216874969,
+        "mean_cpu_seconds": 0.6982041323750039,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_model_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 480526.75560387806,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 16.45251342317004,
+        "mean_wall_seconds": 4.15558040156246,
+        "mean_cpu_seconds": 4.147604171937504,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 359424
+      },
+      "planner_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 493257.76741214993,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 17.20705033832904,
+        "mean_wall_seconds": 13.784561842312485,
+        "mean_cpu_seconds": 13.755904063718747,
+        "forecast_weeks": 25982976,
+        "model_tuning_weeks": 0
+      },
+      "planner_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 480081.9419002313,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 15.998945263352168,
+        "mean_wall_seconds": 14.330535373749996,
+        "mean_cpu_seconds": 14.299917070781254,
+        "forecast_weeks": 26806272,
+        "model_tuning_weeks": 0
+      }
+    },
+    "capacity": {
+      "fixed": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 611658.4640380219,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 18.016745644980286,
+        "mean_wall_seconds": 0.6516431182500071,
+        "mean_cpu_seconds": 0.6509559300937653,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_real_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 636286.1955424811,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 24.62275293501578,
+        "mean_wall_seconds": 0.7245320066874399,
+        "mean_cpu_seconds": 0.7227102066874949,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_real_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 610195.4212746532,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 20.883931289715935,
+        "mean_wall_seconds": 0.7485697882500517,
+        "mean_cpu_seconds": 0.7429452240312457,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_model_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 603552.010510003,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 21.25026100820446,
+        "mean_wall_seconds": 0.7385865181561968,
+        "mean_cpu_seconds": 0.738055032656252,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_model_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 596701.7171818218,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 20.62165945556441,
+        "mean_wall_seconds": 3.9338612786562237,
+        "mean_cpu_seconds": 3.9202905549999905,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 359424
+      },
+      "planner_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 628192.4333079094,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 25.242350137990947,
+        "mean_wall_seconds": 11.805832163375044,
+        "mean_cpu_seconds": 11.743970766312508,
+        "forecast_weeks": 25313280,
+        "model_tuning_weeks": 0
+      },
+      "planner_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 599832.8552763187,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 21.404561190568558,
+        "mean_wall_seconds": 12.356733117531277,
+        "mean_cpu_seconds": 12.307713168062502,
+        "forecast_weeks": 26148864,
+        "model_tuning_weeks": 0
+      }
+    },
+    "failure": {
+      "fixed": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 410114.64090950007,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 4.5336678223830535,
+        "mean_wall_seconds": 0.5577877869375527,
+        "mean_cpu_seconds": 0.5571233270312419,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_real_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 404995.41865218437,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 8.755556932519578,
+        "mean_wall_seconds": 0.567299840375,
+        "mean_cpu_seconds": 0.566592173593758,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_real_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 405420.83058195317,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 8.178278631364297,
+        "mean_wall_seconds": 0.6276043879999946,
+        "mean_cpu_seconds": 0.6268940741875006,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_model_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 401911.9222164062,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 6.506738816321594,
+        "mean_wall_seconds": 0.6699378099062727,
+        "mean_cpu_seconds": 0.6686590537500052,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_model_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 406027.9607597344,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 6.417955562889231,
+        "mean_wall_seconds": 3.491548938562474,
+        "mean_cpu_seconds": 3.486784847468755,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 359424
+      },
+      "planner_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 402716.9779274906,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 9.58674863905226,
+        "mean_wall_seconds": 12.951598677937497,
+        "mean_cpu_seconds": 12.923957005624999,
+        "forecast_weeks": 27494400,
+        "model_tuning_weeks": 0
+      },
+      "planner_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 402675.51156256255,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 7.479878026271446,
+        "mean_wall_seconds": 11.410286187843809,
+        "mean_cpu_seconds": 11.395606576843736,
+        "forecast_weeks": 28127232,
+        "model_tuning_weeks": 0
+      }
+    },
+    "new_type": {
+      "fixed": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 572502.102179,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 26.26926694577811,
+        "mean_wall_seconds": 0.7191346276249959,
+        "mean_cpu_seconds": 0.7163210084062186,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_real_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 575958.1935991312,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 32.08134367777917,
+        "mean_wall_seconds": 0.7922021176249245,
+        "mean_cpu_seconds": 0.7912135685312336,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_real_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 564695.3979989563,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 30.06249916345074,
+        "mean_wall_seconds": 0.777276695593784,
+        "mean_cpu_seconds": 0.7758125426562401,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_model_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 559908.6273855844,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 29.700043020835782,
+        "mean_wall_seconds": 0.7429349142187789,
+        "mean_cpu_seconds": 0.742494209312504,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 0
+      },
+      "rule_model_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 554822.5144622187,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 28.328166143063264,
+        "mean_wall_seconds": 4.274254887250095,
+        "mean_cpu_seconds": 4.269340647625,
+        "forecast_weeks": 0,
+        "model_tuning_weeks": 359424
+      },
+      "planner_frozen": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 565614.7011559187,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 30.434140488064465,
+        "mean_wall_seconds": 13.388736281218783,
+        "mean_cpu_seconds": 13.372590468468765,
+        "forecast_weeks": 25546752,
+        "model_tuning_weeks": 0
+      },
+      "planner_refit": {
+        "n": 32,
+        "mean_accrued_cost_or_bound": 554500.0477443624,
+        "includes_lower_bounds": false,
+        "failure_count": 0,
+        "truncated_count": 0,
+        "mean_end_work": 28.634859676534877,
+        "mean_wall_seconds": 13.170869930125036,
+        "mean_cpu_seconds": 13.158038409843783,
+        "forecast_weeks": 26173440,
+        "model_tuning_weeks": 0
+      }
+    }
+  },
+  "primary": {
+    "planner_frozen minus rule_real_frozen": {
+      "n": 32,
+      "level": 0.975,
+      "mean": -6828.937075724352,
+      "low": -10222.70554161067,
+      "high": -3421.4285878531887,
+      "draws": 10000,
+      "paired_seeds": [
+        1140000,
+        1140001,
+        1140002,
+        1140003,
+        1140004,
+        1140005,
+        1140006,
+        1140007,
+        1140008,
+        1140009,
+        1140010,
+        1140011,
+        1140012,
+        1140013,
+        1140014,
+        1140015,
+        1140016,
+        1140017,
+        1140018,
+        1140019,
+        1140020,
+        1140021,
+        1140022,
+        1140023,
+        1140024,
+        1140025,
+        1140026,
+        1140027,
+        1140028,
+        1140029,
+        1140030,
+        1140031
+      ],
+      "paired_equal_condition_means": [
+        1092.857975020085,
+        -2449.303898140136,
+        -6599.360352939856,
+        -20481.541346760096,
+        -4153.975130460097,
+        1398.2766498201759,
+        792.862445859937,
+        -4006.1364099799657,
+        -13961.962503680052,
+        -4954.917916239868,
+        -4684.990616220003,
+        -23310.155925160136,
+        -921.9956278201541,
+        -5708.754756599932,
+        -550.3979169598781,
+        -7925.6470616598845,
+        -21790.223288759986,
+        -13413.830089740013,
+        -7383.0566716798585,
+        -12941.709830500058,
+        -3599.316097339755,
+        -2867.665145600028,
+        -15634.813996719953,
+        -6581.805421159882,
+        12806.583152660018,
+        734.841460060107,
+        -571.7123359598336,
+        -25144.09420692007,
+        -6045.47057546,
+        8229.562191800029,
+        -9684.59072594014,
+        -18213.542450000008
+      ],
+      "omitted_seed_count": 0
+    },
+    "planner_refit minus rule_real_refit": {
+      "n": 32,
+      "level": 0.975,
+      "mean": -8299.49795754812,
+      "low": -11712.372607720843,
+      "high": -4976.09900315054,
+      "draws": 10000,
+      "paired_seeds": [
+        1140000,
+        1140001,
+        1140002,
+        1140003,
+        1140004,
+        1140005,
+        1140006,
+        1140007,
+        1140008,
+        1140009,
+        1140010,
+        1140011,
+        1140012,
+        1140013,
+        1140014,
+        1140015,
+        1140016,
+        1140017,
+        1140018,
+        1140019,
+        1140020,
+        1140021,
+        1140022,
+        1140023,
+        1140024,
+        1140025,
+        1140026,
+        1140027,
+        1140028,
+        1140029,
+        1140030,
+        1140031
+      ],
+      "paired_equal_condition_means": [
+        3621.646220419917,
+        -13908.353425179946,
+        -6436.802875519858,
+        -24023.714735999958,
+        -20015.164613240107,
+        13363.513084440201,
+        -19546.657636760014,
+        -7622.683997580037,
+        -6479.814070220013,
+        -9273.546288579983,
+        -7533.74409667988,
+        -8227.43762426005,
+        -9694.744510680088,
+        -5894.883612720156,
+        -5526.901931559934,
+        -2714.942109619954,
+        -23925.491085560014,
+        -6617.578425260004,
+        -3416.7203122199744,
+        -4349.755979880132,
+        -4634.090499019844,
+        -6647.78442607997,
+        -9582.61531101988,
+        3911.655437020096,
+        -12586.12892590016,
+        -8967.588050079905,
+        -7372.589011599974,
+        -24427.30245262007,
+        -7765.317252300121,
+        7765.442708400008,
+        -13436.996456420096,
+        -13616.842375259974
+      ],
+      "omitted_seed_count": 0
+    }
+  },
+  "secondary": {
+    "no_change": {
+      "planner_frozen minus rule_real_frozen": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -5784.742798187492,
+        "low": -8269.302014297198,
+        "high": -3461.2654764204462,
+        "draws": 10000
+      },
+      "planner_refit minus rule_real_refit": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -6366.720151981259,
+        "low": -8929.87788654614,
+        "high": -3819.767705550981,
+        "draws": 10000
+      },
+      "rule_model_frozen minus rule_real_frozen": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -1845.905175224998,
+        "low": -4353.866851323835,
+        "high": 662.7876328337595,
+        "draws": 10000
+      },
+      "rule_model_refit minus rule_real_refit": {
+        "n": 32,
+        "level": 0.95,
+        "mean": 332.76150468436754,
+        "low": -2133.553122317547,
+        "high": 2781.8268805084485,
+        "draws": 10000
+      },
+      "rule_real_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -8986.076101118773,
+        "low": -12201.98954313854,
+        "high": -5606.000290407317,
+        "draws": 10000
+      },
+      "rule_real_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -8111.169225850015,
+        "low": -11052.79693613596,
+        "high": -5022.614753867514,
+        "draws": 10000
+      },
+      "rule_model_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -10831.981276343771,
+        "low": -12968.85489381115,
+        "high": -8647.880521660692,
+        "draws": 10000
+      },
+      "rule_model_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -7778.407721165648,
+        "low": -10269.46741099605,
+        "high": -5049.843951966448,
+        "draws": 10000
+      },
+      "planner_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -14770.818899306265,
+        "low": -18244.653301871662,
+        "high": -11297.53549275467,
+        "draws": 10000
+      },
+      "planner_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -14477.889377831274,
+        "low": -18367.79685387012,
+        "high": -10350.152974186129,
+        "draws": 10000
+      }
+    },
+    "workload": {
+      "planner_frozen minus rule_real_frozen": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -7644.247177956286,
+        "low": -12681.974570583257,
+        "high": -2648.54409076042,
+        "draws": 10000
+      },
+      "planner_refit minus rule_real_refit": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -11827.534363440562,
+        "low": -16902.966642696276,
+        "high": -6991.080976277038,
+        "draws": 10000
+      },
+      "rule_model_frozen minus rule_real_frozen": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -16382.403088659405,
+        "low": -20863.86431221241,
+        "high": -12792.453711048765,
+        "draws": 10000
+      },
+      "rule_model_refit minus rule_real_refit": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -11382.720659793715,
+        "low": -16271.177422852665,
+        "high": -6786.411506787393,
+        "draws": 10000
+      },
+      "rule_real_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": 3709.7635418562113,
+        "low": -811.1733018657945,
+        "high": 8516.215271620526,
+        "draws": 10000
+      },
+      "rule_real_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -5282.774784578196,
+        "low": -9875.78549453448,
+        "high": -501.8662815229638,
+        "draws": 10000
+      },
+      "rule_model_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -12672.639546803193,
+        "low": -16871.99712801019,
+        "high": -8363.973871954828,
+        "draws": 10000
+      },
+      "rule_model_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -16665.49544437191,
+        "low": -20783.715324276323,
+        "high": -12681.346060531585,
+        "draws": 10000
+      },
+      "planner_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -3934.4836361000744,
+        "low": -8998.675946538737,
+        "high": 1158.5187039390592,
+        "draws": 10000
+      },
+      "planner_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -17110.309148018758,
+        "low": -21974.122157954036,
+        "high": -12088.00918823352,
+        "draws": 10000
+      }
+    },
+    "capacity": {
+      "planner_frozen minus rule_real_frozen": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -8093.762234571803,
+        "low": -15233.97296719119,
+        "high": -615.7997504932218,
+        "draws": 10000
+      },
+      "planner_refit minus rule_real_refit": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -10362.565998334356,
+        "low": -16860.15187279406,
+        "high": -3545.7333452118514,
+        "draws": 10000
+      },
+      "rule_model_frozen minus rule_real_frozen": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -32734.18503247807,
+        "low": -42563.26379594386,
+        "high": -23159.665936533795,
+        "draws": 10000
+      },
+      "rule_model_refit minus rule_real_refit": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -13493.704092831238,
+        "low": -24350.588370019705,
+        "high": -1809.374108761034,
+        "draws": 10000
+      },
+      "rule_real_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": 24627.731504459254,
+        "low": 15934.23408339283,
+        "high": 33632.92017299491,
+        "draws": 10000
+      },
+      "rule_real_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -1463.0427633688469,
+        "low": -12494.293340395374,
+        "high": 9883.584443731694,
+        "draws": 10000
+      },
+      "rule_model_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -8106.453528018817,
+        "low": -18770.246375272156,
+        "high": 3421.773047537458,
+        "draws": 10000
+      },
+      "rule_model_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -14956.746856200085,
+        "low": -26804.88936224223,
+        "high": -1021.019966594845,
+        "draws": 10000
+      },
+      "planner_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": 16533.96926988745,
+        "low": 6793.473902191866,
+        "high": 26319.83186830866,
+        "draws": 10000
+      },
+      "planner_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -11825.608761703203,
+        "low": -23060.05485065304,
+        "high": 137.84697181756326,
+        "draws": 10000
+      }
+    },
+    "failure": {
+      "planner_frozen minus rule_real_frozen": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -2278.440724693728,
+        "low": -5200.18290301049,
+        "high": 485.33252036825695,
+        "draws": 10000
+      },
+      "planner_refit minus rule_real_refit": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -2745.3190193906466,
+        "low": -6037.8870002121475,
+        "high": 370.47020771136476,
+        "draws": 10000
+      },
+      "rule_model_frozen minus rule_real_frozen": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -3083.4964357781228,
+        "low": -5540.33369872676,
+        "high": -611.0392948370421,
+        "draws": 10000
+      },
+      "rule_model_refit minus rule_real_refit": {
+        "n": 32,
+        "level": 0.95,
+        "mean": 607.1301777812405,
+        "low": -2467.658833383408,
+        "high": 3511.8241578478123,
+        "draws": 10000
+      },
+      "rule_real_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -5119.22225731566,
+        "low": -8589.157673925787,
+        "high": -1501.9368635039975,
+        "draws": 10000
+      },
+      "rule_real_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -4693.810327546878,
+        "low": -7783.678022221368,
+        "high": -1373.283228604862,
+        "draws": 10000
+      },
+      "rule_model_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -8202.718693093782,
+        "low": -10693.889539894895,
+        "high": -5583.846366755003,
+        "draws": 10000
+      },
+      "rule_model_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -4086.680149765638,
+        "low": -6928.924044925653,
+        "high": -983.8648657752373,
+        "draws": 10000
+      },
+      "planner_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -7397.662982009388,
+        "low": -11570.701000568748,
+        "high": -2983.751398245565,
+        "draws": 10000
+      },
+      "planner_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -7439.129346937525,
+        "low": -11939.661402356034,
+        "high": -2815.222651775558,
+        "draws": 10000
+      }
+    },
+    "new_type": {
+      "planner_frozen minus rule_real_frozen": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -10343.492443212455,
+        "low": -15515.723289010099,
+        "high": -5240.915849617809,
+        "draws": 10000
+      },
+      "planner_refit minus rule_real_refit": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -10195.350254593783,
+        "low": -15691.399737435608,
+        "high": -5239.887509179479,
+        "draws": 10000
+      },
+      "rule_model_frozen minus rule_real_frozen": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -16049.566213546883,
+        "low": -20846.60499611711,
+        "high": -11532.54770250128,
+        "draws": 10000
+      },
+      "rule_model_refit minus rule_real_refit": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -9872.883536737523,
+        "low": -16280.989188107615,
+        "high": -3743.810754413503,
+        "draws": 10000
+      },
+      "rule_real_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": 3456.0914201311825,
+        "low": -2463.761594840619,
+        "high": 9828.350786361734,
+        "draws": 10000
+      },
+      "rule_real_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -7806.704180043784,
+        "low": -14110.53140271643,
+        "high": -1284.0780457346555,
+        "draws": 10000
+      },
+      "rule_model_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -12593.4747934157,
+        "low": -17584.105710972053,
+        "high": -7725.465670195067,
+        "draws": 10000
+      },
+      "rule_model_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -17679.58771678131,
+        "low": -22415.97723295267,
+        "high": -12792.13632396261,
+        "draws": 10000
+      },
+      "planner_frozen minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -6887.401023081273,
+        "low": -13723.601575001447,
+        "high": 1077.3909447198737,
+        "draws": 10000
+      },
+      "planner_refit minus fixed": {
+        "n": 32,
+        "level": 0.95,
+        "mean": -18002.05443463757,
+        "low": -23256.75012275762,
+        "high": -12052.899076460351,
+        "draws": 10000
+      }
+    }
+  },
+  "native_weeks": 116480,
+  "failures": 0,
+  "truncated_attempts": 0,
+  "source_hashes": {
+    "studies/depot2_rebuild/world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+    "studies/depot2_rebuild/independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+    "studies/depot2_rebuild/planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14",
+    "studies/depot2_rebuild/baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+    "studies/depot2_rebuild/novelty.py": "8e9bb5da4a37a2c6e0731f576e7bbc9e0b0b75c616c9fc2b7f029739f1056b8d",
+    "studies/depot2_rebuild/experiment.py": "3a1209c95457d9f51d9c73b7669cd6a615c2cd82d34843c82f98a6ebb47fbe64",
+    "studies/depot2_confirmatory/design.py": "77d9264165d32819ab38b8e959ab3d5975f9e0132a1182b5f052063424c506c9",
+    "studies/depot2_confirmatory/policies.py": "0869aea68e6bb3639829151c65a5fa545a92598e8d388aec6110b4de22b2b1e2",
+    "studies/depot2_confirmatory/experiment.py": "9b395644bb676b1ffb5423af68d7171d96a2e62143c212ad0410f564040dd3a0"
+  },
+  "design": {
+    "conditions": [
+      "no_change",
+      "workload",
+      "capacity",
+      "failure",
+      "new_type"
+    ],
+    "arms": [
+      "fixed",
+      "rule_real_frozen",
+      "rule_real_refit",
+      "rule_model_frozen",
+      "rule_model_refit",
+      "planner_frozen",
+      "planner_refit"
+    ],
+    "weeks": 104,
+    "trial_seeds": [
+      1120000,
+      1120001,
+      1120002,
+      1120003
+    ],
+    "synthetic_seeds": [
+      1130000,
+      1130001,
+      1130002,
+      1130003
+    ],
+    "evaluation_seeds": [
+      1140000,
+      1140001,
+      1140002,
+      1140003,
+      1140004,
+      1140005,
+      1140006,
+      1140007,
+      1140008,
+      1140009,
+      1140010,
+      1140011,
+      1140012,
+      1140013,
+      1140014,
+      1140015,
+      1140016,
+      1140017,
+      1140018,
+      1140019,
+      1140020,
+      1140021,
+      1140022,
+      1140023,
+      1140024,
+      1140025,
+      1140026,
+      1140027,
+      1140028,
+      1140029,
+      1140030,
+      1140031
+    ],
+    "forecast_seed_base": 1150000,
+    "retune_seeds": [
+      1160000,
+      1160001
+    ],
+    "retune_weeks": 26,
+    "qualification_seed": 1170000,
+    "bootstrap_seed": 1180000,
+    "bootstrap_draws": 10000,
+    "refit_interval": 8,
+    "refit_window": 16,
+    "prior_weeks": 8,
+    "planner_setting": {
+      "futures": 128,
+      "horizon": 8,
+      "continuation": "rule"
+    },
+    "max_open_jobs": 2000,
+    "max_episode_seconds": 1200.0,
+    "safeguard": "Every policy and simulated continuation uses quota four when opening PM work exists.",
+    "primary_contrasts": [
+      "planner_frozen minus rule_real_frozen",
+      "planner_refit minus rule_real_refit"
+    ],
+    "primary_estimand": "Average five conditions equally within seed; paired seeds are analysis units; 97.5% bootstrap interval for each of two primary contrasts (nominal Bonferroni family 95%).",
+    "primary_complete_case_rule": "Both arms must complete all five conditions for a seed to enter its primary contrast; all-attempt bounds and failures remain separate.",
+    "secondary_contrasts": [
+      "rule_model_frozen minus rule_real_frozen",
+      "rule_model_refit minus rule_real_refit",
+      "all per-condition comparisons"
+    ],
+    "secondary_inference": "Exploratory 95% paired-seed bootstrap intervals; no multiplicity adjustment.",
+    "information": "No true-law argument is delivered to any policy. Common initial fit; same refit procedure/schedule, own-policy later public records.",
+    "paid_calls": 0,
+    "llm_calls": 0
+  },
+  "wall_seconds": 1347.600461606,
+  "paid_calls": 0,
+  "llm_calls": 0,
+  "inference_limit": "Primary complete-seed contrasts condition on both arms successfully finishing all five conditions. All-attempt means/bounds and failures remain reported alongside intervals.",
+  "complete_summary_sha256": "879fbe138d127b04d4dfbff311980a2f29cbb68c9c9a87ebc9883f81cd19c489",
+  "complete_summary_path": "evaluation-001/summary.json"
+}

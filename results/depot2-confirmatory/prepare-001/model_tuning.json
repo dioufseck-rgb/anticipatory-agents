@@ -1,0 +1,796 @@
+{
+  "status": "completed",
+  "params": [
+    1.2,
+    0.0,
+    16.0
+  ],
+  "selected_index": 7,
+  "rows": [
+    {
+      "params": [
+        0.9,
+        0.0,
+        8.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 386360.3026757999,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 457881.9102252001,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 434442.01865429996,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130003,
+          "cost": 430210.4105181002,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 427223.66051835
+    },
+    {
+      "params": [
+        0.9,
+        0.0,
+        16.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 375450.1407403001,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 452597.9449737,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 421813.4893088,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130003,
+          "cost": 424961.0473182002,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 418705.65558525006
+    },
+    {
+      "params": [
+        0.9,
+        0.0,
+        24.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 377675.61023169995,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 461076.7928640004,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 439400.8671417,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130003,
+          "cost": 440833.00171940005,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 429746.56798920006
+    },
+    {
+      "params": [
+        0.9,
+        4.0,
+        8.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 373440.8045518999,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 429946.6505946,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 415194.78403919993,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130003,
+          "cost": 423578.7179269999,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 410540.23927817494
+    },
+    {
+      "params": [
+        0.9,
+        4.0,
+        16.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 363641.9882867998,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 425394.04696900013,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 408729.12785259984,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130003,
+          "cost": 417698.0011752002,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 403865.79107090004
+    },
+    {
+      "params": [
+        0.9,
+        4.0,
+        24.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 365977.11085069977,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 441788.7537054003,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 413976.62669229996,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130003,
+          "cost": 429725.0666934001,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 412866.88948545
+    },
+    {
+      "params": [
+        1.2,
+        0.0,
+        8.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 374641.85040999996,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 425635.4973954001,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 416528.05227790005,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130003,
+          "cost": 422527.10482380015,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 409833.1262267751
+    },
+    {
+      "params": [
+        1.2,
+        0.0,
+        16.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 374475.90986449993,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 418856.99140369997,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 411147.53483299987,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130003,
+          "cost": 410041.76107220026,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 403630.54929335
+    },
+    {
+      "params": [
+        1.2,
+        0.0,
+        24.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 377773.82451469987,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 424940.1108683001,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 413941.3618249999,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130003,
+          "cost": 412989.23742180027,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 407411.1336574501
+    },
+    {
+      "params": [
+        1.2,
+        4.0,
+        8.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 377293.48101919994,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 425262.74269820016,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 416790.8946861001,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130003,
+          "cost": 422314.18566750013,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 410415.3260177501
+    },
+    {
+      "params": [
+        1.2,
+        4.0,
+        16.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 378126.0890731,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 416125.7942629,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 416607.55192000006,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130003,
+          "cost": 414433.97083220026,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 406323.3515220501
+    },
+    {
+      "params": [
+        1.2,
+        4.0,
+        24.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 381277.76794399996,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 421444.0867755001,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 416364.4134980999,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130003,
+          "cost": 417745.4459498002,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 409207.92854185007
+    },
+    {
+      "params": [
+        1.5,
+        0.0,
+        8.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 386113.7054191999,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 414591.45360500005,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 416219.5722736001,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130003,
+          "cost": 423992.0204953002,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 410229.18794827507
+    },
+    {
+      "params": [
+        1.5,
+        0.0,
+        16.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 388494.4330171001,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 415954.62289660005,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 408347.69661630003,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130003,
+          "cost": 416145.72855610005,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 407235.62027152505
+    },
+    {
+      "params": [
+        1.5,
+        0.0,
+        24.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 391646.11188800004,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 421576.17495080014,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 409890.00313890004,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130003,
+          "cost": 416072.6054298,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 409796.22385187505
+    },
+    {
+      "params": [
+        1.5,
+        4.0,
+        8.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 389331.25850819994,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 415104.20331699995,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 416170.5788646001,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130003,
+          "cost": 408446.7689042003,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 407263.20239850006
+    },
+    {
+      "params": [
+        1.5,
+        4.0,
+        16.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 392075.2419291001,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 416055.3578805999,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 406008.2351442999,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130003,
+          "cost": 417042.70080410014,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 407795.38393952505
+    },
+    {
+      "params": [
+        1.5,
+        4.0,
+        24.0
+      ],
+      "complete": true,
+      "paths": [
+        {
+          "seed": 1130000,
+          "cost": 395226.9208000001,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130001,
+          "cost": 421223.70345480007,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 3
+        },
+        {
+          "seed": 1130002,
+          "cost": 406990.7225549001,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 2
+        },
+        {
+          "seed": 1130003,
+          "cost": 416969.5776778001,
+          "completed_weeks": 104,
+          "failure": null,
+          "cost_is_lower_bound": false,
+          "end_jobs": 0
+        }
+      ],
+      "mean_cost_or_bound": 410102.73112187505
+    }
+  ],
+  "seeds": [
+    1130000,
+    1130001,
+    1130002,
+    1130003
+  ],
+  "weeks": 104,
+  "simulated_weeks": 7488,
+  "native_weeks": 0,
+  "wall_seconds": 0.825885363999987,
+  "cpu_seconds": 0.8216771290000011
+}

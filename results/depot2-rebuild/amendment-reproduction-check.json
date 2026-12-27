@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "date": "2026-12-26",
+  "scope": "104-week synthetic amendment rerun in temporary directory; exact match against retained prepare-002 excluding timing and destination metadata",
+  "source_hashes": {
+    "world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+    "independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+    "planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14",
+    "baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+    "novelty.py": "8e9bb5da4a37a2c6e0731f576e7bbc9e0b0b75c616c9fc2b7f029739f1056b8d",
+    "experiment.py": "3a1209c95457d9f51d9c73b7669cd6a615c2cd82d34843c82f98a6ebb47fbe64"
+  },
+  "wrapper_sha256": "a6b72b9b573e0c3ee26485244f3ea8f2ac0d253d131726f3e9e36695ad9724d2",
+  "original_preparation_sha256": "91f18aab0ece0a457a7bbe62ebe31b865554733763925de6bbc47df84a25608c",
+  "retained_amended_preparation_sha256": "3825f3b7b29b7625dc975be7077dfc73966719a43bfb155c11b049c5fb6a408e",
+  "matched_grid_rows": 18,
+  "matched_paired_trial_scores": 36,
+  "matched_model_and_native_tuning_evidence": true,
+  "history_copy_byte_identical": true,
+  "native_calls_guarded": "experiment.episode and world.step patched to raise if invoked",
+  "additional_native_validation_weeks": 0,
+  "additional_synthetic_validation_weeks": 3744,
+  "validation_wall_seconds": 7.43055533200004,
+  "guard_tests_passed": 5,
+  "unique_initial_native_weeks": 4986,
+  "total_initial_synthetic_weeks_in_scientific_ledger": 5616,
+  "validation_compute_is_separate_from_scientific_tuning": true,
+  "paid_calls": 0,
+  "llm_calls": 0
+}

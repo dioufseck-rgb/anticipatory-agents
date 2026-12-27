@@ -1,0 +1,18 @@
+test_common_scheduled_estimator (test_depot2_confirmatory.ConfirmatoryTests.test_common_scheduled_estimator) ... ok
+test_controller_receives_only_public_snapshot (test_depot2_confirmatory.ConfirmatoryTests.test_controller_receives_only_public_snapshot) ... ok
+test_failed_grid_receipt_survives_retune_failure (test_depot2_confirmatory.ConfirmatoryTests.test_failed_grid_receipt_survives_retune_failure) ... ok
+test_guard_only_changes_quota_and_rejects_invalid_actions (test_depot2_confirmatory.ConfirmatoryTests.test_guard_only_changes_quota_and_rejects_invalid_actions) ... ok
+test_input_tamper_rejected (test_depot2_confirmatory.ConfirmatoryTests.test_input_tamper_rejected) ... ok
+test_synthetic_tuning_is_guarded_and_does_not_step_native_world (test_depot2_confirmatory.ConfirmatoryTests.test_synthetic_tuning_is_guarded_and_does_not_step_native_world) ... ok
+test_unknown_planner_arm_rejected (test_depot2_confirmatory.ConfirmatoryTests.test_unknown_planner_arm_rejected) ... ok
+test_incomplete_seed_is_conditional_but_failure_and_prefix_remain (test_depot2_confirmatory_review.ConfirmatoryIndependentReview.test_incomplete_seed_is_conditional_but_failure_and_prefix_remain) ... ok
+test_missing_or_duplicate_attempt_blocks_inference (test_depot2_confirmatory_review.ConfirmatoryIndependentReview.test_missing_or_duplicate_attempt_blocks_inference) ... ok
+test_observation_failure_retains_completed_native_week_and_trace (test_depot2_confirmatory_review.ConfirmatoryIndependentReview.test_observation_failure_retains_completed_native_week_and_trace) ... ok
+test_primary_units_are_equal_condition_seed_means (test_depot2_confirmatory_review.ConfirmatoryIndependentReview.test_primary_units_are_equal_condition_seed_means) ... ok
+test_worker_fault_recovers_known_full_result_accounting (test_depot2_confirmatory_review.ConfirmatoryIndependentReview.test_worker_fault_recovers_known_full_result_accounting) ... ok
+test_worker_fault_recovers_trace_prefix_and_blocks_unknown_inference (test_depot2_confirmatory_review.ConfirmatoryIndependentReview.test_worker_fault_recovers_trace_prefix_and_blocks_unknown_inference) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.761s
+
+OK

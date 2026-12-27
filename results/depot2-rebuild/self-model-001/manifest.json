@@ -1,0 +1,60 @@
+{
+  "status": "frozen_before_execution",
+  "frozen_primary_config": {
+    "futures": 128,
+    "horizon": 8,
+    "continuation": "rule"
+  },
+  "setting": {
+    "futures": 128,
+    "horizon": 8,
+    "weeks": 104,
+    "max_open_jobs": 2000,
+    "max_episode_seconds": 1200.0
+  },
+  "rule_params": [
+    0.9,
+    4.0,
+    16.0
+  ],
+  "seeds": [
+    780000,
+    780001,
+    780002,
+    780003,
+    780004,
+    780005,
+    780006,
+    780007
+  ],
+  "forecast_seed_base": 970000,
+  "source_sha256": {
+    "archive.py": "c119e2b426d66f29a16ef53b555d93ef5627db4bbf2837bc1c937879fb195b48",
+    "audit_trajectories.py": "f47ef17f6bd062830effc9101c3f2794ec6b74b4f8b7cb99c8f9efc711034596",
+    "self_model.py": "7148b39b1c009e7b794f02e3d8c6a84eca1b92bb9d8e111153f9b1d6da042fe2",
+    "novelty.py": "8e9bb5da4a37a2c6e0731f576e7bbc9e0b0b75c616c9fc2b7f029739f1056b8d",
+    "self_model_audit.py": "5bbb1dae2bdb59ef17d3e77550a519b48800ed5265ef26a928759eb5adbb3278",
+    "experiment.py": "3a1209c95457d9f51d9c73b7669cd6a615c2cd82d34843c82f98a6ebb47fbe64",
+    "report_planner.py": "820d25077880b17f4eca6827f59636625711f953359b07a973dde74de48475a5",
+    "baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+    "planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14",
+    "independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+    "audit_planner.py": "62d17d4d67d971ab35b54d223c6d67f56544f196e57375ef4b8d58bb4090c20a",
+    "world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+    "deferral_probe.py": "1860647cb804b7a836b9e7fbb87f25dfccaa841274210c2664c9c566d51245bf",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "behavior": "H-week cycle: planner, then H-1 tuned-rule actions",
+  "variations": [
+    "wrong/correct continuation",
+    "safeguard absent/present"
+  ],
+  "law": "supplied correct stationary law",
+  "paid_calls": 0,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "packages": {
+    "numpy": "2.3.5",
+    "numba": "0.68.1",
+    "pypdevs": "2.4.2"
+  }
+}

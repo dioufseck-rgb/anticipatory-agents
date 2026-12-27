@@ -1,0 +1,2902 @@
+{
+  "status": "passed",
+  "scope": "All final main-evaluation trajectories, including every failed prefix; no world re-execution",
+  "source_hashes": {
+    "world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+    "independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+    "planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14",
+    "baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+    "novelty.py": "8e9bb5da4a37a2c6e0731f576e7bbc9e0b0b75c616c9fc2b7f029739f1056b8d",
+    "experiment.py": "3a1209c95457d9f51d9c73b7669cd6a615c2cd82d34843c82f98a6ebb47fbe64"
+  },
+  "episodes": 320,
+  "archived_native_weeks": 33232,
+  "failed_prefixes": 10,
+  "unfamiliar_first_appearances": [
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "fixed",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "model_rule_frozen",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "model_rule_repaired",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": 48
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "planner_correct",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "planner_fitted",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "planner_repaired",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": 48
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "refitted_rule",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "rule",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "fixed",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "model_rule_frozen",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "model_rule_repaired",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": 48
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "planner_correct",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "planner_fitted",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "planner_repaired",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": 48
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "refitted_rule",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "rule",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "fixed",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "model_rule_frozen",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "model_rule_repaired",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": 48
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "planner_correct",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "planner_fitted",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "planner_repaired",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": 48
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "refitted_rule",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "rule",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "fixed",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "model_rule_frozen",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "model_rule_repaired",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": 48
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "planner_correct",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "planner_fitted",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "planner_repaired",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": 48
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "refitted_rule",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "rule",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "fixed",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "model_rule_frozen",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "model_rule_repaired",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": 48
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "planner_correct",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "planner_fitted",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "planner_repaired",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": 48
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "refitted_rule",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "rule",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "fixed",
+      "week": 49,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "model_rule_frozen",
+      "week": 49,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "model_rule_repaired",
+      "week": 49,
+      "types": [
+        "new"
+      ],
+      "alert_week": 49
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "planner_correct",
+      "week": 49,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "planner_fitted",
+      "week": 49,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "planner_repaired",
+      "week": 49,
+      "types": [
+        "new"
+      ],
+      "alert_week": 49
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "refitted_rule",
+      "week": 49,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "rule",
+      "week": 49,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "fixed",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "model_rule_frozen",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "model_rule_repaired",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": 48
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "planner_correct",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "planner_fitted",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "planner_repaired",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": 48
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "refitted_rule",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "rule",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "fixed",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "model_rule_frozen",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "model_rule_repaired",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": 48
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "planner_correct",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "planner_fitted",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "planner_repaired",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": 48
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "refitted_rule",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "rule",
+      "week": 48,
+      "types": [
+        "new"
+      ],
+      "alert_week": null
+    }
+  ],
+  "repaired_first_appearance_checks": 16,
+  "paths": [
+    {
+      "condition": "capacity",
+      "seed": 56000,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56000,
+      "arm": "model_rule_frozen",
+      "weeks": 97,
+      "failure": "job_count_cap"
+    },
+    {
+      "condition": "capacity",
+      "seed": 56000,
+      "arm": "model_rule_repaired",
+      "weeks": 97,
+      "failure": "job_count_cap"
+    },
+    {
+      "condition": "capacity",
+      "seed": 56000,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56000,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56000,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56000,
+      "arm": "refitted_rule",
+      "weeks": 97,
+      "failure": "job_count_cap"
+    },
+    {
+      "condition": "capacity",
+      "seed": 56000,
+      "arm": "rule",
+      "weeks": 97,
+      "failure": "job_count_cap"
+    },
+    {
+      "condition": "capacity",
+      "seed": 56001,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56001,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56001,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56001,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56001,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56001,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56001,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56001,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56002,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56002,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56002,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56002,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56002,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56002,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56002,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56002,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56003,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56003,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56003,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56003,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56003,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56003,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56003,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56003,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56004,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56004,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56004,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56004,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56004,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56004,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56004,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56004,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56005,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56005,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56005,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56005,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56005,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56005,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56005,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56005,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56006,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56006,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56006,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56006,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56006,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56006,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56006,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56006,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56007,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56007,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56007,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56007,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56007,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56007,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56007,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "capacity",
+      "seed": 56007,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56000,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56000,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56000,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56000,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56000,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56000,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56000,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56000,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56001,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56001,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56001,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56001,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56001,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56001,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56001,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56001,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56002,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56002,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56002,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56002,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56002,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56002,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56002,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56002,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56003,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56003,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56003,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56003,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56003,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56003,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56003,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56003,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56004,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56004,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56004,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56004,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56004,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56004,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56004,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56004,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56005,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56005,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56005,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56005,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56005,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56005,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56005,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56005,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56006,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56006,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56006,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56006,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56006,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56006,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56006,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56006,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56007,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56007,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56007,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56007,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56007,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56007,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56007,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "failure",
+      "seed": 56007,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "model_rule_frozen",
+      "weeks": 100,
+      "failure": "job_count_cap"
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "model_rule_repaired",
+      "weeks": 100,
+      "failure": "job_count_cap"
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "refitted_rule",
+      "weeks": 100,
+      "failure": "job_count_cap"
+    },
+    {
+      "condition": "new_type",
+      "seed": 56000,
+      "arm": "rule",
+      "weeks": 99,
+      "failure": "job_count_cap"
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56001,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56002,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56003,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56004,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": "job_count_cap"
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56005,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "model_rule_repaired",
+      "weeks": 101,
+      "failure": "job_count_cap"
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56006,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "new_type",
+      "seed": 56007,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56000,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56000,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56000,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56000,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56000,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56000,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56000,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56000,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56001,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56001,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56001,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56001,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56001,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56001,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56001,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56001,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56002,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56002,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56002,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56002,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56002,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56002,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56002,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56002,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56003,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56003,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56003,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56003,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56003,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56003,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56003,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56003,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56004,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56004,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56004,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56004,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56004,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56004,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56004,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56004,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56005,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56005,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56005,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56005,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56005,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56005,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56005,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56005,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56006,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56006,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56006,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56006,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56006,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56006,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56006,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56006,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56007,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56007,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56007,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56007,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56007,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56007,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56007,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "no_change",
+      "seed": 56007,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56000,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56000,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56000,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56000,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56000,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56000,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56000,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56000,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56001,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56001,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56001,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56001,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56001,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56001,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56001,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56001,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56002,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56002,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56002,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56002,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56002,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56002,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56002,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56002,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56003,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56003,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56003,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56003,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56003,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56003,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56003,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56003,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56004,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56004,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56004,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56004,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56004,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56004,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56004,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56004,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56005,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56005,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56005,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56005,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56005,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56005,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56005,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56005,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56006,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56006,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56006,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56006,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56006,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56006,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56006,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56006,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56007,
+      "arm": "fixed",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56007,
+      "arm": "model_rule_frozen",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56007,
+      "arm": "model_rule_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56007,
+      "arm": "planner_correct",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56007,
+      "arm": "planner_fitted",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56007,
+      "arm": "planner_repaired",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56007,
+      "arm": "refitted_rule",
+      "weeks": 104,
+      "failure": null
+    },
+    {
+      "condition": "workload",
+      "seed": 56007,
+      "arm": "rule",
+      "weeks": 104,
+      "failure": null
+    }
+  ],
+  "wall_seconds": 10.922315303000232,
+  "paid_calls": 0
+}

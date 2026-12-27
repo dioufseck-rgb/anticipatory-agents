@@ -1,0 +1,9 @@
+test_exact_restore_including_detail (test_depot2_rebuild_archive.ArchiveTests.test_exact_restore_including_detail) ... ok
+test_large_summary_restored (test_depot2_rebuild_archive.ArchiveTests.test_large_summary_restored) ... ok
+test_local_conflict_preserved (test_depot2_rebuild_archive.ArchiveTests.test_local_conflict_preserved) ... ok
+test_tampered_chunk_rejected (test_depot2_rebuild_archive.ArchiveTests.test_tampered_chunk_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.018s
+
+OK

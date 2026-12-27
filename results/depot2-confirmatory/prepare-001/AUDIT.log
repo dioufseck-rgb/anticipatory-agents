@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "native_tuning_episodes_replayed": 108,
+  "independent_replay_weeks": 11232,
+  "all_candidates_retained": true,
+  "selection_recomputed": true,
+  "source_freeze_verified": true,
+  "wall_seconds": 17.369332949999944
+}

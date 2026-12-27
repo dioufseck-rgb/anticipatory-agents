@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "episodes": 1120,
+  "native_weeks_replayed": 116480,
+  "safeguard_overrides": 2912,
+  "planner_choices_checked": 33280,
+  "novelty_episodes": 192,
+  "native_weeks_by_arm": {
+    "fixed": 16640,
+    "rule_real_frozen": 16640,
+    "rule_real_refit": 16640,
+    "rule_model_frozen": 16640,
+    "rule_model_refit": 16640,
+    "planner_frozen": 16640,
+    "planner_refit": 16640
+  },
+  "max_cost_sum_error": 5.820766091346741e-10,
+  "source_freeze_verified": true,
+  "summary_recomputed": true,
+  "all_native_transitions_replayed": true,
+  "scope": "Native trajectories versus independent kernel; common random-tape construction is shared. Does not establish external validity or scientific independence of the model specification.",
+  "wall_seconds": 61.29628925399993
+}

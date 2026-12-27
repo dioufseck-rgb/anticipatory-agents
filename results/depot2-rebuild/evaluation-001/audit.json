@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "paths": 320,
+  "native_weeks": 33232,
+  "failures": 10,
+  "matrix_settings": 30,
+  "fresh_seeds": [
+    56000,
+    56001,
+    56002,
+    56003,
+    56004,
+    56005,
+    56006,
+    56007
+  ],
+  "paid_calls": 0,
+  "scope": "recomputed fitting/selection, source freeze, seed disjointness, all final trajectories, conservation and no oracle failure repair"
+}

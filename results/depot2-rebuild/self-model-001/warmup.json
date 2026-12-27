@@ -1,0 +1,7 @@
+{
+  "wall_seconds": 0.4381833329998699,
+  "cpu_seconds": 1.372518788,
+  "forecast_weeks": 36,
+  "native_weeks": 1,
+  "purpose": "Compilation/cache loading only; outside arm comparisons"
+}

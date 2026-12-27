@@ -1,0 +1,12 @@
+test_common_scheduled_estimator (test_depot2_confirmatory.ConfirmatoryTests.test_common_scheduled_estimator) ... ok
+test_controller_receives_only_public_snapshot (test_depot2_confirmatory.ConfirmatoryTests.test_controller_receives_only_public_snapshot) ... ok
+test_failed_grid_receipt_survives_retune_failure (test_depot2_confirmatory.ConfirmatoryTests.test_failed_grid_receipt_survives_retune_failure) ... ok
+test_guard_only_changes_quota_and_rejects_invalid_actions (test_depot2_confirmatory.ConfirmatoryTests.test_guard_only_changes_quota_and_rejects_invalid_actions) ... ok
+test_input_tamper_rejected (test_depot2_confirmatory.ConfirmatoryTests.test_input_tamper_rejected) ... ok
+test_synthetic_tuning_is_guarded_and_does_not_step_native_world (test_depot2_confirmatory.ConfirmatoryTests.test_synthetic_tuning_is_guarded_and_does_not_step_native_world) ... ok
+test_unknown_planner_arm_rejected (test_depot2_confirmatory.ConfirmatoryTests.test_unknown_planner_arm_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.927s
+
+OK

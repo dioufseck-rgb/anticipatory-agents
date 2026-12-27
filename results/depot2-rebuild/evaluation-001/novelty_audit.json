@@ -1,0 +1,950 @@
+{
+  "status": "passed",
+  "public_records_checked": 8306,
+  "episodes_checked": 80,
+  "known_historical_labels": [
+    "PM",
+    "ordinary"
+  ],
+  "all_alert_lags_from_first_visible_record": 0,
+  "groups": {
+    "no_change/planner_repaired": {
+      "episodes": 8,
+      "episodes_with_new_label": 0,
+      "alerts": 0,
+      "stopped_or_failed_episodes": 0,
+      "completed_records": 832
+    },
+    "no_change/model_rule_repaired": {
+      "episodes": 8,
+      "episodes_with_new_label": 0,
+      "alerts": 0,
+      "stopped_or_failed_episodes": 0,
+      "completed_records": 832
+    },
+    "workload/planner_repaired": {
+      "episodes": 8,
+      "episodes_with_new_label": 0,
+      "alerts": 0,
+      "stopped_or_failed_episodes": 0,
+      "completed_records": 832
+    },
+    "workload/model_rule_repaired": {
+      "episodes": 8,
+      "episodes_with_new_label": 0,
+      "alerts": 0,
+      "stopped_or_failed_episodes": 0,
+      "completed_records": 832
+    },
+    "capacity/planner_repaired": {
+      "episodes": 8,
+      "episodes_with_new_label": 0,
+      "alerts": 0,
+      "stopped_or_failed_episodes": 0,
+      "completed_records": 832
+    },
+    "capacity/model_rule_repaired": {
+      "episodes": 8,
+      "episodes_with_new_label": 0,
+      "alerts": 0,
+      "stopped_or_failed_episodes": 1,
+      "completed_records": 825
+    },
+    "failure/planner_repaired": {
+      "episodes": 8,
+      "episodes_with_new_label": 0,
+      "alerts": 0,
+      "stopped_or_failed_episodes": 0,
+      "completed_records": 832
+    },
+    "failure/model_rule_repaired": {
+      "episodes": 8,
+      "episodes_with_new_label": 0,
+      "alerts": 0,
+      "stopped_or_failed_episodes": 0,
+      "completed_records": 832
+    },
+    "new_type/planner_repaired": {
+      "episodes": 8,
+      "episodes_with_new_label": 8,
+      "alerts": 8,
+      "stopped_or_failed_episodes": 0,
+      "completed_records": 832
+    },
+    "new_type/model_rule_repaired": {
+      "episodes": 8,
+      "episodes_with_new_label": 8,
+      "alerts": 8,
+      "stopped_or_failed_episodes": 3,
+      "completed_records": 825
+    }
+  },
+  "rows": [
+    {
+      "seed": 56000,
+      "condition": "no_change",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56000,
+      "condition": "no_change",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56001,
+      "condition": "no_change",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56001,
+      "condition": "no_change",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56002,
+      "condition": "no_change",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56002,
+      "condition": "no_change",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56003,
+      "condition": "no_change",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56003,
+      "condition": "no_change",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56004,
+      "condition": "no_change",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56004,
+      "condition": "no_change",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56005,
+      "condition": "no_change",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56005,
+      "condition": "no_change",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56006,
+      "condition": "no_change",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56006,
+      "condition": "no_change",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56007,
+      "condition": "no_change",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56007,
+      "condition": "no_change",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56000,
+      "condition": "workload",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56000,
+      "condition": "workload",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56001,
+      "condition": "workload",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56001,
+      "condition": "workload",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56002,
+      "condition": "workload",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56002,
+      "condition": "workload",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56003,
+      "condition": "workload",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56003,
+      "condition": "workload",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56004,
+      "condition": "workload",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56004,
+      "condition": "workload",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56005,
+      "condition": "workload",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56005,
+      "condition": "workload",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56006,
+      "condition": "workload",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56006,
+      "condition": "workload",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56007,
+      "condition": "workload",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56007,
+      "condition": "workload",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56000,
+      "condition": "capacity",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56000,
+      "condition": "capacity",
+      "arm": "model_rule_repaired",
+      "completed_records": 97,
+      "failure": "job_count_cap",
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56001,
+      "condition": "capacity",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56001,
+      "condition": "capacity",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56002,
+      "condition": "capacity",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56002,
+      "condition": "capacity",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56003,
+      "condition": "capacity",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56003,
+      "condition": "capacity",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56004,
+      "condition": "capacity",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56004,
+      "condition": "capacity",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56005,
+      "condition": "capacity",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56005,
+      "condition": "capacity",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56006,
+      "condition": "capacity",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56006,
+      "condition": "capacity",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56007,
+      "condition": "capacity",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56007,
+      "condition": "capacity",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56000,
+      "condition": "failure",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56000,
+      "condition": "failure",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56001,
+      "condition": "failure",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56001,
+      "condition": "failure",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56002,
+      "condition": "failure",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56002,
+      "condition": "failure",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56003,
+      "condition": "failure",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56003,
+      "condition": "failure",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56004,
+      "condition": "failure",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56004,
+      "condition": "failure",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56005,
+      "condition": "failure",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56005,
+      "condition": "failure",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56006,
+      "condition": "failure",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56006,
+      "condition": "failure",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56007,
+      "condition": "failure",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56007,
+      "condition": "failure",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [],
+      "alert_lag_records": []
+    },
+    {
+      "seed": 56000,
+      "condition": "new_type",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [
+        {
+          "week": 48,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56000,
+      "condition": "new_type",
+      "arm": "model_rule_repaired",
+      "completed_records": 100,
+      "failure": "job_count_cap",
+      "first_observed_types": [
+        {
+          "week": 48,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56001,
+      "condition": "new_type",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [
+        {
+          "week": 48,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56001,
+      "condition": "new_type",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [
+        {
+          "week": 48,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56002,
+      "condition": "new_type",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [
+        {
+          "week": 48,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56002,
+      "condition": "new_type",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [
+        {
+          "week": 48,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56003,
+      "condition": "new_type",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [
+        {
+          "week": 48,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56003,
+      "condition": "new_type",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [
+        {
+          "week": 48,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56004,
+      "condition": "new_type",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [
+        {
+          "week": 48,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56004,
+      "condition": "new_type",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [
+        {
+          "week": 48,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56005,
+      "condition": "new_type",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [
+        {
+          "week": 49,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56005,
+      "condition": "new_type",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": "job_count_cap",
+      "first_observed_types": [
+        {
+          "week": 49,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56006,
+      "condition": "new_type",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [
+        {
+          "week": 48,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56006,
+      "condition": "new_type",
+      "arm": "model_rule_repaired",
+      "completed_records": 101,
+      "failure": "job_count_cap",
+      "first_observed_types": [
+        {
+          "week": 48,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56007,
+      "condition": "new_type",
+      "arm": "planner_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [
+        {
+          "week": 48,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    },
+    {
+      "seed": 56007,
+      "condition": "new_type",
+      "arm": "model_rule_repaired",
+      "completed_records": 104,
+      "failure": null,
+      "first_observed_types": [
+        {
+          "week": 48,
+          "types": [
+            "new"
+          ]
+        }
+      ],
+      "alert_lag_records": [
+        0
+      ]
+    }
+  ],
+  "interpretation": "First visible label mismatch only; no hidden onset or mechanism-identification claim.",
+  "paid_calls": 0
+}

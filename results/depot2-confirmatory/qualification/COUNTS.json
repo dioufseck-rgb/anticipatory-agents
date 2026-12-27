@@ -1,0 +1,17 @@
+{
+  "restored_world_suite": {
+    "tests": 10,
+    "native_weeks": 547,
+    "independent_weeks": 848,
+    "other_work": "One native event transition and two10000-draw diagnostics; source-based counts."
+  },
+  "confirmatory_author_invocations": {
+    "native_weeks": 7,
+    "independent_weeks": 106
+  },
+  "confirmatory_independent_reviewer_invocations": {
+    "native_weeks": 9,
+    "independent_weeks": 53
+  },
+  "interpretation": "Repeated qualification is verification, not policy training. Trajectory replay audits are recorded separately."
+}

@@ -1,0 +1,76 @@
+{
+  "seed": 56004,
+  "condition": "failure",
+  "cost": 407538.87671710004,
+  "completed_weeks": 104,
+  "failure": null,
+  "cost_is_lower_bound": false,
+  "end_jobs": 1,
+  "end_work": 2.0,
+  "wall_seconds": 0.15386851900029797,
+  "cpu_seconds": 0.15387613200000017,
+  "cost_components": {
+    "labor": 264000.0,
+    "delay": 142338.87671710007,
+    "incident": 1200.0
+  },
+  "final_state": {
+    "week": 104,
+    "jobs": [
+      {
+        "id": 100103000,
+        "kind": "repair",
+        "job_type": "ordinary",
+        "release": 17440.431303,
+        "due": 17464.431303,
+        "work": 2.0,
+        "remaining": 2.0,
+        "start": null,
+        "last_failure_week": -1
+      }
+    ],
+    "active": null,
+    "cost": 407538.87671710004
+  },
+  "arm": "refitted_rule_guarded",
+  "primary_original": {
+    "seed": 56004,
+    "condition": "failure",
+    "cost": 415805.42845629994,
+    "completed_weeks": 104,
+    "failure": null,
+    "cost_is_lower_bound": false,
+    "end_jobs": 1,
+    "end_work": 2.0,
+    "wall_seconds": 0.1520694780001577,
+    "cpu_seconds": 0.15207694800000127,
+    "cost_components": {
+      "labor": 265680.0,
+      "delay": 146325.42845630005,
+      "incident": 3800.0
+    },
+    "final_state": {
+      "week": 104,
+      "jobs": [
+        {
+          "id": 100103000,
+          "kind": "repair",
+          "job_type": "ordinary",
+          "release": 17440.431303,
+          "due": 17464.431303,
+          "work": 2.0,
+          "remaining": 2.0,
+          "start": null,
+          "last_failure_week": -1
+        }
+      ],
+      "active": null,
+      "cost": 415805.42845629994
+    },
+    "arm": "refitted_rule"
+  },
+  "unguarded_minus_guarded": {
+    "value": 8266.551739199902,
+    "is_lower_bound": false
+  }
+}

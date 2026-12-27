@@ -1,0 +1,8 @@
+{
+  "stage": "before fresh evaluation",
+  "reason": "Match initial synthetic and operating-trial tuning horizons at104weeks",
+  "original_archive": "results/depot2-rebuild/prepare-001",
+  "history_and_real_trials_reused_not_rerun": true,
+  "development_setting_selection_unaffected": "development uses real_rule_params and initial_model, not synthetic tuning winner",
+  "additional_simulated_weeks": 3744
+}

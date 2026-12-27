@@ -1,0 +1,60 @@
+{
+  "label": "post-hoc explanation, not independent efficacy evidence",
+  "source_hashes": {
+    "world.py": "e66bb3ad7860566293012afc4b29e9cb12f5c93aaaa8717112431a884c392357",
+    "independent.py": "899edaef616d3285b83520276829756238a4a9cb35ce243d43e1643a536e6c2e",
+    "planner.py": "58c80dd9dc25bdebb364c699dd111b82b77a184979b35e3320bd37eebe5a1f14",
+    "baselines.py": "0262315cfd82cf3aae5ed2861775fa700d54be5bdd0928f2987c6cdb9c58110e",
+    "novelty.py": "8e9bb5da4a37a2c6e0731f576e7bbc9e0b0b75c616c9fc2b7f029739f1056b8d",
+    "experiment.py": "3a1209c95457d9f51d9c73b7669cd6a615c2cd82d34843c82f98a6ebb47fbe64",
+    "diagnose_supplement.py": "ab53ef6e60ed86581494975193c377088b965afc67e66e99152b67f1e025f506"
+  },
+  "frozen_config": {
+    "futures": 128,
+    "horizon": 8,
+    "continuation": "rule"
+  },
+  "selection": "first four disagreements before week 48 and first four from week 48; first two evaluation seeds; conditions where correct planner loses to strongest simple mean-cost arm",
+  "epoch_note": "week 48 is nominal intervention onset; no_change has early/late epochs without an intervention",
+  "futures": 512,
+  "forecast_seeds": [
+    980000,
+    980511
+  ],
+  "designs": [
+    {
+      "name": "short",
+      "horizon": 8,
+      "continuation": "rule",
+      "terminal": true
+    },
+    {
+      "name": "short_no_terminal",
+      "horizon": 8,
+      "continuation": "rule",
+      "terminal": false
+    },
+    {
+      "name": "short_other_continuation",
+      "horizon": 8,
+      "continuation": "heuristic",
+      "terminal": true
+    },
+    {
+      "name": "immediate",
+      "horizon": 1,
+      "continuation": "rule",
+      "terminal": false
+    },
+    {
+      "name": "long_rule",
+      "horizon": 52,
+      "continuation": "rule",
+      "terminal": false
+    }
+  ],
+  "selected_states": [],
+  "paid_calls": 0,
+  "llm_calls": 0,
+  "sampling_note": "condition/seed/state comparisons are dependent; Monte Carlo intervals are conditional local valuations"
+}

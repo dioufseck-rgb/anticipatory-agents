@@ -1,0 +1,86 @@
+{
+  "seed": 56005,
+  "condition": "capacity",
+  "cost": 477189.8691557999,
+  "completed_weeks": 104,
+  "failure": null,
+  "cost_is_lower_bound": false,
+  "end_jobs": 0,
+  "end_work": 0,
+  "wall_seconds": 0.2185432880000917,
+  "cpu_seconds": 0.21855350999999956,
+  "cost_components": {
+    "labor": 286800.0,
+    "delay": 189989.86915579994,
+    "incident": 400.0
+  },
+  "final_state": {
+    "week": 104,
+    "jobs": [],
+    "active": null,
+    "cost": 477189.8691557999
+  },
+  "arm": "refitted_rule_guarded",
+  "primary_original": {
+    "seed": 56005,
+    "condition": "capacity",
+    "cost": 474258.26873009995,
+    "completed_weeks": 104,
+    "failure": null,
+    "cost_is_lower_bound": false,
+    "end_jobs": 3,
+    "end_work": 13.450201316032302,
+    "wall_seconds": 0.1481467739999971,
+    "cpu_seconds": 0.14815426799998477,
+    "cost_components": {
+      "labor": 286800.0,
+      "delay": 186458.26873010004,
+      "incident": 1000.0
+    },
+    "final_state": {
+      "week": 104,
+      "jobs": [
+        {
+          "id": 1000206,
+          "kind": "pm",
+          "job_type": "PM",
+          "release": 17304.0,
+          "due": 17424.0,
+          "work": 6.0,
+          "remaining": 6.0,
+          "start": null,
+          "last_failure_week": -1
+        },
+        {
+          "id": 1000207,
+          "kind": "pm",
+          "job_type": "PM",
+          "release": 17304.0,
+          "due": 17424.0,
+          "work": 6.0,
+          "remaining": 6.0,
+          "start": null,
+          "last_failure_week": -1
+        },
+        {
+          "id": 100103001,
+          "kind": "repair",
+          "job_type": "ordinary",
+          "release": 17371.877051,
+          "due": 17395.877051,
+          "work": 2.0,
+          "remaining": 1.4502013160323028,
+          "start": 17431.189232,
+          "last_failure_week": -1
+        }
+      ],
+      "active": 100103001,
+      "cost": 474258.26873009995
+    },
+    "arm": "refitted_rule"
+  },
+  "unguarded_minus_guarded": {
+    "value": -2931.6004256999586,
+    "is_lower_bound": false
+  }
+}

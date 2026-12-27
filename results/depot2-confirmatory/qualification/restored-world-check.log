@@ -1,0 +1,15 @@
+test_conservation_and_public_logs (test_depot2_rebuild_world.RebuiltWorldTests.test_conservation_and_public_logs) ... ok
+test_counter_stream_diagnostic (test_depot2_rebuild_world.RebuiltWorldTests.test_counter_stream_diagnostic) ... ok
+test_deferral_fixture_and_public_snapshot (test_depot2_rebuild_world.RebuiltWorldTests.test_deferral_fixture_and_public_snapshot) ... ok
+test_forecast_is_identical_to_repeated_reference (test_depot2_rebuild_world.RebuiltWorldTests.test_forecast_is_identical_to_repeated_reference) ... ok
+test_illegal_action_and_input_nonmutation (test_depot2_rebuild_world.RebuiltWorldTests.test_illegal_action_and_input_nonmutation) ... ok
+test_native_independent_520_weeks (test_depot2_rebuild_world.RebuiltWorldTests.test_native_independent_520_weeks) ... ok
+test_serialization_segment_invariance (test_depot2_rebuild_world.RebuiltWorldTests.test_serialization_segment_invariance) ... ok
+test_time_and_output_pure (test_depot2_rebuild_world.RebuiltWorldTests.test_time_and_output_pure) ... ok
+test_unknown_type_uses_estimated_work_parameter (test_depot2_rebuild_world.RebuiltWorldTests.test_unknown_type_uses_estimated_work_parameter) ... ok
+test_year_boundary_preserves_active_ownership (test_depot2_rebuild_world.RebuiltWorldTests.test_year_boundary_preserves_active_ownership) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 26.646s
+
+OK

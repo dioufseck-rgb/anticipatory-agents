@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "attempted_episodes": 32,
+  "replayed_actual_weeks": 3328,
+  "conditional_behavior_checks": 2912,
+  "failures": [],
+  "native_reference_tolerance": {
+    "absolute": 1e-05,
+    "relative": 1e-11
+  },
+  "paid_calls": 0,
+  "source_snapshots_verified": true,
+  "replay_source": "exact archived source_snapshot package",
+  "historical_audit_sha256": "9dd0f0c4ea74cd1c4d814fbaff8c13fdb8fe738a188a52be7663e20e5f6ec23a",
+  "historical_audit_preserved": true,
+  "current_package_differences": [
+    "archive.py",
+    "report_planner.py"
+  ],
+  "source_snapshot_unchanged_after_replay": true
+}
