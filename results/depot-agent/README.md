@@ -27,3 +27,6 @@ combined with runs on the rebuilt Depot-2.** Later runs name their world in the 
 
 `retest-<id>` folders hold free re-tests of a run's saved code on other futures.
 `SUMMARY.md` compares the arms over the three pasts.
+
+`KNOWLEDGE-EXPERIMENT.md` reports the 20 takeover-only runs of the simulation-knowledge
+experiment, saved as `52340397953-<cell>-p<past>` with their re-test 52347598636.
