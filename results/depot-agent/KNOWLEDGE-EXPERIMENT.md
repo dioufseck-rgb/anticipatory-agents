@@ -23,7 +23,7 @@ Repair arrivals follow a four-week cycle with factors 0.75, 1, 1.25 and 1.
 
 | | With methodology brief | Without |
 |---|---:|---:|
-| Notes report a test of inputs for trend, cycles or dependence | 10 of 10 | 0 of 10 |
+| Notes report a test of inputs for trend, cycles or autocorrelation | 10 of 10 | 1 of 10 |
 | Agent found the four-week cycle | 1 of 10 | 0 of 10 |
 
 The agent that found it (`methodology`, past 1) named the right peak week and shrank its
@@ -71,7 +71,7 @@ score with the 20-item checklist is still to be done.
 
 | Indicator | `neutral` | `formalism` | `methodology` | `both` |
 |---|---:|---:|---:|---:|
-| Tests inputs for trend, cycles or dependence | 0 | 0 | 5 | 5 |
+| Tests inputs for trend, cycles or autocorrelation | 1 | 0 | 5 | 5 |
 | Reports intervals or standard errors | 0 | 1 | 5 | 3 |
 | Sensitivity analysis | 0 | 0 | 2 | 4 |
 | Conditions outside the data considered | 0 | 1 | 3 | 3 |
@@ -96,7 +96,7 @@ it, in exploration or in committed code. All ten wrote their own event simulator
 ## Reading
 
 - The methodology brief changed what agents did. Every agent with it tested its inputs over
-  time and none without it did.
+  time, and one of the ten without it did.
 - Only the cell with both briefs had no failure, and its five codes lie within 2.2 points of
   each other. Every other cell had at least one code that collapsed under lower productivity.
 - This cell comparison was not fixed in advance. The protocol's comparisons are by factor,
