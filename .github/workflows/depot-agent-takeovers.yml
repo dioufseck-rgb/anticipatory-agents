@@ -1,0 +1,104 @@
+name: Depot agent takeovers
+# A batch of takeover-only runs. Runs only when the request file changes on this branch,
+# and only if it says approved. Mode "scripted" is a free rehearsal: no key, no LLM, nothing saved.
+on:
+  push:
+    branches: ['depot-agent']
+    paths: ['experiments/depot_agent_takeovers.json']
+permissions:
+  contents: read
+concurrency:
+  group: depot-agent-takeovers
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      mode: ${{ steps.plan.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          python3 studies/depot_agent/takeover_plan.py >> "$GITHUB_OUTPUT"
+          python3 -c "import json; print('mode=' + ('live' if json.load(open('experiments/depot_agent_takeovers.json'))['mode'] == 'live' else 'rehearsal'))" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    if: needs.plan.outputs.jobs != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    env:
+      ARM: ${{ matrix.arm }}
+      PAST: ${{ matrix.past }}
+      CAP: ${{ matrix.cap }}
+      MODE: ${{ matrix.mode }}
+      MODEL: ${{ matrix.model }}
+      EFFORT: ${{ matrix.effort }}
+      PRICES: ${{ matrix.prices }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the isolated worker
+        run: |
+          sudo add-apt-repository -y ppa:deadsnakes/ppa
+          sudo apt-get install -y -q bubblewrap libseccomp2 python3.13 python3.13-venv
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          /usr/bin/python3.13 -m venv /tmp/depot && /tmp/depot/bin/pip -q install -r requirements-depot-agent.txt
+      - name: Offline tests, no key present
+        run: /tmp/depot/bin/python -m unittest discover -s tests/depot_agent -t . -v
+      - name: Take over, then stop
+        env:
+          ANTHROPIC_API_KEY: ${{ matrix.mode == 'live' && secrets.ANTHROPIC_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ matrix.mode == 'live' && secrets.OPENAI_API_KEY || '' }}
+        run: |
+          /tmp/depot/bin/python -u -m studies.depot_agent.run "--$MODE" --arm "$ARM" --seed "$PAST" --weeks 0 \
+            --condition no_change --prices "$PRICES" --model "$MODEL" --effort "$EFFORT" --cap-usd "$CAP" --out runs/depot/live
+      - name: Check records for credentials
+        id: audit
+        if: always() && hashFiles('runs/depot/live/manifest.json') != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ matrix.mode == 'live' && secrets.ANTHROPIC_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ matrix.mode == 'live' && secrets.OPENAI_API_KEY || '' }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          keys = [os.environ[k].encode() for k in ('ANTHROPIC_API_KEY', 'OPENAI_API_KEY') if os.environ.get(k)]
+          for path in Path('runs/depot/live').rglob('*'):
+              if path.is_file():
+                  content = path.read_bytes()
+                  if any(k in content for k in keys) or re.search(rb'sk-(ant|proj)-[A-Za-z0-9_-]{30,}', content):
+                      raise SystemExit('Credential scan failed; artifact storage blocked.')
+          PY
+      - uses: actions/upload-artifact@v4
+        id: store
+        if: always() && steps.audit.outcome == 'success'
+        with:
+          name: takeover-${{ github.run_id }}-${{ matrix.arm }}-p${{ matrix.past }}
+          path: runs/depot/live/
+          retention-days: 90
+  save:
+    # Separate job: the ones that run agent code never have write access.
+    needs: [plan, run]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.jobs != '0'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: depot-agent
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: takeover-${{ github.run_id }}-*
+          path: /tmp/takeovers
+      - env:
+          MODE: ${{ needs.plan.outputs.mode }}
+        run: |
+          mkdir -p /tmp/takeovers
+          bash studies/depot_agent/save_takeovers.sh /tmp/takeovers ${{ github.run_id }} "$MODE"

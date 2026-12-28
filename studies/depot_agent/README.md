@@ -66,7 +66,8 @@ without LLM calls. The direct agent has no saved code, so it cannot be re-tested
 Change `experiments/depot_agent_retest.json` on the `depot-agent` branch. Each job runs
 one saved version of an agent's code on new futures, with no secrets and no LLM calls.
 Results are committed to `results/depot-agent/<run id>/retest-<id>/`. Summarize with
-`python -m studies.depot_agent.evaluate --summarize <that folder>`.
+`python -m studies.depot_agent.evaluate --summarize <that folder>`. `run` may be a list of
+saved runs; the same versions are then tested in each.
 
 An agent may limit its weekly computation by the clock, so its decisions can depend on
 the machine. Compare versions only when they ran on the same kind of runner.
@@ -103,6 +104,32 @@ transcript are committed to `results/depot-agent/<run id>/`.
 `--arm direct` calls the LLM every Monday with all records, the open jobs and its own
 notes, and no code tool (`direct.py`). It is the baseline for how such an agent would
 usually be built. If the cap is reached the run stops and reports the weeks completed.
+
+### Simulation-knowledge experiment
+
+Four more arms ask whether simulation research, put in front of the agent, changes what it
+builds. Two factors, each present or absent:
+
+| Arm | First section | Second section | Starting file |
+|---|---|---|---|
+| `neutral` | neutral text | neutral text | |
+| `methodology` | how to run a simulation study | neutral text | |
+| `formalism` | neutral text | specifying a model in DEVS | `devs.py` |
+| `both` | how to run a simulation study | specifying a model in DEVS | `devs.py` |
+
+The neutral texts are style rules of the same length, so all four prompts are equally long.
+The briefs state general method and say nothing about this depot; a test enforces both.
+`devs.py` is `devs_kernel.py`, a small Parallel DEVS kernel in standard-library Python.
+The `control` and `constitution` arms are unchanged, word for word.
+
+`--weeks 0` gives a takeover-only run: the agent studies the past year, writes its model,
+code and notes, commits, and the run stops. Its code is then re-tested for free.
+
+A batch of takeovers starts when `experiments/depot_agent_takeovers.json` changes on the
+`depot-agent` branch and says approved. Every job has its own budget, and the request is
+refused if the budgets add up to more than its stated total. Mode `scripted` is a free
+rehearsal with no key and no LLM, and saves nothing. Live runs are committed to
+`results/depot-agent/<batch id>-<arm>-p<past>/`.
 
 Not covered: the world clock does not run while the agent thinks, and the GPT client
 has been tested only against a local imitation of its API.

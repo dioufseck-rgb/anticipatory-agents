@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from studies.depot0.sandbox import CodeSession, Limits
 from .native_depot import CURRENT_PLAN, Depot, Overloaded, valid_action
 from .llm import BudgetExceeded
-from .evidence import TOOLS, brief, system_prompt
+from .evidence import TOOLS, brief, starting_files, system_prompt
 
 WORK = Limits(cpu_seconds=60, wall_seconds=90., memory_bytes=1024 ** 3, max_file_bytes=1_500_000,
               max_artifact_bytes=4_000_000, max_output_bytes=16_000_000, work_bytes=64 * 1024 ** 2,
@@ -144,7 +144,7 @@ def run_episode(client, arm, *, condition, seed, future=None, prices='original',
     depot, future = Depot(prices), seed if future is None else future
     state, records = depot.history(seed)
     folder, log, weeks, callbacks, versions = Folder(), [], [], [], []
-    folder.files = dict(files or {})
+    folder.files = dict(starting_files(arm) if files is None else files)
     status, budget_open, last_call = 'completed', True, -10 ** 6
 
     def call(reason, turns):
