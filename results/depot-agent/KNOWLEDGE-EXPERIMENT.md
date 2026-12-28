@@ -121,3 +121,29 @@ it, in exploration or in committed code. All ten wrote their own event simulator
 - The practice indicators are a keyword pass by a reader who knew the cell.
 - Agents size experiments by the clock, so runs are not exactly repeatable.
 - A second block of five pasts is the planned check on the `both` result.
+
+---
+
+# Second block: comparisons fixed before the runs
+
+Written on 28 December 2026 before the second batch was started. Same four cells, same texts,
+same harness code, pasts 6 to 10. Same re-test: 40 held-out futures, five hidden changes.
+
+The first block suggested that only the `both` cell avoids failing code. That comparison was
+chosen after seeing the data. The second block tests it.
+
+1. **Main comparison.** Failing takeover codes (more than 20% dearer than always 48/4 over the
+   40 futures) in `both` against the other three cells together. Exact test on the second
+   block alone, and on the two blocks pooled.
+2. **Under lower productivity.** The same comparison on that condition alone.
+3. **By rank.** Cost against always 48/4, `both` against the other three cells, by a rank test,
+   on the second block alone.
+4. **By factor.** Failures with and without each brief, as in the protocol.
+5. **Practice.** Share of agents whose notes report a test of inputs for trend, cycles or
+   autocorrelation, with and without the methodology brief. Same keyword rules as the first
+   block, extended to count "no link found to ... season, trend or time".
+6. **The cycle.** Number of agents that find the four-week cycle in repair arrivals.
+7. **The kernel.** Number of agents in the formalism cells that import `devs.py`.
+
+If `both` has a failure in the second block, the first-block pattern is reported as not
+confirmed.
