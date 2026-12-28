@@ -1,10 +1,28 @@
 {
-  "run": "52237869059",
+  "run": [
+    "52340397953-both-p1",
+    "52340397953-both-p2",
+    "52340397953-both-p3",
+    "52340397953-both-p4",
+    "52340397953-both-p5",
+    "52340397953-formalism-p1",
+    "52340397953-formalism-p2",
+    "52340397953-formalism-p3",
+    "52340397953-formalism-p4",
+    "52340397953-formalism-p5",
+    "52340397953-methodology-p1",
+    "52340397953-methodology-p2",
+    "52340397953-methodology-p3",
+    "52340397953-methodology-p4",
+    "52340397953-methodology-p5",
+    "52340397953-neutral-p1",
+    "52340397953-neutral-p2",
+    "52340397953-neutral-p3",
+    "52340397953-neutral-p4",
+    "52340397953-neutral-p5"
+  ],
   "versions": [
-    0,
-    1,
-    2,
-    3
+    0
   ],
   "conditions": [
     "no_change",
