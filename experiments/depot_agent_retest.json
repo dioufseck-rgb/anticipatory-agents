@@ -1,10 +1,15 @@
 {
-  "run": "52202622502",
+  "run": "52219795229",
   "versions": [
     0,
     1,
     2,
-    3
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
   ],
   "conditions": [
     "no_change",
@@ -15,5 +20,5 @@
   ],
   "first_future": 101,
   "futures": 8,
-  "per_job": 2
+  "per_job": 4
 }
