@@ -147,3 +147,106 @@ chosen after seeing the data. The second block tests it.
 
 If `both` has a failure in the second block, the first-block pattern is reported as not
 confirmed.
+
+---
+
+# Second block: results
+
+Twenty takeover-only runs on pasts 6 to 10, takeover batch 52378498515, free re-test
+52387180423. LLM cost: $19.06. All 20 agents committed code, and all 800 re-test episodes
+completed.
+
+## Takeover code on 40 held-out futures
+
+Total cost against always 48 hours, 4 starts.
+
+| Cell | Past 6 | Past 7 | Past 8 | Past 9 | Past 10 | Fail |
+|---|---:|---:|---:|---:|---:|---:|
+| `neutral` | +22.4% | +19.7% | -3.2% | -6.6% | -3.3% | 1 of 5 |
+| `formalism` | +10.5% | +9.7% | +77.8% | -6.9% | +251.6% | 2 of 5 |
+| `methodology` | -5.2% | -1.3% | +63.6% | -4.9% | -1.8% | 1 of 5 |
+| `both` | -5.0% | +117.5% | -1.1% | +15.9% | -0.4% | 1 of 5 |
+
+Mean two-year cost under lower productivity, $ thousand (always 48/4: 889; informed
+planner: 842):
+
+| Cell | Past 6 | Past 7 | Past 8 | Past 9 | Past 10 |
+|---|---:|---:|---:|---:|---:|
+| `neutral` | 1,767 | 1,628 | 995 | 850 | 950 |
+| `formalism` | 1,476 | 1,311 | 3,163 | 849 | 3,793 |
+| `methodology` | 892 | 1,036 | 2,859 | 888 | 1,075 |
+| `both` | 890 | 3,752 | 1,081 | 1,769 | 1,111 |
+
+## The comparisons fixed in advance
+
+| # | Comparison | Second block | Both blocks |
+|---|---|---|---|
+| 1 | Failing codes, `both` against the other cells | 1 of 5 against 4 of 15 (p = 1.00) | 1 of 10 against 9 of 30 (p = 0.40) |
+| 2 | The same under lower productivity | 4 of 5 against 8 of 15 (p = 0.60) | 4 of 10 against 16 of 30 (p = 0.72) |
+| 3 | Rank of `both` among the 20 codes | rank sum 58, expected 52.5 (p = 0.67) | |
+| 4 | Failing codes with and without the methodology brief | 2 of 10 against 3 of 10 | 3 of 20 against 7 of 20 (p = 0.27) |
+| 4 | Failing codes with and without the formalism brief | 3 of 10 against 2 of 10 | 5 of 20 against 5 of 20 |
+| 5 | Notes report a test of inputs over time, by the keyword rule | 7 of 10 against 0 of 10 (p = 0.003) | 17 of 20 against 1 of 20 |
+| 6 | Agents that found the four-week cycle | 3 of 10 against 0 of 10 | 4 of 20 against 0 of 20 (p = 0.11) |
+| 7 | Agents in formalism cells that import `devs.py` | 0 of 10 | 0 of 20 |
+
+The first-block pattern is not confirmed. `both` had a failing code on past 7, and under lower
+productivity four of its five codes were more than 20% dearer than always 48/4.
+
+Notes on items 5 and 6:
+
+- The keyword rule undercounts. Reading the line on repairs in each agent's notes gives 9 of 10
+  with the methodology brief and 1 of 10 without, in the second block.
+- The three agents that found the cycle are `both` on pasts 9 and 10 and `methodology` on past
+  10. Each named the right peak week. Two wrote "week mod 4" or "every fourth week", which the
+  keyword rule for the cycle did not match.
+
+## Practice indicators, second block
+
+Same keyword rules as the first block.
+
+| Indicator | `neutral` | `formalism` | `methodology` | `both` |
+|---|---:|---:|---:|---:|
+| Tests inputs for trend, cycles or autocorrelation | 0 | 0 | 3 | 4 |
+| Reports intervals or standard errors | 0 | 0 | 5 | 5 |
+| Sensitivity analysis | 1 | 1 | 0 | 2 |
+| Conditions outside the data considered | 1 | 1 | 2 | 4 |
+| Validation on data kept aside | 1 | 0 | 2 | 1 |
+| States that the model reproduces the past and does not yet predict | 0 | 0 | 0 | 1 |
+| Code depends on the clock | 2 | 2 | 3 | 2 |
+
+## Effort, second block
+
+| Cell | Mean LLM cost | Mean calls | Mean lines of code |
+|---|---:|---:|---:|
+| `neutral` | $0.71 | 12.8 | 272 |
+| `formalism` | $0.86 | 13.0 | 274 |
+| `methodology` | $1.17 | 18.6 | 375 |
+| `both` | $1.06 | 16.2 | 379 |
+
+# Reading after two blocks
+
+Forty takeovers, ten per cell. LLM cost of the experiment: $35.75.
+
+- **The methodology brief changes practice.** With it, agents test their inputs over time,
+  report intervals and consider conditions outside the data. This held in both blocks.
+- **The four-week cycle was found only with the methodology brief**, by 4 of 20 agents
+  against 0 of 20.
+- **No agent used the DEVS kernel**, in either block.
+- **Neither brief makes the first model robust.** Of the 40 takeover codes, 10 are more than 20% dearer than
+  always 48/4 over the 40 futures, and 20 are under lower productivity. Failures by cell are
+  3, 4, 2 and 1 of 10 for `neutral`, `formalism`, `methodology` and `both`. The differences
+  are within what ten agents per cell can produce by chance.
+- **With the methodology brief the failure count is lower, 3 of 20 against 7 of 20.** This
+  is a direction, not an established effect.
+- **Robustness in the live runs came from maintenance.** There, six of seven agents ended
+  with code 5.7% to 6.8% cheaper than always 48/4, after their own alarms had called them
+  back. The takeover-only runs show what the first model is worth without that loop.
+
+## Limits
+
+- Ten agents per cell, one LLM, one depot.
+- The re-test freezes the code and does not answer call-backs.
+- The practice indicators are a keyword pass. The blind score with the 20-item checklist is
+  still to be done.
+- The briefs are one page each. A longer or differently worded brief may act differently.
