@@ -1,8 +1,8 @@
 {
-  "approved": false,
+  "approved": true,
   "model": "claude-opus-5-6",
   "effort": "high",
-  "arm": "direct",
+  "arm": "constitution",
   "condition": "capacity",
   "prices": "higher_labor",
   "seed": 2,
